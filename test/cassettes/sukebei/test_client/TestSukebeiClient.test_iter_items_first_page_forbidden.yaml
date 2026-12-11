@@ -1,0 +1,37 @@
+interactions:
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+    method: GET
+    uri: https://sukebei.nyaa.si/?f=0&c=0_0&q=&p=101
+  response:
+    body:
+      string: You've exceeded the maximum number of pages. Please make your search
+        query less broad.
+    headers:
+      Cache-Control:
+      - no-cache, no-store, must-revalidate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - text/html; charset=utf-8
+      Referrer-Policy:
+      - same-origin
+      Server:
+      - nginx
+      Transfer-Encoding:
+      - chunked
+      X-Robots-Tag:
+      - noarchive
+      content-length:
+      - '86'
+    status:
+      code: 403
+      message: FORBIDDEN
+version: 1

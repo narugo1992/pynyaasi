@@ -63,6 +63,8 @@ sukebei.nyaa.si
     # get resource on sukebei.nyaa.si with id
     resource = client.get_resource(3973877)
 
+.. _site-limits:
+
 Limits of the sites
 --------------------------
 
@@ -73,9 +75,6 @@ The sites do not serve every result of a search, whatever the client asks for:
 * listing without a keyword (the home page, or one category) serves **100 pages**, i.e. 7500 results at most;
   page 101 answers ``403 FORBIDDEN``.
 
-.. note::
-
-    ``iter_items`` does not handle these two limits yet: it never ends on a search with more than 1000 results
-    (`#4 <https://github.com/narugo1992/pynyaasi/issues/4>`_), and it raises ``requests.HTTPError`` when it runs
-    into page 101 (`#5 <https://github.com/narugo1992/pynyaasi/issues/5>`_). Narrow the search with a category or
-    a more precise keyword, or stop yourself with ``itertools.islice``, until these are fixed.
+``iter_items`` knows both limits. It yields every torrent once and simply ends where the site stops serving,
+so ``list(client.iter_items('one piece'))`` gives the 1000 results the site is willing to give. To see more,
+narrow the search with a category, a filter or a more precise keyword, and run several searches.

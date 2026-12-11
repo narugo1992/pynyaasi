@@ -1,6 +1,7 @@
 import re
 from dataclasses import dataclass
 from enum import Enum
+from itertools import chain
 from typing import Optional, Type, Any, Iterator
 from urllib.parse import urljoin
 
@@ -235,29 +236,63 @@ class BaseClient:
         """
         Iterates through items on the website with paging support.
 
-        :param query: The search query.
-        :type query: str
-        :param filter: The filter for items.
-        :param category: The category for items.
-        :param sort_by: The sorting option.
-        :param order: The sorting order (ascending or descending).
-        :type order: Order
-        :param from_page: The page number to start from.
-        :type from_page: 1
-        :return: An iterator of ListItem objects.
+        Every torrent is yielded once. The iteration ends when the site has nothing more to give, which
+        happens in three different ways (see also :ref:`site limits <site-limits>`):
+
+        * a page without any row, this is the end of a search which has less than 1000 results;
+        * a page which brings no new torrent. A search is cut off at 1000 results, after that the site
+          keeps answering with the last page (HTTP 200) instead of an empty one;
+        * HTTP 403 on a page after the first requested one. Browsing without a query is cut off at page 100 (7500 torrents),
+          page 101 is forbidden.
+
+        :param query: The search query, defaults to ``''`` (everything).
+        :type query: str, optional
+        :param filter: The filter for items, defaults to the default filter of the site.
+        :param category: The category for items, defaults to the default category of the site.
+        :param sort_by: The sorting option, defaults to ``None`` (the order of the site, newest first).
+        :type sort_by: SortBy, optional
+        :param order: The sorting order (ascending or descending), only used together with ``sort_by``.
+        :type order: Order, optional
+        :param from_page: The page number to start from, defaults to ``1``.
+        :type from_page: int, optional
+        :return: An iterator of :class:`ListItem` objects, each torrent once.
         :rtype: Iterator[ListItem]
+        :raises requests.HTTPError: If the site refuses a request, other than the 403 which ends the iteration
+            as described above.
+
+        .. code-block:: python
+
+            client = NyaaSiClient()
+            # at most 1000 results, the site does not serve more for one search
+            items = list(client.iter_items('one piece'))
+
         """
+        seen = set()
         page = from_page
         while True:
             iterator = self.iter_items_by_page(query, filter, category, sort_by, order, page)
 
+            # The request is sent when the first row is asked for, so this is the only place where the site can
+            # refuse the page (raise_for_status). Rows are parsed one by one afterwards and are not guarded.
             try:
                 first_item = next(iterator)
             except StopIteration:
                 break
+            except requests.HTTPError as err:
+                # the site refuses the pages past its limit, but a refusal of the page the caller asked for is an error
+                if page > from_page and err.response is not None and err.response.status_code == 403:
+                    break
+                raise
 
-            yield first_item
-            yield from iterator
+            has_new = False
+            for item in chain((first_item,), iterator):
+                if item.id not in seen:
+                    seen.add(item.id)
+                    has_new = True
+                    yield item
+
+            if not has_new:
+                break
 
             page += 1
 
