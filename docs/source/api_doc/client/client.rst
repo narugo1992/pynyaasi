@@ -10,14 +10,14 @@ ListItem
 -----------------------------------------------------
 
 .. autoclass:: ListItem
-    :members: datetime,time,size,id,category,comments,title,url,torrent_download_url,magnet_url,size_raw,timestamp,seeders,leechers,downloads,is_trusted,is_remake,is_batch
+    :members: is_batch,datetime,time,size,id,category,comments,title,url,torrent_download_url,magnet_url,size_raw,timestamp,seeders,leechers,downloads,is_trusted,is_remake,is_hidden
 
 
 ResourceItem
 -----------------------------------------------------
 
 .. autoclass:: ResourceItem
-    :members: datetime,time,size,id,category,title,information,torrent_download_url,magnet_url,size_raw,timestamp,seeders,leechers,downloads,is_trusted,is_remake,is_batch,info_hash,submitter,submitter_url,description_md,directory_tree
+    :members: is_batch,datetime,time,size,id,category,title,information,torrent_download_url,magnet_url,size_raw,timestamp,seeders,leechers,downloads,is_trusted,is_remake,is_hidden,info_hash,submitter,submitter_url,description_md,directory_tree
 
 
 BaseClient

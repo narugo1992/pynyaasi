@@ -1,5 +1,5 @@
 """
-Regression tests for the fields which were parsed wrongly (#6, #7, #8).
+Tests of the fields which were once parsed wrongly: the download link, the description and the hidden flag.
 
 The pages are real ones (recorded in the cassettes, or fetched in live mode), changed only where the site would not let
 an anonymous user see the case, i.e. hidden torrents, or where a real example is too rare to pin down, i.e. a
@@ -33,8 +33,9 @@ def _fetch(url):
     return resp.text
 
 
+@pytest.mark.unittest
 class TestMagnetOnlyTorrent:
-    """#6: no .torrent file means no download url, and not the url of the search page."""
+    """No .torrent file means no download url, and not the url of the search page."""
 
     def test_list_item_without_torrent_file(self):
         client = SukebeiClient()
@@ -65,8 +66,9 @@ class TestMagnetOnlyTorrent:
             assert item.torrent_download_url == f'{NYAASI_ENDPOINT}/download/{item.id}.torrent'
 
 
+@pytest.mark.unittest
 class TestDescription:
-    """#7: the markdown source of the description comes back as it was written."""
+    """The markdown source of the description comes back as it was written."""
 
     @pytest.mark.parametrize('original', [
         "> quoted line\n\nTom & Jerry <3 [link](https://example.com/?a=1&b=2)",
@@ -94,8 +96,9 @@ class TestDescription:
         assert resource.description_md is None
 
 
+@pytest.mark.unittest
 class TestHidden:
-    """#8: ``is_batch`` was a misnomer, the fields say "hidden"."""
+    """``is_batch`` was a misnomer, the fields say "hidden"."""
 
     def test_list_item_hidden(self):
         html = _fetch(f'{NYAASI_ENDPOINT}/')

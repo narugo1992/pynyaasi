@@ -17,6 +17,14 @@ from ..utils import load_text_from_enum, get_session, unix_timestamp_to_datetime
 
 
 def _deprecated_is_batch(item) -> bool:
+    """
+    Warn that ``is_batch`` is deprecated, and give the value of ``is_hidden``.
+
+    :param item: The item whose ``is_batch`` was read, a :class:`ListItem` or a :class:`ResourceItem`.
+    :type item: ListItem or ResourceItem
+    :return: ``item.is_hidden``.
+    :rtype: bool
+    """
     warnings.warn('is_batch is deprecated and will be removed, it never meant "batch release" but "hidden torrent", '
                   'use is_hidden instead.', DeprecationWarning, stacklevel=3)
     return item.is_hidden
@@ -24,6 +32,20 @@ def _deprecated_is_batch(item) -> bool:
 
 @dataclass
 class ListItem:
+    """
+    A torrent as it is shown in a list of the site, i.e. in a search or in a category.
+
+    :ivar torrent_download_url: Url of the ``.torrent`` file, ``None`` for a torrent which has no such file and is
+        only shared by its magnet link.
+    :vartype torrent_download_url: Optional[str]
+    :ivar is_trusted: Whether the uploader is trusted.
+    :vartype is_trusted: bool
+    :ivar is_remake: Whether the torrent is a remake.
+    :vartype is_remake: bool
+    :ivar is_hidden: Whether the torrent is hidden. The site only shows hidden torrents to their uploader and to
+        the moderators, so an anonymous client does not get ``True`` here.
+    :vartype is_hidden: bool
+    """
     id: int
     category: Any
     comments: int
@@ -83,6 +105,18 @@ class ListItem:
 
 @dataclass
 class ResourceItem:
+    """
+    A torrent as it is shown on its own page.
+
+    :ivar torrent_download_url: Url of the ``.torrent`` file, ``None`` for a torrent which has no such file and is
+        only shared by its magnet link.
+    :vartype torrent_download_url: Optional[str]
+    :ivar is_hidden: Whether the torrent is hidden, see :attr:`ListItem.is_hidden`.
+    :vartype is_hidden: bool
+    :ivar description_md: The description of the torrent in Markdown, exactly as the uploader wrote it (``&``, ``<``
+        and ``>`` are not escaped), ``None`` if the page has no description element.
+    :vartype description_md: Optional[str]
+    """
     id: int
     category: Any
     title: str
@@ -350,9 +384,10 @@ class BaseClient:
         torrent_download_url = None
         magnet_url = None
         for aitem in first_block('.panel-footer > a').items():
+            # the footer has these two links and nothing else
             if 'magnet' in aitem.text().strip().lower():
                 magnet_url = aitem.attr('href')
-            elif 'torrent' in aitem.text().strip().lower():
+            else:
                 torrent_download_url = urljoin(resp.request.url, aitem.attr('href'))
 
         # header arguments
