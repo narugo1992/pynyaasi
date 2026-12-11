@@ -34,6 +34,11 @@ Hidden torrents
 ``is_hidden`` tells a hidden torrent, which the site only shows to its uploader and to the moderators, so it is
 ``False`` for an anonymous client. ``is_trusted``, ``is_remake`` and ``is_hidden`` are mutually exclusive on the site.
 
+The help page of the site (`nyaa.si/help <https://nyaa.si/help>`_) still says that orange entries are "batches of
+completed series" and that grey ones are hidden torrents. The pages of the site do not follow that text: a hidden
+torrent is the one in the list which gets the ``warning`` style, and nothing in the pages tells a batch. So there is
+no field for batches.
+
 .. note::
 
     ``is_hidden`` was called ``is_batch`` once, which is misleading: the site has no batch releases. ``is_batch``
