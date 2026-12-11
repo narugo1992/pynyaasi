@@ -1,0 +1,84 @@
+Timeouts, retries and threads
+=============================
+
+The sites are slow now and then, they refuse a client which asks too fast, and a connection may stall. ``pynyaasi``
+deals with this by default, and every part of it can be changed.
+
+Timeouts
+--------
+
+Every request of a client has a timeout, :data:`pynyaasi.utils.session.DEFAULT_TIMEOUT`: 10 seconds to connect and 30 seconds
+to wait for the answer. A site which does not answer raises :class:`requests.Timeout` instead of blocking forever.
+
+.. code-block:: python
+
+    from pynyaasi.nyaasi import NyaaSiClient
+
+    client = NyaaSiClient()                       # (10, 30)
+    client = NyaaSiClient(timeout=60)             # 60 seconds for both
+    client = NyaaSiClient(timeout=(5, 120))       # 5 to connect, 120 to wait for the answer
+    client = NyaaSiClient(timeout=None)           # wait forever, as requests does by default
+
+Retries
+-------
+
+The sessions which the clients use by default come from :func:`pynyaasi.utils.session.create_session`. A request is sent again,
+up to 3 times, when
+
+* the connection fails (refused, reset, DNS, connect timeout);
+* the site answers ``429 Too Many Requests``, ``500``, ``502``, ``503`` or ``504``.
+
+Before each retry the session waits for what the ``Retry-After`` header of the answer asks, 60 seconds at most, or
+else 0, 2, 4 seconds. When the retries run out the last answer is returned, and the client raises
+:class:`requests.HTTPError` as usual.
+
+Not retried:
+
+* ``403`` and ``404``. They will not change, and ``403`` is how the sites end a listing
+  (see :ref:`site limits <site-limits>`).
+* a read timeout. A site which does not answer would make the wait four times longer.
+
+The retries are set with :func:`pynyaasi.utils.session.configure_http_backend`, for every client which has no session of its own:
+
+.. code-block:: python
+
+    from pynyaasi.utils import configure_http_backend, create_session
+
+    # more patient
+    configure_http_backend(lambda: create_session(retries=5, backoff_factor=2.0))
+
+    # no retries at all
+    configure_http_backend(lambda: create_session(retries=0))
+
+    # a proxy, keeping the retries
+    def factory():
+        session = create_session()
+        session.proxies = {'https': 'http://127.0.0.1:3128'}
+        return session
+
+    configure_http_backend(factory)
+
+    # back to the default
+    configure_http_backend()
+
+The change also applies to the clients which already exist.
+
+Threads
+-------
+
+A :class:`requests.Session` is not guaranteed to be thread-safe. A client created without a session therefore looks up
+the session of the current thread (:func:`pynyaasi.utils.session.get_session`) for every request, so one client can be shared by
+several threads:
+
+.. code-block:: python
+
+    from concurrent.futures import ThreadPoolExecutor
+
+    from pynyaasi.nyaasi import NyaaSiClient
+
+    client = NyaaSiClient()
+    with ThreadPoolExecutor(4) as pool:
+        resources = list(pool.map(client.get_resource, [1174590, 1639366, 915257]))
+
+A session given to the constructor (``NyaaSiClient(session=...)``) is used as it is by every thread, without retries
+unless it has its own. It is yours to keep it safe.

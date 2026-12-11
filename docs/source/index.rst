@@ -15,6 +15,7 @@ including its description and its file tree.
     tutorials/installation/index
     tutorials/quick_start/index
     tutorials/item_fields/index
+    tutorials/network/index
 
 .. toctree::
     :maxdepth: 2

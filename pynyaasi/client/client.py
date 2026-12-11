@@ -13,7 +13,7 @@ from pyquery import PyQuery as pq
 from .directory import DirectoryTreeNode, Directory, File
 from .enum import SortBy, Order
 from .size import SizeProxy
-from ..utils import load_text_from_enum, get_session, unix_timestamp_to_datetime, load_from_enum
+from ..utils import load_text_from_enum, get_session, unix_timestamp_to_datetime, load_from_enum, DEFAULT_TIMEOUT
 
 
 def _deprecated_is_batch(item) -> bool:
@@ -201,12 +201,18 @@ class BaseClient:
     __category_class__: Optional[Type[Enum]] = None
     __default_category__ = None
 
-    def __init__(self, session: Optional[requests.Session] = None):
+    def __init__(self, session: Optional[requests.Session] = None, timeout=DEFAULT_TIMEOUT):
         """
         Initialize the BaseClient.
 
-        :param session: An optional requests.Session object.
-        :type self: Optional[requests.Session]
+        :param session: The session which sends every request of this client, from every thread, defaults to
+            ``None``: each request then goes through the session of the current thread, see
+            :func:`pynyaasi.utils.session.get_session`, which retries refusals that may pass. A given session is used as it
+            is, it is not made thread-safe or given retries.
+        :type session: requests.Session, optional
+        :param timeout: The ``timeout`` of every request, as in :mod:`requests`: seconds, or a tuple
+            ``(connect, read)``, or ``None`` to wait forever. Defaults to :data:`pynyaasi.utils.session.DEFAULT_TIMEOUT`.
+        :type timeout: float or Tuple[float, float] or None, optional
         """
         assert self.__endpoint__ is not None, f'__endpoint__ of {self.__class__.__name__} class not assigned.'
         assert self.__filter_class__ is not None, \
@@ -218,7 +224,22 @@ class BaseClient:
         assert self.__default_category__ is not None, \
             f'__default_category__ of {self.__class__.__name__} class not assigned.'
 
-        self._session = session or get_session()
+        self._session = session
+        self.timeout = timeout
+
+    @property
+    def session(self) -> requests.Session:
+        """
+        The session which sends the next request of the current thread.
+
+        It is the session given to the constructor, or else the session of the current thread
+        (:func:`pynyaasi.utils.session.get_session`), looked up on every request: a client may be shared by threads, and
+        :func:`pynyaasi.utils.session.configure_http_backend` takes effect on existing clients too.
+
+        :return: The session.
+        :rtype: requests.Session
+        """
+        return self._session if self._session is not None else get_session()
 
     # noinspection PyShadowingBuiltins
     def iter_items_by_page(self, query: str = '', filter=..., category=..., sort_by=None, order=Order.DESC,
@@ -250,7 +271,7 @@ class BaseClient:
             params['o'] = load_text_from_enum(order, Order)
         params['p'] = str(page)
 
-        resp = self._session.get(self.__endpoint__, params=params)
+        resp = self.session.get(self.__endpoint__, params=params, timeout=self.timeout)
 
         resp.raise_for_status()
         page = pq(resp.text)
@@ -367,7 +388,7 @@ class BaseClient:
         :return: A ResourceItem object with resource details.
         :rtype: ResourceItem
         """
-        resp = self._session.get(f'{self.__endpoint__}/view/{id_}')
+        resp = self.session.get(f'{self.__endpoint__}/view/{id_}', timeout=self.timeout)
         resp.raise_for_status()
         page = pq(resp.text)
 

@@ -5,6 +5,7 @@ from hbutils.testing import TextAligner
 
 from pynyaasi.client.directory import Directory, File
 from test.testings.cassette import MODES, resolve_mode, cassette_path, make_vcr
+from test.testings.local_server import LocalServer
 
 
 def pytest_addoption(parser):
@@ -44,6 +45,17 @@ def _nyaa_cassette(request, monkeypatch, nyaa_record_mode):
     # iter_items may legitimately ask for the same page more than once
     with make_vcr(nyaa_record_mode).use_cassette(path, allow_playback_repeats=True) as cassette:
         yield cassette
+
+
+@pytest.fixture()
+def local_server():
+    """A scripted HTTP server on 127.0.0.1, see :mod:`test.testings.local_server`."""
+    server = LocalServer()
+    server.start()
+    try:
+        yield server
+    finally:
+        server.stop()
 
 
 @pytest.fixture()

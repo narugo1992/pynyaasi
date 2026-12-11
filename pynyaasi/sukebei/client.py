@@ -4,6 +4,7 @@ import requests
 
 from .enum import SUKEBEI_ENDPOINT, FilterType, CategoryType
 from ..client import BaseClient
+from ..utils import DEFAULT_TIMEOUT
 
 
 class SukebeiClient(BaseClient):
@@ -12,8 +13,11 @@ class SukebeiClient(BaseClient):
 
     The `SukebeiClient` class is a subclass of `BaseClient` and provides specific functionality for accessing the sukebei.nyaa.si website, which hosts adult content.
 
-    :param session: An optional `requests.Session` object to be used for making HTTP requests.
-    :type session: Optional[requests.Session]
+    :param session: The session of every request, defaults to ``None`` (the session of the current thread,
+        with retries), see :class:`pynyaasi.client.client.BaseClient`.
+    :type session: requests.Session, optional
+    :param timeout: The ``timeout`` of every request, defaults to :data:`pynyaasi.utils.session.DEFAULT_TIMEOUT`.
+    :type timeout: float or Tuple[float, float] or None, optional
 
     :ivar __endpoint__: The base endpoint URL for the sukebei.nyaa.si website.
     :vartype __endpoint__: str
@@ -33,11 +37,14 @@ class SukebeiClient(BaseClient):
     __category_class__ = CategoryType
     __default_category__ = CategoryType.ALL_CATEGORIES
 
-    def __init__(self, session: Optional[requests.Session] = None):
+    def __init__(self, session: Optional[requests.Session] = None, timeout=DEFAULT_TIMEOUT):
         """
-        Initialize a new SukebeiClient instance.
+        Initialize a new client of sukebei.nyaa.si.
 
-        :param session: An optional `requests.Session` object to be used for making HTTP requests.
-        :type session: Optional[requests.Session]
+        :param session: The session of every request, defaults to ``None`` (the session of the current thread,
+            with retries), see :class:`pynyaasi.client.client.BaseClient`.
+        :type session: requests.Session, optional
+        :param timeout: The ``timeout`` of every request, defaults to :data:`pynyaasi.utils.session.DEFAULT_TIMEOUT`.
+        :type timeout: float or Tuple[float, float] or None, optional
         """
-        BaseClient.__init__(self, session)
+        BaseClient.__init__(self, session, timeout)

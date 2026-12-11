@@ -24,4 +24,4 @@ BaseClient
 -----------------------------------------------------
 
 .. autoclass:: BaseClient
-    :members: __init__,iter_items_by_page,iter_items,get_resource,__endpoint__,__filter_class__,__default_filter__,__category_class__,__default_category__
+    :members: __init__,session,iter_items_by_page,iter_items,get_resource,__endpoint__,__filter_class__,__default_filter__,__category_class__,__default_category__
