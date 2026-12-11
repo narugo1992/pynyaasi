@@ -4,14 +4,16 @@ Welcome to pynyaasi's Documentation
 Overview
 -------------
 
-The `pynyaasi` framework provides a user-friendly set of resources for mirroring items to various storage mediums, including local disks and Hugging Face repositories.
+``pynyaasi`` is a Python client for `nyaa.si <https://nyaa.si>`_ and `sukebei.nyaa.si <https://sukebei.nyaa.si>`_.
+It searches and lists torrents with their category, filter and sort options, and reads the detail page of a torrent,
+including its description and its file tree.
 
 .. toctree::
     :maxdepth: 2
     :caption: Tutorials
 
     tutorials/installation/index
-
+    tutorials/quick_start/index
 
 .. toctree::
     :maxdepth: 2
@@ -21,12 +23,7 @@ The `pynyaasi` framework provides a user-friendly set of resources for mirroring
     :maxdepth: 2
     :caption: API Documentation
 
-    api_doc/config/index
-    api_doc/utils/index
-    api_doc/client/index
-    api_doc/nyaasi/index
-    api_doc/sukebei/index
-
+    api_doc
 
 .. toctree::
     :maxdepth: 2

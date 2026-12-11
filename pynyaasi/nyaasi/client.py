@@ -18,13 +18,13 @@ class NyaaSiClient(BaseClient):
     :ivar __endpoint__: The base endpoint URL for the nyaa.si website.
     :vartype __endpoint__: str
     :ivar __filter_class__: The available filter options for search queries on nyaa.si.
-    :vartype __filter_class__: FilterType
+    :vartype __filter_class__: pynyaasi.nyaasi.enum.FilterType
     :ivar __default_filter__: The default filter option for search queries on nyaa.si.
-    :vartype __default_filter__: FilterType
+    :vartype __default_filter__: pynyaasi.nyaasi.enum.FilterType
     :ivar __category_class__: The available category options for search queries on nyaa.si.
-    :vartype __category_class__: CategoryType
+    :vartype __category_class__: pynyaasi.nyaasi.enum.CategoryType
     :ivar __default_category__: The default category option for search queries on nyaa.si.
-    :vartype __default_category__: CategoryType
+    :vartype __default_category__: pynyaasi.nyaasi.enum.CategoryType
     """
 
     __endpoint__ = NYAASI_ENDPOINT

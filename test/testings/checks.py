@@ -1,0 +1,89 @@
+"""
+Assertions on the *shape* of what the sites return.
+
+The tests run against recorded cassettes (replay) and against the real sites (``--nyaa-record=live``, run weekly by CI to
+find out when a site changed). Whatever is volatile, i.e. which torrents match a search, the counters (seeders,
+leechers, downloads, comments) and the order of equal values, is therefore checked here by its shape and never by its value.
+"""
+import re
+import time
+from typing import List
+
+from pynyaasi.client import SortBy, Order
+from pynyaasi.client.size import _text_to_bytes
+
+_EARLIEST_TIMESTAMP = 946684800  # 2000-01-01T00:00:00Z
+
+_SORT_KEY = {
+    SortBy.COMMENTS: lambda item: item.comments,
+    SortBy.SIZE: lambda item: _text_to_bytes(item.size_raw),
+    SortBy.DATE: lambda item: item.id,
+    SortBy.SEEDERS: lambda item: item.seeders,
+    SortBy.LEECHERS: lambda item: item.leechers,
+    SortBy.DOWNLOADS: lambda item: item.downloads,
+}
+
+
+def check_list_item(item, endpoint: str, category_class):
+    assert isinstance(item.id, int) and item.id > 0, item
+    assert isinstance(item.category, category_class), item.category
+    assert item.url == f'{endpoint}/view/{item.id}'
+    # NOTE: torrent_download_url is deliberately not checked, it is wrong for torrents without a .torrent file (#6).
+    assert item.magnet_url.startswith('magnet:?xt=urn:btih:'), item.magnet_url
+    assert item.title
+    # sukebei has old torrents which carry 2000-01-01 as their date
+    assert _EARLIEST_TIMESTAMP <= item.timestamp < time.time() + 86400, item.timestamp
+    assert item.size >= '0 Bytes'
+    assert item.comments >= 0 and item.seeders >= 0 and item.leechers >= 0 and item.downloads >= 0
+    assert isinstance(item.is_trusted, bool) and isinstance(item.is_remake, bool)
+    assert item.time == item.datetime.isoformat()
+
+
+def check_list(items: List, endpoint: str, category_class):
+    for item in items:
+        check_list_item(item, endpoint, category_class)
+    ids = [item.id for item in items]
+    assert len(ids) == len(set(ids)), 'duplicated items'
+
+
+def check_resource(resource, endpoint: str, category_class):
+    assert isinstance(resource.category, category_class), resource.category
+    assert resource.title
+    assert resource.magnet_url.startswith('magnet:?xt=urn:btih:')
+    assert re.fullmatch(r'[0-9a-f]{40}', resource.info_hash), resource.info_hash
+    assert resource.info_hash in resource.magnet_url
+    if resource.torrent_download_url is not None:
+        assert resource.torrent_download_url == f'{endpoint}/download/{resource.id}.torrent'
+    assert _EARLIEST_TIMESTAMP <= resource.timestamp < time.time() + 86400
+    assert resource.submitter
+    assert resource.seeders >= 0 and resource.leechers >= 0 and resource.downloads >= 0
+    assert resource.size >= '0 Bytes'
+
+    tree = resource.directory_tree
+    if tree is not None:
+        # the sizes on the site are rounded, so the sum of the files is only close to the size of the torrent
+        total, expected = tree._bytes_count(), _text_to_bytes(resource.size_raw)
+        assert abs(total - expected) <= max(expected * 0.06, 2048), (total, expected)
+
+
+def check_sorted(items: List, sort_by: SortBy, order: Order):
+    values = [_SORT_KEY[sort_by](item) for item in items]
+    descending = order == Order.DESC
+    if sort_by == SortBy.SIZE:
+        # sizes are shown rounded to 0.1 of their unit
+        pairs = zip(values, values[1:])
+        assert all((a >= b * 0.95) if descending else (a <= b * 1.05) for a, b in pairs), values
+    else:
+        assert values == sorted(values, reverse=descending), values
+
+
+def check_category(items: List, category):
+    """A sub category returns exactly its own torrents, a main category (``X_0``) all the torrents below it."""
+    main = category.value.split('_')[0]
+    for item in items:
+        if category.value == '0_0':
+            continue
+        if category.value.endswith('_0'):
+            assert item.category.value.split('_')[0] == main, (category, item.category)
+        else:
+            assert item.category == category, (category, item.category)

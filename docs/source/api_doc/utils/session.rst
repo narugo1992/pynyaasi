@@ -1,22 +1,24 @@
 pynyaasi.utils.session
-==========================
+========================================================
 
 .. currentmodule:: pynyaasi.utils.session
 
 .. automodule:: pynyaasi.utils.session
 
 
-get_session
--------------------------------
+BACKEND\_FACTORY\_T
+-----------------------------------------------------
 
-.. autofunction:: get_session
+.. autodata:: BACKEND_FACTORY_T
 
 
-
-configure_http_backend
--------------------------------
+configure\_http\_backend
+-----------------------------------------------------
 
 .. autofunction:: configure_http_backend
 
 
+get\_session
+-----------------------------------------------------
 
+.. autofunction:: get_session

@@ -1,38 +1,13 @@
 pynyaasi.sukebei
-=====================
+========================================================
 
 .. currentmodule:: pynyaasi.sukebei
 
 .. automodule:: pynyaasi.sukebei
 
 
-SUKEBEI_ENDPOINT
------------------------------------------
+.. toctree::
+    :maxdepth: 3
 
-.. autodata:: SUKEBEI_ENDPOINT
-
-
-
-CategoryType
------------------------------------------
-
-.. autoenum:: CategoryType
-
-
-
-FilterType
------------------------------------------
-
-.. autoenum:: FilterType
-
-
-
-SukebeiClient
------------------------------------------
-
-.. autoclass:: SukebeiClient
-    :members: __init__, iter_items_by_page, iter_items, get_resource
-
-
-
-
+    client
+    enum

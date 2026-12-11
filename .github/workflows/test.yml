@@ -3,88 +3,65 @@ name: Code Test
 
 on:
   - push
+  - workflow_dispatch
 
 jobs:
   unittest:
-    name: Code test
+    name: Code test (${{ matrix.os }}, py${{ matrix.python-version }})
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
     if: ${{ !contains(github.event.head_commit.message, 'ci skip') && !contains(github.event.head_commit.message, 'test skip') }}
+    # Replay only: every request is answered from test/cassettes, nothing talks to nyaa.si, see test/cassettes/README.md.
+    # The weekly live.yml is the other half, it runs the very same tests against the real sites.
+    # Every runner is pinned to a fixed image, "latest" drifts under us (ubuntu-latest became 26.04, which has no setup-python 3.8/3.9).
     strategy:
       fail-fast: false
       matrix:
-        os:
-          - 'ubuntu-latest'
-          - 'windows-latest'
-          - 'macos-latest'
-        python-version:
-          - '3.8'
-          - '3.9'
-          - '3.10'
-          - '3.11'
-          - '3.12'
+        include:
+          - { os: 'ubuntu-24.04', python-version: '3.8' }
+          - { os: 'ubuntu-24.04', python-version: '3.9' }
+          - { os: 'ubuntu-24.04', python-version: '3.10' }
+          - { os: 'ubuntu-24.04', python-version: '3.11' }
+          - { os: 'ubuntu-24.04', python-version: '3.12' }
+          - { os: 'ubuntu-24.04', python-version: '3.13' }
+          - { os: 'ubuntu-24.04', python-version: '3.14' }
+          - { os: 'windows-2025', python-version: '3.8' }
+          - { os: 'windows-2025', python-version: '3.12' }
+          - { os: 'windows-2025', python-version: '3.14' }
+          - { os: 'macos-15', python-version: '3.9' }
+          - { os: 'macos-15', python-version: '3.12' }
+          - { os: 'macos-15', python-version: '3.14' }
 
     steps:
-      - name: Get system version for Linux
-        if: ${{ contains(matrix.os, 'ubuntu') }}
-        shell: bash
-        run: |
-          echo "OS_NAME=Linux" >> $GITHUB_ENV
-          echo "IS_WIN=" >> $GITHUB_ENV
-          echo "IS_MAC=" >> $GITHUB_ENV
-      - name: Get system version for Windows
-        if: ${{ contains(matrix.os, 'windows') }}
-        shell: bash
-        run: |
-          echo "OS_NAME=Windows" >> $GITHUB_ENV
-          echo "IS_WIN=1" >> $GITHUB_ENV
-          echo "IS_MAC=" >> $GITHUB_ENV
-      - name: Get system version for MacOS
-        if: ${{ contains(matrix.os, 'macos') }}
-        shell: bash
-        run: |
-          echo "OS_NAME=MacOS" >> $GITHUB_ENV
-          echo "IS_WIN=" >> $GITHUB_ENV
-          echo "IS_MAC=1" >> $GITHUB_ENV
-      - name: Set environment for Cpython
-        if: ${{ !contains(matrix.python-version, 'pypy') }}
-        shell: bash
-        run: |
-          echo "IS_PYPY=" >> $GITHUB_ENV
-      - name: Set environment for PyPy
-        if: ${{ contains(matrix.python-version, 'pypy') }}
-        shell: bash
-        run: |
-          echo "IS_PYPY=1" >> $GITHUB_ENV
       - name: Checkout code
-        uses: actions/checkout@v2
+        uses: actions/checkout@v6
         with:
           fetch-depth: 20
-          submodules: 'recursive'
-      - name: Set up system dependences on Linux
-        if: ${{ env.OS_NAME == 'Linux' }}
+      - name: Set up system dependencies on Linux
+        if: ${{ runner.os == 'Linux' }}
         shell: bash
         run: |
           sudo apt-get update
-          sudo apt-get install -y tree cloc wget curl make zip
-          sudo apt-get install -y git-lfs
-      - name: Set up system dependences on Windows
-        if: ${{ env.OS_NAME == 'Windows' }}
+          sudo apt-get install -y tree cloc make
+      - name: Set up system dependencies on Windows
+        if: ${{ runner.os == 'Windows' }}
         shell: bash
         run: |
-          choco install tree cloc wget curl make zip
-      - name: Set up system dependences on MacOS
-        if: ${{ env.OS_NAME == 'MacOS' }}
+          choco install tree cloc make
+      - name: Set up system dependencies on MacOS
+        if: ${{ runner.os == 'macOS' }}
+        shell: bash
         run: |
-          brew install tree cloc wget curl make zip
+          brew install tree cloc make
       - name: Set up python ${{ matrix.python-version }}
-        uses: actions/setup-python@v2
+        uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.python-version }}
       - name: Install dependencies
         shell: bash
         run: |
           python -m pip install --upgrade pip
-          pip install --upgrade flake8 setuptools wheel twine
+          pip install --upgrade setuptools wheel
           pip install -r requirements.txt
           pip install -r requirements-test.txt
       - name: Test the basic environment
@@ -99,14 +76,15 @@ jobs:
       - name: Run unittest
         env:
           CI: 'true'
+          PYNYAASI_VCR_MODE: none
         shell: bash
         run: |
-          make unittest IS_WIN=${{ env.IS_WIN }} IS_MAC=${{ env.IS_MAC }}
+          make unittest
       - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@v1
+        uses: codecov/codecov-action@v5
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
-          file: ./coverage.xml
+          files: ./coverage.xml
           flags: unittests
-          name: codecov-umbrella
+          name: ${{ matrix.os }}-py${{ matrix.python-version }}
           fail_ci_if_error: false

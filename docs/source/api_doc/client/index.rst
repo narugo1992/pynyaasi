@@ -1,9 +1,10 @@
 pynyaasi.client
-=====================
+========================================================
 
 .. currentmodule:: pynyaasi.client
 
 .. automodule:: pynyaasi.client
+
 
 .. toctree::
     :maxdepth: 3
@@ -12,4 +13,3 @@ pynyaasi.client
     directory
     enum
     size
-

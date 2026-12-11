@@ -1,0 +1,95 @@
+#file: noinspection YAMLSchemaValidation
+name: Docs Build
+
+# Builds the documentation the way Read the Docs does, to find out *before* a push reaches readthedocs.io whether
+# the build works. Nothing is deployed here, Read the Docs publishes the documentation.
+#
+# `.readthedocs.yaml` is the single source of truth: the operating system, the Python version, the apt packages and the
+# pip installs are read from it, and the commands are the ones that the log of a Read the Docs build shows
+# (upgrade pip and setuptools, pre-install sphinx, install the requirements, install the project, run sphinx).
+
+on:
+  - push
+  - workflow_dispatch
+
+jobs:
+  config:
+    name: Read .readthedocs.yaml
+    runs-on: ubuntu-24.04
+    if: ${{ !contains(github.event.head_commit.message, 'ci skip') && !contains(github.event.head_commit.message, 'doc skip') }}
+    outputs:
+      os: ${{ steps.rtd.outputs.os }}
+      python: ${{ steps.rtd.outputs.python }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+      - name: Read the build settings of Read the Docs
+        id: rtd
+        run: |
+          echo "os=$(yq '.build.os' .readthedocs.yaml)" >> "$GITHUB_OUTPUT"
+          echo "python=$(yq '.build.tools.python' .readthedocs.yaml)" >> "$GITHUB_OUTPUT"
+          cat "$GITHUB_OUTPUT"
+
+  build:
+    name: Build docs (${{ needs.config.outputs.os }}, py${{ needs.config.outputs.python }})
+    needs: config
+    runs-on: ${{ needs.config.outputs.os }}
+    env:
+      # what Read the Docs sets, docs/source/conf.py looks at READTHEDOCS
+      READTHEDOCS: 'True'
+      READTHEDOCS_VERSION: latest
+      READTHEDOCS_PROJECT: pynyaasi
+      READTHEDOCS_OUTPUT: ${{ github.workspace }}/_rtd_output
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 20
+      - name: Set up system dependencies (build.apt_packages)
+        run: |
+          packages="$(yq '.build.apt_packages // [] | join(" ")' .readthedocs.yaml)"
+          if [ -n "$packages" ]; then
+            sudo apt-get update --assume-yes --quiet
+            # shellcheck disable=SC2086
+            sudo apt-get install --assume-yes --quiet -- $packages
+          fi
+      - name: Set up python
+        uses: actions/setup-python@v6
+        with:
+          python-version: ${{ needs.config.outputs.python }}
+      - name: Install dependencies (python.install)
+        run: |
+          python -m pip install --upgrade --no-cache-dir pip setuptools
+          # Read the Docs installs the newest sphinx before anything else, so that a requirement file which does not pin it
+          # is built with the newest one there as well
+          python -m pip install --upgrade --no-cache-dir sphinx
+          yq -o=json -I=0 '.python.install[]' .readthedocs.yaml | while read -r item; do
+            requirements="$(jq -r '.requirements // empty' <<< "$item")"
+            path="$(jq -r '.path // empty' <<< "$item")"
+            if [ -n "$requirements" ]; then
+              python -m pip install --exists-action=w --no-cache-dir -r "$requirements"
+            else
+              python -m pip install --upgrade --upgrade-strategy only-if-needed --no-cache-dir "$path"
+            fi
+          done
+          pip list
+      - name: Build the html
+        working-directory: docs/source
+        run: |
+          mkdir -p "$READTHEDOCS_OUTPUT/html"
+          python -m sphinx -T -j auto -b html -d _build/doctrees -D language=en . "$READTHEDOCS_OUTPUT/html" 2>&1 | tee "$RUNNER_TEMP/sphinx.log"
+      - name: Report the warnings
+        if: ${{ always() }}
+        run: |
+          count="$(grep -c 'WARNING' "$RUNNER_TEMP/sphinx.log" || true)"
+          {
+            echo "### Sphinx warnings: ${count}"
+            echo '```text'
+            grep 'WARNING' "$RUNNER_TEMP/sphinx.log" | head -50 || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload the html
+        uses: actions/upload-artifact@v6
+        with:
+          name: docs-html
+          path: ${{ env.READTHEDOCS_OUTPUT }}/html

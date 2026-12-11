@@ -18,13 +18,13 @@ class SukebeiClient(BaseClient):
     :ivar __endpoint__: The base endpoint URL for the sukebei.nyaa.si website.
     :vartype __endpoint__: str
     :ivar __filter_class__: The available filter options for search queries on sukebei.nyaa.si.
-    :vartype __filter_class__: FilterType
+    :vartype __filter_class__: pynyaasi.sukebei.enum.FilterType
     :ivar __default_filter__: The default filter option for search queries on sukebei.nyaa.si.
-    :vartype __default_filter__: FilterType
+    :vartype __default_filter__: pynyaasi.sukebei.enum.FilterType
     :ivar __category_class__: The available category options for search queries on sukebei.nyaa.si.
-    :vartype __category_class__: CategoryType
+    :vartype __category_class__: pynyaasi.sukebei.enum.CategoryType
     :ivar __default_category__: The default category option for search queries on sukebei.nyaa.si.
-    :vartype __default_category__: CategoryType
+    :vartype __default_category__: pynyaasi.sukebei.enum.CategoryType
     """
 
     __endpoint__ = SUKEBEI_ENDPOINT

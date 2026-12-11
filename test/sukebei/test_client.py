@@ -1,10 +1,19 @@
 from itertools import islice
 
 import pytest
-import responses
+import requests
+from pyquery import PyQuery as pq
 
 from pynyaasi.client import Directory, File, SortBy, Order
-from pynyaasi.sukebei import CategoryType, FilterType
+from pynyaasi.sukebei import CategoryType, FilterType, SUKEBEI_ENDPOINT
+from pynyaasi.utils import get_session
+from test.testings.checks import check_list, check_resource, check_sorted, check_category
+
+# a search with few results: a small page, but still enough rows to see the order
+_QUERY = 'euphoria'
+_QUERY_CATEGORY = CategoryType.ART_DOUJINSHI
+# 171 results, i.e. three pages
+_MULTI_PAGES_CATEGORY = CategoryType.ART_ANIME
 
 
 @pytest.fixture()
@@ -59,7 +68,6 @@ def dir_2():
 
 @pytest.mark.unittest
 class TestSukebeiClient:
-    @responses.activate
     def test_get_resource_1(self, client, text_aligner, dir_1, dir_2):
         resource = client.get_resource(3981804)
 
@@ -71,9 +79,6 @@ class TestSukebeiClient:
         assert resource.magnet_url == "magnet:?xt=urn:btih:2747c438c89cfe2c78102efb9128a1c0e43f1e35&dn=FC2-PPV-3861736%20%E7%8B%AD%E3%81%99%E3%81%8E%E3%82%8B%E8%B6%85%E5%90%8D%E5%99%A8%E3%81%AB%E5%A4%A7%E3%81%8D%E3%81%AA%E8%82%89%E6%A3%92%E3%80%90%E9%AB%98%E6%B8%85%E6%97%A0%E7%A0%81%E3%80%91&tr=http%3A%2F%2Fsukebei.tracker.wf%3A8888%2Fannounce&tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce"
         assert resource.size_raw == "1.4 GiB"
         assert resource.timestamp == 1697708504
-        assert resource.seeders == 15
-        assert resource.leechers == 117
-        assert resource.downloads == 18
         assert resource.is_trusted == False
         assert resource.is_remake == False
         assert resource.is_batch == False
@@ -89,8 +94,8 @@ class TestSukebeiClient:
 
         assert resource.directory_tree == dir_1
         assert resource.directory_tree != dir_2
+        check_resource(resource, SUKEBEI_ENDPOINT, CategoryType)
 
-    @responses.activate
     def test_get_resource_2(self, client, text_aligner, dir_1, dir_2):
         resource = client.get_resource(3973877)
 
@@ -102,9 +107,6 @@ class TestSukebeiClient:
         assert resource.magnet_url == "magnet:?xt=urn:btih:30f5d735857b5e38c0bc05cf93c02e5da95a7504&dn=Tina%20mercenaire%20de%20l%27espace%20-%20French%20%5BDVDFRA%5D%20-LTPD&tr=http%3A%2F%2Fsukebei.tracker.wf%3A8888%2Fannounce&tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce"
         assert resource.size_raw == "2.3 GiB"
         assert resource.timestamp == 1696677898
-        assert resource.seeders == 13
-        assert resource.leechers == 2
-        assert resource.downloads == 596
         assert resource.is_trusted == False
         assert resource.is_remake == False
         assert resource.is_batch == False
@@ -121,111 +123,63 @@ class TestSukebeiClient:
 
         assert resource.directory_tree != dir_1
         assert resource.directory_tree == dir_2
+        check_resource(resource, SUKEBEI_ENDPOINT, CategoryType)
 
-    @responses.activate
-    def test_iter_items(self, client):
-        items = list(islice(client.iter_items('euphoria'), 200))
-        assert len(items) == 200
+    def test_get_resource_not_found(self, client):
+        with pytest.raises(requests.HTTPError) as ei:
+            client.get_resource(99999999)
+        assert ei.value.response.status_code == 404
 
-        resource = items[0]
-        assert resource.id == 3831069
-        assert resource.category == CategoryType.ART_ANIME
-        assert resource.comments == 2
-        assert resource.title == "[Diogo4D] [BD][1080p] Euphoria - 01 [4965A23F].mkv"
-        assert resource.url == "https://sukebei.nyaa.si/view/3831069"
-        assert resource.torrent_download_url == "https://sukebei.nyaa.si/download/3831069.torrent"
-        assert (resource.magnet_url ==
-                "magnet:?xt=urn:btih:e0cd38a5f586cd8836c3ff3a87488c3e49f83065&dn=%5BDiogo4D%5D%20%5BBD%5D%5B1080p%5"
-                "D%20Euphoria%20-%2001%20%5B4965A23F%5D.mkv&tr=http%3A%2F%2Fsukebei.tracker.wf%3A8888%2Fannounce&tr"
-                "=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannoun"
-                "ce&tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%"
-                "2Fannounce")
-        assert resource.size_raw == "970.7 MiB"
-        assert resource.timestamp == 1676665352
-        assert resource.seeders == 5
-        assert resource.leechers == 0
-        assert resource.downloads == 1628
-        assert resource.is_trusted == False
-        assert resource.is_remake == False
-        assert resource.is_batch == False
+    def test_iter_items_by_page(self, client):
+        items = list(client.iter_items_by_page(_QUERY))
+        assert len(items) == 75
+        check_list(items, SUKEBEI_ENDPOINT, CategoryType)
+        # the site sorts by upload date, newest first, by default
+        check_sorted(items, SortBy.DATE, Order.DESC)
 
-        resource = items[-1]
-        assert resource.id == 110878
-        assert resource.category == CategoryType.ART_PICTURES
-        assert resource.comments == 0
-        assert (resource.title ==
-                "(\u540c\u4ebaCG\u96c6)[Meta\uff1aEuphoria] \u304a\u3058\u3055\u3093\u306b\u25cb\u5b66\u751f\u5973"
-                "\u5b50\u304c\u5b55\u307e\u3055\u308c\u308b\u4e8b\u6848\u304c\u767a\u751f\u3057\u307e\u3057\u305f"
-                "\u3002.zip")
-        assert resource.url == "https://sukebei.nyaa.si/view/110878"
-        assert resource.torrent_download_url == "https://sukebei.nyaa.si/?f=0&c=0_0&q=euphoria&p=3"
-        assert resource.magnet_url == \
-               ("magnet:?xt=urn:btih:74867d314b51607a29b2ab3681722e5a687a3f20&dn=%28%E5%90%8C%E4%BA%BACG%E9%9B%8"
-                "6%29%5BMeta%EF%BC%9AEuphoria%5D%20%E3%81%8A%E3%81%98%E3%81%95%E3%82%93%E3%81%AB%E2%97%8B%E5%AD%"
-                "A6%E7%94%9F%E5%A5%B3%E5%AD%90%E3%81%8C%E5%AD%95%E3%81%BE%E3%81%95%E3%82%8C%E3%82%8B%E4%BA%8B%E6"
-                "%A1%88%E3%81%8C%E7%99%BA%E7%94%9F%E3%81%97%E3%81%BE%E3%81%97%E3%81%9F%E3%80%82.zip&tr=http%3A%2"
-                "F%2Fsukebei.tracker.wf%3A8888%2Fannounce&tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&tr=udp%"
-                "3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fanno"
-                "unce&tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce")
-        assert resource.size_raw == "0 Bytes"
-        assert resource.timestamp == 1330045980
-        assert resource.seeders == 0
-        assert resource.leechers == 0
-        assert resource.downloads == 0
-        assert resource.is_trusted == False
-        assert resource.is_remake == False
-        assert resource.is_batch == False
+    def test_iter_items_runs_out(self, client):
+        """A search which does not fill the last page ends by itself, each torrent is returned once."""
+        items = list(client.iter_items(_QUERY, category=_MULTI_PAGES_CATEGORY))
+        assert 150 < len(items) < 225
+        check_list(items, SUKEBEI_ENDPOINT, CategoryType)
+        check_category(items, _MULTI_PAGES_CATEGORY)
 
-    @responses.activate
-    def test_iter_items_no_remake(self, client):
-        items = list(islice(client.iter_items('euphoria', filter=FilterType.NO_REMAKES), 200))
-        assert len(items) == 189
+    def test_iter_items_nothing_found(self, client):
+        assert list(client.iter_items('zzqqxx_no_such_thing_8848_qwe')) == []
 
-        for item in items:
-            assert not item.is_remake
+    def test_filter_no_remakes(self, client):
+        items = list(client.iter_items_by_page(filter=FilterType.NO_REMAKES))
+        assert len(items) == 75
+        assert not any(item.is_remake for item in items)
 
-    @responses.activate
-    def test_iter_items_trusted_only(self, client):
-        items = list(islice(client.iter_items('euphoria', filter=FilterType.TRUSTED_ONLY), 200))
-        assert len(items) == 34
+    def test_filter_trusted_only(self, client):
+        items = list(client.iter_items_by_page(filter=FilterType.TRUSTED_ONLY))
+        assert items
+        assert all(item.is_trusted for item in items)
 
-        for item in items:
-            assert item.is_trusted
+    def test_category(self, client):
+        items = list(client.iter_items_by_page(_QUERY, category=_QUERY_CATEGORY))
+        assert items
+        assert all(item.category == _QUERY_CATEGORY for item in items)
 
-    @responses.activate
-    def test_iter_items_art_anime(self, client):
-        items = list(islice(client.iter_items('euphoria', category=CategoryType.ART_ANIME), 200))
-        assert len(items) == 167
+    @pytest.mark.parametrize('category', list(CategoryType), ids=lambda c: c.name)
+    def test_every_category(self, client, category):
+        items = list(client.iter_items_by_page(_QUERY, category=category))
+        check_list(items, SUKEBEI_ENDPOINT, CategoryType)
+        check_category(items, category)
 
-        for item in items:
-            assert item.category == CategoryType.ART_ANIME
+    @pytest.mark.parametrize('order', list(Order), ids=lambda o: o.value)
+    @pytest.mark.parametrize('sort_by', list(SortBy), ids=lambda s: s.value)
+    def test_sort(self, client, sort_by, order):
+        items = list(client.iter_items_by_page(_QUERY, category=_QUERY_CATEGORY, sort_by=sort_by, order=order))
+        assert len(items) > 1
+        check_list(items, SUKEBEI_ENDPOINT, CategoryType)
+        check_sorted(items, sort_by, order)
 
-    @responses.activate
-    def test_iter_items_art_anime_comments(self, client):
-        items = list(islice(client.iter_items('euphoria', category=CategoryType.ART_ANIME,
-                                              sort_by=SortBy.COMMENTS), 200))
-        assert len(items) == 167
-
-        for item in items:
-            assert item.category == CategoryType.ART_ANIME
-
-        resource = items[-1]
-        assert resource.comments == 0
-
-        resource = items[0]
-        assert resource.comments == 7
-
-    @responses.activate
-    def test_iter_items_art_anime_comments_asc(self, client):
-        items = list(islice(client.iter_items('euphoria', category=CategoryType.ART_ANIME,
-                                              sort_by=SortBy.COMMENTS, order=Order.ASC), 200))
-        assert len(items) == 167
-
-        for item in items:
-            assert item.category == CategoryType.ART_ANIME
-
-        resource = items[0]
-        assert resource.comments == 0
-
-        resource = items[-1]
-        assert resource.comments == 7
+    def test_enums_match_the_site(self):
+        """The enums are generated by `make sync`, a failure here means that the site changed them."""
+        page = pq(get_session().get(SUKEBEI_ENDPOINT).text)
+        site_categories = {o.attr('value') for o in page('form select[name=c] option').items() if o.attr('value')}
+        site_filters = {o.attr('value') for o in page('form select[name=f] option').items() if o.attr('value')}
+        assert site_categories == {c.value for c in CategoryType}
+        assert site_filters == {f.value for f in FilterType}
