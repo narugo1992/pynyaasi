@@ -4,5 +4,4 @@ sphinx_rtd_theme>=2
 enum_tools
 sphinx-toolbox
 packaging
-sphinx-multiversion
 natsort

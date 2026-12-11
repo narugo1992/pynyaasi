@@ -8,6 +8,7 @@
 [![Code Test](https://github.com/narugo1992/pynyaasi/workflows/Code%20Test/badge.svg)](https://github.com/narugo1992/pynyaasi/actions?query=workflow%3A%22Code+Test%22)
 [![Package Release](https://github.com/narugo1992/pynyaasi/workflows/Package%20Release/badge.svg)](https://github.com/narugo1992/pynyaasi/actions?query=workflow%3A%22Package+Release%22)
 [![codecov](https://codecov.io/gh/narugo1992/pynyaasi/branch/main/graph/badge.svg?token=XJVDP4EFAT)](https://codecov.io/gh/narugo1992/pynyaasi)
+[![Documentation Status](https://readthedocs.org/projects/pynyaasi/badge/?version=latest)](https://pynyaasi.readthedocs.io/en/latest/?badge=latest)
 
 ![GitHub Org's stars](https://img.shields.io/github/stars/narugo1992)
 [![GitHub stars](https://img.shields.io/github/stars/narugo1992/pynyaasi)](https://github.com/narugo1992/pynyaasi/stargazers)
@@ -29,7 +30,7 @@ pip install pynyaasi
 ```
 
 For more information about installation, you can refer
-to [Installation](https://narugo1992.github.io/pynyaasi/main/tutorials/installation/index.html).
+to [Installation](https://pynyaasi.readthedocs.io/en/latest/tutorials/installation/index.html).
 
 ## Quick Start
 
@@ -110,7 +111,7 @@ print(resource.directory_tree)
 ```
 
 For more usage, refer
-to [documentation of NyaaSiClient](https://narugo1992.github.io/pynyaasi/main/api_doc/nyaasi/index.html#nyaasiclient).
+to [documentation of NyaaSiClient](https://pynyaasi.readthedocs.io/en/latest/api_doc/nyaasi/index.html#pynyaasi.nyaasi.NyaaSiClient).
 
 ### sukebei.nyaa.si
 
@@ -135,6 +136,6 @@ resource = client.get_resource(3973877)
 ```
 
 For more usage, refer
-to [documentation of SukebeiClient](https://narugo1992.github.io/pynyaasi/main/api_doc/sukebei/index.html#sukebeiclient).
+to [documentation of SukebeiClient](https://pynyaasi.readthedocs.io/en/latest/api_doc/sukebei/index.html#pynyaasi.sukebei.SukebeiClient).
 
 

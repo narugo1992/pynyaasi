@@ -26,4 +26,4 @@ of ``pynyaasi`` should be shown.
     :language: text
     :linenos:
 
-pynyaasi is still under development, you can also check out the documents in stable version through `https://narugo1992.github.io/pynyaasi/ <https://narugo1992.github.io/pynyaasi/>`_.
+pynyaasi is still under development, you can also check out the documents in other versions through `https://pynyaasi.readthedocs.io/ <https://pynyaasi.readthedocs.io/>`_.

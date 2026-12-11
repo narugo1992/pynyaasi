@@ -1,5 +1,5 @@
 pynyaasi.client.size
-==========================
+========================================================
 
 .. currentmodule:: pynyaasi.client.size
 
@@ -7,10 +7,7 @@ pynyaasi.client.size
 
 
 SizeProxy
--------------------------------
+-----------------------------------------------------
 
 .. autoclass:: SizeProxy
-    :members: __repr__, __gt__, __ge__, __lt__, __le__
-
-
-
+    :members: __repr__,__gt__,__ge__,__lt__,__le__,raw

@@ -1,5 +1,5 @@
 pynyaasi.client.enum
-==========================
+========================================================
 
 .. currentmodule:: pynyaasi.client.enum
 
@@ -7,16 +7,14 @@ pynyaasi.client.enum
 
 
 SortBy
--------------------------------
+-----------------------------------------------------
 
-.. autoenum:: SortBy
-
+.. autoclass:: SortBy
+    :members: COMMENTS,SIZE,DATE,SEEDERS,LEECHERS,DOWNLOADS
 
 
 Order
--------------------------------
+-----------------------------------------------------
 
-.. autoenum:: Order
-
-
-
+.. autoclass:: Order
+    :members: DESC,ASC

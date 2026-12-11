@@ -2,7 +2,6 @@ PIP := $(shell which pip)
 
 SPHINXOPTS         ?=
 SPHINXBUILD        ?= $(shell which sphinx-build)
-SPHINXMULTIVERSION ?= $(shell which sphinx-multiversion)
 SOURCEDIR          ?= $(shell readlink -f ${CURDIR})
 BUILDDIR           ?= $(shell readlink -f ${CURDIR}/../build)
 
