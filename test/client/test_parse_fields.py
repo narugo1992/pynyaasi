@@ -74,6 +74,7 @@ class TestDescription:
         "> quoted line\n\nTom & Jerry <3 [link](https://example.com/?a=1&b=2)",
         "a < b && b > c\r\n\r\n    indented 'code' and \"quotes\"\n\n\n- item",
         "plain text",
+        "",
     ])
     def test_round_trip(self, original):
         html = _fetch(f'{NYAASI_ENDPOINT}/view/1639366')

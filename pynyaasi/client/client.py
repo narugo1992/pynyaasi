@@ -424,9 +424,10 @@ class BaseClient:
 
         # description
         # The site escapes the markdown source and the browser renders the text content of the div. Serializing the
-        # inner html would escape & < > again, and .text() would collapse the line breaks, so take the raw text node.
+        # inner html would escape & < > again, and PyQuery.text() would squash the line breaks, so take the text
+        # content which lxml decoded.
         description_el = page('#torrent-description')
-        description_md = description_el[0].text if len(description_el) else None
+        description_md = ''.join(description_el[0].itertext()) if len(description_el) else None
 
         # folder tree
         third_block = panels[2]
