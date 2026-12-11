@@ -1,4 +1,5 @@
 import re
+import warnings
 from dataclasses import dataclass
 from enum import Enum
 from itertools import chain
@@ -15,14 +16,42 @@ from .size import SizeProxy
 from ..utils import load_text_from_enum, get_session, unix_timestamp_to_datetime, load_from_enum
 
 
+def _deprecated_is_batch(item) -> bool:
+    """
+    Warn that ``is_batch`` is deprecated, and give the value of ``is_hidden``.
+
+    :param item: The item whose ``is_batch`` was read, a :class:`ListItem` or a :class:`ResourceItem`.
+    :type item: ListItem or ResourceItem
+    :return: ``item.is_hidden``.
+    :rtype: bool
+    """
+    warnings.warn('is_batch is deprecated and will be removed, it never meant "batch release" but "hidden torrent", '
+                  'use is_hidden instead.', DeprecationWarning, stacklevel=3)
+    return item.is_hidden
+
+
 @dataclass
 class ListItem:
+    """
+    A torrent as it is shown in a list of the site, i.e. in a search or in a category.
+
+    :ivar torrent_download_url: Url of the ``.torrent`` file, ``None`` for a torrent which has no such file and is
+        only shared by its magnet link.
+    :vartype torrent_download_url: Optional[str]
+    :ivar is_trusted: Whether the uploader is trusted.
+    :vartype is_trusted: bool
+    :ivar is_remake: Whether the torrent is a remake.
+    :vartype is_remake: bool
+    :ivar is_hidden: Whether the torrent is hidden. The site only shows hidden torrents to their uploader and to
+        the moderators, so an anonymous client does not get ``True`` here.
+    :vartype is_hidden: bool
+    """
     id: int
     category: Any
     comments: int
     title: str
     url: str
-    torrent_download_url: str
+    torrent_download_url: Optional[str]
     magnet_url: str
     size_raw: str
     timestamp: int
@@ -31,7 +60,17 @@ class ListItem:
     downloads: int
     is_trusted: bool
     is_remake: bool
-    is_batch: bool
+    is_hidden: bool
+
+    @property
+    def is_batch(self) -> bool:
+        """
+        Deprecated alias of :attr:`is_hidden`, it never meant "batch": nyaa has no such thing.
+
+        :return: The same value as :attr:`is_hidden`.
+        :rtype: bool
+        """
+        return _deprecated_is_batch(self)
 
     @property
     def datetime(self):
@@ -66,6 +105,18 @@ class ListItem:
 
 @dataclass
 class ResourceItem:
+    """
+    A torrent as it is shown on its own page.
+
+    :ivar torrent_download_url: Url of the ``.torrent`` file, ``None`` for a torrent which has no such file and is
+        only shared by its magnet link.
+    :vartype torrent_download_url: Optional[str]
+    :ivar is_hidden: Whether the torrent is hidden, see :attr:`ListItem.is_hidden`.
+    :vartype is_hidden: bool
+    :ivar description_md: The description of the torrent in Markdown, exactly as the uploader wrote it (``&``, ``<``
+        and ``>`` are not escaped), ``None`` if the page has no description element.
+    :vartype description_md: Optional[str]
+    """
     id: int
     category: Any
     title: str
@@ -79,12 +130,22 @@ class ResourceItem:
     downloads: int
     is_trusted: bool
     is_remake: bool
-    is_batch: bool
+    is_hidden: bool
     info_hash: str
     submitter: str
     submitter_url: Optional[str]
-    description_md: str
+    description_md: Optional[str]
     directory_tree: Optional[DirectoryTreeNode]
+
+    @property
+    def is_batch(self) -> bool:
+        """
+        Deprecated alias of :attr:`is_hidden`, it never meant "batch": nyaa has no such thing.
+
+        :return: The same value as :attr:`is_hidden`.
+        :rtype: bool
+        """
+        return _deprecated_is_batch(self)
 
     @property
     def datetime(self):
@@ -198,7 +259,7 @@ class BaseClient:
         for row in main_table('tbody tr').items():
             is_trusted = bool(row.has_class('success'))
             is_remake = bool(row.has_class('danger'))
-            is_batch = bool(row.has_class('warning'))
+            is_hidden = bool(row.has_class('warning'))
             category_raw = urlsplit(row('td:nth-child(1) a').attr('href')).query_dict['c']
             category = load_from_enum(category_raw, self.__category_class__)
 
@@ -213,8 +274,9 @@ class BaseClient:
             url = urljoin(resp.request.url, ta.attr('href'))
             id_ = int(urlsplit(url).path_segments[-1])
 
-            torrent_download_url = urljoin(resp.request.url,
-                                           row('td:nth-child(3) i.fa-download').parent('a').attr('href'))
+            # torrents without a .torrent file have no download link, urljoin(base, None) would return the base url
+            torrent_href = row('td:nth-child(3) i.fa-download').parent('a').attr('href')
+            torrent_download_url = urljoin(resp.request.url, torrent_href) if torrent_href else None
             magnet_url = row('td:nth-child(3) i.fa-magnet').parent('a').attr('href')
 
             size_raw = row('td:nth-child(4)').text().strip()
@@ -227,7 +289,7 @@ class BaseClient:
                 id_, category, comments, title, url,
                 torrent_download_url, magnet_url,
                 size_raw, timestamp, seeders, leechers, downloads,
-                is_trusted, is_remake, is_batch,
+                is_trusted, is_remake, is_hidden,
             )
 
     # noinspection PyShadowingBuiltins
@@ -315,15 +377,17 @@ class BaseClient:
         first_block = panels[0]
         is_trusted = first_block.has_class('panel-success')
         is_remake = first_block.has_class('panel-danger')
-        is_batch = first_block.has_class('panel-warning')
+        # the panel has no warning style, a hidden torrent only gets a dark gray heading
+        is_hidden = 'darkgray' in (first_block('.panel-heading').attr('style') or '').replace(' ', '').lower()
         title = first_block('.panel-heading .panel-title').text()
 
         torrent_download_url = None
         magnet_url = None
         for aitem in first_block('.panel-footer > a').items():
+            # the footer has these two links and nothing else
             if 'magnet' in aitem.text().strip().lower():
                 magnet_url = aitem.attr('href')
-            elif 'torrent' in aitem.text().strip().lower():
+            else:
                 torrent_download_url = urljoin(resp.request.url, aitem.attr('href'))
 
         # header arguments
@@ -359,7 +423,11 @@ class BaseClient:
                     arguments[label_text] = content_text.strip()
 
         # description
-        description_md = page('#torrent-description').html()
+        # The site escapes the markdown source and the browser renders the text content of the div. Serializing the
+        # inner html would escape & < > again, and PyQuery.text() would squash the line breaks, so take the text
+        # content which lxml decoded.
+        description_el = page('#torrent-description')
+        description_md = ''.join(description_el[0].itertext()) if len(description_el) else None
 
         # folder tree
         third_block = panels[2]
@@ -389,7 +457,7 @@ class BaseClient:
             torrent_download_url=torrent_download_url,
             magnet_url=magnet_url,
             is_trusted=is_trusted,
-            is_batch=is_batch,
+            is_hidden=is_hidden,
             is_remake=is_remake,
             description_md=description_md,
             directory_tree=file_node,

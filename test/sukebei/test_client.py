@@ -81,7 +81,7 @@ class TestSukebeiClient:
         assert resource.timestamp == 1697708504
         assert resource.is_trusted == False
         assert resource.is_remake == False
-        assert resource.is_batch == False
+        assert resource.is_hidden is False
         assert resource.info_hash == "2747c438c89cfe2c78102efb9128a1c0e43f1e35"
         assert resource.submitter == "XIAOW114514"
         assert resource.submitter_url == "https://sukebei.nyaa.si/user/XIAOW114514"
@@ -109,7 +109,7 @@ class TestSukebeiClient:
         assert resource.timestamp == 1696677898
         assert resource.is_trusted == False
         assert resource.is_remake == False
-        assert resource.is_batch == False
+        assert resource.is_hidden is False
         assert resource.info_hash == "30f5d735857b5e38c0bc05cf93c02e5da95a7504"
         assert resource.submitter == "Anonymous"
         assert resource.submitter_url == None

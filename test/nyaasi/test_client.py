@@ -40,7 +40,7 @@ class TestNyaasiClient:
         assert resource.timestamp == 1567920907
         assert resource.is_trusted == False
         assert resource.is_remake == False
-        assert resource.is_batch == False
+        assert resource.is_hidden is False
         assert resource.info_hash == '16711e0fea5b6ffa47933a2dd3f856ac2c596a05'
         assert resource.submitter == 'VCB-Studio'
         assert resource.submitter_url == 'https://nyaa.si/user/VCB-Studio'
@@ -108,7 +108,7 @@ Source________________________________________________Encode
         assert resource.timestamp == 1676778484
         assert resource.is_trusted == False
         assert resource.is_remake == False
-        assert resource.is_batch == False
+        assert resource.is_hidden is False
         assert resource.info_hash == '6869cfa3a7c03e41d7004205deca7e6bf62630c6'
         assert resource.submitter == 'Anonymous'
         assert resource.submitter_url is None
@@ -136,7 +136,7 @@ Source________________________________________________Encode
         assert resource.timestamp == 1491613260
         assert resource.is_trusted is False
         assert resource.is_remake is False
-        assert resource.is_batch is False
+        assert resource.is_hidden is False
         assert resource.info_hash == 'f56d7d17898e0f6f038b1b1eaa1cd0292a5cc235'
         assert resource.submitter == 'thedarkness000'
         assert resource.submitter_url == 'https://nyaa.si/user/thedarkness000'
