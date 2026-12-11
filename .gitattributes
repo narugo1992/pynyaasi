@@ -1,0 +1,2 @@
+# recorded traffic: stored as plain text, never convert line endings
+test/cassettes/**/*.yaml text eol=lf

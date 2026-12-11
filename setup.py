@@ -1,9 +1,7 @@
 import os
 import re
 from codecs import open
-from distutils.core import setup
-
-from setuptools import find_packages
+from setuptools import find_packages, setup
 
 _MODULE_NAME = "pynyaasi"
 _PACKAGE_NAME = 'pynyaasi'
@@ -75,6 +73,8 @@ setup(
         'Programming Language :: Python :: 3.10',
         'Programming Language :: Python :: 3.11',
         'Programming Language :: Python :: 3.12',
+        'Programming Language :: Python :: 3.13',
+        'Programming Language :: Python :: 3.14',
 
         # Operating System
         'Operating System :: OS Independent',
@@ -94,4 +94,9 @@ setup(
         'Typing :: Typed',
         'Natural Language :: English'
     ],
+    project_urls={
+        'Bug Reports': 'https://github.com/narugo1992/pynyaasi/issues',
+        'Source': 'https://github.com/narugo1992/pynyaasi',
+        'Documentation': 'https://pynyaasi.readthedocs.io/',
+    },
 )

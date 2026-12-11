@@ -1,7 +1,8 @@
 Jinja2
 sphinx>=7,<9
-sphinx_rtd_theme
+sphinx_rtd_theme>=2
 enum_tools
 sphinx-toolbox
 packaging
 sphinx-multiversion
+natsort
