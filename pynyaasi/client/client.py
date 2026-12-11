@@ -1,6 +1,7 @@
 import re
 from dataclasses import dataclass
 from enum import Enum
+from itertools import chain
 from typing import Optional, Type, Any, Iterator
 from urllib.parse import urljoin
 
@@ -269,20 +270,29 @@ class BaseClient:
         seen = set()
         page = from_page
         while True:
+            iterator = self.iter_items_by_page(query, filter, category, sort_by, order, page)
+
+            # The request is sent when the first row is asked for, so this is the only place where the site can
+            # refuse the page (raise_for_status). Rows are parsed one by one afterwards and are not guarded.
             try:
-                items = list(self.iter_items_by_page(query, filter, category, sort_by, order, page))
+                first_item = next(iterator)
+            except StopIteration:
+                break
             except requests.HTTPError as err:
-                # the site refuses pages past its limit, but a refusal of the very first page is a real error
+                # the site refuses the pages past its limit, but a refusal of the page the caller asked for is an error
                 if page > from_page and err.response is not None and err.response.status_code == 403:
                     break
                 raise
 
-            new_items = [item for item in items if item.id not in seen]
-            if not new_items:
-                break
+            has_new = False
+            for item in chain((first_item,), iterator):
+                if item.id not in seen:
+                    seen.add(item.id)
+                    has_new = True
+                    yield item
 
-            seen.update(item.id for item in new_items)
-            yield from new_items
+            if not has_new:
+                break
 
             page += 1
 

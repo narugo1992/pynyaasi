@@ -21,13 +21,17 @@ class _PagedClient(NyaaSiClient):
         super().__init__(session=object())
         self._pages = pages
         self.requested = []
+        self.consumed = 0
 
     def iter_items_by_page(self, query='', filter=..., category=..., sort_by=None, order=None, page=1):
+        # a generator like the real one: the request, and so a refusal of the site, happens on the first next()
         self.requested.append(page)
         value = self._pages[page - 1]
         if isinstance(value, Exception):
             raise value
-        return iter([_item(i) for i in value])
+        for i in value:
+            self.consumed += 1
+            yield _item(i)
 
 
 @pytest.mark.unittest
@@ -71,3 +75,16 @@ class TestIterItems:
         client = _PagedClient([[1], requests.HTTPError('boom')])
         with pytest.raises(requests.HTTPError):
             list(client.iter_items())
+
+    def test_is_lazy(self):
+        """Nothing is read ahead: neither the rest of a page nor the next page before they are asked for."""
+        client = _PagedClient([[1, 2, 3], [4]])
+        iterator = client.iter_items()
+        assert client.requested == []
+
+        assert next(iterator).id == 1
+        assert client.requested == [1]
+        assert client.consumed == 1
+
+        assert [next(iterator).id for _ in range(3)] == [2, 3, 4]
+        assert client.requested == [1, 2]
