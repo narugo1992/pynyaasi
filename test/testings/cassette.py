@@ -69,4 +69,6 @@ def make_vcr(mode: str) -> vcr.VCR:
         filter_headers=('Cookie', 'Authorization', 'User-Agent'),
         before_record_response=_scrub_response,
         decode_compressed_response=True,
+        # the scripted servers of the tests run on 127.0.0.1, they are not traffic of the sites
+        ignore_localhost=True,
     )

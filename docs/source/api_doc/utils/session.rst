@@ -12,6 +12,24 @@ BACKEND\_FACTORY\_T
 .. autodata:: BACKEND_FACTORY_T
 
 
+DEFAULT\_TIMEOUT
+-----------------------------------------------------
+
+.. autodata:: DEFAULT_TIMEOUT
+
+
+RETRY\_STATUSES
+-----------------------------------------------------
+
+.. autodata:: RETRY_STATUSES
+
+
+create\_session
+-----------------------------------------------------
+
+.. autofunction:: create_session
+
+
 configure\_http\_backend
 -----------------------------------------------------
 
