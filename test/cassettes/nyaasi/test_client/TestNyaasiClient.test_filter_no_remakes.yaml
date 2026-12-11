@@ -1,0 +1,1117 @@
+interactions:
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+    method: GET
+    uri: https://nyaa.si/?f=1&c=0_0&q=&p=1
+  response:
+    body:
+      string: "<!DOCTYPE html>\n<html lang=\"en\">\n\t<head>\n\t\t<meta charset=\"utf-8\">\n\t\t<title>Browse
+        :: Nyaa</title>\n\n\t\t<meta name=\"viewport\" content=\"width=480px\">\n\t\t<meta
+        http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n\t\t<link rel=\"shortcut
+        icon\" type=\"image/png\" href=\"/static/favicon.png\">\n\t\t<link rel=\"icon\"
+        type=\"image/png\" href=\"/static/favicon.png\">\n\t\t<link rel=\"mask-icon\"
+        href=\"/static/pinned-tab.svg\" color=\"#3582F7\">\n\t\t<link rel=\"alternate\"
+        type=\"application/rss+xml\" href=\"https://nyaa.si/?page=rss&amp;c=0_0&amp;f=1\"
+        />\n\n\t\t<meta property=\"og:site_name\" content=\"Nyaa\">\n\t\t<meta property=\"og:title\"
+        content=\"Browse :: Nyaa\">\n\t\t<meta property=\"og:image\" content=\"/static/img/avatar/default.png\">\n<meta
+        name=\"description\" content=\"A BitTorrent community focused on Eastern Asian
+        media including anime, manga, music, and more\">\n<meta name=\"keywords\"
+        content=\"torrents, bittorrent, torrent, anime, manga, sukebei, download,
+        nyaa, magnet, magnets\">\n<meta property=\"og:description\" content=\"Nyaa
+        homepage\">\n\n\t\t<!-- Bootstrap core CSS -->\n\t\t<!--\n\t\t\tNote: This
+        has been customized at http://getbootstrap.com/customize/ to\n\t\t\tset the
+        column breakpoint to tablet mode, instead of mobile. This is to\n\t\t\tmake
+        the navbar not look awful on tablets.\n\t\t-->\n\t\t<link href=\"/static/css/bootstrap.min.css?t=1608007388\"
+        rel=\"stylesheet\" id=\"bsThemeLink\">\n\t\t<link href=\"/static/css/bootstrap-xl-mod.css?t=1608007388\"
+        rel=\"stylesheet\">\n\t\t<!--\n\t\t\tThis theme changer script needs to be
+        inline and right under the above stylesheet link to prevent FOUC (Flash Of
+        Unstyled Content)\n\t\t\tDevelopment version is commented out in static/js/main.js
+        at the bottom of the file\n\t\t-->\n\t\t<script>function toggleDarkMode(){\"dark\"===localStorage.getItem(\"theme\")?setThemeLight():setThemeDark()}function
+        setThemeDark(){bsThemeLink.href=\"/static/css/bootstrap-dark.min.css?t=1608007388\",localStorage.setItem(\"theme\",\"dark\"),document.body!==null&&document.body.classList.add('dark')}function
+        setThemeLight(){bsThemeLink.href=\"/static/css/bootstrap.min.css?t=1608007388\",localStorage.setItem(\"theme\",\"light\"),document.body!==null&&document.body.classList.remove('dark')}if(\"undefined\"!=typeof
+        Storage){var bsThemeLink=document.getElementById(\"bsThemeLink\");\"dark\"===localStorage.getItem(\"theme\")&&setThemeDark()}</script>\n\t\t<script>window.markdown_proxy_images=true;</script>\n\t\t<link
+        rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/bootstrap-select/1.12.2/css/bootstrap-select.min.css\"
+        integrity=\"sha256-an4uqLnVJ2flr7w0U74xiF4PJjO2N5Df91R2CUmCLCA=\" crossorigin=\"anonymous\"
+        />\n\t\t<link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css\"
+        integrity=\"sha256-eZrrJcwDc/3uDhsdt61sL2oOBY362qM3lon1gyExkL0=\" crossorigin=\"anonymous\"
+        />\n\n\t\t<!-- Custom styles for this template -->\n\t\t<link href=\"/static/css/main.css?t=1683696976\"
+        rel=\"stylesheet\">\n\n\t\t<!-- Core JavaScript -->\n\t\t<script src=\"https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js\"
+        integrity=\"sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4=\" crossorigin=\"anonymous\"></script>\n\t\t<script
+        src=\"https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.3.7/js/bootstrap.min.js\"
+        integrity=\"sha256-U5ZEeKfGNOja007MMD3YBI0A3OSZOQbeG6z2f2Y0hu8=\" crossorigin=\"anonymous\"></script>\n\t\t<script
+        src=\"https://cdnjs.cloudflare.com/ajax/libs/markdown-it/8.3.1/markdown-it.min.js\"
+        integrity=\"sha256-3WZyZQOe+ql3pLo90lrkRtALrlniGdnf//gRpW0UQks=\" crossorigin=\"anonymous\"></script>\n\t\t<!--
+        Modified to not apply border-radius to selectpickers and stuff so our navbar
+        looks cool -->\n\t\t<script src=\"/static/js/bootstrap-select.min.js?t=1623304983\"></script>\n\t\t<script
+        src=\"/static/js/main.min.js?t=1683696976\"></script>\n\n\t\t<!-- HTML5 shim
+        and Respond.js for IE8 support of HTML5 elements and media queries -->\n\t\t<!--[if
+        lt IE 9]>\n\t\t\t<script src=\"https://oss.maxcdn.com/html5shiv/3.7.3/html5shiv.min.js\"></script>\n\t\t\t<script
+        src=\"https://oss.maxcdn.com/respond/1.4.2/respond.min.js\"></script>\n\t\t<![endif]-->\n\n\t\t<link
+        rel=\"search\" type=\"application/opensearchdescription+xml\" title=\"Nyaa.si\"
+        href=\"/static/search.xml\">\n\t</head>\n\t<body>\n\t\t<!-- Fixed navbar -->\n\t\t<nav
+        class=\"navbar navbar-default navbar-static-top navbar-inverse\">\n\t\t\t<div
+        class=\"container\">\n\t\t\t\t<div class=\"navbar-header\">\n\t\t\t\t\t<button
+        type=\"button\" class=\"navbar-toggle collapsed\" data-toggle=\"collapse\"
+        data-target=\"#navbar\" aria-expanded=\"false\" aria-controls=\"navbar\">\n\t\t\t\t\t<span
+        class=\"sr-only\">Toggle navigation</span>\n\t\t\t\t\t<span class=\"icon-bar\"></span>\n\t\t\t\t\t<span
+        class=\"icon-bar\"></span>\n\t\t\t\t\t<span class=\"icon-bar\"></span>\n\t\t\t\t\t</button>\n\t\t\t\t\t<a
+        class=\"navbar-brand\" href=\"/\">Nyaa</a>\n\t\t\t\t</div><!--/.navbar-header
+        -->\n\t\t\t\t<div id=\"navbar\" class=\"navbar-collapse collapse\">\n\t\t\t\t\t<ul
+        class=\"nav navbar-nav\">\n\t\t\t\t\t\t<li ><a href=\"/upload\">Upload</a></li>\n\t\t\t\t\t\t<li
+        class=\"dropdown\">\n\t\t\t\t\t\t\t<a href=\"#\" class=\"dropdown-toggle\"
+        data-toggle=\"dropdown\" role=\"button\" aria-haspopup=\"true\" aria-expanded=\"false\">\n\t\t\t\t\t\t\t\tInfo\n\t\t\t\t\t\t\t\t<span
+        class=\"caret\"></span>\n\t\t\t\t\t\t\t</a>\n\t\t\t\t\t\t\t<ul class=\"dropdown-menu\">\n\t\t\t\t\t\t\t\t<li
+        ><a href=\"/rules\">Rules</a></li>\n\t\t\t\t\t\t\t\t<li ><a href=\"/help\">Help</a></li>\n\t\t\t\t\t\t\t</ul>\n\t\t\t\t\t\t</li>\n\t\t\t\t\t\t<li><a
+        href=\"/?page=rss&amp;c=0_0&amp;f=1\">RSS</a></li>\n\t\t\t\t\t\t<li><a href=\"https://twitter.com/NyaaV2\">Twitter</a></li>\n\t\t\t\t\t\t<li><a
+        href=\"//sukebei.nyaa.si\">Fap</a></li>\n\t\t\t\t\t</ul>\n\n\t\t\t\t\t<ul
+        class=\"nav navbar-nav navbar-right\">\n\t\t\t\t\t\t<li class=\"dropdown\">\n\t\t\t\t\t\t\t<a
+        href=\"#\" class=\"dropdown-toggle visible-lg visible-sm visible-xs\" data-toggle=\"dropdown\"
+        role=\"button\" aria-haspopup=\"true\" aria-expanded=\"false\">\n\t\t\t\t\t\t\t\t<i
+        class=\"fa fa-user fa-fw\"></i>\n\t\t\t\t\t\t\t\tGuest\n\t\t\t\t\t\t\t\t<span
+        class=\"caret\"></span>\n\t\t\t\t\t\t\t</a>\n\t\t\t\t\t\t\t<a href=\"#\" class=\"dropdown-toggle
+        hidden-lg hidden-sm hidden-xs\" data-toggle=\"dropdown\" role=\"button\" aria-haspopup=\"true\"
+        aria-expanded=\"false\">\n\t\t\t\t\t\t\t\t<i class=\"fa fa-user fa-fw\"></i>\n\t\t\t\t\t\t\t\t<span
+        class=\"caret\"></span>\n\t\t\t\t\t\t\t</a>\n\t\t\t\t\t\t\t<ul class=\"dropdown-menu\">\n\t\t\t\t\t\t\t\t<li>\n\t\t\t\t\t\t\t\t\t<a
+        href=\"/login\">\n\t\t\t\t\t\t\t\t\t\t<i class=\"fa fa-sign-in fa-fw\"></i>\n\t\t\t\t\t\t\t\t\t\tLogin\n\t\t\t\t\t\t\t\t\t</a>\n\t\t\t\t\t\t\t\t</li>\n\t\t\t\t\t\t\t\t<li>\n\t\t\t\t\t\t\t\t\t<a
+        href=\"/register\">\n\t\t\t\t\t\t\t\t\t\t<i class=\"fa fa-pencil fa-fw\"></i>\n\t\t\t\t\t\t\t\t\t\tRegister\n\t\t\t\t\t\t\t\t\t</a>\n\t\t\t\t\t\t\t\t</li>\n\t\t\t\t\t\t\t</ul>\n\t\t\t\t\t\t</li>\n\t\t\t\t\t</ul>\n\n\n\n\t\t\t\t\t<div
+        class=\"search-container visible-xs visible-sm\">\n\t\t\t\t\t\t<form class=\"navbar-form
+        navbar-right form\" action=\"/\" method=\"get\">\n\n\t\t\t\t\t\t\t<input type=\"text\"
+        class=\"form-control\" name=\"q\" placeholder=\"Search...\" value=\"\">\n\t\t\t\t\t\t\t<br>\n\n\t\t\t\t\t\t\t<select
+        class=\"form-control\" title=\"Filter\" data-width=\"120px\" name=\"f\">\n\t\t\t\t\t\t\t\t<option
+        value=\"0\" title=\"No filter\" selected>No filter</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"1\" title=\"No remakes\" selected>No remakes</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"2\" title=\"Trusted only\" >Trusted only</option>\n\t\t\t\t\t\t\t</select>\n\n\t\t\t\t\t\t\t<br>\n\n\t\t\t\t\t\t\t<select
+        class=\"form-control\" title=\"Category\" data-width=\"200px\" name=\"c\">\n\t\t\t\t\t\t\t\t<option
+        value=\"0_0\" title=\"All categories\" selected>\n\t\t\t\t\t\t\t\t\tAll categories\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"1_0\" title=\"Anime\" >\n\t\t\t\t\t\t\t\t\tAnime\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"1_1\" title=\"Anime - AMV\" >\n\t\t\t\t\t\t\t\t\t- Anime Music Video\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"1_2\" title=\"Anime - English\" >\n\t\t\t\t\t\t\t\t\t- English-translated\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"1_3\" title=\"Anime - Non-English\" >\n\t\t\t\t\t\t\t\t\t- Non-English-translated\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"1_4\" title=\"Anime - Raw\" >\n\t\t\t\t\t\t\t\t\t- Raw\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"2_0\" title=\"Audio\" >\n\t\t\t\t\t\t\t\t\tAudio\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"2_1\" title=\"Audio - Lossless\" >\n\t\t\t\t\t\t\t\t\t- Lossless\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"2_2\" title=\"Audio - Lossy\" >\n\t\t\t\t\t\t\t\t\t- Lossy\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"3_0\" title=\"Literature\" >\n\t\t\t\t\t\t\t\t\tLiterature\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"3_1\" title=\"Literature - English\" >\n\t\t\t\t\t\t\t\t\t- English-translated\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"3_2\" title=\"Literature - Non-English\" >\n\t\t\t\t\t\t\t\t\t- Non-English-translated\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"3_3\" title=\"Literature - Raw\" >\n\t\t\t\t\t\t\t\t\t- Raw\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"4_0\" title=\"Live Action\" >\n\t\t\t\t\t\t\t\t\tLive Action\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"4_1\" title=\"Live Action - English\" >\n\t\t\t\t\t\t\t\t\t- English-translated\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"4_2\" title=\"Live Action - Idol/PV\" >\n\t\t\t\t\t\t\t\t\t- Idol/Promotional
+        Video\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option value=\"4_3\" title=\"Live
+        Action - Non-English\" >\n\t\t\t\t\t\t\t\t\t- Non-English-translated\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"4_4\" title=\"Live Action - Raw\" >\n\t\t\t\t\t\t\t\t\t- Raw\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"5_0\" title=\"Pictures\" >\n\t\t\t\t\t\t\t\t\tPictures\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"5_1\" title=\"Pictures - Graphics\" >\n\t\t\t\t\t\t\t\t\t- Graphics\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"5_2\" title=\"Pictures - Photos\" >\n\t\t\t\t\t\t\t\t\t- Photos\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"6_0\" title=\"Software\" >\n\t\t\t\t\t\t\t\t\tSoftware\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"6_1\" title=\"Software - Apps\" >\n\t\t\t\t\t\t\t\t\t- Applications\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"6_2\" title=\"Software - Games\" >\n\t\t\t\t\t\t\t\t\t- Games\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t</select>\n\n\t\t\t\t\t\t\t<br>\n\n\t\t\t\t\t\t\t<button
+        class=\"btn btn-primary form-control\" type=\"submit\">\n\t\t\t\t\t\t\t\t<i
+        class=\"fa fa-search fa-fw\"></i> Search\n\t\t\t\t\t\t\t</button>\n\t\t\t\t\t\t</form>\n\t\t\t\t\t</div><!--/.search-container
+        -->\n\n\t\t\t\t\t<form class=\"navbar-form navbar-right form\" action=\"/\"
+        method=\"get\">\n\t\t\t\t\t\t<div class=\"input-group search-container hidden-xs
+        hidden-sm\">\n\t\t\t\t\t\t\t<div class=\"input-group-btn nav-filter\" id=\"navFilter-criteria\">\n\t\t\t\t\t\t\t\t<select
+        class=\"selectpicker show-tick\" title=\"Filter\" data-width=\"120px\" name=\"f\">\n\t\t\t\t\t\t\t\t\t<option
+        value=\"0\" title=\"No filter\" selected>No filter</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"1\" title=\"No remakes\" selected>No remakes</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"2\" title=\"Trusted only\" >Trusted only</option>\n\t\t\t\t\t\t\t\t</select>\n\t\t\t\t\t\t\t</div>\n\n\t\t\t\t\t\t\t<div
+        class=\"input-group-btn nav-filter\" id=\"navFilter-category\">\n\t\t\t\t\t\t\t\t<!--\n\t\t\t\t\t\t\t\t\tOn
+        narrow viewports, there isn't enough room to fit the full stuff in the selectpicker,
+        so we show a full-width one on wide viewports, but squish it on narrow ones.\n\t\t\t\t\t\t\t\t-->\n\t\t\t\t\t\t\t\t<select
+        class=\"selectpicker show-tick\" title=\"Category\" data-width=\"130px\" name=\"c\">\n\t\t\t\t\t\t\t\t\t<option
+        value=\"0_0\" title=\"All categories\" selected>\n\t\t\t\t\t\t\t\t\t\tAll
+        categories\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option value=\"1_0\"
+        title=\"Anime\" >\n\t\t\t\t\t\t\t\t\t\tAnime\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"1_1\" title=\"Anime - AMV\" >\n\t\t\t\t\t\t\t\t\t\t- Anime Music Video\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"1_2\" title=\"Anime - English\" >\n\t\t\t\t\t\t\t\t\t\t- English-translated\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"1_3\" title=\"Anime - Non-English\" >\n\t\t\t\t\t\t\t\t\t\t- Non-English-translated\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"1_4\" title=\"Anime - Raw\" >\n\t\t\t\t\t\t\t\t\t\t- Raw\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"2_0\" title=\"Audio\" >\n\t\t\t\t\t\t\t\t\t\tAudio\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"2_1\" title=\"Audio - Lossless\" >\n\t\t\t\t\t\t\t\t\t\t- Lossless\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"2_2\" title=\"Audio - Lossy\" >\n\t\t\t\t\t\t\t\t\t\t- Lossy\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"3_0\" title=\"Literature\" >\n\t\t\t\t\t\t\t\t\t\tLiterature\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"3_1\" title=\"Literature - English\" >\n\t\t\t\t\t\t\t\t\t\t- English-translated\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"3_2\" title=\"Literature - Non-English\" >\n\t\t\t\t\t\t\t\t\t\t-
+        Non-English-translated\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"3_3\" title=\"Literature - Raw\" >\n\t\t\t\t\t\t\t\t\t\t- Raw\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"4_0\" title=\"Live Action\" >\n\t\t\t\t\t\t\t\t\t\tLive Action\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"4_1\" title=\"Live Action - English\" >\n\t\t\t\t\t\t\t\t\t\t- English-translated\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"4_2\" title=\"Live Action - Idol/PV\" >\n\t\t\t\t\t\t\t\t\t\t- Idol/Promotional
+        Video\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option value=\"4_3\"
+        title=\"Live Action - Non-English\" >\n\t\t\t\t\t\t\t\t\t\t- Non-English-translated\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"4_4\" title=\"Live Action - Raw\" >\n\t\t\t\t\t\t\t\t\t\t- Raw\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"5_0\" title=\"Pictures\" >\n\t\t\t\t\t\t\t\t\t\tPictures\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"5_1\" title=\"Pictures - Graphics\" >\n\t\t\t\t\t\t\t\t\t\t- Graphics\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"5_2\" title=\"Pictures - Photos\" >\n\t\t\t\t\t\t\t\t\t\t- Photos\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"6_0\" title=\"Software\" >\n\t\t\t\t\t\t\t\t\t\tSoftware\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"6_1\" title=\"Software - Apps\" >\n\t\t\t\t\t\t\t\t\t\t- Applications\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"6_2\" title=\"Software - Games\" >\n\t\t\t\t\t\t\t\t\t\t- Games\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t</select>\n\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t<input
+        type=\"text\" class=\"form-control search-bar\" name=\"q\" placeholder=\"Search...\"
+        value=\"\" />\n\t\t\t\t\t\t\t<div class=\"input-group-btn search-btn\">\n\t\t\t\t\t\t\t\t<button
+        class=\"btn btn-primary\" type=\"submit\">\n\t\t\t\t\t\t\t\t\t<i class=\"fa
+        fa-search fa-fw\"></i>\n\t\t\t\t\t\t\t\t</button>\n\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t</div>\n\t\t\t\t\t</form>\n\t\t\t\t</div><!--/.nav-collapse
+        -->\n\t\t\t</div><!--/.container -->\n\t\t</nav>\n\n\t\t<div class=\"container\">\n\n\n\n\n\n<div
+        class=\"table-responsive\">\n\t<table class=\"table table-bordered table-hover
+        table-striped torrent-list\">\n\t\t<thead>\n\t\t\t<tr>\n\t\t\t\t<th class=\"hdr-category
+        text-center\" style=\"width:80px;\">Category</th>\n\t\t\t\t<th class=\"hdr-name\"
+        style=\"width:auto;\">Name</th>\n\t\t\t\t<th class=\"hdr-comments sorting
+        text-center\" title=\"Comments\" style=\"width:50px;\"><a href=\"/?f=1&amp;c=0_0&amp;q=&amp;s=comments&amp;o=desc\"></a><i
+        class=\"fa fa-comments-o\"></i></th>\n\t\t\t\t<th class=\"hdr-link text-center\"
+        style=\"width:70px;\">Link</th>\n\t\t\t\t<th class=\"hdr-size sorting text-center\"
+        style=\"width:100px;\"><a href=\"/?f=1&amp;c=0_0&amp;q=&amp;s=size&amp;o=desc\"></a>Size</th>\n\t\t\t\t<th
+        class=\"hdr-date sorting_desc text-center\" title=\"In UTC\" style=\"width:140px;\"><a
+        href=\"/?f=1&amp;c=0_0&amp;q=&amp;s=id&amp;o=asc\"></a>Date</th>\n\n\t\t\t\t<th
+        class=\"hdr-seeders sorting text-center\" title=\"Seeders\" style=\"width:50px;\"><a
+        href=\"/?f=1&amp;c=0_0&amp;q=&amp;s=seeders&amp;o=desc\"></a><i class=\"fa
+        fa-arrow-up\" aria-hidden=\"true\"></i></th>\n\t\t\t\t<th class=\"hdr-leechers
+        sorting text-center\" title=\"Leechers\" style=\"width:50px;\"><a href=\"/?f=1&amp;c=0_0&amp;q=&amp;s=leechers&amp;o=desc\"></a><i
+        class=\"fa fa-arrow-down\" aria-hidden=\"true\"></i></th>\n\t\t\t\t<th class=\"hdr-downloads
+        sorting text-center\" title=\"Completed downloads\" style=\"width:50px;\"><a
+        href=\"/?f=1&amp;c=0_0&amp;q=&amp;s=downloads&amp;o=desc\"></a><i class=\"fa
+        fa-check\" aria-hidden=\"true\"></i></th>\n\t\t\t</tr>\n\t\t</thead>\n\t\t<tbody>\n\t\t\t<tr
+        class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a href=\"/?c=3_3\" title=\"Literature
+        - Raw\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/3_3.png\" alt=\"Literature
+        - Raw\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2196092\" title=\"\u7981\u65AD\u79D8\u622F
+        \u7B2C01-02\u5DFB [Kindan higi vol 01-02]\">\u7981\u65AD\u79D8\u622F \u7B2C01-02\u5DFB
+        [Kindan higi vol 01-02]</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/2196092.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:527a27ede2f9b0dadf250c0d8be4b76d61d8d0ee&amp;dn=%E7%A6%81%E6%96%AD%E7%A7%98%E6%88%AF%20%E7%AC%AC01-02%E5%B7%BB%20%5BKindan%20higi%20vol%2001-02%5D&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">177.1
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1797003809\">2026-12-11
+        15:43</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">2</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2196091\" title=\"[ToonsHub] Classroom
+        of the Elite S04E11 1080p CR WEB-DL MULTi DDP2.0 H.264 (Youkoso Jitsuryoku
+        Shijou Shugi no Kyoushitsu e, Multi-Audio, Multi-Subs)\">[ToonsHub] Classroom
+        of the Elite S04E11 1080p CR WEB-DL MULTi DDP2.0 H.264 (Youkoso Jitsuryoku
+        Shijou Shugi no Kyoushitsu e, Multi-Audio, Multi-Subs)</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2196091.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:2c5d878909cd615cddc29e3246591077671d35d7&amp;dn=%5BToonsHub%5D%20Classroom%20of%20the%20Elite%20S04E11%201080p%20CR%20WEB-DL%20MULTi%20DDP2.0%20H.264%20%28Youkoso%20Jitsuryoku%20Shijou%20Shugi%20no%20Kyoushitsu%20e%2C%20Multi-Audio%2C%20Multi-Subs%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">1.6
+        GiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1797003780\">2026-12-11
+        15:43</td>\n\n\t\t\t\t<td class=\"text-center\">1</td>\n\t\t\t\t<td class=\"text-center\">9</td>\n\t\t\t\t<td
+        class=\"text-center\">1</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2196090\" title=\"[ToonsHub] Classroom
+        of the Elite S04E10 1080p CR WEB-DL MULTi DDP2.0 H.264 (Youkoso Jitsuryoku
+        Shijou Shugi no Kyoushitsu e, Multi-Audio, Multi-Subs)\">[ToonsHub] Classroom
+        of the Elite S04E10 1080p CR WEB-DL MULTi DDP2.0 H.264 (Youkoso Jitsuryoku
+        Shijou Shugi no Kyoushitsu e, Multi-Audio, Multi-Subs)</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2196090.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:3bcd8cd99912a16a44c5723b85a0ff87224f2fca&amp;dn=%5BToonsHub%5D%20Classroom%20of%20the%20Elite%20S04E10%201080p%20CR%20WEB-DL%20MULTi%20DDP2.0%20H.264%20%28Youkoso%20Jitsuryoku%20Shijou%20Shugi%20no%20Kyoushitsu%20e%2C%20Multi-Audio%2C%20Multi-Subs%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">1.6
+        GiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1797003619\">2026-12-11
+        15:40</td>\n\n\t\t\t\t<td class=\"text-center\">1</td>\n\t\t\t\t<td class=\"text-center\">19</td>\n\t\t\t\t<td
+        class=\"text-center\">3</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_3\" title=\"Anime - Non-English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/1_3.png\" alt=\"Anime - Non-English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/2196089\" title=\"The.Apothecary.Diaries.S03E11.VOSTFR.1080p.WEBRiP.x265-KAF\">The.Apothecary.Diaries.S03E11.VOSTFR.1080p.WEBRiP.x265-KAF</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2196089.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:96ee4b51bba972181c88956a86996400d89d549a&amp;dn=The.Apothecary.Diaries.S03E11.VOSTFR.1080p.WEBRiP.x265-KAF&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">361.5
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1797003610\">2026-12-11
+        15:40</td>\n\n\t\t\t\t<td class=\"text-center\">24</td>\n\t\t\t\t<td class=\"text-center\">11</td>\n\t\t\t\t<td
+        class=\"text-center\">29</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_3\" title=\"Literature - Raw\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/3_3.png\"
+        alt=\"Literature - Raw\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2196088\" title=\"\u52C7\u8005\u306E\u30AF\u30BA
+        \u7B2C01-09\u5DFB [Yusha no Kuzu vol 01-09]\">\u52C7\u8005\u306E\u30AF\u30BA
+        \u7B2C01-09\u5DFB [Yusha no Kuzu vol 01-09]</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2196088.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:8259c1565dd786d435f0e9f6fd92535e794f91ff&amp;dn=%E5%8B%87%E8%80%85%E3%81%AE%E3%82%AF%E3%82%BA%20%E7%AC%AC01-09%E5%B7%BB%20%5BYusha%20no%20Kuzu%20vol%2001-09%5D&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">759.1
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1797003601\">2026-12-11
+        15:40</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">21</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2196086\" title=\"[Prejudice-Studio]
+        \u5B66\u751F\u4F1A\u4E5F\u6709\u6D1E\uFF01 Seitokai ni mo Ana wa Aru! - 09
+        [B-Intl WEB-DL 1080P AVC 8Bit AAC MKV][\u7B80\u7E41\u5185\u5C01]\">[Prejudice-Studio]
+        \u5B66\u751F\u4F1A\u4E5F\u6709\u6D1E\uFF01 Seitokai ni mo Ana wa Aru! - 09
+        [B-Intl WEB-DL 1080P AVC 8Bit AAC MKV][\u7B80\u7E41\u5185\u5C01]</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2196086.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:17a84e3e0c31f757d3ecdc043f9009efedfd58c5&amp;dn=%5BPrejudice-Studio%5D%20%E5%AD%A6%E7%94%9F%E4%BC%9A%E4%B9%9F%E6%9C%89%E6%B4%9E%EF%BC%81%20Seitokai%20ni%20mo%20Ana%20wa%20Aru%21%20-%2009%20%5BB-Intl%20WEB-DL%201080P%20AVC%208Bit%20AAC%20MKV%5D%5B%E7%AE%80%E7%B9%81%E5%86%85%E5%B0%81%5D&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">323.2
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1797003268\">2026-12-11
+        15:34</td>\n\n\t\t\t\t<td class=\"text-center\">5</td>\n\t\t\t\t<td class=\"text-center\">12</td>\n\t\t\t\t<td
+        class=\"text-center\">7</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2196085\" title=\"[Prejudice-Studio]
+        \u5B66\u751F\u4F1A\u4E5F\u6709\u6D1E\uFF01 Seitokai ni mo Ana wa Aru! - 08
+        [B-Intl WEB-DL 1080P AVC 8Bit AAC MKV][\u7B80\u7E41\u5185\u5C01]\">[Prejudice-Studio]
+        \u5B66\u751F\u4F1A\u4E5F\u6709\u6D1E\uFF01 Seitokai ni mo Ana wa Aru! - 08
+        [B-Intl WEB-DL 1080P AVC 8Bit AAC MKV][\u7B80\u7E41\u5185\u5C01]</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2196085.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:7316d1ff489275f8654be6ad4cfecc14d35bf7f7&amp;dn=%5BPrejudice-Studio%5D%20%E5%AD%A6%E7%94%9F%E4%BC%9A%E4%B9%9F%E6%9C%89%E6%B4%9E%EF%BC%81%20Seitokai%20ni%20mo%20Ana%20wa%20Aru%21%20-%2008%20%5BB-Intl%20WEB-DL%201080P%20AVC%208Bit%20AAC%20MKV%5D%5B%E7%AE%80%E7%B9%81%E5%86%85%E5%B0%81%5D&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">280.1
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1797003257\">2026-12-11
+        15:34</td>\n\n\t\t\t\t<td class=\"text-center\">5</td>\n\t\t\t\t<td class=\"text-center\">11</td>\n\t\t\t\t<td
+        class=\"text-center\">6</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2196084\" title=\"[Prejudice-Studio]
+        \u5B66\u751F\u4F1A\u4E5F\u6709\u6D1E\uFF01 Seitokai ni mo Ana wa Aru! - 07
+        [B-Intl WEB-DL 1080P AVC 8Bit AAC MKV][\u7B80\u7E41\u5185\u5C01]\">[Prejudice-Studio]
+        \u5B66\u751F\u4F1A\u4E5F\u6709\u6D1E\uFF01 Seitokai ni mo Ana wa Aru! - 07
+        [B-Intl WEB-DL 1080P AVC 8Bit AAC MKV][\u7B80\u7E41\u5185\u5C01]</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2196084.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:d3e57b3aa680e81a9fbee80939765bc1a929abfa&amp;dn=%5BPrejudice-Studio%5D%20%E5%AD%A6%E7%94%9F%E4%BC%9A%E4%B9%9F%E6%9C%89%E6%B4%9E%EF%BC%81%20Seitokai%20ni%20mo%20Ana%20wa%20Aru%21%20-%2007%20%5BB-Intl%20WEB-DL%201080P%20AVC%208Bit%20AAC%20MKV%5D%5B%E7%AE%80%E7%B9%81%E5%86%85%E5%B0%81%5D&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">308.3
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1797003244\">2026-12-11
+        15:34</td>\n\n\t\t\t\t<td class=\"text-center\">7</td>\n\t\t\t\t<td class=\"text-center\">10</td>\n\t\t\t\t<td
+        class=\"text-center\">9</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2196083\" title=\"[Prejudice-Studio]
+        \u5B66\u751F\u4F1A\u4E5F\u6709\u6D1E\uFF01 Seitokai ni mo Ana wa Aru! - 06
+        [B-Intl WEB-DL 1080P AVC 8Bit AAC MKV][\u7B80\u7E41\u5185\u5C01]\">[Prejudice-Studio]
+        \u5B66\u751F\u4F1A\u4E5F\u6709\u6D1E\uFF01 Seitokai ni mo Ana wa Aru! - 06
+        [B-Intl WEB-DL 1080P AVC 8Bit AAC MKV][\u7B80\u7E41\u5185\u5C01]</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2196083.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:1d9d09440467f74a3824aa8884def9cc7e9b90c1&amp;dn=%5BPrejudice-Studio%5D%20%E5%AD%A6%E7%94%9F%E4%BC%9A%E4%B9%9F%E6%9C%89%E6%B4%9E%EF%BC%81%20Seitokai%20ni%20mo%20Ana%20wa%20Aru%21%20-%2006%20%5BB-Intl%20WEB-DL%201080P%20AVC%208Bit%20AAC%20MKV%5D%5B%E7%AE%80%E7%B9%81%E5%86%85%E5%B0%81%5D&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">306.2
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1797003233\">2026-12-11
+        15:33</td>\n\n\t\t\t\t<td class=\"text-center\">5</td>\n\t\t\t\t<td class=\"text-center\">8</td>\n\t\t\t\t<td
+        class=\"text-center\">9</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2196082\" title=\"[Prejudice-Studio]
+        \u5B66\u751F\u4F1A\u4E5F\u6709\u6D1E\uFF01 Seitokai ni mo Ana wa Aru! - 05
+        [B-Intl WEB-DL 1080P AVC 8Bit AAC MKV][\u7B80\u7E41\u5185\u5C01]\">[Prejudice-Studio]
+        \u5B66\u751F\u4F1A\u4E5F\u6709\u6D1E\uFF01 Seitokai ni mo Ana wa Aru! - 05
+        [B-Intl WEB-DL 1080P AVC 8Bit AAC MKV][\u7B80\u7E41\u5185\u5C01]</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2196082.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:2915e1323749c67b142b112065745d92a49435cc&amp;dn=%5BPrejudice-Studio%5D%20%E5%AD%A6%E7%94%9F%E4%BC%9A%E4%B9%9F%E6%9C%89%E6%B4%9E%EF%BC%81%20Seitokai%20ni%20mo%20Ana%20wa%20Aru%21%20-%2005%20%5BB-Intl%20WEB-DL%201080P%20AVC%208Bit%20AAC%20MKV%5D%5B%E7%AE%80%E7%B9%81%E5%86%85%E5%B0%81%5D&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">301.9
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1797003220\">2026-12-11
+        15:33</td>\n\n\t\t\t\t<td class=\"text-center\">3</td>\n\t\t\t\t<td class=\"text-center\">9</td>\n\t\t\t\t<td
+        class=\"text-center\">8</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2196081\" title=\"[Prejudice-Studio]
+        \u5B66\u751F\u4F1A\u4E5F\u6709\u6D1E\uFF01 Seitokai ni mo Ana wa Aru! - 04
+        [B-Intl WEB-DL 1080P AVC 8Bit AAC MKV][\u7B80\u7E41\u5185\u5C01]\">[Prejudice-Studio]
+        \u5B66\u751F\u4F1A\u4E5F\u6709\u6D1E\uFF01 Seitokai ni mo Ana wa Aru! - 04
+        [B-Intl WEB-DL 1080P AVC 8Bit AAC MKV][\u7B80\u7E41\u5185\u5C01]</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2196081.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:abf9ceb52d403777a4e0cbaec66640e88daf5312&amp;dn=%5BPrejudice-Studio%5D%20%E5%AD%A6%E7%94%9F%E4%BC%9A%E4%B9%9F%E6%9C%89%E6%B4%9E%EF%BC%81%20Seitokai%20ni%20mo%20Ana%20wa%20Aru%21%20-%2004%20%5BB-Intl%20WEB-DL%201080P%20AVC%208Bit%20AAC%20MKV%5D%5B%E7%AE%80%E7%B9%81%E5%86%85%E5%B0%81%5D&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">277.0
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1797003208\">2026-12-11
+        15:33</td>\n\n\t\t\t\t<td class=\"text-center\">6</td>\n\t\t\t\t<td class=\"text-center\">9</td>\n\t\t\t\t<td
+        class=\"text-center\">8</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2196080\" title=\"[Prejudice-Studio]
+        \u5B66\u751F\u4F1A\u4E5F\u6709\u6D1E\uFF01 Seitokai ni mo Ana wa Aru! - 03
+        [B-Intl WEB-DL 1080P AVC 8Bit AAC MKV][\u7B80\u7E41\u5185\u5C01]\">[Prejudice-Studio]
+        \u5B66\u751F\u4F1A\u4E5F\u6709\u6D1E\uFF01 Seitokai ni mo Ana wa Aru! - 03
+        [B-Intl WEB-DL 1080P AVC 8Bit AAC MKV][\u7B80\u7E41\u5185\u5C01]</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2196080.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:f4714068dd6052bae29ccc31498986cafaacc3d1&amp;dn=%5BPrejudice-Studio%5D%20%E5%AD%A6%E7%94%9F%E4%BC%9A%E4%B9%9F%E6%9C%89%E6%B4%9E%EF%BC%81%20Seitokai%20ni%20mo%20Ana%20wa%20Aru%21%20-%2003%20%5BB-Intl%20WEB-DL%201080P%20AVC%208Bit%20AAC%20MKV%5D%5B%E7%AE%80%E7%B9%81%E5%86%85%E5%B0%81%5D&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">286.6
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1797003197\">2026-12-11
+        15:33</td>\n\n\t\t\t\t<td class=\"text-center\">4</td>\n\t\t\t\t<td class=\"text-center\">10</td>\n\t\t\t\t<td
+        class=\"text-center\">6</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2196079\" title=\"[Prejudice-Studio]
+        \u5B66\u751F\u4F1A\u4E5F\u6709\u6D1E\uFF01 Seitokai ni mo Ana wa Aru! - 02
+        [B-Intl WEB-DL 1080P AVC 8Bit AAC MKV][\u7B80\u7E41\u5185\u5C01]\">[Prejudice-Studio]
+        \u5B66\u751F\u4F1A\u4E5F\u6709\u6D1E\uFF01 Seitokai ni mo Ana wa Aru! - 02
+        [B-Intl WEB-DL 1080P AVC 8Bit AAC MKV][\u7B80\u7E41\u5185\u5C01]</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2196079.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:b0567465793cdbae0b6e996e4cc68bae1faf25cd&amp;dn=%5BPrejudice-Studio%5D%20%E5%AD%A6%E7%94%9F%E4%BC%9A%E4%B9%9F%E6%9C%89%E6%B4%9E%EF%BC%81%20Seitokai%20ni%20mo%20Ana%20wa%20Aru%21%20-%2002%20%5BB-Intl%20WEB-DL%201080P%20AVC%208Bit%20AAC%20MKV%5D%5B%E7%AE%80%E7%B9%81%E5%86%85%E5%B0%81%5D&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">258.8
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1797003184\">2026-12-11
+        15:33</td>\n\n\t\t\t\t<td class=\"text-center\">6</td>\n\t\t\t\t<td class=\"text-center\">11</td>\n\t\t\t\t<td
+        class=\"text-center\">8</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2196078\" title=\"[Prejudice-Studio]
+        \u5B66\u751F\u4F1A\u4E5F\u6709\u6D1E\uFF01 Seitokai ni mo Ana wa Aru! - 01
+        [B-Intl WEB-DL 1080P AVC 8Bit AAC MKV][\u7B80\u7E41\u5185\u5C01]\">[Prejudice-Studio]
+        \u5B66\u751F\u4F1A\u4E5F\u6709\u6D1E\uFF01 Seitokai ni mo Ana wa Aru! - 01
+        [B-Intl WEB-DL 1080P AVC 8Bit AAC MKV][\u7B80\u7E41\u5185\u5C01]</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2196078.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:9e678845c61908862a867d14c8ade0f554211477&amp;dn=%5BPrejudice-Studio%5D%20%E5%AD%A6%E7%94%9F%E4%BC%9A%E4%B9%9F%E6%9C%89%E6%B4%9E%EF%BC%81%20Seitokai%20ni%20mo%20Ana%20wa%20Aru%21%20-%2001%20%5BB-Intl%20WEB-DL%201080P%20AVC%208Bit%20AAC%20MKV%5D%5B%E7%AE%80%E7%B9%81%E5%86%85%E5%B0%81%5D&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">254.1
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1797003171\">2026-12-11
+        15:32</td>\n\n\t\t\t\t<td class=\"text-center\">7</td>\n\t\t\t\t<td class=\"text-center\">8</td>\n\t\t\t\t<td
+        class=\"text-center\">13</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2196077\" title=\"The Apothecary
+        Diaries S03E08 Hemp and Folk Religion 1080p CR WEB-DL MULTi AAC2.0 H.264-VARYG
+        (Kusuriya no Hitorigoto 3rd Season, Multi-Audio, Multi-Subs)\">The Apothecary
+        Diaries S03E08 Hemp and Folk Religion 1080p CR WEB-DL MULTi AAC2.0 H.264-VARYG
+        (Kusuriya no Hitorigoto 3rd Season, Multi-Audio, Multi-Subs)</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2196077.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:9b3fa405deea9757aee0accdbcaf823b82a54ef0&amp;dn=The%20Apothecary%20Diaries%20S03E08%20Hemp%20and%20Folk%20Religion%201080p%20CR%20WEB-DL%20MULTi%20AAC2.0%20H.264-VARYG%20%28Kusuriya%20no%20Hitorigoto%203rd%20Season%2C%20Multi-Audio%2C%20Multi-Subs%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">1.1
+        GiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1797003098\">2026-12-11
+        15:31</td>\n\n\t\t\t\t<td class=\"text-center\">20</td>\n\t\t\t\t<td class=\"text-center\">33</td>\n\t\t\t\t<td
+        class=\"text-center\">32</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_4\" title=\"Anime - Raw\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_4.png\"
+        alt=\"Anime - Raw\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2196076\" title=\"[shincaps] Uchi
+        no Otouto-domo ga Sumimasen - 23 (BS11 1920x1080 MPEG2 AAC).ts\">[shincaps]
+        Uchi no Otouto-domo ga Sumimasen - 23 (BS11 1920x1080 MPEG2 AAC).ts</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2196076.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:b0f7d03756296ac22d55ecf64bdc89584facf80e&amp;dn=%5Bshincaps%5D%20Uchi%20no%20Otouto-domo%20ga%20Sumimasen%20-%2023%20%28BS11%201920x1080%20MPEG2%20AAC%29.ts&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">4.1
+        GiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1797003050\">2026-12-11
+        15:30</td>\n\n\t\t\t\t<td class=\"text-center\">4</td>\n\t\t\t\t<td class=\"text-center\">11</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2196075\" title=\"[ToonsHub] The
+        Apothecary Diaries S03E09 1080p CR WEB-DL DUAL AAC2.0 H.264 (Kusuriya no Hitorigoto,
+        Dual-Audio, Multi-Subs)\">[ToonsHub] The Apothecary Diaries S03E09 1080p CR
+        WEB-DL DUAL AAC2.0 H.264 (Kusuriya no Hitorigoto, Dual-Audio, Multi-Subs)</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2196075.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:93e197f34d35a9b18082a62116f39693aec69ccd&amp;dn=%5BToonsHub%5D%20The%20Apothecary%20Diaries%20S03E09%201080p%20CR%20WEB-DL%20DUAL%20AAC2.0%20H.264%20%28Kusuriya%20no%20Hitorigoto%2C%20Dual-Audio%2C%20Multi-Subs%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">925.2
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1797002980\">2026-12-11
+        15:29</td>\n\n\t\t\t\t<td class=\"text-center\">87</td>\n\t\t\t\t<td class=\"text-center\">47</td>\n\t\t\t\t<td
+        class=\"text-center\">126</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_3\" title=\"Anime - Non-English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/1_3.png\" alt=\"Anime - Non-English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/2196074\" title=\"The.Apothecary.Diaries.S03E08.MULTi.AD.1080p.WEBRiP.x265-KAF\">The.Apothecary.Diaries.S03E08.MULTi.AD.1080p.WEBRiP.x265-KAF</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2196074.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:3eda8bcab95340d186f6d222ef93ca3fb68ee708&amp;dn=The.Apothecary.Diaries.S03E08.MULTi.AD.1080p.WEBRiP.x265-KAF&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">343.2
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1797002909\">2026-12-11
+        15:28</td>\n\n\t\t\t\t<td class=\"text-center\">28</td>\n\t\t\t\t<td class=\"text-center\">5</td>\n\t\t\t\t<td
+        class=\"text-center\">25</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_3\" title=\"Literature - Raw\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/3_3.png\"
+        alt=\"Literature - Raw\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2196073\" title=\"ALDNOAH.ZERO \u30A2\u30F3\u30BD\u30ED\u30B8\u30FC\u30B3\u30DF\u30C3\u30AF
+        \u7B2C01-03\u5DFB [ALDNOAH.ZERO Anthology Comic vol 01-03]\">ALDNOAH.ZERO
+        \u30A2\u30F3\u30BD\u30ED\u30B8\u30FC\u30B3\u30DF\u30C3\u30AF \u7B2C01-03\u5DFB
+        [ALDNOAH.ZERO Anthology Comic vol 01-03]</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/2196073.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:d2b2f532b9508471d4de37e62eacba19dba83086&amp;dn=ALDNOAH.ZERO%20%E3%82%A2%E3%83%B3%E3%82%BD%E3%83%AD%E3%82%B8%E3%83%BC%E3%82%B3%E3%83%9F%E3%83%83%E3%82%AF%20%E7%AC%AC01-03%E5%B7%BB%20%5BALDNOAH.ZERO%20Anthology%20Comic%20vol%2001-03%5D&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">209.9
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1797002827\">2026-12-11
+        15:27</td>\n\n\t\t\t\t<td class=\"text-center\">18</td>\n\t\t\t\t<td class=\"text-center\">24</td>\n\t\t\t\t<td
+        class=\"text-center\">18</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2196072\" title=\"[Erai-raws] Demons
+        Crest - 07 [1080p AMZN WEB-DL AVC EAC3][MultiSub][4BBC03D9]\">[Erai-raws]
+        Demons Crest - 07 [1080p AMZN WEB-DL AVC EAC3][MultiSub][4BBC03D9]</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2196072.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:42cc7a7301ff81b12af5df7ca8c8e1b2ef8896aa&amp;dn=%5BErai-raws%5D%20Demons%20Crest%20-%2007%20%5B1080p%20AMZN%20WEB-DL%20AVC%20EAC3%5D%5BMultiSub%5D%5B4BBC03D9%5D&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">735.4
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1797002752\">2026-12-11
+        15:25</td>\n\n\t\t\t\t<td class=\"text-center\">112</td>\n\t\t\t\t<td class=\"text-center\">34</td>\n\t\t\t\t<td
+        class=\"text-center\">192</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2196071\" title=\"[Erai-raws] Demons
+        Crest - 07 [720p AMZN WEB-DL AVC EAC3][MultiSub][957362B4]\">[Erai-raws] Demons
+        Crest - 07 [720p AMZN WEB-DL AVC EAC3][MultiSub][957362B4]</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2196071.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:0f036349826e60bc3dc3271d21ed5a70ecfc4d5e&amp;dn=%5BErai-raws%5D%20Demons%20Crest%20-%2007%20%5B720p%20AMZN%20WEB-DL%20AVC%20EAC3%5D%5BMultiSub%5D%5B957362B4%5D&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">397.8
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1797002751\">2026-12-11
+        15:25</td>\n\n\t\t\t\t<td class=\"text-center\">56</td>\n\t\t\t\t<td class=\"text-center\">18</td>\n\t\t\t\t<td
+        class=\"text-center\">89</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2196070\" title=\"[Erai-raws] Demons
+        Crest - 07 [540p AMZN WEB-DL AVC EAC3][MultiSub][80A4A390]\">[Erai-raws] Demons
+        Crest - 07 [540p AMZN WEB-DL AVC EAC3][MultiSub][80A4A390]</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2196070.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:6db74ae3f820e9cb69495500380454a3aa430dcb&amp;dn=%5BErai-raws%5D%20Demons%20Crest%20-%2007%20%5B540p%20AMZN%20WEB-DL%20AVC%20EAC3%5D%5BMultiSub%5D%5B80A4A390%5D&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">129.7
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1797002750\">2026-12-11
+        15:25</td>\n\n\t\t\t\t<td class=\"text-center\">27</td>\n\t\t\t\t<td class=\"text-center\">17</td>\n\t\t\t\t<td
+        class=\"text-center\">44</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2196069\" title=\"[Yameii] The Apothecary
+        Diaries - S03E08 [English Dub] [CR WEB-DL 1080p H264 AAC] [5984E70D] (Kusuriya
+        no Hitorigoto Season 3 | S3)\">[Yameii] The Apothecary Diaries - S03E08 [English
+        Dub] [CR WEB-DL 1080p H264 AAC] [5984E70D] (Kusuriya no Hitorigoto Season
+        3 | S3)</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/2196069.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:c488a180847259560cc7909462d39542f7e8ff77&amp;dn=%5BYameii%5D%20The%20Apothecary%20Diaries%20-%20S03E08%20%5BEnglish%20Dub%5D%20%5BCR%20WEB-DL%201080p%20H264%20AAC%5D%20%5B5984E70D%5D%20%28Kusuriya%20no%20Hitorigoto%20Season%203%20%7C%20S3%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">885.1
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1797002309\">2026-12-11
+        15:18</td>\n\n\t\t\t\t<td class=\"text-center\">293</td>\n\t\t\t\t<td class=\"text-center\">58</td>\n\t\t\t\t<td
+        class=\"text-center\">438</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2196068\" title=\"[AnoZu] The Apothecary
+        Diaries S03E09 1080p CR WEB-DL Dual-Audio DDP 2.0 H.264 | Kusuriya no Hitorigoto
+        3rd Season\">[AnoZu] The Apothecary Diaries S03E09 1080p CR WEB-DL Dual-Audio
+        DDP 2.0 H.264 | Kusuriya no Hitorigoto 3rd Season</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2196068.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:8f83ef63857dc54c6e2f491d63c86341498530fc&amp;dn=%5BAnoZu%5D%20The%20Apothecary%20Diaries%20S03E09%201080p%20CR%20WEB-DL%20Dual-Audio%20DDP%202.0%20H.264%20%7C%20Kusuriya%20no%20Hitorigoto%203rd%20Season&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">936.5
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1797002307\">2026-12-11
+        15:18</td>\n\n\t\t\t\t<td class=\"text-center\">510</td>\n\t\t\t\t<td class=\"text-center\">103</td>\n\t\t\t\t<td
+        class=\"text-center\">718</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2196067\" title=\"[Yameii] The Apothecary
+        Diaries - S03E08 [English Dub] [CR WEB-DL 720p H264 AAC] [3306AD42] (Kusuriya
+        no Hitorigoto Season 3 | S3)\">[Yameii] The Apothecary Diaries - S03E08 [English
+        Dub] [CR WEB-DL 720p H264 AAC] [3306AD42] (Kusuriya no Hitorigoto Season 3
+        | S3)</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/2196067.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:b61a66809d93f5ecc00a54ca4f55a6db6f33baa2&amp;dn=%5BYameii%5D%20The%20Apothecary%20Diaries%20-%20S03E08%20%5BEnglish%20Dub%5D%20%5BCR%20WEB-DL%20720p%20H264%20AAC%5D%20%5B3306AD42%5D%20%28Kusuriya%20no%20Hitorigoto%20Season%203%20%7C%20S3%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">434.8
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1797002258\">2026-12-11
+        15:17</td>\n\n\t\t\t\t<td class=\"text-center\">67</td>\n\t\t\t\t<td class=\"text-center\">17</td>\n\t\t\t\t<td
+        class=\"text-center\">113</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2196066\" title=\"The Apothecary
+        Diaries S03E09 Problems Accumulate 1080p CR WEB-DL DUAL AAC2.0 H.264-VARYG
+        (Kusuriya no Hitorigoto 3rd Season, Dual-Audio, Multi-Subs)\">The Apothecary
+        Diaries S03E09 Problems Accumulate 1080p CR WEB-DL DUAL AAC2.0 H.264-VARYG
+        (Kusuriya no Hitorigoto 3rd Season, Dual-Audio, Multi-Subs)</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2196066.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:9478948b4f2bdb9058128a09aec7faf042623745&amp;dn=The%20Apothecary%20Diaries%20S03E09%20Problems%20Accumulate%201080p%20CR%20WEB-DL%20DUAL%20AAC2.0%20H.264-VARYG%20%28Kusuriya%20no%20Hitorigoto%203rd%20Season%2C%20Dual-Audio%2C%20Multi-Subs%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">928.0
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1797002184\">2026-12-11
+        15:16</td>\n\n\t\t\t\t<td class=\"text-center\">1127</td>\n\t\t\t\t<td class=\"text-center\">190</td>\n\t\t\t\t<td
+        class=\"text-center\">1637</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2196064\" title=\"The Apothecary
+        Diaries S03E08 Hemp and Folk Religion 1080p CR WEB-DL DUAL AAC2.0 H.264-VARYG
+        (Kusuriya no Hitorigoto 3rd Season, Dual-Audio, Multi-Subs)\">The Apothecary
+        Diaries S03E08 Hemp and Folk Religion 1080p CR WEB-DL DUAL AAC2.0 H.264-VARYG
+        (Kusuriya no Hitorigoto 3rd Season, Dual-Audio, Multi-Subs)</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2196064.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:edf2e4e4b63ab09b1532997901f0cb3d8218edd2&amp;dn=The%20Apothecary%20Diaries%20S03E08%20Hemp%20and%20Folk%20Religion%201080p%20CR%20WEB-DL%20DUAL%20AAC2.0%20H.264-VARYG%20%28Kusuriya%20no%20Hitorigoto%203rd%20Season%2C%20Dual-Audio%2C%20Multi-Subs%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">925.7
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1797002160\">2026-12-11
+        15:16</td>\n\n\t\t\t\t<td class=\"text-center\">376</td>\n\t\t\t\t<td class=\"text-center\">74</td>\n\t\t\t\t<td
+        class=\"text-center\">560</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2196062\" title=\"[AnoZu] The Apothecary
+        Diaries S03E08 1080p CR WEB-DL Dual-Audio DDP 2.0 H.264 | Kusuriya no Hitorigoto
+        3rd Season\">[AnoZu] The Apothecary Diaries S03E08 1080p CR WEB-DL Dual-Audio
+        DDP 2.0 H.264 | Kusuriya no Hitorigoto 3rd Season</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2196062.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:d0b25c2ad14819b9ad37e937b419f10bb87f3338&amp;dn=%5BAnoZu%5D%20The%20Apothecary%20Diaries%20S03E08%201080p%20CR%20WEB-DL%20Dual-Audio%20DDP%202.0%20H.264%20%7C%20Kusuriya%20no%20Hitorigoto%203rd%20Season&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">933.5
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1797002074\">2026-12-11
+        15:14</td>\n\n\t\t\t\t<td class=\"text-center\">387</td>\n\t\t\t\t<td class=\"text-center\">58</td>\n\t\t\t\t<td
+        class=\"text-center\">555</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_3\" title=\"Anime - Non-English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/1_3.png\" alt=\"Anime - Non-English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/2196061\" title=\"The Apothecary Diaries S03E08 MULTi AD 1080p
+        CR WEB-DL AAC2.0 H.264-Tsundere-Raws (VF, FRENCH, SUBFRENCH, VOSTFR, Kusuriya
+        no Hitorigoto 3rd Season, The Pharmacist&#39;s Monologue, Drugstore Soliloquy,
+        The Apothecary Diaries Season 3)\">The Apothecary Diaries S03E08 MULTi AD
+        1080p CR WEB-DL AAC2.0 H.264-Tsundere-Raws (VF, FRENCH, SUBFRENCH, VOSTFR,
+        Kusuriya no Hitorigoto 3rd Season, The Pharmacist&#39;s Monologue, Drugstore
+        Soliloquy, The Apothecary Diaries Season 3)</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2196061.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:9fd59161f4cd5f4179b1d29cc0b4d9d6fe6a0c51&amp;dn=The%20Apothecary%20Diaries%20S03E08%20MULTi%20AD%201080p%20CR%20WEB-DL%20AAC2.0%20H.264-Tsundere-Raws%20%28VF%2C%20FRENCH%2C%20SUBFRENCH%2C%20VOSTFR%2C%20Kusuriya%20no%20Hitorigoto%203rd%20Season%2C%20The%20Pharmacist%27s%20Monologue%2C%20Drugstore%20Soliloquy%2C%20The%20Apothecary%20Diaries%20Season%203%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">950.5
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1797002005\">2026-12-11
+        15:13</td>\n\n\t\t\t\t<td class=\"text-center\">173</td>\n\t\t\t\t<td class=\"text-center\">21</td>\n\t\t\t\t<td
+        class=\"text-center\">224</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2196060\" title=\"[ToonsHub] The
+        Apothecary Diaries S03E08 1080p CR WEB-DL MULTi AAC2.0 H.264 (Kusuriya no
+        Hitorigoto, Multi-Audio, Multi-Subs)\">[ToonsHub] The Apothecary Diaries S03E08
+        1080p CR WEB-DL MULTi AAC2.0 H.264 (Kusuriya no Hitorigoto, Multi-Audio, Multi-Subs)</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2196060.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:f2e3f70dbf045db2fbc1a9145659a779fab79839&amp;dn=%5BToonsHub%5D%20The%20Apothecary%20Diaries%20S03E08%201080p%20CR%20WEB-DL%20MULTi%20AAC2.0%20H.264%20%28Kusuriya%20no%20Hitorigoto%2C%20Multi-Audio%2C%20Multi-Subs%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">1.3
+        GiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1797001996\">2026-12-11
+        15:13</td>\n\n\t\t\t\t<td class=\"text-center\">72</td>\n\t\t\t\t<td class=\"text-center\">18</td>\n\t\t\t\t<td
+        class=\"text-center\">123</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_3\" title=\"Anime - Non-English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/1_3.png\" alt=\"Anime - Non-English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/2196059\" title=\"The Apothecary Diaries S03E08 MULTi AD 720p
+        CR WEB-DL AAC2.0 H.264-Tsundere-Raws (VF, FRENCH, SUBFRENCH, VOSTFR, Kusuriya
+        no Hitorigoto 3rd Season, The Pharmacist&#39;s Monologue, Drugstore Soliloquy,
+        The Apothecary Diaries Season 3)\">The Apothecary Diaries S03E08 MULTi AD
+        720p CR WEB-DL AAC2.0 H.264-Tsundere-Raws (VF, FRENCH, SUBFRENCH, VOSTFR,
+        Kusuriya no Hitorigoto 3rd Season, The Pharmacist&#39;s Monologue, Drugstore
+        Soliloquy, The Apothecary Diaries Season 3)</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2196059.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:4847e6ee72196098f1cbd75527e968098d7972ec&amp;dn=The%20Apothecary%20Diaries%20S03E08%20MULTi%20AD%20720p%20CR%20WEB-DL%20AAC2.0%20H.264-Tsundere-Raws%20%28VF%2C%20FRENCH%2C%20SUBFRENCH%2C%20VOSTFR%2C%20Kusuriya%20no%20Hitorigoto%203rd%20Season%2C%20The%20Pharmacist%27s%20Monologue%2C%20Drugstore%20Soliloquy%2C%20The%20Apothecary%20Diaries%20Season%203%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">500.2
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1797001972\">2026-12-11
+        15:12</td>\n\n\t\t\t\t<td class=\"text-center\">17</td>\n\t\t\t\t<td class=\"text-center\">6</td>\n\t\t\t\t<td
+        class=\"text-center\">21</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2196058\" title=\"[ToonsHub] The
+        Apothecary Diaries S03E08 1080p CR WEB-DL DUAL AAC2.0 H.264 (Kusuriya no Hitorigoto,
+        Dual-Audio, Multi-Subs)\">[ToonsHub] The Apothecary Diaries S03E08 1080p CR
+        WEB-DL DUAL AAC2.0 H.264 (Kusuriya no Hitorigoto, Dual-Audio, Multi-Subs)</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2196058.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:5859de6bc6334e7c2a6d14f049beae3ec0fcd421&amp;dn=%5BToonsHub%5D%20The%20Apothecary%20Diaries%20S03E08%201080p%20CR%20WEB-DL%20DUAL%20AAC2.0%20H.264%20%28Kusuriya%20no%20Hitorigoto%2C%20Dual-Audio%2C%20Multi-Subs%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">922.9
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1797001877\">2026-12-11
+        15:11</td>\n\n\t\t\t\t<td class=\"text-center\">881</td>\n\t\t\t\t<td class=\"text-center\">145</td>\n\t\t\t\t<td
+        class=\"text-center\">1397</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=4_3\" title=\"Live Action - Non-English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/4_3.png\" alt=\"Live Action - Non-English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/2196057\" title=\"[DBD-Raws][4K_SDR][\u7A7A\u4E2D\u5927\u602A\u517D\u62C9\u987F/Rodan][2160P][UHDBDRip][HEVC-10bit][\u7B80\u7E41\u5916\u6302][FLACx4][MKV](\u7A7A\u306E\u5927\u602A\u7363\u30E9\u30C9\u30F3)\">[DBD-Raws][4K_SDR][\u7A7A\u4E2D\u5927\u602A\u517D\u62C9\u987F/Rodan][2160P][UHDBDRip][HEVC-10bit][\u7B80\u7E41\u5916\u6302][FLACx4][MKV](\u7A7A\u306E\u5927\u602A\u7363\u30E9\u30C9\u30F3)</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2196057.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:7c48140c5690f3343bdef1d74618e796ce2f2dd5&amp;dn=%5BDBD-Raws%5D%5B4K_SDR%5D%5B%E7%A9%BA%E4%B8%AD%E5%A4%A7%E6%80%AA%E5%85%BD%E6%8B%89%E9%A1%BF%2FRodan%5D%5B2160P%5D%5BUHDBDRip%5D%5BHEVC-10bit%5D%5B%E7%AE%80%E7%B9%81%E5%A4%96%E6%8C%82%5D%5BFLACx4%5D%5BMKV%5D%28%E7%A9%BA%E3%81%AE%E5%A4%A7%E6%80%AA%E7%8D%A3%E3%83%A9%E3%83%89%E3%83%B3%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">45.4
+        GiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1797001682\">2026-12-11
+        15:08</td>\n\n\t\t\t\t<td class=\"text-center\">5</td>\n\t\t\t\t<td class=\"text-center\">23</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2196056\" title=\"[AnoZu] The Apothecary
+        Diaries S03E11 1080p CR WEB-DL AAC 2.0 H.264 | Kusuriya no Hitorigoto 3rd
+        Season\">[AnoZu] The Apothecary Diaries S03E11 1080p CR WEB-DL AAC 2.0 H.264
+        | Kusuriya no Hitorigoto 3rd Season</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/2196056.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:648d46b15e86faa52c805d9f58f84b10f90644ad&amp;dn=%5BAnoZu%5D%20The%20Apothecary%20Diaries%20S03E11%201080p%20CR%20WEB-DL%20AAC%202.0%20H.264%20%7C%20Kusuriya%20no%20Hitorigoto%203rd%20Season&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">907.4
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1797001362\">2026-12-11
+        15:02</td>\n\n\t\t\t\t<td class=\"text-center\">1178</td>\n\t\t\t\t<td class=\"text-center\">80</td>\n\t\t\t\t<td
+        class=\"text-center\">1810</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2196055\" title=\"The Apothecary
+        Diaries S03E11 The Banquet 1080p CR WEB-DL AAC2.0 H.264-VARYG (Kusuriya no
+        Hitorigoto 3rd Season, Multi-Subs)\">The Apothecary Diaries S03E11 The Banquet
+        1080p CR WEB-DL AAC2.0 H.264-VARYG (Kusuriya no Hitorigoto 3rd Season, Multi-Subs)</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2196055.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:84a5ee0846f4e9256a83ea93d61c7f75074c1529&amp;dn=The%20Apothecary%20Diaries%20S03E11%20The%20Banquet%201080p%20CR%20WEB-DL%20AAC2.0%20H.264-VARYG%20%28Kusuriya%20no%20Hitorigoto%203rd%20Season%2C%20Multi-Subs%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">910.6
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1797001340\">2026-12-11
+        15:02</td>\n\n\t\t\t\t<td class=\"text-center\">117</td>\n\t\t\t\t<td class=\"text-center\">16</td>\n\t\t\t\t<td
+        class=\"text-center\">211</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_4\" title=\"Anime - Raw\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_4.png\"
+        alt=\"Anime - Raw\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2196054\" title=\"[ToonsHub] Uchi
+        no Otouto-domo ga Sumimasen S01E23 1080p AMZN WEB-DL DDP2.0 H.264 (Please
+        Excuse My Younger Brothers)\">[ToonsHub] Uchi no Otouto-domo ga Sumimasen
+        S01E23 1080p AMZN WEB-DL DDP2.0 H.264 (Please Excuse My Younger Brothers)</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2196054.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:70bb278cd3871849c47ceb4b3aaf996a74673826&amp;dn=%5BToonsHub%5D%20Uchi%20no%20Otouto-domo%20ga%20Sumimasen%20S01E23%201080p%20AMZN%20WEB-DL%20DDP2.0%20H.264%20%28Please%20Excuse%20My%20Younger%20Brothers%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">711.1
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1797001319\">2026-12-11
+        15:01</td>\n\n\t\t\t\t<td class=\"text-center\">191</td>\n\t\t\t\t<td class=\"text-center\">30</td>\n\t\t\t\t<td
+        class=\"text-center\">336</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_3\" title=\"Anime - Non-English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/1_3.png\" alt=\"Anime - Non-English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/2196053\" title=\"The Apothecary Diaries S03E11 SUBFRENCH 1080p
+        CR WEB-DL AAC2.0 H.264-Tsundere-Raws (VOSTFR, Kusuriya no Hitorigoto 3rd Season,
+        The Pharmacist&#39;s Monologue, Drugstore Soliloquy, The Apothecary Diaries
+        Season 3)\">The Apothecary Diaries S03E11 SUBFRENCH 1080p CR WEB-DL AAC2.0
+        H.264-Tsundere-Raws (VOSTFR, Kusuriya no Hitorigoto 3rd Season, The Pharmacist&#39;s
+        Monologue, Drugstore Soliloquy, The Apothecary Diaries Season 3)</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2196053.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:b81836e4dd7c0fd88560336c97a6a20ed6c6a919&amp;dn=The%20Apothecary%20Diaries%20S03E11%20SUBFRENCH%201080p%20CR%20WEB-DL%20AAC2.0%20H.264-Tsundere-Raws%20%28VOSTFR%2C%20Kusuriya%20no%20Hitorigoto%203rd%20Season%2C%20The%20Pharmacist%27s%20Monologue%2C%20Drugstore%20Soliloquy%2C%20The%20Apothecary%20Diaries%20Season%203%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">903.9
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1797001309\">2026-12-11
+        15:01</td>\n\n\t\t\t\t<td class=\"text-center\">537</td>\n\t\t\t\t<td class=\"text-center\">40</td>\n\t\t\t\t<td
+        class=\"text-center\">833</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_3\" title=\"Anime - Non-English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/1_3.png\" alt=\"Anime - Non-English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/2196052\" title=\"The Apothecary Diaries S03E11 SUBFRENCH 720p
+        CR WEB-DL AAC2.0 H.264-Tsundere-Raws (VOSTFR, Kusuriya no Hitorigoto 3rd Season,
+        The Pharmacist&#39;s Monologue, Drugstore Soliloquy, The Apothecary Diaries
+        Season 3)\">The Apothecary Diaries S03E11 SUBFRENCH 720p CR WEB-DL AAC2.0
+        H.264-Tsundere-Raws (VOSTFR, Kusuriya no Hitorigoto 3rd Season, The Pharmacist&#39;s
+        Monologue, Drugstore Soliloquy, The Apothecary Diaries Season 3)</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2196052.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:ce3934486e36213f8ca626209bc8c65cec25b79b&amp;dn=The%20Apothecary%20Diaries%20S03E11%20SUBFRENCH%20720p%20CR%20WEB-DL%20AAC2.0%20H.264-Tsundere-Raws%20%28VOSTFR%2C%20Kusuriya%20no%20Hitorigoto%203rd%20Season%2C%20The%20Pharmacist%27s%20Monologue%2C%20Drugstore%20Soliloquy%2C%20The%20Apothecary%20Diaries%20Season%203%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">442.6
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1797001303\">2026-12-11
+        15:01</td>\n\n\t\t\t\t<td class=\"text-center\">55</td>\n\t\t\t\t<td class=\"text-center\">7</td>\n\t\t\t\t<td
+        class=\"text-center\">102</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2196051\" title=\"The Apothecary
+        Diaries S03E11 The Banquet 1080p NF WEB-DL AAC2.0 H.264-VARYG (Kusuriya no
+        Hitorigoto 3rd Season, Multi-Subs)\">The Apothecary Diaries S03E11 The Banquet
+        1080p NF WEB-DL AAC2.0 H.264-VARYG (Kusuriya no Hitorigoto 3rd Season, Multi-Subs)</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2196051.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:ecab9e891c823951f22db336511f76d0a719f63c&amp;dn=The%20Apothecary%20Diaries%20S03E11%20The%20Banquet%201080p%20NF%20WEB-DL%20AAC2.0%20H.264-VARYG%20%28Kusuriya%20no%20Hitorigoto%203rd%20Season%2C%20Multi-Subs%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">877.8
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1797001282\">2026-12-11
+        15:01</td>\n\n\t\t\t\t<td class=\"text-center\">418</td>\n\t\t\t\t<td class=\"text-center\">39</td>\n\t\t\t\t<td
+        class=\"text-center\">708</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2196050\" title=\"[SubsPlease] Kusuriya
+        no Hitorigoto - 59 (1080p) [477B9167].mkv\">[SubsPlease] Kusuriya no Hitorigoto
+        - 59 (1080p) [477B9167].mkv</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/2196050.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:6c2d2b580df3c1bd8c6b1984500c1bc878b96465&amp;dn=%5BSubsPlease%5D%20Kusuriya%20no%20Hitorigoto%20-%2059%20%281080p%29%20%5B477B9167%5D.mkv&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">909.4
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1797001278\">2026-12-11
+        15:01</td>\n\n\t\t\t\t<td class=\"text-center\">3017</td>\n\t\t\t\t<td class=\"text-center\">374</td>\n\t\t\t\t<td
+        class=\"text-center\">5055</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2196049\" title=\"[ToonsHub] The
+        Apothecary Diaries S03E11 1080p NF WEB-DL AAC2.0 H.264 (Kusuriya no Hitorigoto,
+        Multi-Subs)\">[ToonsHub] The Apothecary Diaries S03E11 1080p NF WEB-DL AAC2.0
+        H.264 (Kusuriya no Hitorigoto, Multi-Subs)</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2196049.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:72b452efe89a74041032e389a4958ae07a2d248e&amp;dn=%5BToonsHub%5D%20The%20Apothecary%20Diaries%20S03E11%201080p%20NF%20WEB-DL%20AAC2.0%20H.264%20%28Kusuriya%20no%20Hitorigoto%2C%20Multi-Subs%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">877.8
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1797001276\">2026-12-11
+        15:01</td>\n\n\t\t\t\t<td class=\"text-center\">160</td>\n\t\t\t\t<td class=\"text-center\">27</td>\n\t\t\t\t<td
+        class=\"text-center\">270</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2196048\" title=\"[ToonsHub] The
+        Apothecary Diaries S03E11 1080p CR WEB-DL AAC2.0 H.264 (Kusuriya no Hitorigoto,
+        Multi-Subs)\">[ToonsHub] The Apothecary Diaries S03E11 1080p CR WEB-DL AAC2.0
+        H.264 (Kusuriya no Hitorigoto, Multi-Subs)</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2196048.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:2625b6400eb5e9b4e861e473fd5658e5f4ae825e&amp;dn=%5BToonsHub%5D%20The%20Apothecary%20Diaries%20S03E11%201080p%20CR%20WEB-DL%20AAC2.0%20H.264%20%28Kusuriya%20no%20Hitorigoto%2C%20Multi-Subs%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">907.7
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1797001275\">2026-12-11
+        15:01</td>\n\n\t\t\t\t<td class=\"text-center\">366</td>\n\t\t\t\t<td class=\"text-center\">51</td>\n\t\t\t\t<td
+        class=\"text-center\">600</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2196047\" title=\"[ToonsHub] Firefly
+        Wedding S01E10 1080p NF WEB-DL AAC2.0 H.264 (Hotaru no Yomeiri, Multi-Subs)\">[ToonsHub]
+        Firefly Wedding S01E10 1080p NF WEB-DL AAC2.0 H.264 (Hotaru no Yomeiri, Multi-Subs)</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2196047.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:3601a4ac50fa01bdcf21d31cb835ad42a24a933b&amp;dn=%5BToonsHub%5D%20Firefly%20Wedding%20S01E10%201080p%20NF%20WEB-DL%20AAC2.0%20H.264%20%28Hotaru%20no%20Yomeiri%2C%20Multi-Subs%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">840.1
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1797001271\">2026-12-11
+        15:01</td>\n\n\t\t\t\t<td class=\"text-center\">1468</td>\n\t\t\t\t<td class=\"text-center\">155</td>\n\t\t\t\t<td
+        class=\"text-center\">2464</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2196046\" title=\"[Erai-raws] Kusuriya
+        no Hitorigoto 3rd Season - 11 [480p CR WEB-DL AVC AAC][MultiSub][082DEC03]\">[Erai-raws]
+        Kusuriya no Hitorigoto 3rd Season - 11 [480p CR WEB-DL AVC AAC][MultiSub][082DEC03]</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2196046.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:6f9fb1830d861b6cd5b7f20d749fc86f79898391&amp;dn=%5BErai-raws%5D%20Kusuriya%20no%20Hitorigoto%203rd%20Season%20-%2011%20%5B480p%20CR%20WEB-DL%20AVC%20AAC%5D%5BMultiSub%5D%5B082DEC03%5D&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">204.1
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1797001267\">2026-12-11
+        15:01</td>\n\n\t\t\t\t<td class=\"text-center\">80</td>\n\t\t\t\t<td class=\"text-center\">21</td>\n\t\t\t\t<td
+        class=\"text-center\">125</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_4\" title=\"Anime - Raw\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_4.png\"
+        alt=\"Anime - Raw\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2196045\" title=\"[shincaps] Gensou
+        Suikoden - 10 (BS-EX 1440x1080 MPEG2 AAC).ts\">[shincaps] Gensou Suikoden
+        - 10 (BS-EX 1440x1080 MPEG2 AAC).ts</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/2196045.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:9313cf9b972e3a1cc89bbb42dca4138fc9680bca&amp;dn=%5Bshincaps%5D%20Gensou%20Suikoden%20-%2010%20%28BS-EX%201440x1080%20MPEG2%20AAC%29.ts&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">3.3
+        GiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1797001263\">2026-12-11
+        15:01</td>\n\n\t\t\t\t<td class=\"text-center\">7</td>\n\t\t\t\t<td class=\"text-center\">6</td>\n\t\t\t\t<td
+        class=\"text-center\">6</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2196044\" title=\"[Erai-raws] Kusuriya
+        no Hitorigoto 3rd Season - 11 [720p CR WEB-DL AVC AAC][MultiSub][F7FA0089]\">[Erai-raws]
+        Kusuriya no Hitorigoto 3rd Season - 11 [720p CR WEB-DL AVC AAC][MultiSub][F7FA0089]</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2196044.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:099a9b95ff4bbc7fcfbc8a1ab8ddacd98a2cbd8e&amp;dn=%5BErai-raws%5D%20Kusuriya%20no%20Hitorigoto%203rd%20Season%20-%2011%20%5B720p%20CR%20WEB-DL%20AVC%20AAC%5D%5BMultiSub%5D%5BF7FA0089%5D&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">446.3
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1797001256\">2026-12-11
+        15:00</td>\n\n\t\t\t\t<td class=\"text-center\">304</td>\n\t\t\t\t<td class=\"text-center\">55</td>\n\t\t\t\t<td
+        class=\"text-center\">522</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_4\" title=\"Anime - Raw\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_4.png\"
+        alt=\"Anime - Raw\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2196043\" title=\"[shincaps] Tempal
+        ~Item no Chikara~ - 11 (BS11 1920x1080 MPEG2 AAC).ts\">[shincaps] Tempal ~Item
+        no Chikara~ - 11 (BS11 1920x1080 MPEG2 AAC).ts</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2196043.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:8771414d6b93ca173f071be3134e6706ee038c2f&amp;dn=%5Bshincaps%5D%20Tempal%20~Item%20no%20Chikara~%20-%2011%20%28BS11%201920x1080%20MPEG2%20AAC%29.ts&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">4.1
+        GiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1797001255\">2026-12-11
+        15:00</td>\n\n\t\t\t\t<td class=\"text-center\">14</td>\n\t\t\t\t<td class=\"text-center\">7</td>\n\t\t\t\t<td
+        class=\"text-center\">14</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2196042\" title=\"[SubsPlease] Kusuriya
+        no Hitorigoto - 59 (720p) [A9991372].mkv\">[SubsPlease] Kusuriya no Hitorigoto
+        - 59 (720p) [A9991372].mkv</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/2196042.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:3fd912d9b172a1964e39ec6a8e4df84f0662a566&amp;dn=%5BSubsPlease%5D%20Kusuriya%20no%20Hitorigoto%20-%2059%20%28720p%29%20%5BA9991372%5D.mkv&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">448.1
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1797001247\">2026-12-11
+        15:00</td>\n\n\t\t\t\t<td class=\"text-center\">627</td>\n\t\t\t\t<td class=\"text-center\">112</td>\n\t\t\t\t<td
+        class=\"text-center\">997</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2196041\" title=\"[Erai-raws] Kusuriya
+        no Hitorigoto 3rd Season - 11 [1080p CR WEB-DL AVC AAC][MultiSub][A166B003]\">[Erai-raws]
+        Kusuriya no Hitorigoto 3rd Season - 11 [1080p CR WEB-DL AVC AAC][MultiSub][A166B003]</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2196041.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:0b7cb7b0c9ec542cb194677dbc642832e0b456b2&amp;dn=%5BErai-raws%5D%20Kusuriya%20no%20Hitorigoto%203rd%20Season%20-%2011%20%5B1080p%20CR%20WEB-DL%20AVC%20AAC%5D%5BMultiSub%5D%5BA166B003%5D&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">907.6
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1797001247\">2026-12-11
+        15:00</td>\n\n\t\t\t\t<td class=\"text-center\">5327</td>\n\t\t\t\t<td class=\"text-center\">406</td>\n\t\t\t\t<td
+        class=\"text-center\">8514</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2196040\" title=\"[SubsPlease] Kusuriya
+        no Hitorigoto - 59 (480p) [AA16452A].mkv\">[SubsPlease] Kusuriya no Hitorigoto
+        - 59 (480p) [AA16452A].mkv</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/2196040.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:26556bad88721afaf915bd742e2cb8ec87fea3b7&amp;dn=%5BSubsPlease%5D%20Kusuriya%20no%20Hitorigoto%20-%2059%20%28480p%29%20%5BAA16452A%5D.mkv&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">205.9
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1797001227\">2026-12-11
+        15:00</td>\n\n\t\t\t\t<td class=\"text-center\">203</td>\n\t\t\t\t<td class=\"text-center\">51</td>\n\t\t\t\t<td
+        class=\"text-center\">345</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_3\" title=\"Literature - Raw\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/3_3.png\"
+        alt=\"Literature - Raw\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2196039\" title=\"\u50CD\u304F\u3075\u305F\u308A\u306E\u3054\u307B\u3046\u3073\u98EF
+        \u7B2C01\u5DFB [Hataraku Futari No Gohobi Meshi vol 01]\">\u50CD\u304F\u3075\u305F\u308A\u306E\u3054\u307B\u3046\u3073\u98EF
+        \u7B2C01\u5DFB [Hataraku Futari No Gohobi Meshi vol 01]</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2196039.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:ea8e6cb4e74a612661f82278b428203ebc6f7455&amp;dn=%E5%83%8D%E3%81%8F%E3%81%B5%E3%81%9F%E3%82%8A%E3%81%AE%E3%81%94%E3%81%BB%E3%81%86%E3%81%B3%E9%A3%AF%20%E7%AC%AC01%E5%B7%BB%20%5BHataraku%20Futari%20No%20Gohobi%20Meshi%20vol%2001%5D&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">77.9
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1797000317\">2026-12-11
+        14:45</td>\n\n\t\t\t\t<td class=\"text-center\">36</td>\n\t\t\t\t<td class=\"text-center\">11</td>\n\t\t\t\t<td
+        class=\"text-center\">84</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=4_3\" title=\"Live Action - Non-English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/4_3.png\" alt=\"Live Action - Non-English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/2196038\" title=\"[DBD-Raws][4K_SDR][\u5996\u661F\u54E5\u62C9\u65AF/Gorath][2160P][UHDBDRip][HEVC-10bit][\u7B80\u7E41\u5916\u6302][FLACx5][MKV](\u5996\u661F\u30B4\u30E9\u30B9)\">[DBD-Raws][4K_SDR][\u5996\u661F\u54E5\u62C9\u65AF/Gorath][2160P][UHDBDRip][HEVC-10bit][\u7B80\u7E41\u5916\u6302][FLACx5][MKV](\u5996\u661F\u30B4\u30E9\u30B9)</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2196038.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:93f79fac17e10f34c64117f8aecb3e42bd49f0b9&amp;dn=%5BDBD-Raws%5D%5B4K_SDR%5D%5B%E5%A6%96%E6%98%9F%E5%93%A5%E6%8B%89%E6%96%AF%2FGorath%5D%5B2160P%5D%5BUHDBDRip%5D%5BHEVC-10bit%5D%5B%E7%AE%80%E7%B9%81%E5%A4%96%E6%8C%82%5D%5BFLACx5%5D%5BMKV%5D%28%E5%A6%96%E6%98%9F%E3%82%B4%E3%83%A9%E3%82%B9%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">28.9
+        GiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1797000160\">2026-12-11
+        14:42</td>\n\n\t\t\t\t<td class=\"text-center\">6</td>\n\t\t\t\t<td class=\"text-center\">24</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_4\" title=\"Anime - Raw\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_4.png\"
+        alt=\"Anime - Raw\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2196037\" title=\"[shincaps] Hyouken
+        no Majutsushi ga Sekai wo Suberu II - 10 (BS11 1920x1080 MPEG2 AAC).ts\">[shincaps]
+        Hyouken no Majutsushi ga Sekai wo Suberu II - 10 (BS11 1920x1080 MPEG2 AAC).ts</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2196037.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:7d374e9e799cd80148fb1e76fb1e312b4fae8a40&amp;dn=%5Bshincaps%5D%20Hyouken%20no%20Majutsushi%20ga%20Sekai%20wo%20Suberu%20II%20-%2010%20%28BS11%201920x1080%20MPEG2%20AAC%29.ts&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">4.1
+        GiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1796999479\">2026-12-11
+        14:31</td>\n\n\t\t\t\t<td class=\"text-center\">4</td>\n\t\t\t\t<td class=\"text-center\">2</td>\n\t\t\t\t<td
+        class=\"text-center\">8</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_4\" title=\"Anime - Raw\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_4.png\"
+        alt=\"Anime - Raw\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2196036\" title=\"[shincaps] Tensei
+        Shitara Ken Deshita II - 10 (BS-EX 1440x1080 MPEG2 AAC).ts\">[shincaps] Tensei
+        Shitara Ken Deshita II - 10 (BS-EX 1440x1080 MPEG2 AAC).ts</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2196036.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:90d4d45c466091bd8dd7dea8e1545ec62c977c1d&amp;dn=%5Bshincaps%5D%20Tensei%20Shitara%20Ken%20Deshita%20II%20-%2010%20%28BS-EX%201440x1080%20MPEG2%20AAC%29.ts&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">3.4
+        GiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1796999456\">2026-12-11
+        14:30</td>\n\n\t\t\t\t<td class=\"text-center\">5</td>\n\t\t\t\t<td class=\"text-center\">3</td>\n\t\t\t\t<td
+        class=\"text-center\">9</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_4\" title=\"Anime - Raw\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_4.png\"
+        alt=\"Anime - Raw\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2196035\" title=\"[shincaps] Hotaru
+        no Yomeiri - 09 (AT-X 1440x1080 MPEG2 AAC).ts\">[shincaps] Hotaru no Yomeiri
+        - 09 (AT-X 1440x1080 MPEG2 AAC).ts</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/2196035.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:61a5d0b270249633eb5b5f15e078e942a3dd7b40&amp;dn=%5Bshincaps%5D%20Hotaru%20no%20Yomeiri%20-%2009%20%28AT-X%201440x1080%20MPEG2%20AAC%29.ts&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">1.8
+        GiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1796999452\">2026-12-11
+        14:30</td>\n\n\t\t\t\t<td class=\"text-center\">9</td>\n\t\t\t\t<td class=\"text-center\">1</td>\n\t\t\t\t<td
+        class=\"text-center\">20</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2196034\" title=\"[LeoSubs] The
+        Great Ruler - Episode 103 - 1080p HEVC 10Bit HBR - 60FPS - ENG\">[LeoSubs]
+        The Great Ruler - Episode 103 - 1080p HEVC 10Bit HBR - 60FPS - ENG</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2196034.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:d52bddfdfd19000ced7ba89adcf4594ddb779206&amp;dn=%5BLeoSubs%5D%20The%20Great%20Ruler%20-%20Episode%20103%20-%201080p%20HEVC%2010Bit%20HBR%20-%2060FPS%20-%20ENG&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">900.1
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1796998467\">2026-12-11
+        14:14</td>\n\n\t\t\t\t<td class=\"text-center\">4</td>\n\t\t\t\t<td class=\"text-center\">5</td>\n\t\t\t\t<td
+        class=\"text-center\">18</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2196033\" title=\"[LeoSubs] The
+        Great Ruler - Episode 103 - 4K HEVC 10Bit - 60FPS - ENG\">[LeoSubs] The Great
+        Ruler - Episode 103 - 4K HEVC 10Bit - 60FPS - ENG</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2196033.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:5952986322571ce0e7e0eae306514bf478b56361&amp;dn=%5BLeoSubs%5D%20The%20Great%20Ruler%20-%20Episode%20103%20-%204K%20HEVC%2010Bit%20-%2060FPS%20-%20ENG&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">964.7
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1796998435\">2026-12-11
+        14:13</td>\n\n\t\t\t\t<td class=\"text-center\">9</td>\n\t\t\t\t<td class=\"text-center\">7</td>\n\t\t\t\t<td
+        class=\"text-center\">26</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2196032\" title=\"[Shridhuu][1080p]
+        Spare Me, Great Lord! / \u5927\u738B\u9976\u547D / Da Wang Rao Ming - Season
+        1 (Complete)\">[Shridhuu][1080p] Spare Me, Great Lord! / \u5927\u738B\u9976\u547D
+        / Da Wang Rao Ming - Season 1 (Complete)</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/2196032.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:41d71a36722aa0c15f33849e8ff503f5bc3fa23d&amp;dn=%5BShridhuu%5D%5B1080p%5D%20Spare%20Me%2C%20Great%20Lord%21%20%2F%20%E5%A4%A7%E7%8E%8B%E9%A5%B6%E5%91%BD%20%2F%20Da%20Wang%20Rao%20Ming%20-%20Season%201%20%28Complete%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">3.1
+        GiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1796998128\">2026-12-11
+        14:08</td>\n\n\t\t\t\t<td class=\"text-center\">21</td>\n\t\t\t\t<td class=\"text-center\">6</td>\n\t\t\t\t<td
+        class=\"text-center\">41</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2196031\" title=\"[Shridhuu][4K]
+        Spare Me, Great Lord! / \u5927\u738B\u9976\u547D / Da Wang Rao Ming - Season
+        1 (Complete)\">[Shridhuu][4K] Spare Me, Great Lord! / \u5927\u738B\u9976\u547D
+        / Da Wang Rao Ming - Season 1 (Complete)</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/2196031.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:051ca73f2bbd1ae77bef8bf1e4d85d6d69400485&amp;dn=%5BShridhuu%5D%5B4K%5D%20Spare%20Me%2C%20Great%20Lord%21%20%2F%20%E5%A4%A7%E7%8E%8B%E9%A5%B6%E5%91%BD%20%2F%20Da%20Wang%20Rao%20Ming%20-%20Season%201%20%28Complete%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">6.6
+        GiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1796998101\">2026-12-11
+        14:08</td>\n\n\t\t\t\t<td class=\"text-center\">10</td>\n\t\t\t\t<td class=\"text-center\">10</td>\n\t\t\t\t<td
+        class=\"text-center\">27</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_4\" title=\"Anime - Raw\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_4.png\"
+        alt=\"Anime - Raw\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2196030\" title=\"[shincaps] To
+        Aru Anbu no Item - 09 ~Audio Commentary ver.~ (AT-X 1440x1080 MPEG2 AAC).ts\">[shincaps]
+        To Aru Anbu no Item - 09 ~Audio Commentary ver.~ (AT-X 1440x1080 MPEG2 AAC).ts</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2196030.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:519c502bd85dacf3237d4db6811790585b35cdea&amp;dn=%5Bshincaps%5D%20To%20Aru%20Anbu%20no%20Item%20-%2009%20~Audio%20Commentary%20ver.~%20%28AT-X%201440x1080%20MPEG2%20AAC%29.ts&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">2.0
+        GiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1796997642\">2026-12-11
+        14:00</td>\n\n\t\t\t\t<td class=\"text-center\">12</td>\n\t\t\t\t<td class=\"text-center\">5</td>\n\t\t\t\t<td
+        class=\"text-center\">24</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_4\" title=\"Anime - Raw\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_4.png\"
+        alt=\"Anime - Raw\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2196029\" title=\"[shincaps] To
+        Aru Anbu no Item - 09 (AT-X 1440x1080 MPEG2 AAC).ts\">[shincaps] To Aru Anbu
+        no Item - 09 (AT-X 1440x1080 MPEG2 AAC).ts</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2196029.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:e0455b88671bf279debf1ad417d12a788e0ccb8d&amp;dn=%5Bshincaps%5D%20To%20Aru%20Anbu%20no%20Item%20-%2009%20%28AT-X%201440x1080%20MPEG2%20AAC%29.ts&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">1.7
+        GiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1796997640\">2026-12-11
+        14:00</td>\n\n\t\t\t\t<td class=\"text-center\">6</td>\n\t\t\t\t<td class=\"text-center\">4</td>\n\t\t\t\t<td
+        class=\"text-center\">14</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2196028\" title=\"[ToonsHub] Welsh
+        and Shedar S01E07 1080p NF WEB-DL DUAL AAC2.0 H.264 (Aoki Denshou: Welsh &amp;
+        Shedar, Dual-Audio, Multi-Subs)\">[ToonsHub] Welsh and Shedar S01E07 1080p
+        NF WEB-DL DUAL AAC2.0 H.264 (Aoki Denshou: Welsh &amp; Shedar, Dual-Audio,
+        Multi-Subs)</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/2196028.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:9c521df4260f98c660d944aa7e515e7b453aa6d9&amp;dn=%5BToonsHub%5D%20Welsh%20and%20Shedar%20S01E07%201080p%20NF%20WEB-DL%20DUAL%20AAC2.0%20H.264%20%28Aoki%20Denshou%3A%20Welsh%20%26%20Shedar%2C%20Dual-Audio%2C%20Multi-Subs%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">853.9
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1796997618\">2026-12-11
+        14:00</td>\n\n\t\t\t\t<td class=\"text-center\">145</td>\n\t\t\t\t<td class=\"text-center\">11</td>\n\t\t\t\t<td
+        class=\"text-center\">374</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_4\" title=\"Anime - Raw\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_4.png\"
+        alt=\"Anime - Raw\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2196027\" title=\"[Gecko] Welsh
+        &amp; Shedar - S01E11 (\u84BC\u304D\u4F1D\u627F \u30A6\u30A7\u30EB\u30B7\u30E5\uFF06\u30B7\u30A7\u30C0\u30FC;
+        Aoki Denshou Welsh &amp; Shedar) [TVER.WEB-DL 1080P AVC, AAC][93303C1C]\">[Gecko]
+        Welsh &amp; Shedar - S01E11 (\u84BC\u304D\u4F1D\u627F \u30A6\u30A7\u30EB\u30B7\u30E5\uFF06\u30B7\u30A7\u30C0\u30FC;
+        Aoki Denshou Welsh &amp; Shedar) [TVER.WEB-DL 1080P AVC, AAC][93303C1C]</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2196027.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:dd66d97d58da7d6124ca12cffb5189feca5c7c94&amp;dn=%5BGecko%5D%20Welsh%20%26%20Shedar%20-%20S01E11%20%28%E8%92%BC%E3%81%8D%E4%BC%9D%E6%89%BF%20%E3%82%A6%E3%82%A7%E3%83%AB%E3%82%B7%E3%83%A5%EF%BC%86%E3%82%B7%E3%82%A7%E3%83%80%E3%83%BC%3B%20Aoki%20Denshou%20Welsh%20%26%20Shedar%29%20%5BTVER.WEB-DL%201080P%20AVC%2C%20AAC%5D%5B93303C1C%5D&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">591.6
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1796996758\">2026-12-11
+        13:45</td>\n\n\t\t\t\t<td class=\"text-center\">34</td>\n\t\t\t\t<td class=\"text-center\">10</td>\n\t\t\t\t<td
+        class=\"text-center\">86</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_4\" title=\"Anime - Raw\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_4.png\"
+        alt=\"Anime - Raw\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2196026\" title=\"[Gecko] Fate Grand
+        Order You&#39;ve Lost Ritsuka Fujimaru - S04E10 (Fate/Grand Order \u85E4\u4E38\u7ACB\u9999\u306F\u308F\u304B\u3089\u306A\u3044;
+        Fate/Grand Order: Fujimaru Ritsuka wa Wakaranai Season 4) [TWTR.WEB-DL 1080P
+        AVC, AAC][90661542]\">[Gecko] Fate Grand Order You&#39;ve Lost Ritsuka Fujimaru
+        - S04E10 (Fate/Grand Order \u85E4\u4E38\u7ACB\u9999\u306F\u308F\u304B\u3089\u306A\u3044;
+        Fate/Grand Order: Fujimaru Ritsuka wa Wakaranai Season 4) [TWTR.WEB-DL 1080P
+        AVC, AAC][90661542]</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/2196026.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:d5f2f930b2d87ae92a980fb9e7216dd0ee664ec7&amp;dn=%5BGecko%5D%20Fate%20Grand%20Order%20You%27ve%20Lost%20Ritsuka%20Fujimaru%20-%20S04E10%20%28Fate%2FGrand%20Order%20%E8%97%A4%E4%B8%B8%E7%AB%8B%E9%A6%99%E3%81%AF%E3%82%8F%E3%81%8B%E3%82%89%E3%81%AA%E3%81%84%3B%20Fate%2FGrand%20Order%3A%20Fujimaru%20Ritsuka%20wa%20Wakaranai%20Season%204%29%20%5BTWTR.WEB-DL%201080P%20AVC%2C%20AAC%5D%5B90661542%5D&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">44.5
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1796995985\">2026-12-11
+        13:33</td>\n\n\t\t\t\t<td class=\"text-center\">13</td>\n\t\t\t\t<td class=\"text-center\">2</td>\n\t\t\t\t<td
+        class=\"text-center\">25</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_4\" title=\"Anime - Raw\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_4.png\"
+        alt=\"Anime - Raw\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2196021\" title=\"[shincaps] Ibitte
+        Konai Gibo to Gishi - 09 (AT-X 1440x1080 MPEG2 AAC).ts\">[shincaps] Ibitte
+        Konai Gibo to Gishi - 09 (AT-X 1440x1080 MPEG2 AAC).ts</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2196021.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:9939a0f8f77449fc09cce4cd9ec8cea5160af398&amp;dn=%5Bshincaps%5D%20Ibitte%20Konai%20Gibo%20to%20Gishi%20-%2009%20%28AT-X%201440x1080%20MPEG2%20AAC%29.ts&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">2.0
+        GiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1796995842\">2026-12-11
+        13:30</td>\n\n\t\t\t\t<td class=\"text-center\">5</td>\n\t\t\t\t<td class=\"text-center\">1</td>\n\t\t\t\t<td
+        class=\"text-center\">11</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_3\" title=\"Anime - Non-English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/1_3.png\" alt=\"Anime - Non-English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/2196015\" title=\"Dark Summoner to Dekiteiru - 06 - [OTNF-AMF]
+        [EE1363D4]\">Dark Summoner to Dekiteiru - 06 - [OTNF-AMF] [EE1363D4]</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2196015.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:78927e0d40483f932696c1ca50cd227022f3dba4&amp;dn=Dark%20Summoner%20to%20Dekiteiru%20-%2006%20-%20%5BOTNF-AMF%5D%20%5BEE1363D4%5D&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">622.1
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1796995535\">2026-12-11
+        13:25</td>\n\n\t\t\t\t<td class=\"text-center\">8</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">10</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_4\" title=\"Anime - Raw\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_4.png\"
+        alt=\"Anime - Raw\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2196014\" title=\"[ToonsHub] Welsh
+        and Shedar S01E11 1080p AMZN WEB-DL DDP2.0 H.264 (Welsh &amp; Shedar)\">[ToonsHub]
+        Welsh and Shedar S01E11 1080p AMZN WEB-DL DDP2.0 H.264 (Welsh &amp; Shedar)</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2196014.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:5ad1bb05fac36391116ee6dff86067056dd274fe&amp;dn=%5BToonsHub%5D%20Welsh%20and%20Shedar%20S01E11%201080p%20AMZN%20WEB-DL%20DDP2.0%20H.264%20%28Welsh%20%26%20Shedar%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">613.2
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1796994102\">2026-12-11
+        13:01</td>\n\n\t\t\t\t<td class=\"text-center\">102</td>\n\t\t\t\t<td class=\"text-center\">10</td>\n\t\t\t\t<td
+        class=\"text-center\">322</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=4_1\" title=\"Live Action - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/4_1.png\" alt=\"Live Action - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/2196013\" title=\"[UltraToku] Return of Ultraman 4K Remaster
+        - 20 [English Subs] (UHDTV 2160p HDR)\">[UltraToku] Return of Ultraman 4K
+        Remaster - 20 [English Subs] (UHDTV 2160p HDR)</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2196013.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:8f303d52158d73c6c4e6e1beae8f579e8b675996&amp;dn=%5BUltraToku%5D%20Return%20of%20Ultraman%204K%20Remaster%20-%2020%20%5BEnglish%20Subs%5D%20%28UHDTV%202160p%20HDR%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">2.3
+        GiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1796994079\">2026-12-11
+        13:01</td>\n\n\t\t\t\t<td class=\"text-center\">7</td>\n\t\t\t\t<td class=\"text-center\">14</td>\n\t\t\t\t<td
+        class=\"text-center\">18</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_4\" title=\"Anime - Raw\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_4.png\"
+        alt=\"Anime - Raw\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2196012\" title=\"[shincaps] Sekai
+        Saikyou no Majo, Hajimemashita - 10 (AT-X 1440x1080 MPEG2 AAC).ts\">[shincaps]
+        Sekai Saikyou no Majo, Hajimemashita - 10 (AT-X 1440x1080 MPEG2 AAC).ts</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2196012.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:4ef68eea21283ee86403b73f397ed9d84f2321fb&amp;dn=%5Bshincaps%5D%20Sekai%20Saikyou%20no%20Majo%2C%20Hajimemashita%20-%2010%20%28AT-X%201440x1080%20MPEG2%20AAC%29.ts&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">1.9
+        GiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1796994045\">2026-12-11
+        13:00</td>\n\n\t\t\t\t<td class=\"text-center\">9</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">25</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_4\" title=\"Anime - Raw\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_4.png\"
+        alt=\"Anime - Raw\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2196011\" title=\"[shincaps] Tensei
+        Shitara Ken Deshita II - 10 (AT-X 1440x1080 MPEG2 AAC).ts\">[shincaps] Tensei
+        Shitara Ken Deshita II - 10 (AT-X 1440x1080 MPEG2 AAC).ts</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2196011.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:fbb87ffdc3bd088352fde920d8310e872e903df8&amp;dn=%5Bshincaps%5D%20Tensei%20Shitara%20Ken%20Deshita%20II%20-%2010%20%28AT-X%201440x1080%20MPEG2%20AAC%29.ts&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">1.8
+        GiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1796994041\">2026-12-11
+        13:00</td>\n\n\t\t\t\t<td class=\"text-center\">19</td>\n\t\t\t\t<td class=\"text-center\">3</td>\n\t\t\t\t<td
+        class=\"text-center\">52</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_4\" title=\"Anime - Raw\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_4.png\"
+        alt=\"Anime - Raw\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2196010\" title=\"[shincaps] Juuou
+        Mujin Dandivine - 10 (AT-X 1440x1080 MPEG2 AAC).ts\">[shincaps] Juuou Mujin
+        Dandivine - 10 (AT-X 1440x1080 MPEG2 AAC).ts</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2196010.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:65eba05bcbe1f1fe2c7927614cf77d9a1937827f&amp;dn=%5Bshincaps%5D%20Juuou%20Mujin%20Dandivine%20-%2010%20%28AT-X%201440x1080%20MPEG2%20AAC%29.ts&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">1.8
+        GiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1796994040\">2026-12-11
+        13:00</td>\n\n\t\t\t\t<td class=\"text-center\">6</td>\n\t\t\t\t<td class=\"text-center\">1</td>\n\t\t\t\t<td
+        class=\"text-center\">11</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_3\" title=\"Anime - Non-English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/1_3.png\" alt=\"Anime - Non-English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/2196008\" title=\"[Doomdos] - Kaixin Chui Chui - S01E84 [1080p
+        BILIBILI COM WEB-DL]\">[Doomdos] - Kaixin Chui Chui - S01E84 [1080p BILIBILI
+        COM WEB-DL]</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/2196008.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:185ea898f70c16f507354ba7fc96bb436acd78d0&amp;dn=%5BDoomdos%5D%20-%20Kaixin%20Chui%20Chui%20-%20S01E84%20%5B1080p%20BILIBILI%20COM%20WEB-DL%5D&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">139.5
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1796993589\">2026-12-11
+        12:53</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">9</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_3\" title=\"Anime - Non-English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/1_3.png\" alt=\"Anime - Non-English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/2196007\" title=\"Devils Crest S01E07 MULTi 1080p AMZN WEB-DL
+        DDP2.0 H.265-Tsundere-Raws (VF, FRENCH, SUBFRENCH, VOSTFR, Demons&#39; Crest)\">Devils
+        Crest S01E07 MULTi 1080p AMZN WEB-DL DDP2.0 H.265-Tsundere-Raws (VF, FRENCH,
+        SUBFRENCH, VOSTFR, Demons&#39; Crest)</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/2196007.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:90968e96ee383ccee03c7228a14c3d2c745f554a&amp;dn=Devils%20Crest%20S01E07%20MULTi%201080p%20AMZN%20WEB-DL%20DDP2.0%20H.265-Tsundere-Raws%20%28VF%2C%20FRENCH%2C%20SUBFRENCH%2C%20VOSTFR%2C%20Demons%27%20Crest%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">321.2
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1796991961\">2026-12-11
+        12:26</td>\n\n\t\t\t\t<td class=\"text-center\">57</td>\n\t\t\t\t<td class=\"text-center\">2</td>\n\t\t\t\t<td
+        class=\"text-center\">147</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_3\" title=\"Anime - Non-English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/1_3.png\" alt=\"Anime - Non-English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/2196006\" title=\"Devils Crest S01E07 MULTi 1080p AMZN WEB-DL
+        DDP2.0 H.264-Tsundere-Raws (VF, FRENCH, SUBFRENCH, VOSTFR, Demons&#39; Crest)\">Devils
+        Crest S01E07 MULTi 1080p AMZN WEB-DL DDP2.0 H.264-Tsundere-Raws (VF, FRENCH,
+        SUBFRENCH, VOSTFR, Demons&#39; Crest)</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/2196006.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:b1f836daf579e33658aac2bf5dd0838fb76bb02b&amp;dn=Devils%20Crest%20S01E07%20MULTi%201080p%20AMZN%20WEB-DL%20DDP2.0%20H.264-Tsundere-Raws%20%28VF%2C%20FRENCH%2C%20SUBFRENCH%2C%20VOSTFR%2C%20Demons%27%20Crest%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">774.2
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1796991941\">2026-12-11
+        12:25</td>\n\n\t\t\t\t<td class=\"text-center\">99</td>\n\t\t\t\t<td class=\"text-center\">10</td>\n\t\t\t\t<td
+        class=\"text-center\">213</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_3\" title=\"Anime - Non-English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/1_3.png\" alt=\"Anime - Non-English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/2196005\" title=\"Devils Crest S01E07 MULTi 1080p AMZN WEB-DL
+        DDP2.0 AV1-Tsundere-Raws (VF, FRENCH, SUBFRENCH, VOSTFR, Demons&#39; Crest)\">Devils
+        Crest S01E07 MULTi 1080p AMZN WEB-DL DDP2.0 AV1-Tsundere-Raws (VF, FRENCH,
+        SUBFRENCH, VOSTFR, Demons&#39; Crest)</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/2196005.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:0a3f233c82987562079de679a648256c1882998d&amp;dn=Devils%20Crest%20S01E07%20MULTi%201080p%20AMZN%20WEB-DL%20DDP2.0%20AV1-Tsundere-Raws%20%28VF%2C%20FRENCH%2C%20SUBFRENCH%2C%20VOSTFR%2C%20Demons%27%20Crest%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">270.1
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1796991908\">2026-12-11
+        12:25</td>\n\n\t\t\t\t<td class=\"text-center\">43</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">102</td>\n\t\t\t</tr>\n\t\t</tbody>\n\t</table>\n</div>\n\n<div
+        class=\"center\">\n\t<nav>\n  <ul class=\"pagination\">\n    <li class=\"disabled\"><a
+        href=\"#\">&laquo;</a></li>\n        <li class=\"active\"><a href=\"#\">1
+        <span class=\"sr-only\">(current)</span></a></li>\n        <li><a href=\"/?f=1&amp;c=0_0&amp;q=&amp;p=2\">2</a></li>\n
+        \       <li><a href=\"/?f=1&amp;c=0_0&amp;q=&amp;p=3\">3</a></li>\n        <li><a
+        href=\"/?f=1&amp;c=0_0&amp;q=&amp;p=4\">4</a></li>\n        <li><a href=\"/?f=1&amp;c=0_0&amp;q=&amp;p=5\">5</a></li>\n
+        \       <li><a href=\"/?f=1&amp;c=0_0&amp;q=&amp;p=6\">6</a></li>\n\n    <li><a
+        rel=\"next\" href=\"/?f=1&amp;c=0_0&amp;q=&amp;p=2\">&raquo;</a></li>\n</ul>\n</nav>\n\n</div>\n\t\t</div>
+        <!-- /container -->\n\n\t\t<footer style=\"text-align: center;\">\n\t\t\t<p>Dark
+        Mode: <a href=\"#\" id=\"themeToggle\">Toggle</a></p>\n\t\t</footer>\n\t</body>\n</html>"
+    headers:
+      Cache-Control:
+      - no-cache, no-store, must-revalidate
+      Connection:
+      - keep-alive
+      Content-Security-Policy:
+      - upgrade-insecure-requests;
+      Content-Type:
+      - text/html; charset=utf-8
+      Keep-Alive:
+      - timeout=60
+      Referrer-Policy:
+      - same-origin
+      Server:
+      - ddos-guard
+      Transfer-Encoding:
+      - chunked
+      X-Proxy-Cache:
+      - MISS
+      X-Robots-Tag:
+      - noarchive
+      content-length:
+      - '122239'
+    status:
+      code: 200
+      message: OK
+version: 1

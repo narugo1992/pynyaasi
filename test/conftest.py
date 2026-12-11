@@ -1,7 +1,49 @@
+import os
+
 import pytest
 from hbutils.testing import TextAligner
 
 from pynyaasi.client.directory import Directory, File
+from test.testings.cassette import MODES, resolve_mode, cassette_path, make_vcr
+
+
+def pytest_addoption(parser):
+    parser.addoption(
+        '--nyaa-record', action='store', default=None, choices=MODES,
+        help='how the HTTP traffic of the tests is handled: none (replay only, default), new, rewrite or live. '
+             'The environment variable PYNYAASI_VCR_MODE does the same.',
+    )
+
+
+@pytest.fixture(scope='session')
+def nyaa_record_mode(request):
+    return resolve_mode(request.config.getoption('--nyaa-record'))
+
+
+_PROXY_VARS = ('HTTP_PROXY', 'HTTPS_PROXY', 'ALL_PROXY', 'http_proxy', 'https_proxy', 'all_proxy')
+
+
+@pytest.fixture(autouse=True)
+def _nyaa_cassette(request, monkeypatch, nyaa_record_mode):
+    """Every test replays (or records) its own cassette, so that none of them can reach the network by accident."""
+    if nyaa_record_mode == 'live':
+        yield None
+        return
+
+    if nyaa_record_mode == 'none':
+        # Nothing is sent when replaying, and with urllib3 1.x (Python < 3.10) a proxy from the environment changes the
+        # host that is seen by the recorder (the proxy instead of the site), so no cassette would match.
+        for name in _PROXY_VARS:
+            monkeypatch.delenv(name, raising=False)
+        monkeypatch.setenv('NO_PROXY', '*')
+        monkeypatch.setenv('no_proxy', '*')
+
+    path = cassette_path(request.node.nodeid)
+    if nyaa_record_mode == 'rewrite' and os.path.exists(path):
+        os.remove(path)
+    # iter_items may legitimately ask for the same page more than once
+    with make_vcr(nyaa_record_mode).use_cassette(path, allow_playback_repeats=True) as cassette:
+        yield cassette
 
 
 @pytest.fixture()

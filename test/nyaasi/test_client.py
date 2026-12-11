@@ -1,16 +1,25 @@
+import datetime
 from itertools import islice
 
-import dateparser
 import pytest
-import responses
+import requests
+from pyquery import PyQuery as pq
 
 from pynyaasi.client import SortBy, Order
-from pynyaasi.nyaasi import CategoryType, FilterType
+from pynyaasi.nyaasi import CategoryType, FilterType, NYAASI_ENDPOINT
+from pynyaasi.utils import get_session
+from test.testings.checks import check_list, check_resource, check_sorted, check_category
+
+# a search with few results: a small page, but still enough rows to see the order
+_QUERY = 'fire force'
+_QUERY_CATEGORY = CategoryType.ANIME_RAW
+# 99 results, i.e. exactly two pages
+_TWO_PAGES_QUERY = 'maiorita'
+_TWO_PAGES_CATEGORY = CategoryType.ANIME_ENGLISH
 
 
 @pytest.mark.unittest
 class TestNyaasiClient:
-    @responses.activate
     def test_get_resource_1(self, client, text_aligner, complex_dir, simple_dir):
         resource = client.get_resource(1174590)
 
@@ -29,9 +38,6 @@ class TestNyaasiClient:
                 '%2Ftracker.torrent.eu.org%3A451%2Fannounce')
         assert resource.size_raw == '13.6 GiB'
         assert resource.timestamp == 1567920907
-        assert resource.seeders == 27
-        assert resource.leechers == 7
-        assert resource.downloads == 2921
         assert resource.is_trusted == False
         assert resource.is_remake == False
         assert resource.is_batch == False
@@ -76,13 +82,13 @@ Source________________________________________________Encode
         assert resource.size < '80 GB'
         assert repr(resource.size) == '13.6 GiB'
 
-        assert dateparser.parse(resource.time).timestamp() == pytest.approx(1567920907.0)
+        assert datetime.datetime.fromisoformat(resource.time).timestamp() == pytest.approx(1567920907.0)
         assert resource.datetime.timestamp() == pytest.approx(1567920907.0)
 
         assert resource.directory_tree == complex_dir
         assert resource.directory_tree != simple_dir
+        check_resource(resource, NYAASI_ENDPOINT, CategoryType)
 
-    @responses.activate
     def test_get_resource_2(self, client, text_aligner, complex_dir, simple_dir):
         resource = client.get_resource(1639366)
 
@@ -100,9 +106,6 @@ Source________________________________________________Encode
                 'A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce')
         assert resource.size_raw == '20.6 GiB'
         assert resource.timestamp == 1676778484
-        assert resource.seeders == 1
-        assert resource.leechers == 1
-        assert resource.downloads == 226
         assert resource.is_trusted == False
         assert resource.is_remake == False
         assert resource.is_batch == False
@@ -118,165 +121,8 @@ Source________________________________________________Encode
 
         assert resource.directory_tree != complex_dir
         assert resource.directory_tree == simple_dir
+        check_resource(resource, NYAASI_ENDPOINT, CategoryType)
 
-    @responses.activate
-    def test_list_items(self, client):
-        items = list(islice(client.iter_items('fire force'), 200))
-        assert len(items) == 200
-
-        resource = items[0]
-        assert resource.id == 1726561
-        assert resource.category == CategoryType.LITERATURE_ENGLISH
-        assert resource.comments == 2
-        assert resource.title == 'Enen no Shouboutai / Fire Force (2016-2023) (Digital) (danke-Empire)'
-        assert resource.url == 'https://nyaa.si/view/1726561'
-        assert resource.torrent_download_url == 'https://nyaa.si/download/1726561.torrent'
-        assert resource.magnet_url == \
-               ('magnet:?xt=urn:btih:3b60c0ca90427a845b1f3881a74cbda6cb120a46&dn=Enen%20no%20Shouboutai%20%2F%'
-                '20Fire%20Force%20%282016-2023%29%20%28Digital%29%20%28danke-Empire%29&tr=http%3A%2F%2Fnyaa.tr'
-                'acker.wf%3A7777%2Fannounce&tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&tr=udp%3A%2F%2Ftrac'
-                'ker.opentrackr.org%3A1337%2Fannounce&tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&tr=ud'
-                'p%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce')
-        assert resource.size_raw == '5.9 GiB'
-        assert resource.timestamp == 1696796810
-        assert resource.seeders == 34
-        assert resource.leechers == 4
-        assert resource.downloads == 505
-        assert resource.is_trusted == False
-        assert resource.is_remake == False
-        assert resource.is_batch == False
-        assert dateparser.parse(resource.time).timestamp() == pytest.approx(1696796810.0)
-        assert resource.datetime.timestamp() == pytest.approx(1696796810.0)
-        assert '5.8 GiB' < resource.size < '6.0 GiB'
-
-        resource = items[1]
-        assert resource.id == 1724856
-        assert resource.category == CategoryType.LITERATURE_ENGLISH
-        assert resource.comments == 1
-        assert resource.title == '[0v3r] Fire Force v34 (2023) (Digital) (0v3r)'
-        assert resource.url == 'https://nyaa.si/view/1724856'
-        assert resource.torrent_download_url == 'https://nyaa.si/download/1724856.torrent'
-        assert resource.magnet_url == \
-               ('magnet:?xt=urn:btih:0e16fc5a42da95284846cca46fb57d4260d1432b&dn=%5B0v3r%5D%20Fire%20Force%20'
-                'v34%20%282023%29%20%28Digital%29%20%280v3r%29&tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannou'
-                'nce&tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1'
-                '337%2Fannounce&tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.tor'
-                'rent.eu.org%3A451%2Fannounce')
-        assert resource.size_raw == '285.4 MiB'
-        assert resource.timestamp == 1696514955
-        assert resource.seeders == 8
-        assert resource.leechers == 0
-        assert resource.downloads == 494
-        assert resource.is_trusted == False
-        assert resource.is_remake == False
-        assert resource.is_batch == False
-        assert dateparser.parse(resource.time).timestamp() == pytest.approx(1696514955.0)
-        assert resource.datetime.timestamp() == pytest.approx(1696514955.0)
-        assert '280 MiB' < resource.size < '290 MiB'
-
-        resource = items[-1]
-        assert resource.id == 1262975
-        assert resource.category == CategoryType.ANIME_ENGLISH
-        assert resource.comments == 1
-        assert resource.title == '[Anime Time] (Fire Force) Enen No Shouboutai S2 - 01[720p][HEVC 10bit x265][AAC].mkv'
-        assert resource.url == 'https://nyaa.si/view/1262975'
-        assert resource.torrent_download_url == 'https://nyaa.si/download/1262975.torrent'
-        assert resource.magnet_url == \
-               ('magnet:?xt=urn:btih:13975b5efa90cb6e74d5ee2382f1550e9ce8fc23&dn=%5BAnime%20Time%5D%20%28Fire%20'
-                'Force%29%20Enen%20No%20Shouboutai%20S2%20-%2001%5B720p%5D%5BHEVC%2010bit%20x265%5D%5BAAC%5D.mkv'
-                '&tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannoun'
-                'ce&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&tr=udp%3A%2F%2Fexodus.desync.com%3A6'
-                '969%2Fannounce&tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce')
-        assert resource.size_raw == '211.8 MiB'
-        assert resource.timestamp == 1594832469
-        assert resource.seeders == 0
-        assert resource.leechers == 0
-        assert resource.downloads == 95
-        assert resource.is_trusted == False
-        assert resource.is_remake == True
-        assert resource.is_batch == False
-        assert dateparser.parse(resource.time).timestamp() == pytest.approx(1594832469.0)
-        assert resource.datetime.timestamp() == pytest.approx(1594832469.0)
-        assert '205 MiB' < resource.size < '215 MiB'
-
-    @responses.activate
-    def test_list_items_no_remake(self, client):
-        items = list(islice(client.iter_items('fire force', filter=FilterType.NO_REMAKES), 200))
-        assert len(items) == 200
-
-    @responses.activate
-    def test_list_items_trusted_only(self, client):
-        items = list(islice(client.iter_items('fire force', filter=FilterType.TRUSTED_ONLY), 200))
-        assert len(items) == 1
-
-    @responses.activate
-    def test_list_items_raw(self, client):
-        items = list(islice(client.iter_items('fire force', category=CategoryType.ANIME_RAW), 200))
-        assert len(items) == 19
-
-    @responses.activate
-    def test_list_items_raw_order(self, client):
-        items = list(islice(client.iter_items('fire force', category=CategoryType.ANIME_RAW,
-                                              sort_by=SortBy.COMMENTS), 200))
-        assert len(items) == 19
-
-        resource = items[0]
-        assert resource.id == 1646231
-        assert resource.category == CategoryType.ANIME_RAW
-        assert resource.comments == 8
-        assert resource.title == '[Moozzi2] Enen no Shouboutai (Fire Force S1) (BD 1920x1080 x265-10Bit Flac) - TV + SP'
-        assert resource.url == 'https://nyaa.si/view/1646231'
-        assert resource.torrent_download_url == 'https://nyaa.si/download/1646231.torrent'
-        assert resource.magnet_url == \
-               ('magnet:?xt=urn:btih:c2434cf09f824ded1c7e08f922f60619d844e521&dn=%5BMoozzi2%5D%20Enen%20no%20Sh'
-                'ouboutai%20%28Fire%20Force%20S1%29%20%28BD%201920x1080%20x265-10Bit%20Flac%29%20-%20TV%20%2B%2'
-                '0SP&tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fan'
-                'nounce&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&tr=udp%3A%2F%2Fexodus.desync.co'
-                'm%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce')
-        assert resource.size_raw == '21.5 GiB'
-        assert resource.timestamp == 1678245189
-        assert resource.seeders == 4
-        assert resource.leechers == 2
-        assert resource.downloads == 777
-        assert resource.is_trusted == False
-        assert resource.is_remake == False
-        assert resource.is_batch == False
-
-        resource = items[-1]
-        assert resource.comments == 0
-
-    @responses.activate
-    def test_list_items_raw_order_asc(self, client):
-        items = list(islice(client.iter_items('fire force', category=CategoryType.ANIME_RAW,
-                                              sort_by=SortBy.COMMENTS, order=Order.ASC), 200))
-        assert len(items) == 19
-
-        resource = items[0]
-        assert resource.comments == 0
-
-        resource = items[-1]
-        assert resource.id == 1646231
-        assert resource.category == CategoryType.ANIME_RAW
-        assert resource.comments == 8
-        assert resource.title == '[Moozzi2] Enen no Shouboutai (Fire Force S1) (BD 1920x1080 x265-10Bit Flac) - TV + SP'
-        assert resource.url == 'https://nyaa.si/view/1646231'
-        assert resource.torrent_download_url == 'https://nyaa.si/download/1646231.torrent'
-        assert resource.magnet_url == \
-               ('magnet:?xt=urn:btih:c2434cf09f824ded1c7e08f922f60619d844e521&dn=%5BMoozzi2%5D%20Enen%20no%20Sh'
-                'ouboutai%20%28Fire%20Force%20S1%29%20%28BD%201920x1080%20x265-10Bit%20Flac%29%20-%20TV%20%2B%2'
-                '0SP&tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fan'
-                'nounce&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&tr=udp%3A%2F%2Fexodus.desync.co'
-                'm%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce')
-        assert resource.size_raw == '21.5 GiB'
-        assert resource.timestamp == 1678245189
-        assert resource.seeders == 4
-        assert resource.leechers == 2
-        assert resource.downloads == 777
-        assert resource.is_trusted == False
-        assert resource.is_remake == False
-        assert resource.is_batch == False
-
-    @responses.activate
     def test_get_resource_without_directory_tree(self, client):
         resource = client.get_resource(915257)
 
@@ -288,12 +134,84 @@ Source________________________________________________Encode
         assert resource.magnet_url.startswith('magnet:?xt=urn:btih:f56d7d17898e0f6f038b1b1eaa1cd0292a5cc235')
         assert resource.size_raw == '6.1 GiB'
         assert resource.timestamp == 1491613260
-        assert resource.seeders == 3
-        assert resource.leechers == 1
-        assert resource.downloads == 1335
         assert resource.is_trusted is False
         assert resource.is_remake is False
         assert resource.is_batch is False
         assert resource.info_hash == 'f56d7d17898e0f6f038b1b1eaa1cd0292a5cc235'
         assert resource.submitter == 'thedarkness000'
         assert resource.submitter_url == 'https://nyaa.si/user/thedarkness000'
+        assert resource.directory_tree is None
+        check_resource(resource, NYAASI_ENDPOINT, CategoryType)
+
+    def test_get_resource_not_found(self, client):
+        with pytest.raises(requests.HTTPError) as ei:
+            client.get_resource(99999999)
+        assert ei.value.response.status_code == 404
+
+    def test_iter_items_by_page(self, client):
+        items = list(client.iter_items_by_page(_QUERY))
+        assert len(items) == 75
+        check_list(items, NYAASI_ENDPOINT, CategoryType)
+        # the site sorts by upload date, newest first, by default
+        check_sorted(items, SortBy.DATE, Order.DESC)
+
+    def test_iter_items_two_pages(self, client):
+        items = list(islice(client.iter_items(_QUERY), 100))
+        assert len(items) == 100
+        check_list(items, NYAASI_ENDPOINT, CategoryType)
+
+    def test_iter_items_runs_out(self, client):
+        """A search which does not fill the last page ends by itself, each torrent is returned once."""
+        items = list(client.iter_items(_TWO_PAGES_QUERY, category=_TWO_PAGES_CATEGORY))
+        assert 75 < len(items) < 150
+        check_list(items, NYAASI_ENDPOINT, CategoryType)
+        check_category(items, _TWO_PAGES_CATEGORY)
+
+    def test_iter_items_nothing_found(self, client):
+        assert list(client.iter_items('zzqqxx_no_such_thing_8848_qwe')) == []
+
+    def test_filter_no_remakes(self, client):
+        items = list(client.iter_items_by_page(filter=FilterType.NO_REMAKES))
+        assert len(items) == 75
+        assert not any(item.is_remake for item in items)
+
+    def test_filter_trusted_only(self, client):
+        items = list(client.iter_items_by_page(filter=FilterType.TRUSTED_ONLY))
+        assert items
+        assert all(item.is_trusted for item in items)
+
+    def test_filter_by_name(self, client):
+        items = list(client.iter_items_by_page(filter='trusted_only'))
+        assert items
+        assert all(item.is_trusted for item in items)
+
+    def test_category(self, client):
+        items = list(client.iter_items_by_page(_QUERY, category=_QUERY_CATEGORY))
+        assert items
+        assert all(item.category == _QUERY_CATEGORY for item in items)
+
+    def test_invalid_category(self, client):
+        with pytest.raises(ValueError):
+            list(client.iter_items_by_page(category='NOT_A_CATEGORY'))
+
+    @pytest.mark.parametrize('category', list(CategoryType), ids=lambda c: c.name)
+    def test_every_category(self, client, category):
+        items = list(client.iter_items_by_page(_QUERY, category=category))
+        check_list(items, NYAASI_ENDPOINT, CategoryType)
+        check_category(items, category)
+
+    @pytest.mark.parametrize('order', list(Order), ids=lambda o: o.value)
+    @pytest.mark.parametrize('sort_by', list(SortBy), ids=lambda s: s.value)
+    def test_sort(self, client, sort_by, order):
+        items = list(client.iter_items_by_page(_QUERY, category=_QUERY_CATEGORY, sort_by=sort_by, order=order))
+        assert len(items) > 1
+        check_list(items, NYAASI_ENDPOINT, CategoryType)
+        check_sorted(items, sort_by, order)
+
+    def test_enums_match_the_site(self):
+        """The enums are generated by `make sync`, a failure here means that the site changed them."""
+        page = pq(get_session().get(NYAASI_ENDPOINT).text)
+        site_categories = {o.attr('value') for o in page('form select[name=c] option').items() if o.attr('value')}
+        site_filters = {o.attr('value') for o in page('form select[name=f] option').items() if o.attr('value')}
+        assert site_categories == {c.value for c in CategoryType}
+        assert site_filters == {f.value for f in FilterType}

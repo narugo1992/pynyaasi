@@ -1,0 +1,1156 @@
+interactions:
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+    method: GET
+    uri: https://nyaa.si/?f=0&c=1_0&q=fire+force&p=1
+  response:
+    body:
+      string: "<!DOCTYPE html>\n<html lang=\"en\">\n\t<head>\n\t\t<meta charset=\"utf-8\">\n\t\t<title>fire
+        force :: Nyaa</title>\n\n\t\t<meta name=\"viewport\" content=\"width=480px\">\n\t\t<meta
+        http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n\t\t<link rel=\"shortcut
+        icon\" type=\"image/png\" href=\"/static/favicon.png\">\n\t\t<link rel=\"icon\"
+        type=\"image/png\" href=\"/static/favicon.png\">\n\t\t<link rel=\"mask-icon\"
+        href=\"/static/pinned-tab.svg\" color=\"#3582F7\">\n\t\t<link rel=\"alternate\"
+        type=\"application/rss+xml\" href=\"https://nyaa.si/?page=rss&amp;q=fire+force&amp;c=1_0&amp;f=0\"
+        />\n\n\t\t<meta property=\"og:site_name\" content=\"Nyaa\">\n\t\t<meta property=\"og:title\"
+        content=\"fire force :: Nyaa\">\n\t\t<meta property=\"og:image\" content=\"/static/img/avatar/default.png\">\n<meta
+        property=\"og:description\" content=\"Search for 'fire force'\">\n\n\t\t<!--
+        Bootstrap core CSS -->\n\t\t<!--\n\t\t\tNote: This has been customized at
+        http://getbootstrap.com/customize/ to\n\t\t\tset the column breakpoint to
+        tablet mode, instead of mobile. This is to\n\t\t\tmake the navbar not look
+        awful on tablets.\n\t\t-->\n\t\t<link href=\"/static/css/bootstrap.min.css?t=1608007388\"
+        rel=\"stylesheet\" id=\"bsThemeLink\">\n\t\t<link href=\"/static/css/bootstrap-xl-mod.css?t=1608007388\"
+        rel=\"stylesheet\">\n\t\t<!--\n\t\t\tThis theme changer script needs to be
+        inline and right under the above stylesheet link to prevent FOUC (Flash Of
+        Unstyled Content)\n\t\t\tDevelopment version is commented out in static/js/main.js
+        at the bottom of the file\n\t\t-->\n\t\t<script>function toggleDarkMode(){\"dark\"===localStorage.getItem(\"theme\")?setThemeLight():setThemeDark()}function
+        setThemeDark(){bsThemeLink.href=\"/static/css/bootstrap-dark.min.css?t=1608007388\",localStorage.setItem(\"theme\",\"dark\"),document.body!==null&&document.body.classList.add('dark')}function
+        setThemeLight(){bsThemeLink.href=\"/static/css/bootstrap.min.css?t=1608007388\",localStorage.setItem(\"theme\",\"light\"),document.body!==null&&document.body.classList.remove('dark')}if(\"undefined\"!=typeof
+        Storage){var bsThemeLink=document.getElementById(\"bsThemeLink\");\"dark\"===localStorage.getItem(\"theme\")&&setThemeDark()}</script>\n\t\t<script>window.markdown_proxy_images=true;</script>\n\t\t<link
+        rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/bootstrap-select/1.12.2/css/bootstrap-select.min.css\"
+        integrity=\"sha256-an4uqLnVJ2flr7w0U74xiF4PJjO2N5Df91R2CUmCLCA=\" crossorigin=\"anonymous\"
+        />\n\t\t<link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css\"
+        integrity=\"sha256-eZrrJcwDc/3uDhsdt61sL2oOBY362qM3lon1gyExkL0=\" crossorigin=\"anonymous\"
+        />\n\n\t\t<!-- Custom styles for this template -->\n\t\t<link href=\"/static/css/main.css?t=1683696976\"
+        rel=\"stylesheet\">\n\n\t\t<!-- Core JavaScript -->\n\t\t<script src=\"https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js\"
+        integrity=\"sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4=\" crossorigin=\"anonymous\"></script>\n\t\t<script
+        src=\"https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.3.7/js/bootstrap.min.js\"
+        integrity=\"sha256-U5ZEeKfGNOja007MMD3YBI0A3OSZOQbeG6z2f2Y0hu8=\" crossorigin=\"anonymous\"></script>\n\t\t<script
+        src=\"https://cdnjs.cloudflare.com/ajax/libs/markdown-it/8.3.1/markdown-it.min.js\"
+        integrity=\"sha256-3WZyZQOe+ql3pLo90lrkRtALrlniGdnf//gRpW0UQks=\" crossorigin=\"anonymous\"></script>\n\t\t<!--
+        Modified to not apply border-radius to selectpickers and stuff so our navbar
+        looks cool -->\n\t\t<script src=\"/static/js/bootstrap-select.min.js?t=1623304983\"></script>\n\t\t<script
+        src=\"/static/js/main.min.js?t=1683696976\"></script>\n\n\t\t<!-- HTML5 shim
+        and Respond.js for IE8 support of HTML5 elements and media queries -->\n\t\t<!--[if
+        lt IE 9]>\n\t\t\t<script src=\"https://oss.maxcdn.com/html5shiv/3.7.3/html5shiv.min.js\"></script>\n\t\t\t<script
+        src=\"https://oss.maxcdn.com/respond/1.4.2/respond.min.js\"></script>\n\t\t<![endif]-->\n\n\t\t<link
+        rel=\"search\" type=\"application/opensearchdescription+xml\" title=\"Nyaa.si\"
+        href=\"/static/search.xml\">\n\t</head>\n\t<body>\n\t\t<!-- Fixed navbar -->\n\t\t<nav
+        class=\"navbar navbar-default navbar-static-top navbar-inverse\">\n\t\t\t<div
+        class=\"container\">\n\t\t\t\t<div class=\"navbar-header\">\n\t\t\t\t\t<button
+        type=\"button\" class=\"navbar-toggle collapsed\" data-toggle=\"collapse\"
+        data-target=\"#navbar\" aria-expanded=\"false\" aria-controls=\"navbar\">\n\t\t\t\t\t<span
+        class=\"sr-only\">Toggle navigation</span>\n\t\t\t\t\t<span class=\"icon-bar\"></span>\n\t\t\t\t\t<span
+        class=\"icon-bar\"></span>\n\t\t\t\t\t<span class=\"icon-bar\"></span>\n\t\t\t\t\t</button>\n\t\t\t\t\t<a
+        class=\"navbar-brand\" href=\"/\">Nyaa</a>\n\t\t\t\t</div><!--/.navbar-header
+        -->\n\t\t\t\t<div id=\"navbar\" class=\"navbar-collapse collapse\">\n\t\t\t\t\t<ul
+        class=\"nav navbar-nav\">\n\t\t\t\t\t\t<li ><a href=\"/upload\">Upload</a></li>\n\t\t\t\t\t\t<li
+        class=\"dropdown\">\n\t\t\t\t\t\t\t<a href=\"#\" class=\"dropdown-toggle\"
+        data-toggle=\"dropdown\" role=\"button\" aria-haspopup=\"true\" aria-expanded=\"false\">\n\t\t\t\t\t\t\t\tInfo\n\t\t\t\t\t\t\t\t<span
+        class=\"caret\"></span>\n\t\t\t\t\t\t\t</a>\n\t\t\t\t\t\t\t<ul class=\"dropdown-menu\">\n\t\t\t\t\t\t\t\t<li
+        ><a href=\"/rules\">Rules</a></li>\n\t\t\t\t\t\t\t\t<li ><a href=\"/help\">Help</a></li>\n\t\t\t\t\t\t\t</ul>\n\t\t\t\t\t\t</li>\n\t\t\t\t\t\t<li><a
+        href=\"/?page=rss&amp;q=fire+force&amp;c=1_0&amp;f=0\">RSS</a></li>\n\t\t\t\t\t\t<li><a
+        href=\"https://twitter.com/NyaaV2\">Twitter</a></li>\n\t\t\t\t\t\t<li><a href=\"//sukebei.nyaa.si\">Fap</a></li>\n\t\t\t\t\t</ul>\n\n\t\t\t\t\t<ul
+        class=\"nav navbar-nav navbar-right\">\n\t\t\t\t\t\t<li class=\"dropdown\">\n\t\t\t\t\t\t\t<a
+        href=\"#\" class=\"dropdown-toggle visible-lg visible-sm visible-xs\" data-toggle=\"dropdown\"
+        role=\"button\" aria-haspopup=\"true\" aria-expanded=\"false\">\n\t\t\t\t\t\t\t\t<i
+        class=\"fa fa-user fa-fw\"></i>\n\t\t\t\t\t\t\t\tGuest\n\t\t\t\t\t\t\t\t<span
+        class=\"caret\"></span>\n\t\t\t\t\t\t\t</a>\n\t\t\t\t\t\t\t<a href=\"#\" class=\"dropdown-toggle
+        hidden-lg hidden-sm hidden-xs\" data-toggle=\"dropdown\" role=\"button\" aria-haspopup=\"true\"
+        aria-expanded=\"false\">\n\t\t\t\t\t\t\t\t<i class=\"fa fa-user fa-fw\"></i>\n\t\t\t\t\t\t\t\t<span
+        class=\"caret\"></span>\n\t\t\t\t\t\t\t</a>\n\t\t\t\t\t\t\t<ul class=\"dropdown-menu\">\n\t\t\t\t\t\t\t\t<li>\n\t\t\t\t\t\t\t\t\t<a
+        href=\"/login\">\n\t\t\t\t\t\t\t\t\t\t<i class=\"fa fa-sign-in fa-fw\"></i>\n\t\t\t\t\t\t\t\t\t\tLogin\n\t\t\t\t\t\t\t\t\t</a>\n\t\t\t\t\t\t\t\t</li>\n\t\t\t\t\t\t\t\t<li>\n\t\t\t\t\t\t\t\t\t<a
+        href=\"/register\">\n\t\t\t\t\t\t\t\t\t\t<i class=\"fa fa-pencil fa-fw\"></i>\n\t\t\t\t\t\t\t\t\t\tRegister\n\t\t\t\t\t\t\t\t\t</a>\n\t\t\t\t\t\t\t\t</li>\n\t\t\t\t\t\t\t</ul>\n\t\t\t\t\t\t</li>\n\t\t\t\t\t</ul>\n\n\n\n\t\t\t\t\t<div
+        class=\"search-container visible-xs visible-sm\">\n\t\t\t\t\t\t<form class=\"navbar-form
+        navbar-right form\" action=\"/\" method=\"get\">\n\n\t\t\t\t\t\t\t<input type=\"text\"
+        class=\"form-control\" name=\"q\" placeholder=\"Search...\" value=\"fire force\">\n\t\t\t\t\t\t\t<br>\n\n\t\t\t\t\t\t\t<select
+        class=\"form-control\" title=\"Filter\" data-width=\"120px\" name=\"f\">\n\t\t\t\t\t\t\t\t<option
+        value=\"0\" title=\"No filter\" selected>No filter</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"1\" title=\"No remakes\" >No remakes</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"2\" title=\"Trusted only\" >Trusted only</option>\n\t\t\t\t\t\t\t</select>\n\n\t\t\t\t\t\t\t<br>\n\n\t\t\t\t\t\t\t<select
+        class=\"form-control\" title=\"Category\" data-width=\"200px\" name=\"c\">\n\t\t\t\t\t\t\t\t<option
+        value=\"0_0\" title=\"All categories\" selected>\n\t\t\t\t\t\t\t\t\tAll categories\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"1_0\" title=\"Anime\" selected>\n\t\t\t\t\t\t\t\t\tAnime\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"1_1\" title=\"Anime - AMV\" >\n\t\t\t\t\t\t\t\t\t- Anime Music Video\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"1_2\" title=\"Anime - English\" >\n\t\t\t\t\t\t\t\t\t- English-translated\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"1_3\" title=\"Anime - Non-English\" >\n\t\t\t\t\t\t\t\t\t- Non-English-translated\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"1_4\" title=\"Anime - Raw\" >\n\t\t\t\t\t\t\t\t\t- Raw\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"2_0\" title=\"Audio\" >\n\t\t\t\t\t\t\t\t\tAudio\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"2_1\" title=\"Audio - Lossless\" >\n\t\t\t\t\t\t\t\t\t- Lossless\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"2_2\" title=\"Audio - Lossy\" >\n\t\t\t\t\t\t\t\t\t- Lossy\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"3_0\" title=\"Literature\" >\n\t\t\t\t\t\t\t\t\tLiterature\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"3_1\" title=\"Literature - English\" >\n\t\t\t\t\t\t\t\t\t- English-translated\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"3_2\" title=\"Literature - Non-English\" >\n\t\t\t\t\t\t\t\t\t- Non-English-translated\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"3_3\" title=\"Literature - Raw\" >\n\t\t\t\t\t\t\t\t\t- Raw\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"4_0\" title=\"Live Action\" >\n\t\t\t\t\t\t\t\t\tLive Action\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"4_1\" title=\"Live Action - English\" >\n\t\t\t\t\t\t\t\t\t- English-translated\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"4_2\" title=\"Live Action - Idol/PV\" >\n\t\t\t\t\t\t\t\t\t- Idol/Promotional
+        Video\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option value=\"4_3\" title=\"Live
+        Action - Non-English\" >\n\t\t\t\t\t\t\t\t\t- Non-English-translated\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"4_4\" title=\"Live Action - Raw\" >\n\t\t\t\t\t\t\t\t\t- Raw\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"5_0\" title=\"Pictures\" >\n\t\t\t\t\t\t\t\t\tPictures\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"5_1\" title=\"Pictures - Graphics\" >\n\t\t\t\t\t\t\t\t\t- Graphics\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"5_2\" title=\"Pictures - Photos\" >\n\t\t\t\t\t\t\t\t\t- Photos\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"6_0\" title=\"Software\" >\n\t\t\t\t\t\t\t\t\tSoftware\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"6_1\" title=\"Software - Apps\" >\n\t\t\t\t\t\t\t\t\t- Applications\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"6_2\" title=\"Software - Games\" >\n\t\t\t\t\t\t\t\t\t- Games\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t</select>\n\n\t\t\t\t\t\t\t<br>\n\n\t\t\t\t\t\t\t<button
+        class=\"btn btn-primary form-control\" type=\"submit\">\n\t\t\t\t\t\t\t\t<i
+        class=\"fa fa-search fa-fw\"></i> Search\n\t\t\t\t\t\t\t</button>\n\t\t\t\t\t\t</form>\n\t\t\t\t\t</div><!--/.search-container
+        -->\n\n\t\t\t\t\t<form class=\"navbar-form navbar-right form\" action=\"/\"
+        method=\"get\">\n\t\t\t\t\t\t<div class=\"input-group search-container hidden-xs
+        hidden-sm\">\n\t\t\t\t\t\t\t<div class=\"input-group-btn nav-filter\" id=\"navFilter-criteria\">\n\t\t\t\t\t\t\t\t<select
+        class=\"selectpicker show-tick\" title=\"Filter\" data-width=\"120px\" name=\"f\">\n\t\t\t\t\t\t\t\t\t<option
+        value=\"0\" title=\"No filter\" selected>No filter</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"1\" title=\"No remakes\" >No remakes</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"2\" title=\"Trusted only\" >Trusted only</option>\n\t\t\t\t\t\t\t\t</select>\n\t\t\t\t\t\t\t</div>\n\n\t\t\t\t\t\t\t<div
+        class=\"input-group-btn nav-filter\" id=\"navFilter-category\">\n\t\t\t\t\t\t\t\t<!--\n\t\t\t\t\t\t\t\t\tOn
+        narrow viewports, there isn't enough room to fit the full stuff in the selectpicker,
+        so we show a full-width one on wide viewports, but squish it on narrow ones.\n\t\t\t\t\t\t\t\t-->\n\t\t\t\t\t\t\t\t<select
+        class=\"selectpicker show-tick\" title=\"Category\" data-width=\"130px\" name=\"c\">\n\t\t\t\t\t\t\t\t\t<option
+        value=\"0_0\" title=\"All categories\" selected>\n\t\t\t\t\t\t\t\t\t\tAll
+        categories\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option value=\"1_0\"
+        title=\"Anime\" selected>\n\t\t\t\t\t\t\t\t\t\tAnime\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"1_1\" title=\"Anime - AMV\" >\n\t\t\t\t\t\t\t\t\t\t- Anime Music Video\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"1_2\" title=\"Anime - English\" >\n\t\t\t\t\t\t\t\t\t\t- English-translated\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"1_3\" title=\"Anime - Non-English\" >\n\t\t\t\t\t\t\t\t\t\t- Non-English-translated\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"1_4\" title=\"Anime - Raw\" >\n\t\t\t\t\t\t\t\t\t\t- Raw\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"2_0\" title=\"Audio\" >\n\t\t\t\t\t\t\t\t\t\tAudio\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"2_1\" title=\"Audio - Lossless\" >\n\t\t\t\t\t\t\t\t\t\t- Lossless\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"2_2\" title=\"Audio - Lossy\" >\n\t\t\t\t\t\t\t\t\t\t- Lossy\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"3_0\" title=\"Literature\" >\n\t\t\t\t\t\t\t\t\t\tLiterature\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"3_1\" title=\"Literature - English\" >\n\t\t\t\t\t\t\t\t\t\t- English-translated\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"3_2\" title=\"Literature - Non-English\" >\n\t\t\t\t\t\t\t\t\t\t-
+        Non-English-translated\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"3_3\" title=\"Literature - Raw\" >\n\t\t\t\t\t\t\t\t\t\t- Raw\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"4_0\" title=\"Live Action\" >\n\t\t\t\t\t\t\t\t\t\tLive Action\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"4_1\" title=\"Live Action - English\" >\n\t\t\t\t\t\t\t\t\t\t- English-translated\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"4_2\" title=\"Live Action - Idol/PV\" >\n\t\t\t\t\t\t\t\t\t\t- Idol/Promotional
+        Video\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option value=\"4_3\"
+        title=\"Live Action - Non-English\" >\n\t\t\t\t\t\t\t\t\t\t- Non-English-translated\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"4_4\" title=\"Live Action - Raw\" >\n\t\t\t\t\t\t\t\t\t\t- Raw\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"5_0\" title=\"Pictures\" >\n\t\t\t\t\t\t\t\t\t\tPictures\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"5_1\" title=\"Pictures - Graphics\" >\n\t\t\t\t\t\t\t\t\t\t- Graphics\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"5_2\" title=\"Pictures - Photos\" >\n\t\t\t\t\t\t\t\t\t\t- Photos\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"6_0\" title=\"Software\" >\n\t\t\t\t\t\t\t\t\t\tSoftware\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"6_1\" title=\"Software - Apps\" >\n\t\t\t\t\t\t\t\t\t\t- Applications\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"6_2\" title=\"Software - Games\" >\n\t\t\t\t\t\t\t\t\t\t- Games\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t</select>\n\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t<input
+        type=\"text\" class=\"form-control search-bar\" name=\"q\" placeholder=\"Search...\"
+        value=\"fire force\" />\n\t\t\t\t\t\t\t<div class=\"input-group-btn search-btn\">\n\t\t\t\t\t\t\t\t<button
+        class=\"btn btn-primary\" type=\"submit\">\n\t\t\t\t\t\t\t\t\t<i class=\"fa
+        fa-search fa-fw\"></i>\n\t\t\t\t\t\t\t\t</button>\n\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t</div>\n\t\t\t\t\t</form>\n\t\t\t\t</div><!--/.nav-collapse
+        -->\n\t\t\t</div><!--/.container -->\n\t\t</nav>\n\n\t\t<div class=\"container\">\n\n\n\n\n<div
+        class=\"alert alert-info\">\n\t<a href=\"/user/Fire?f=0&amp;c=1_0&amp;q=force\">Click
+        here to see only results uploaded by Fire</a>\n</div>\n\n<div class=\"table-responsive\">\n\t<table
+        class=\"table table-bordered table-hover table-striped torrent-list\">\n\t\t<thead>\n\t\t\t<tr>\n\t\t\t\t<th
+        class=\"hdr-category text-center\" style=\"width:80px;\">Category</th>\n\t\t\t\t<th
+        class=\"hdr-name\" style=\"width:auto;\">Name</th>\n\t\t\t\t<th class=\"hdr-comments
+        sorting text-center\" title=\"Comments\" style=\"width:50px;\"><a href=\"/?f=0&amp;c=1_0&amp;q=fire+force&amp;s=comments&amp;o=desc\"></a><i
+        class=\"fa fa-comments-o\"></i></th>\n\t\t\t\t<th class=\"hdr-link text-center\"
+        style=\"width:70px;\">Link</th>\n\t\t\t\t<th class=\"hdr-size sorting text-center\"
+        style=\"width:100px;\"><a href=\"/?f=0&amp;c=1_0&amp;q=fire+force&amp;s=size&amp;o=desc\"></a>Size</th>\n\t\t\t\t<th
+        class=\"hdr-date sorting_desc text-center\" title=\"In UTC\" style=\"width:140px;\"><a
+        href=\"/?f=0&amp;c=1_0&amp;q=fire+force&amp;s=id&amp;o=asc\"></a>Date</th>\n\n\t\t\t\t<th
+        class=\"hdr-seeders sorting text-center\" title=\"Seeders\" style=\"width:50px;\"><a
+        href=\"/?f=0&amp;c=1_0&amp;q=fire+force&amp;s=seeders&amp;o=desc\"></a><i
+        class=\"fa fa-arrow-up\" aria-hidden=\"true\"></i></th>\n\t\t\t\t<th class=\"hdr-leechers
+        sorting text-center\" title=\"Leechers\" style=\"width:50px;\"><a href=\"/?f=0&amp;c=1_0&amp;q=fire+force&amp;s=leechers&amp;o=desc\"></a><i
+        class=\"fa fa-arrow-down\" aria-hidden=\"true\"></i></th>\n\t\t\t\t<th class=\"hdr-downloads
+        sorting text-center\" title=\"Completed downloads\" style=\"width:50px;\"><a
+        href=\"/?f=0&amp;c=1_0&amp;q=fire+force&amp;s=downloads&amp;o=desc\"></a><i
+        class=\"fa fa-check\" aria-hidden=\"true\"></i></th>\n\t\t\t</tr>\n\t\t</thead>\n\t\t<tbody>\n\t\t\t<tr
+        class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a href=\"/?c=1_2\" title=\"Anime
+        - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2179594#comments\" class=\"comments\"
+        title=\"1 comment\">\n\t\t\t\t\t\t<i class=\"fa fa-comments-o\"></i>1</a>\n\t\t\t\t\t<a
+        href=\"/view/2179594\" title=\"[GetItTwisted] Fire Force S02 v2 [BD 1080p
+        AVC Opus Dual-Audio] | Enen no Shouboutai: Ni no Shou | Season 2\">[GetItTwisted]
+        Fire Force S02 v2 [BD 1080p AVC Opus Dual-Audio] | Enen no Shouboutai: Ni
+        no Shou | Season 2</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/2179594.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:2bcafff062a09cb3974f410acb256c71af82967a&amp;dn=%5BGetItTwisted%5D%20Fire%20Force%20S02%20v2%20%5BBD%201080p%20AVC%20Opus%20Dual-Audio%5D%20%7C%20Enen%20no%20Shouboutai%3A%20Ni%20no%20Shou%20%7C%20Season%202&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">82.4
+        GiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1793158106\">2026-10-28
+        03:28</td>\n\n\t\t\t\t<td class=\"text-center\">73</td>\n\t\t\t\t<td class=\"text-center\">6</td>\n\t\t\t\t<td
+        class=\"text-center\">676</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_3\" title=\"Anime - Non-English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/1_3.png\" alt=\"Anime - Non-English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/2144480\" title=\"Fire.Force.S03E01-E12.MULTi.1080p.BluRay.x265-KAF\">Fire.Force.S03E01-E12.MULTi.1080p.BluRay.x265-KAF</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2144480.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:a8b33f43fcc4b672c0e60145b38d39db0a34d655&amp;dn=Fire.Force.S03E01-E12.MULTi.1080p.BluRay.x265-KAF&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">5.4
+        GiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1786368626\">2026-08-10
+        13:30</td>\n\n\t\t\t\t<td class=\"text-center\">35</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">1037</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2144349#comments\" class=\"comments\"
+        title=\"4 comments\">\n\t\t\t\t\t\t<i class=\"fa fa-comments-o\"></i>4</a>\n\t\t\t\t\t<a
+        href=\"/view/2144349\" title=\"[GetItTwisted] Fire Force S03 E01-E12 [BD Remux
+        1080p AVC FLAC AAC Dual-Audio] | Enen no Shouboutai: San no Shou | Season
+        3 Part 1\">[GetItTwisted] Fire Force S03 E01-E12 [BD Remux 1080p AVC FLAC
+        AAC Dual-Audio] | Enen no Shouboutai: San no Shou | Season 3 Part 1</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2144349.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:f90ad253060ba1bae67e87fa1d7e390c6415db8e&amp;dn=%5BGetItTwisted%5D%20Fire%20Force%20S03%20E01-E12%20%5BBD%20Remux%201080p%20AVC%20FLAC%20AAC%20Dual-Audio%5D%20%7C%20Enen%20no%20Shouboutai%3A%20San%20no%20Shou%20%7C%20Season%203%20Part%201&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">76.0
+        GiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1786331382\">2026-08-10
+        03:09</td>\n\n\t\t\t\t<td class=\"text-center\">67</td>\n\t\t\t\t<td class=\"text-center\">2</td>\n\t\t\t\t<td
+        class=\"text-center\">1587</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"danger\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_3\" title=\"Anime - Non-English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/1_3.png\" alt=\"Anime - Non-English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/2106990\" title=\"[Ari-M] Fire Force - Enen no Shouboutai Complete
+        Series (S1-S2-S3) [CR Web-dl 1080p x265][Multisub]-HEVC\">[Ari-M] Fire Force
+        - Enen no Shouboutai Complete Series (S1-S2-S3) [CR Web-dl 1080p x265][Multisub]-HEVC</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2106990.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:b724c5353bed93c3bea51131fc8b7f373c4e88ea&amp;dn=%5BAri-M%5D%20Fire%20Force%20-%20Enen%20no%20Shouboutai%20Complete%20Series%20%28S1-S2-S3%29%20%5BCR%20Web-dl%201080p%20x265%5D%5BMultisub%5D-HEVC&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">34.1
+        GiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1778121445\">2026-05-07
+        02:37</td>\n\n\t\t\t\t<td class=\"text-center\">14</td>\n\t\t\t\t<td class=\"text-center\">4</td>\n\t\t\t\t<td
+        class=\"text-center\">785</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2102465\" title=\"Fire Force S03
+        1080p CR WEB-DL MULTi AAC2.0 H 264-VARYG (Enen no Shouboutai: San no Shou,
+        Multi-Audio, Multi-Subs, Batch)\">Fire Force S03 1080p CR WEB-DL MULTi AAC2.0
+        H 264-VARYG (Enen no Shouboutai: San no Shou, Multi-Audio, Multi-Subs, Batch)</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2102465.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:c34d338aadf9c3787ec1c3a661abaffe0a03ef1e&amp;dn=Fire%20Force%20S03%201080p%20CR%20WEB-DL%20MULTi%20AAC2.0%20H%20264-VARYG%20%28Enen%20no%20Shouboutai%3A%20San%20no%20Shou%2C%20Multi-Audio%2C%20Multi-Subs%2C%20Batch%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">39.7
+        GiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1777098844\">2026-04-25
+        06:34</td>\n\n\t\t\t\t<td class=\"text-center\">15</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">827</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2102395\" title=\"Fire Force S03
+        1080p CR WEB-DL DUAL AAC2.0 H 264-VARYG (Dual-Audio, Multi-Subs, Batch)\">Fire
+        Force S03 1080p CR WEB-DL DUAL AAC2.0 H 264-VARYG (Dual-Audio, Multi-Subs,
+        Batch)</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/2102395.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:57c369225218c748934a93e0c3d9c12b8fd87b0d&amp;dn=Fire%20Force%20S03%201080p%20CR%20WEB-DL%20DUAL%20AAC2.0%20H%20264-VARYG%20%28Dual-Audio%2C%20Multi-Subs%2C%20Batch%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">35.7
+        GiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1777070288\">2026-04-24
+        22:38</td>\n\n\t\t\t\t<td class=\"text-center\">32</td>\n\t\t\t\t<td class=\"text-center\">2</td>\n\t\t\t\t<td
+        class=\"text-center\">1414</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"danger\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2097369#comments\" class=\"comments\"
+        title=\"2 comments\">\n\t\t\t\t\t\t<i class=\"fa fa-comments-o\"></i>2</a>\n\t\t\t\t\t<a
+        href=\"/view/2097369\" title=\"[Judas] Enen no Shouboutai (Fire Force) (Season
+        03 pt.2) [1080p][HEVC x265 10bit][Dual-Audio][Multi-Subs]v2 (Batch)\">[Judas]
+        Enen no Shouboutai (Fire Force) (Season 03 pt.2) [1080p][HEVC x265 10bit][Dual-Audio][Multi-Subs]v2
+        (Batch)</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/2097369.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:a027ddedc6062eaceb4d9209ace3f306be223e3b&amp;dn=%5BJudas%5D%20Enen%20no%20Shouboutai%20%28Fire%20Force%29%20%28Season%2003%20pt.2%29%20%5B1080p%5D%5BHEVC%20x265%2010bit%5D%5BDual-Audio%5D%5BMulti-Subs%5Dv2%20%28Batch%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">5.8
+        GiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1776007922\">2026-04-12
+        15:32</td>\n\n\t\t\t\t<td class=\"text-center\">88</td>\n\t\t\t\t<td class=\"text-center\">2</td>\n\t\t\t\t<td
+        class=\"text-center\">8446</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_3\" title=\"Anime - Non-English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/1_3.png\" alt=\"Anime - Non-English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/2093930\" title=\"[T3KASHi] Fire Force S03 MULTi 1080p CR WEBRiP
+        AAC 2.0 x.265 (Enen no Shouboutai, VF, VOSTFR)\">[T3KASHi] Fire Force S03
+        MULTi 1080p CR WEBRiP AAC 2.0 x.265 (Enen no Shouboutai, VF, VOSTFR)</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2093930.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:e166b886e7087f50902f81106a9746c61781b2a9&amp;dn=%5BT3KASHi%5D%20Fire%20Force%20S03%20MULTi%201080p%20CR%20WEBRiP%20AAC%202.0%20x.265%20%28Enen%20no%20Shouboutai%2C%20VF%2C%20VOSTFR%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">8.2
+        GiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1775343426\">2026-04-04
+        22:57</td>\n\n\t\t\t\t<td class=\"text-center\">9</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">695</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_3\" title=\"Anime - Non-English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/1_3.png\" alt=\"Anime - Non-English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/2093589\" title=\"Fire.Force.S03.MULTi.1080p.WEBRiP.x265-KAF\">Fire.Force.S03.MULTi.1080p.WEBRiP.x265-KAF</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2093589.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:6e110a23a9a70abc1544cc426bcdae3d9d792f84&amp;dn=Fire.Force.S03.MULTi.1080p.WEBRiP.x265-KAF&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">9.4
+        GiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1775297101\">2026-04-04
+        10:05</td>\n\n\t\t\t\t<td class=\"text-center\">3</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">351</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_3\" title=\"Anime - Non-English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/1_3.png\" alt=\"Anime - Non-English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/2093588\" title=\"[LoliHouse] \u708E\u708E\u6D88\u9632\u961F
+        \u53C1\u4E4B\u7AE0 / Enen no Shouboutai S3 / Fire Force Season 3 [01-25 \u5408\u96C6][WebRip
+        1080p HEVC-10bit AAC][\u7B80\u7E41\u5185\u5C01\u5B57\u5E55][Fin](\u68C0\u7D22\u7528\uFF1A\u708E\u708E\u6D88\u9632\u961F
+        \u7B2C\u4E09\u5B63)\">[LoliHouse] \u708E\u708E\u6D88\u9632\u961F \u53C1\u4E4B\u7AE0
+        / Enen no Shouboutai S3 / Fire Force Season 3 [01-25 \u5408\u96C6][WebRip
+        1080p HEVC-10bit AAC][\u7B80\u7E41\u5185\u5C01\u5B57\u5E55][Fin](\u68C0\u7D22\u7528\uFF1A\u708E\u708E\u6D88\u9632\u961F
+        \u7B2C\u4E09\u5B63)</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/2093588.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:bb537e8b0daa2a4ff086c603424c845ebdb88c14&amp;dn=%5BLoliHouse%5D%20%E7%82%8E%E7%82%8E%E6%B6%88%E9%98%B2%E9%98%9F%20%E5%8F%81%E4%B9%8B%E7%AB%A0%20%2F%20Enen%20no%20Shouboutai%20S3%20%2F%20Fire%20Force%20Season%203%20%5B01-25%20%E5%90%88%E9%9B%86%5D%5BWebRip%201080p%20HEVC-10bit%20AAC%5D%5B%E7%AE%80%E7%B9%81%E5%86%85%E5%B0%81%E5%AD%97%E5%B9%95%5D%5BFin%5D%28%E6%A3%80%E7%B4%A2%E7%94%A8%EF%BC%9A%E7%82%8E%E7%82%8E%E6%B6%88%E9%98%B2%E9%98%9F%20%E7%AC%AC%E4%B8%89%E5%AD%A3%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">13.8
+        GiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1775296964\">2026-04-04
+        10:02</td>\n\n\t\t\t\t<td class=\"text-center\">15</td>\n\t\t\t\t<td class=\"text-center\">5</td>\n\t\t\t\t<td
+        class=\"text-center\">1668</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_3\" title=\"Anime - Non-English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/1_3.png\" alt=\"Anime - Non-English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/2093576\" title=\"Fire.Force.S03E25.FiNAL.MULTi.1080p.WEBRiP.x265-KAF\">Fire.Force.S03E25.FiNAL.MULTi.1080p.WEBRiP.x265-KAF</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2093576.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:f69c841b37090f57435e72b0f7b5bed8456a3047&amp;dn=Fire.Force.S03E25.FiNAL.MULTi.1080p.WEBRiP.x265-KAF&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">301.7
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1775296190\">2026-04-04
+        09:49</td>\n\n\t\t\t\t<td class=\"text-center\">4</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">199</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_3\" title=\"Anime - Non-English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/1_3.png\" alt=\"Anime - Non-English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/2093559\" title=\"[LoliHouse] \u708E\u708E\u6D88\u9632\u961F
+        \u53C1\u4E4B\u7AE0 / Enen no Shouboutai S3 / Fire Force Season 3 - 25 [WebRip
+        1080p HEVC-10bit AAC][\u7B80\u7E41\u5185\u5C01\u5B57\u5E55][END](\u68C0\u7D22\u7528\uFF1A\u708E\u708E\u6D88\u9632\u961F
+        \u7B2C\u4E09\u5B63)\">[LoliHouse] \u708E\u708E\u6D88\u9632\u961F \u53C1\u4E4B\u7AE0
+        / Enen no Shouboutai S3 / Fire Force Season 3 - 25 [WebRip 1080p HEVC-10bit
+        AAC][\u7B80\u7E41\u5185\u5C01\u5B57\u5E55][END](\u68C0\u7D22\u7528\uFF1A\u708E\u708E\u6D88\u9632\u961F
+        \u7B2C\u4E09\u5B63)</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/2093559.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:470dbf3640dff8a895c9412d87f113051ca71699&amp;dn=%5BLoliHouse%5D%20%E7%82%8E%E7%82%8E%E6%B6%88%E9%98%B2%E9%98%9F%20%E5%8F%81%E4%B9%8B%E7%AB%A0%20%2F%20Enen%20no%20Shouboutai%20S3%20%2F%20Fire%20Force%20Season%203%20-%2025%20%5BWebRip%201080p%20HEVC-10bit%20AAC%5D%5B%E7%AE%80%E7%B9%81%E5%86%85%E5%B0%81%E5%AD%97%E5%B9%95%5D%5BEND%5D%28%E6%A3%80%E7%B4%A2%E7%94%A8%EF%BC%9A%E7%82%8E%E7%82%8E%E6%B6%88%E9%98%B2%E9%98%9F%20%E7%AC%AC%E4%B8%89%E5%AD%A3%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">389.5
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1775286141\">2026-04-04
+        07:02</td>\n\n\t\t\t\t<td class=\"text-center\">7</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">899</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_3\" title=\"Anime - Non-English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/1_3.png\" alt=\"Anime - Non-English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/2093485\" title=\"[T3KASHi] Fire Force S03E25 FiNAL MULTi 1080p
+        CR WEBRiP AAC 2.0 x.265 (Enen no Shouboutai, VF, VOSTFR)\">[T3KASHi] Fire
+        Force S03E25 FiNAL MULTi 1080p CR WEBRiP AAC 2.0 x.265 (Enen no Shouboutai,
+        VF, VOSTFR)</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/2093485.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:a6be078f081d95c53cd13669b56f4a9de07c6642&amp;dn=%5BT3KASHi%5D%20Fire%20Force%20S03E25%20FiNAL%20MULTi%201080p%20CR%20WEBRiP%20AAC%202.0%20x.265%20%28Enen%20no%20Shouboutai%2C%20VF%2C%20VOSTFR%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">301.9
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1775255870\">2026-04-03
+        22:37</td>\n\n\t\t\t\t<td class=\"text-center\">6</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">290</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_3\" title=\"Anime - Non-English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/1_3.png\" alt=\"Anime - Non-English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/2093460\" title=\"Fire Force S03 MULTi 1080p WEB x264 AAC -Tsundere-Raws
+        (CR) (VF, FRENCH, VOSTFR, Enen no Shouboutai: San no Shou, Fire Force Season
+        3)\">Fire Force S03 MULTi 1080p WEB x264 AAC -Tsundere-Raws (CR) (VF, FRENCH,
+        VOSTFR, Enen no Shouboutai: San no Shou, Fire Force Season 3)</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2093460.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:48c28b8e0ba6886003d6de2c55f6fe4ff15bb4e6&amp;dn=Fire%20Force%20S03%20MULTi%201080p%20WEB%20x264%20AAC%20-Tsundere-Raws%20%28CR%29%20%28VF%2C%20FRENCH%2C%20VOSTFR%2C%20Enen%20no%20Shouboutai%3A%20San%20no%20Shou%2C%20Fire%20Force%20Season%203%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">35.6
+        GiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1775249884\">2026-04-03
+        20:58</td>\n\n\t\t\t\t<td class=\"text-center\">10</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">543</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2093449\" title=\"Fire Force S03E25
+        Heros Tale 1080p CR WEB-DL MULTi AAC2.0 H 264-VARYG (Enen no Shouboutai, Multi-Audio,
+        Multi-Subs)\">Fire Force S03E25 Heros Tale 1080p CR WEB-DL MULTi AAC2.0 H
+        264-VARYG (Enen no Shouboutai, Multi-Audio, Multi-Subs)</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2093449.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:90f859010ce30864db5bb4c8d1be3578f5af15c1&amp;dn=Fire%20Force%20S03E25%20Heros%20Tale%201080p%20CR%20WEB-DL%20MULTi%20AAC2.0%20H%20264-VARYG%20%28Enen%20no%20Shouboutai%2C%20Multi-Audio%2C%20Multi-Subs%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">1.7
+        GiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1775246244\">2026-04-03
+        19:57</td>\n\n\t\t\t\t<td class=\"text-center\">1</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">1074</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_3\" title=\"Anime - Non-English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/1_3.png\" alt=\"Anime - Non-English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/2093435\" title=\"Fire Force S03E25 MULTi 1080p WEB x264 AAC
+        -Tsundere-Raws (CR) (VF, FRENCH, VOSTFR, Enen no Shouboutai: San no Shou,
+        Fire Force Season 3)\">Fire Force S03E25 MULTi 1080p WEB x264 AAC -Tsundere-Raws
+        (CR) (VF, FRENCH, VOSTFR, Enen no Shouboutai: San no Shou, Fire Force Season
+        3)</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2093435.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:3cee4b93df77a30f45e2ecb1be556c4a1a2871dc&amp;dn=Fire%20Force%20S03E25%20MULTi%201080p%20WEB%20x264%20AAC%20-Tsundere-Raws%20%28CR%29%20%28VF%2C%20FRENCH%2C%20VOSTFR%2C%20Enen%20no%20Shouboutai%3A%20San%20no%20Shou%2C%20Fire%20Force%20Season%203%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">1.4
+        GiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1775244569\">2026-04-03
+        19:29</td>\n\n\t\t\t\t<td class=\"text-center\">27</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">698</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"danger\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2093428#comments\" class=\"comments\"
+        title=\"1 comment\">\n\t\t\t\t\t\t<i class=\"fa fa-comments-o\"></i>1</a>\n\t\t\t\t\t<a
+        href=\"/view/2093428\" title=\"[Judas] Enen no Shouboutai (Fire Force) - S03E25
+        [1080p][HEVC x265 10bit][Multi-Subs] (Weekly)\">[Judas] Enen no Shouboutai
+        (Fire Force) - S03E25 [1080p][HEVC x265 10bit][Multi-Subs] (Weekly)</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2093428.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:d53b33c0123ea728f5462998907bc7ee065f2733&amp;dn=%5BJudas%5D%20Enen%20no%20Shouboutai%20%28Fire%20Force%29%20-%20S03E25%20%5B1080p%5D%5BHEVC%20x265%2010bit%5D%5BMulti-Subs%5D%20%28Weekly%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">287.9
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1775242577\">2026-04-03
+        18:56</td>\n\n\t\t\t\t<td class=\"text-center\">29</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">4612</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_3\" title=\"Anime - Non-English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/1_3.png\" alt=\"Anime - Non-English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/2093419\" title=\"Fire.Force.S03.VOSTFR.1080p.WEBRiP.x265-KAF\">Fire.Force.S03.VOSTFR.1080p.WEBRiP.x265-KAF</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2093419.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:0e22b05436ae39f44409196e093fbd7db3f9851d&amp;dn=Fire.Force.S03.VOSTFR.1080p.WEBRiP.x265-KAF&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">7.9
+        GiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1775240042\">2026-04-03
+        18:14</td>\n\n\t\t\t\t<td class=\"text-center\">7</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">436</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_3\" title=\"Anime - Non-English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/1_3.png\" alt=\"Anime - Non-English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/2093417#comments\" class=\"comments\" title=\"2 comments\">\n\t\t\t\t\t\t<i
+        class=\"fa fa-comments-o\"></i>2</a>\n\t\t\t\t\t<a href=\"/view/2093417\"
+        title=\"Fire.Force.S03E25.FiNAL.VOSTFR.1080p.WEBRiP.x265-KAF\">Fire.Force.S03E25.FiNAL.VOSTFR.1080p.WEBRiP.x265-KAF</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2093417.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:f0897a12211d77bb90ecdaf37cf63e96381d8980&amp;dn=Fire.Force.S03E25.FiNAL.VOSTFR.1080p.WEBRiP.x265-KAF&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">224.8
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1775239654\">2026-04-03
+        18:07</td>\n\n\t\t\t\t<td class=\"text-center\">10</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">482</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2093416#comments\" class=\"comments\"
+        title=\"1 comment\">\n\t\t\t\t\t\t<i class=\"fa fa-comments-o\"></i>1</a>\n\t\t\t\t\t<a
+        href=\"/view/2093416\" title=\"[Yameii] Fire Force - S03E25 [English Dub]
+        [CR WEB-DL 1080p H264 AAC] [B557E988] (En&#39;en/Enen no Shouboutai San no
+        Shou | Season 3 | S3)\">[Yameii] Fire Force - S03E25 [English Dub] [CR WEB-DL
+        1080p H264 AAC] [B557E988] (En&#39;en/Enen no Shouboutai San no Shou | Season
+        3 | S3)</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/2093416.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:0b36fe2098c830fee9e35e3303edc1792dbab7e6&amp;dn=%5BYameii%5D%20Fire%20Force%20-%20S03E25%20%5BEnglish%20Dub%5D%20%5BCR%20WEB-DL%201080p%20H264%20AAC%5D%20%5BB557E988%5D%20%28En%27en%2FEnen%20no%20Shouboutai%20San%20no%20Shou%20%7C%20Season%203%20%7C%20S3%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">1.4
+        GiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1775238020\">2026-04-03
+        17:40</td>\n\n\t\t\t\t<td class=\"text-center\">14</td>\n\t\t\t\t<td class=\"text-center\">1</td>\n\t\t\t\t<td
+        class=\"text-center\">1787</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2093415\" title=\"[Yameii] Fire
+        Force - S03E25 [English Dub] [CR WEB-DL 720p H264 AAC] [00A54ACB] (En&#39;en/Enen
+        no Shouboutai San no Shou | Season 3 | S3)\">[Yameii] Fire Force - S03E25
+        [English Dub] [CR WEB-DL 720p H264 AAC] [00A54ACB] (En&#39;en/Enen no Shouboutai
+        San no Shou | Season 3 | S3)</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/2093415.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:760396d26b7645e354148d8c9e2c14b632ef8e11&amp;dn=%5BYameii%5D%20Fire%20Force%20-%20S03E25%20%5BEnglish%20Dub%5D%20%5BCR%20WEB-DL%20720p%20H264%20AAC%5D%20%5B00A54ACB%5D%20%28En%27en%2FEnen%20no%20Shouboutai%20San%20no%20Shou%20%7C%20Season%203%20%7C%20S3%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">725.1
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1775237951\">2026-04-03
+        17:39</td>\n\n\t\t\t\t<td class=\"text-center\">5</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">802</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2093413\" title=\"Fire Force S03E25
+        Heros Tale 1080p CR WEB-DL DUAL AAC2.0 H 264-VARYG (Enen no Shouboutai, Dual-Audio,
+        Multi-Subs)\">Fire Force S03E25 Heros Tale 1080p CR WEB-DL DUAL AAC2.0 H 264-VARYG
+        (Enen no Shouboutai, Dual-Audio, Multi-Subs)</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2093413.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:a383d3c4442cf857e2ad11771cf98f6d5bfe1c63&amp;dn=Fire%20Force%20S03E25%20Heros%20Tale%201080p%20CR%20WEB-DL%20DUAL%20AAC2.0%20H%20264-VARYG%20%28Enen%20no%20Shouboutai%2C%20Dual-Audio%2C%20Multi-Subs%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">1.5
+        GiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1775237671\">2026-04-03
+        17:34</td>\n\n\t\t\t\t<td class=\"text-center\">95</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">5423</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2093412\" title=\"[ToonsHub] Fire
+        Force S03E25 1080p CR WEB-DL DUAL AAC2.0 H.264 (Enen no Shouboutai, Dual-Audio,
+        Multi-Subs)\">[ToonsHub] Fire Force S03E25 1080p CR WEB-DL DUAL AAC2.0 H.264
+        (Enen no Shouboutai, Dual-Audio, Multi-Subs)</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2093412.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:c7be3c502d3f997f78ad44ed2426b714d90b1fc7&amp;dn=%5BToonsHub%5D%20Fire%20Force%20S03E25%201080p%20CR%20WEB-DL%20DUAL%20AAC2.0%20H.264%20%28Enen%20no%20Shouboutai%2C%20Dual-Audio%2C%20Multi-Subs%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">1.5
+        GiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1775237572\">2026-04-03
+        17:32</td>\n\n\t\t\t\t<td class=\"text-center\">12</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">974</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_3\" title=\"Anime - Non-English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/1_3.png\" alt=\"Anime - Non-English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/2093407\" title=\"Fire Force S03E25 VOSTFR 1080p WEB x264 AAC
+        -Tsundere-Raws (CR) (Enen no Shouboutai: San no Shou Part 2,Fire Force Season
+        3 Part 2)\">Fire Force S03E25 VOSTFR 1080p WEB x264 AAC -Tsundere-Raws (CR)
+        (Enen no Shouboutai: San no Shou Part 2,Fire Force Season 3 Part 2)</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2093407.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:8daeeb3420f585669d2b021b7bbc2a11e60132ff&amp;dn=Fire%20Force%20S03E25%20VOSTFR%201080p%20WEB%20x264%20AAC%20-Tsundere-Raws%20%28CR%29%20%28Enen%20no%20Shouboutai%3A%20San%20no%20Shou%20Part%202%2CFire%20Force%20Season%203%20Part%202%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">1.4
+        GiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1775237531\">2026-04-03
+        17:32</td>\n\n\t\t\t\t<td class=\"text-center\">25</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">1673</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_3\" title=\"Anime - Non-English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/1_3.png\" alt=\"Anime - Non-English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/2093406\" title=\"Fire Force S03E25 VOSTFR 720p WEB x264 AAC
+        -Tsundere-Raws (CR) (Enen no Shouboutai: San no Shou Part 2,Fire Force Season
+        3 Part 2)\">Fire Force S03E25 VOSTFR 720p WEB x264 AAC -Tsundere-Raws (CR)
+        (Enen no Shouboutai: San no Shou Part 2,Fire Force Season 3 Part 2)</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2093406.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:945c78581adc693510f3d2c4107995351cab6d39&amp;dn=Fire%20Force%20S03E25%20VOSTFR%20720p%20WEB%20x264%20AAC%20-Tsundere-Raws%20%28CR%29%20%28Enen%20no%20Shouboutai%3A%20San%20no%20Shou%20Part%202%2CFire%20Force%20Season%203%20Part%202%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">714.3
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1775237504\">2026-04-03
+        17:31</td>\n\n\t\t\t\t<td class=\"text-center\">1</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">507</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2093398#comments\" class=\"comments\"
+        title=\"2 comments\">\n\t\t\t\t\t\t<i class=\"fa fa-comments-o\"></i>2</a>\n\t\t\t\t\t<a
+        href=\"/view/2093398\" title=\"[ToonsHub] Fire Force S03E25 1080p NF WEB-DL
+        AAC2.0 H.264 (Enen no Shouboutai, Multi-Subs)\">[ToonsHub] Fire Force S03E25
+        1080p NF WEB-DL AAC2.0 H.264 (Enen no Shouboutai, Multi-Subs)</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2093398.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:b12d7fab7d49713f0cb0e8e01678b91cec941d96&amp;dn=%5BToonsHub%5D%20Fire%20Force%20S03E25%201080p%20NF%20WEB-DL%20AAC2.0%20H.264%20%28Enen%20no%20Shouboutai%2C%20Multi-Subs%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">887.6
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1775237109\">2026-04-03
+        17:25</td>\n\n\t\t\t\t<td class=\"text-center\">99</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">5861</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"danger\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2091598#comments\" class=\"comments\"
+        title=\"2 comments\">\n\t\t\t\t\t\t<i class=\"fa fa-comments-o\"></i>2</a>\n\t\t\t\t\t<a
+        href=\"/view/2091598\" title=\"[Judas] Enen no Shouboutai (Fire Force) (Season
+        03 pt.2) [1080p][HEVC x265 10bit][Dual-Audio][Multi-Subs] (Batch)\">[Judas]
+        Enen no Shouboutai (Fire Force) (Season 03 pt.2) [1080p][HEVC x265 10bit][Dual-Audio][Multi-Subs]
+        (Batch)</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/2091598.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:76706bf596ed825c3e83c8f4fc126688af18d5e2&amp;dn=%5BJudas%5D%20Enen%20no%20Shouboutai%20%28Fire%20Force%29%20%28Season%2003%20pt.2%29%20%5B1080p%5D%5BHEVC%20x265%2010bit%5D%5BDual-Audio%5D%5BMulti-Subs%5D%20%28Batch%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">5.5
+        GiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1774808844\">2026-03-29
+        18:27</td>\n\n\t\t\t\t<td class=\"text-center\">20</td>\n\t\t\t\t<td class=\"text-center\">1</td>\n\t\t\t\t<td
+        class=\"text-center\">4125</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_3\" title=\"Anime - Non-English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/1_3.png\" alt=\"Anime - Non-English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/2090926\" title=\"[LoliHouse] \u708E\u708E\u6D88\u9632\u961F
+        \u53C1\u4E4B\u7AE0 / Enen no Shouboutai S3 / Fire Force Season 3 - 24 [WebRip
+        1080p HEVC-10bit AAC][\u7B80\u7E41\u5185\u5C01\u5B57\u5E55](\u68C0\u7D22\u7528\uFF1A\u708E\u708E\u6D88\u9632\u961F
+        \u7B2C\u4E09\u5B63)\">[LoliHouse] \u708E\u708E\u6D88\u9632\u961F \u53C1\u4E4B\u7AE0
+        / Enen no Shouboutai S3 / Fire Force Season 3 - 24 [WebRip 1080p HEVC-10bit
+        AAC][\u7B80\u7E41\u5185\u5C01\u5B57\u5E55](\u68C0\u7D22\u7528\uFF1A\u708E\u708E\u6D88\u9632\u961F
+        \u7B2C\u4E09\u5B63)</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/2090926.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:93a015c7a51e1661e9c318631cc490bc4ceaa0a4&amp;dn=%5BLoliHouse%5D%20%E7%82%8E%E7%82%8E%E6%B6%88%E9%98%B2%E9%98%9F%20%E5%8F%81%E4%B9%8B%E7%AB%A0%20%2F%20Enen%20no%20Shouboutai%20S3%20%2F%20Fire%20Force%20Season%203%20-%2024%20%5BWebRip%201080p%20HEVC-10bit%20AAC%5D%5B%E7%AE%80%E7%B9%81%E5%86%85%E5%B0%81%E5%AD%97%E5%B9%95%5D%28%E6%A3%80%E7%B4%A2%E7%94%A8%EF%BC%9A%E7%82%8E%E7%82%8E%E6%B6%88%E9%98%B2%E9%98%9F%20%E7%AC%AC%E4%B8%89%E5%AD%A3%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">667.8
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1774690659\">2026-03-28
+        09:37</td>\n\n\t\t\t\t<td class=\"text-center\">6</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">879</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_3\" title=\"Anime - Non-English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/1_3.png\" alt=\"Anime - Non-English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/2090829\" title=\"[T3KASHi] Fire Force S03E24 MULTi 1080p CR
+        WEBRiP AAC 2.0 x.265 (Enen no Shouboutai, VF, VOSTFR)\">[T3KASHi] Fire Force
+        S03E24 MULTi 1080p CR WEBRiP AAC 2.0 x.265 (Enen no Shouboutai, VF, VOSTFR)</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2090829.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:107e9a0fea2bcd9ea75642b79925d49e9893444d&amp;dn=%5BT3KASHi%5D%20Fire%20Force%20S03E24%20MULTi%201080p%20CR%20WEBRiP%20AAC%202.0%20x.265%20%28Enen%20no%20Shouboutai%2C%20VF%2C%20VOSTFR%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">377.8
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1774651860\">2026-03-27
+        22:51</td>\n\n\t\t\t\t<td class=\"text-center\">2</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">363</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"danger\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2090761\" title=\"[Judas] Enen no
+        Shouboutai (Fire Force) - S03E24 [1080p][HEVC x265 10bit][Multi-Subs] (Weekly)\">[Judas]
+        Enen no Shouboutai (Fire Force) - S03E24 [1080p][HEVC x265 10bit][Multi-Subs]
+        (Weekly)</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/2090761.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:74277a0a622cc6cdcef0cec639b9f921ed34cf07&amp;dn=%5BJudas%5D%20Enen%20no%20Shouboutai%20%28Fire%20Force%29%20-%20S03E24%20%5B1080p%5D%5BHEVC%20x265%2010bit%5D%5BMulti-Subs%5D%20%28Weekly%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">493.1
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1774638604\">2026-03-27
+        19:10</td>\n\n\t\t\t\t<td class=\"text-center\">27</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">3904</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_3\" title=\"Anime - Non-English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/1_3.png\" alt=\"Anime - Non-English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/2090756\" title=\"Fire.Force.S03E24.MULTi.1080p.WEBRiP.x265-KAF\">Fire.Force.S03E24.MULTi.1080p.WEBRiP.x265-KAF</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2090756.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:1bdee97c1af000bc47fdc14f6540daed06ed2e55&amp;dn=Fire.Force.S03E24.MULTi.1080p.WEBRiP.x265-KAF&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">436.5
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1774637396\">2026-03-27
+        18:49</td>\n\n\t\t\t\t<td class=\"text-center\">7</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">256</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_3\" title=\"Anime - Non-English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/1_3.png\" alt=\"Anime - Non-English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/2090754\" title=\"Fire.Force.S03E24.VOSTFR.1080p.WEBRiP.x265-KAF\">Fire.Force.S03E24.VOSTFR.1080p.WEBRiP.x265-KAF</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2090754.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:8e04965a7a4cf0ff7538ee41083c059e39d5a95d&amp;dn=Fire.Force.S03E24.VOSTFR.1080p.WEBRiP.x265-KAF&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">392.9
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1774636801\">2026-03-27
+        18:40</td>\n\n\t\t\t\t<td class=\"text-center\">5</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">439</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_3\" title=\"Anime - Non-English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/1_3.png\" alt=\"Anime - Non-English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/2090744\" title=\"Fire Force S03E24 MULTi 1080p WEB x264 AAC
+        -Tsundere-Raws (CR) (VF, FRENCH, VOSTFR, Enen no Shouboutai: San no Shou,
+        Fire Force Season 3)\">Fire Force S03E24 MULTi 1080p WEB x264 AAC -Tsundere-Raws
+        (CR) (VF, FRENCH, VOSTFR, Enen no Shouboutai: San no Shou, Fire Force Season
+        3)</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2090744.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:8b7c8da387b28b8ca3dd6a9a9becacbffee62f2d&amp;dn=Fire%20Force%20S03E24%20MULTi%201080p%20WEB%20x264%20AAC%20-Tsundere-Raws%20%28CR%29%20%28VF%2C%20FRENCH%2C%20VOSTFR%2C%20Enen%20no%20Shouboutai%3A%20San%20no%20Shou%2C%20Fire%20Force%20Season%203%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">1.4
+        GiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1774633970\">2026-03-27
+        17:52</td>\n\n\t\t\t\t<td class=\"text-center\">27</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">904</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2090739\" title=\"Fire Force S03E24
+        Answer 1080p CR WEB-DL MULTi AAC2.0 H 264-VARYG (Enen no Shouboutai, Multi-Audio,
+        Multi-Subs)\">Fire Force S03E24 Answer 1080p CR WEB-DL MULTi AAC2.0 H 264-VARYG
+        (Enen no Shouboutai, Multi-Audio, Multi-Subs)</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2090739.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:126c0f3b022bb8535d4f05cb47d946a3f04318af&amp;dn=Fire%20Force%20S03E24%20Answer%201080p%20CR%20WEB-DL%20MULTi%20AAC2.0%20H%20264-VARYG%20%28Enen%20no%20Shouboutai%2C%20Multi-Audio%2C%20Multi-Subs%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">1.7
+        GiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1774633396\">2026-03-27
+        17:43</td>\n\n\t\t\t\t<td class=\"text-center\">5</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">1105</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2090737\" title=\"Fire Force S03E24
+        Scene 24 1080p NF WEB-DL AAC2.0 H 264-VARYG (Enen no Shouboutai, Multi-Subs)\">Fire
+        Force S03E24 Scene 24 1080p NF WEB-DL AAC2.0 H 264-VARYG (Enen no Shouboutai,
+        Multi-Subs)</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/2090737.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:f6402491910b5152ac4fb60798430eb8016e3b20&amp;dn=Fire%20Force%20S03E24%20Scene%2024%201080p%20NF%20WEB-DL%20AAC2.0%20H%20264-VARYG%20%28Enen%20no%20Shouboutai%2C%20Multi-Subs%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">886.8
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1774633061\">2026-03-27
+        17:37</td>\n\n\t\t\t\t<td class=\"text-center\">3</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">241</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2090736\" title=\"[Yameii] Fire
+        Force - S03E24 [English Dub] [CR WEB-DL 1080p H264 AAC] [F89A32D8] (En&#39;en/Enen
+        no Shouboutai San no Shou | Season 3 | S3)\">[Yameii] Fire Force - S03E24
+        [English Dub] [CR WEB-DL 1080p H264 AAC] [F89A32D8] (En&#39;en/Enen no Shouboutai
+        San no Shou | Season 3 | S3)</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/2090736.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:2588f7a049a84c1c3aafaab5344d6382b339e965&amp;dn=%5BYameii%5D%20Fire%20Force%20-%20S03E24%20%5BEnglish%20Dub%5D%20%5BCR%20WEB-DL%201080p%20H264%20AAC%5D%20%5BF89A32D8%5D%20%28En%27en%2FEnen%20no%20Shouboutai%20San%20no%20Shou%20%7C%20Season%203%20%7C%20S3%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">1.4
+        GiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1774632937\">2026-03-27
+        17:35</td>\n\n\t\t\t\t<td class=\"text-center\">16</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">1677</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2090735\" title=\"[Yameii] Fire
+        Force - S03E24 [English Dub] [CR WEB-DL 720p H264 AAC] [107AA2C6] (En&#39;en/Enen
+        no Shouboutai San no Shou | Season 3 | S3)\">[Yameii] Fire Force - S03E24
+        [English Dub] [CR WEB-DL 720p H264 AAC] [107AA2C6] (En&#39;en/Enen no Shouboutai
+        San no Shou | Season 3 | S3)</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/2090735.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:e491c65011f9795fc15f23f7cc21306ae4afddb8&amp;dn=%5BYameii%5D%20Fire%20Force%20-%20S03E24%20%5BEnglish%20Dub%5D%20%5BCR%20WEB-DL%20720p%20H264%20AAC%5D%20%5B107AA2C6%5D%20%28En%27en%2FEnen%20no%20Shouboutai%20San%20no%20Shou%20%7C%20Season%203%20%7C%20S3%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">724.8
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1774632857\">2026-03-27
+        17:34</td>\n\n\t\t\t\t<td class=\"text-center\">2</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">769</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2090734\" title=\"Fire Force S03E24
+        Answer 1080p CR WEB-DL DUAL AAC2.0 H 264-VARYG (Enen no Shouboutai, Dual-Audio,
+        Multi-Subs)\">Fire Force S03E24 Answer 1080p CR WEB-DL DUAL AAC2.0 H 264-VARYG
+        (Enen no Shouboutai, Dual-Audio, Multi-Subs)</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2090734.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:c8f55643ce74aef70d232feeebf2b4627049e537&amp;dn=Fire%20Force%20S03E24%20Answer%201080p%20CR%20WEB-DL%20DUAL%20AAC2.0%20H%20264-VARYG%20%28Enen%20no%20Shouboutai%2C%20Dual-Audio%2C%20Multi-Subs%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">1.5
+        GiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1774632784\">2026-03-27
+        17:33</td>\n\n\t\t\t\t<td class=\"text-center\">58</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">4070</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_3\" title=\"Anime - Non-English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/1_3.png\" alt=\"Anime - Non-English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/2090729\" title=\"Fire Force S03E24 VOSTFR 1080p WEB x264 AAC
+        -Tsundere-Raws (CR) (Enen no Shouboutai: San no Shou Part 2,Fire Force Season
+        3 Part 2)\">Fire Force S03E24 VOSTFR 1080p WEB x264 AAC -Tsundere-Raws (CR)
+        (Enen no Shouboutai: San no Shou Part 2,Fire Force Season 3 Part 2)</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2090729.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:8b63eb26ed757f8f9852e377b13eef39910806ef&amp;dn=Fire%20Force%20S03E24%20VOSTFR%201080p%20WEB%20x264%20AAC%20-Tsundere-Raws%20%28CR%29%20%28Enen%20no%20Shouboutai%3A%20San%20no%20Shou%20Part%202%2CFire%20Force%20Season%203%20Part%202%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">1.4
+        GiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1774632727\">2026-03-27
+        17:32</td>\n\n\t\t\t\t<td class=\"text-center\">19</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">1389</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2090728\" title=\"[ToonsHub] Fire
+        Force S03E24 1080p CR WEB-DL DUAL AAC2.0 H.264 (Enen no Shouboutai, Dual-Audio,
+        Multi-Subs)\">[ToonsHub] Fire Force S03E24 1080p CR WEB-DL DUAL AAC2.0 H.264
+        (Enen no Shouboutai, Dual-Audio, Multi-Subs)</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2090728.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:8cd70034fff5516fc8c59b0ef522211a0a2acf48&amp;dn=%5BToonsHub%5D%20Fire%20Force%20S03E24%201080p%20CR%20WEB-DL%20DUAL%20AAC2.0%20H.264%20%28Enen%20no%20Shouboutai%2C%20Dual-Audio%2C%20Multi-Subs%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">1.5
+        GiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1774632718\">2026-03-27
+        17:31</td>\n\n\t\t\t\t<td class=\"text-center\">34</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">2008</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_3\" title=\"Anime - Non-English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/1_3.png\" alt=\"Anime - Non-English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/2090727\" title=\"Fire Force S03E24 VOSTFR 720p WEB x264 AAC
+        -Tsundere-Raws (CR) (Enen no Shouboutai: San no Shou Part 2,Fire Force Season
+        3 Part 2)\">Fire Force S03E24 VOSTFR 720p WEB x264 AAC -Tsundere-Raws (CR)
+        (Enen no Shouboutai: San no Shou Part 2,Fire Force Season 3 Part 2)</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2090727.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:7fe81ba3f5481aac4549d3be8373a9545dd0adb5&amp;dn=Fire%20Force%20S03E24%20VOSTFR%20720p%20WEB%20x264%20AAC%20-Tsundere-Raws%20%28CR%29%20%28Enen%20no%20Shouboutai%3A%20San%20no%20Shou%20Part%202%2CFire%20Force%20Season%203%20Part%202%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">714.4
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1774632699\">2026-03-27
+        17:31</td>\n\n\t\t\t\t<td class=\"text-center\">5</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">632</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2090721#comments\" class=\"comments\"
+        title=\"1 comment\">\n\t\t\t\t\t\t<i class=\"fa fa-comments-o\"></i>1</a>\n\t\t\t\t\t<a
+        href=\"/view/2090721\" title=\"[ToonsHub] Fire Force S03E24 1080p NF WEB-DL
+        AAC2.0 H.264 (Enen no Shouboutai, Multi-Subs)\">[ToonsHub] Fire Force S03E24
+        1080p NF WEB-DL AAC2.0 H.264 (Enen no Shouboutai, Multi-Subs)</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2090721.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:44b47e89ac78ffafeae65976debe5a02dc40830c&amp;dn=%5BToonsHub%5D%20Fire%20Force%20S03E24%201080p%20NF%20WEB-DL%20AAC2.0%20H.264%20%28Enen%20no%20Shouboutai%2C%20Multi-Subs%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">886.8
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1774632246\">2026-03-27
+        17:24</td>\n\n\t\t\t\t<td class=\"text-center\">82</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">5719</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"danger\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2089965#comments\" class=\"comments\"
+        title=\"3 comments\">\n\t\t\t\t\t\t<i class=\"fa fa-comments-o\"></i>3</a>\n\t\t\t\t\t<a
+        href=\"/view/2089965\" title=\"[Anime Time] Fire Force (Enen no Shouboutai)
+        (Season 1 &amp; 2) + NC [BD] [Dual Audio][1080p][HEVC 10bit x265][OPUS][Eng
+        Sub] [Batch]\">[Anime Time] Fire Force (Enen no Shouboutai) (Season 1 &amp;
+        2) + NC [BD] [Dual Audio][1080p][HEVC 10bit x265][OPUS][Eng Sub] [Batch]</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2089965.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:531fa2334a4d3efffa9e8e96531e15e29c333149&amp;dn=%5BAnime%20Time%5D%20Fire%20Force%20%28Enen%20no%20Shouboutai%29%20%28Season%201%20%26%202%29%20%2B%20NC%20%5BBD%5D%20%5BDual%20Audio%5D%5B1080p%5D%5BHEVC%2010bit%20x265%5D%5BOPUS%5D%5BEng%20Sub%5D%20%5BBatch%5D&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">32.2
+        GiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1774427845\">2026-03-25
+        08:37</td>\n\n\t\t\t\t<td class=\"text-center\">16</td>\n\t\t\t\t<td class=\"text-center\">7</td>\n\t\t\t\t<td
+        class=\"text-center\">1377</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_3\" title=\"Anime - Non-English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/1_3.png\" alt=\"Anime - Non-English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/2088601\" title=\"[T3KASHi] Fire Force S03E23 MULTi 1080p CR
+        WEBRiP AAC 2.0 x.265 (Enen no Shouboutai, VF, VOSTFR)\">[T3KASHi] Fire Force
+        S03E23 MULTi 1080p CR WEBRiP AAC 2.0 x.265 (Enen no Shouboutai, VF, VOSTFR)</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2088601.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:d7b768e8415ac0f7d7f660e67cdaea9cb016601e&amp;dn=%5BT3KASHi%5D%20Fire%20Force%20S03E23%20MULTi%201080p%20CR%20WEBRiP%20AAC%202.0%20x.265%20%28Enen%20no%20Shouboutai%2C%20VF%2C%20VOSTFR%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">345.7
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1774089556\">2026-03-21
+        10:39</td>\n\n\t\t\t\t<td class=\"text-center\">4</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">290</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_3\" title=\"Anime - Non-English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/1_3.png\" alt=\"Anime - Non-English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/2088596\" title=\"Fire Force S03E23 MULTi 1080p WEB x264 AAC
+        -Tsundere-Raws (CR) (VF, FRENCH, VOSTFR, Enen no Shouboutai: San no Shou,
+        Fire Force Season 3)\">Fire Force S03E23 MULTi 1080p WEB x264 AAC -Tsundere-Raws
+        (CR) (VF, FRENCH, VOSTFR, Enen no Shouboutai: San no Shou, Fire Force Season
+        3)</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2088596.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:be559bd85dd7449a0163ab1ec97ee4cbd78119cf&amp;dn=Fire%20Force%20S03E23%20MULTi%201080p%20WEB%20x264%20AAC%20-Tsundere-Raws%20%28CR%29%20%28VF%2C%20FRENCH%2C%20VOSTFR%2C%20Enen%20no%20Shouboutai%3A%20San%20no%20Shou%2C%20Fire%20Force%20Season%203%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">1.4
+        GiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1774088396\">2026-03-21
+        10:19</td>\n\n\t\t\t\t<td class=\"text-center\">22</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">596</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_3\" title=\"Anime - Non-English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/1_3.png\" alt=\"Anime - Non-English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/2088591\" title=\"Fire.Force.S03E23.MULTi.1080p.WEBRiP.x265-KAF\">Fire.Force.S03E23.MULTi.1080p.WEBRiP.x265-KAF</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2088591.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:fb7f075d22075c671c31f6f667807cc66010ea43&amp;dn=Fire.Force.S03E23.MULTi.1080p.WEBRiP.x265-KAF&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">451.7
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1774087453\">2026-03-21
+        10:04</td>\n\n\t\t\t\t<td class=\"text-center\">6</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">207</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_3\" title=\"Anime - Non-English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/1_3.png\" alt=\"Anime - Non-English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/2088556\" title=\"[LoliHouse] \u708E\u708E\u6D88\u9632\u961F
+        \u53C1\u4E4B\u7AE0 / Enen no Shouboutai S3 / Fire Force Season 3 - 23 [WebRip
+        1080p HEVC-10bit AAC][\u7B80\u7E41\u5185\u5C01\u5B57\u5E55](\u68C0\u7D22\u7528\uFF1A\u708E\u708E\u6D88\u9632\u961F
+        \u7B2C\u4E09\u5B63)\">[LoliHouse] \u708E\u708E\u6D88\u9632\u961F \u53C1\u4E4B\u7AE0
+        / Enen no Shouboutai S3 / Fire Force Season 3 - 23 [WebRip 1080p HEVC-10bit
+        AAC][\u7B80\u7E41\u5185\u5C01\u5B57\u5E55](\u68C0\u7D22\u7528\uFF1A\u708E\u708E\u6D88\u9632\u961F
+        \u7B2C\u4E09\u5B63)</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/2088556.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:5e31d0458d118ddaec855a811d37be7dd15e1e62&amp;dn=%5BLoliHouse%5D%20%E7%82%8E%E7%82%8E%E6%B6%88%E9%98%B2%E9%98%9F%20%E5%8F%81%E4%B9%8B%E7%AB%A0%20%2F%20Enen%20no%20Shouboutai%20S3%20%2F%20Fire%20Force%20Season%203%20-%2023%20%5BWebRip%201080p%20HEVC-10bit%20AAC%5D%5B%E7%AE%80%E7%B9%81%E5%86%85%E5%B0%81%E5%AD%97%E5%B9%95%5D%28%E6%A3%80%E7%B4%A2%E7%94%A8%EF%BC%9A%E7%82%8E%E7%82%8E%E6%B6%88%E9%98%B2%E9%98%9F%20%E7%AC%AC%E4%B8%89%E5%AD%A3%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">601.9
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1774064944\">2026-03-21
+        03:49</td>\n\n\t\t\t\t<td class=\"text-center\">4</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">997</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2088510\" title=\"[Yameii] Fire
+        Force - S03E23 [English Dub] [CR WEB-DL 1080p H264 AAC] [BF86155D] (En&#39;en/Enen
+        no Shouboutai San no Shou | Season 3 | S3)\">[Yameii] Fire Force - S03E23
+        [English Dub] [CR WEB-DL 1080p H264 AAC] [BF86155D] (En&#39;en/Enen no Shouboutai
+        San no Shou | Season 3 | S3)</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/2088510.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:e90bf7cde8c4ab2fa4a83da4c5d1d107d9f3f807&amp;dn=%5BYameii%5D%20Fire%20Force%20-%20S03E23%20%5BEnglish%20Dub%5D%20%5BCR%20WEB-DL%201080p%20H264%20AAC%5D%20%5BBF86155D%5D%20%28En%27en%2FEnen%20no%20Shouboutai%20San%20no%20Shou%20%7C%20Season%203%20%7C%20S3%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">1.4
+        GiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1774046523\">2026-03-20
+        22:42</td>\n\n\t\t\t\t<td class=\"text-center\">9</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">1497</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"danger\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2088468\" title=\"[Judas] Enen no
+        Shouboutai (Fire Force) - S03E23 [1080p][HEVC x265 10bit][Multi-Subs] (Weekly)\">[Judas]
+        Enen no Shouboutai (Fire Force) - S03E23 [1080p][HEVC x265 10bit][Multi-Subs]
+        (Weekly)</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/2088468.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:0bb744cffa0ea9e06c3dd43cbb5c3fe43b890ca9&amp;dn=%5BJudas%5D%20Enen%20no%20Shouboutai%20%28Fire%20Force%29%20-%20S03E23%20%5B1080p%5D%5BHEVC%20x265%2010bit%5D%5BMulti-Subs%5D%20%28Weekly%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">451.9
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1774032618\">2026-03-20
+        18:50</td>\n\n\t\t\t\t<td class=\"text-center\">22</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">3943</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_3\" title=\"Anime - Non-English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/1_3.png\" alt=\"Anime - Non-English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/2088466\" title=\"Fire.Force.S03E23.VOSTFR.1080p.WEBRiP.x265-KAF\">Fire.Force.S03E23.VOSTFR.1080p.WEBRiP.x265-KAF</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2088466.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:c7bbaff820a2c16e25ed7a06d226f80f28189fc7&amp;dn=Fire.Force.S03E23.VOSTFR.1080p.WEBRiP.x265-KAF&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">363.6
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1774031272\">2026-03-20
+        18:27</td>\n\n\t\t\t\t<td class=\"text-center\">9</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">562</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2088453\" title=\"Fire Force S03E23
+        Despair Saintess 1080p CR WEB-DL DUAL AAC2.0 H 264-VARYG (Enen no Shouboutai,
+        Dual-Audio, Multi-Subs)\">Fire Force S03E23 Despair Saintess 1080p CR WEB-DL
+        DUAL AAC2.0 H 264-VARYG (Enen no Shouboutai, Dual-Audio, Multi-Subs)</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2088453.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:c9d1731829c4d59d2c9725450e50e15b629c7586&amp;dn=Fire%20Force%20S03E23%20Despair%20Saintess%201080p%20CR%20WEB-DL%20DUAL%20AAC2.0%20H%20264-VARYG%20%28Enen%20no%20Shouboutai%2C%20Dual-Audio%2C%20Multi-Subs%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">1.5
+        GiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1774029275\">2026-03-20
+        17:54</td>\n\n\t\t\t\t<td class=\"text-center\">16</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">1840</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2088448\" title=\"Fire Force S03E23
+        Despair Saintess 1080p CR WEB-DL MULTi AAC2.0 H 264-VARYG (Enen no Shouboutai,
+        Multi-Audio, Multi-Subs)\">Fire Force S03E23 Despair Saintess 1080p CR WEB-DL
+        MULTi AAC2.0 H 264-VARYG (Enen no Shouboutai, Multi-Audio, Multi-Subs)</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2088448.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:7179cec1745ed019139aa519344497859f5aaa30&amp;dn=Fire%20Force%20S03E23%20Despair%20Saintess%201080p%20CR%20WEB-DL%20MULTi%20AAC2.0%20H%20264-VARYG%20%28Enen%20no%20Shouboutai%2C%20Multi-Audio%2C%20Multi-Subs%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">1.7
+        GiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1774028601\">2026-03-20
+        17:43</td>\n\n\t\t\t\t<td class=\"text-center\">7</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">1322</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2088445\" title=\"[Yameii] Fire
+        Force - S03E23 [English Dub] [CR WEB-DL 720p H264 AAC] [9C524CE0] (En&#39;en/Enen
+        no Shouboutai San no Shou | Season 3 | S3)\">[Yameii] Fire Force - S03E23
+        [English Dub] [CR WEB-DL 720p H264 AAC] [9C524CE0] (En&#39;en/Enen no Shouboutai
+        San no Shou | Season 3 | S3)</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/2088445.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:04e62c6741ff1634f08765119d5e0678850bd19c&amp;dn=%5BYameii%5D%20Fire%20Force%20-%20S03E23%20%5BEnglish%20Dub%5D%20%5BCR%20WEB-DL%20720p%20H264%20AAC%5D%20%5B9C524CE0%5D%20%28En%27en%2FEnen%20no%20Shouboutai%20San%20no%20Shou%20%7C%20Season%203%20%7C%20S3%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">723.5
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1774028318\">2026-03-20
+        17:38</td>\n\n\t\t\t\t<td class=\"text-center\">5</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">953</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2088442\" title=\"Fire Force S03E23
+        Scene 23 1080p NF WEB-DL AAC2.0 H 264-VARYG (Enen no Shouboutai, Multi-Subs)\">Fire
+        Force S03E23 Scene 23 1080p NF WEB-DL AAC2.0 H 264-VARYG (Enen no Shouboutai,
+        Multi-Subs)</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/2088442.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:dbcac244e02f67ff66f0802384acf71535bf6e47&amp;dn=Fire%20Force%20S03E23%20Scene%2023%201080p%20NF%20WEB-DL%20AAC2.0%20H%20264-VARYG%20%28Enen%20no%20Shouboutai%2C%20Multi-Subs%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">882.8
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1774028251\">2026-03-20
+        17:37</td>\n\n\t\t\t\t<td class=\"text-center\">3</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">327</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_3\" title=\"Anime - Non-English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/1_3.png\" alt=\"Anime - Non-English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/2088435\" title=\"Fire Force S03E23 VOSTFR 1080p WEB x264 AAC
+        -Tsundere-Raws (CR) (Enen no Shouboutai: San no Shou Part 2,Fire Force Season
+        3 Part 2)\">Fire Force S03E23 VOSTFR 1080p WEB x264 AAC -Tsundere-Raws (CR)
+        (Enen no Shouboutai: San no Shou Part 2,Fire Force Season 3 Part 2)</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2088435.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:9640e990993154d1cba6274619fa9aa5a47e6462&amp;dn=Fire%20Force%20S03E23%20VOSTFR%201080p%20WEB%20x264%20AAC%20-Tsundere-Raws%20%28CR%29%20%28Enen%20no%20Shouboutai%3A%20San%20no%20Shou%20Part%202%2CFire%20Force%20Season%203%20Part%202%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">1.4
+        GiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1774027964\">2026-03-20
+        17:32</td>\n\n\t\t\t\t<td class=\"text-center\">17</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">1635</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_3\" title=\"Anime - Non-English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/1_3.png\" alt=\"Anime - Non-English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/2088432\" title=\"Fire Force S03E23 VOSTFR 720p WEB x264 AAC
+        -Tsundere-Raws (CR) (Enen no Shouboutai: San no Shou Part 2,Fire Force Season
+        3 Part 2)\">Fire Force S03E23 VOSTFR 720p WEB x264 AAC -Tsundere-Raws (CR)
+        (Enen no Shouboutai: San no Shou Part 2,Fire Force Season 3 Part 2)</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2088432.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:cbbdd27c626f290a433120e931cf0d1efb739d51&amp;dn=Fire%20Force%20S03E23%20VOSTFR%20720p%20WEB%20x264%20AAC%20-Tsundere-Raws%20%28CR%29%20%28Enen%20no%20Shouboutai%3A%20San%20no%20Shou%20Part%202%2CFire%20Force%20Season%203%20Part%202%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">713.2
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1774027940\">2026-03-20
+        17:32</td>\n\n\t\t\t\t<td class=\"text-center\">3</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">603</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2088431\" title=\"[ToonsHub] Fire
+        Force S03E23 1080p CR WEB-DL DUAL AAC2.0 H.264 (Enen no Shouboutai, Dual-Audio,
+        Multi-Subs)\">[ToonsHub] Fire Force S03E23 1080p CR WEB-DL DUAL AAC2.0 H.264
+        (Enen no Shouboutai, Dual-Audio, Multi-Subs)</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2088431.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:37a0639678494045915c5c47d661ff3011dfa43e&amp;dn=%5BToonsHub%5D%20Fire%20Force%20S03E23%201080p%20CR%20WEB-DL%20DUAL%20AAC2.0%20H.264%20%28Enen%20no%20Shouboutai%2C%20Dual-Audio%2C%20Multi-Subs%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">1.5
+        GiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1774027932\">2026-03-20
+        17:32</td>\n\n\t\t\t\t<td class=\"text-center\">65</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">3692</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2088424#comments\" class=\"comments\"
+        title=\"1 comment\">\n\t\t\t\t\t\t<i class=\"fa fa-comments-o\"></i>1</a>\n\t\t\t\t\t<a
+        href=\"/view/2088424\" title=\"[ToonsHub] Fire Force S03E23 1080p NF WEB-DL
+        AAC2.0 H.264 (Enen no Shouboutai, Multi-Subs)\">[ToonsHub] Fire Force S03E23
+        1080p NF WEB-DL AAC2.0 H.264 (Enen no Shouboutai, Multi-Subs)</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2088424.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:0404b5bd1e14ee8cc19d78518bbbea3d137632d3&amp;dn=%5BToonsHub%5D%20Fire%20Force%20S03E23%201080p%20NF%20WEB-DL%20AAC2.0%20H.264%20%28Enen%20no%20Shouboutai%2C%20Multi-Subs%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">882.7
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1774027444\">2026-03-20
+        17:24</td>\n\n\t\t\t\t<td class=\"text-center\">81</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">5775</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_3\" title=\"Anime - Non-English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/1_3.png\" alt=\"Anime - Non-English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/2085978\" title=\"Fire Force S03E21 MULTi 1080p WEB x264 AAC
+        -Tsundere-Raws (CR) (VF, FRENCH, VOSTFR, Enen no Shouboutai: San no Shou,
+        Fire Force Season 3)\">Fire Force S03E21 MULTi 1080p WEB x264 AAC -Tsundere-Raws
+        (CR) (VF, FRENCH, VOSTFR, Enen no Shouboutai: San no Shou, Fire Force Season
+        3)</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2085978.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:5b1be7c3080e17e50853e9bf12c968286046a2b1&amp;dn=Fire%20Force%20S03E21%20MULTi%201080p%20WEB%20x264%20AAC%20-Tsundere-Raws%20%28CR%29%20%28VF%2C%20FRENCH%2C%20VOSTFR%2C%20Enen%20no%20Shouboutai%3A%20San%20no%20Shou%2C%20Fire%20Force%20Season%203%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">1.4
+        GiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1773492987\">2026-03-14
+        12:56</td>\n\n\t\t\t\t<td class=\"text-center\">22</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">570</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_3\" title=\"Anime - Non-English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/1_3.png\" alt=\"Anime - Non-English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/2085935\" title=\"Fire Force S03E22 MULTi 1080p WEB x264 AAC
+        -Tsundere-Raws (CR) (VF, FRENCH, VOSTFR, Enen no Shouboutai: San no Shou,
+        Fire Force Season 3)\">Fire Force S03E22 MULTi 1080p WEB x264 AAC -Tsundere-Raws
+        (CR) (VF, FRENCH, VOSTFR, Enen no Shouboutai: San no Shou, Fire Force Season
+        3)</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2085935.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:fdf46cf9b1bcd9bade2826a13fd85703b8e54da9&amp;dn=Fire%20Force%20S03E22%20MULTi%201080p%20WEB%20x264%20AAC%20-Tsundere-Raws%20%28CR%29%20%28VF%2C%20FRENCH%2C%20VOSTFR%2C%20Enen%20no%20Shouboutai%3A%20San%20no%20Shou%2C%20Fire%20Force%20Season%203%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">1.4
+        GiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1773483086\">2026-03-14
+        10:11</td>\n\n\t\t\t\t<td class=\"text-center\">19</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">607</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_3\" title=\"Anime - Non-English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/1_3.png\" alt=\"Anime - Non-English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/2085909\" title=\"[T3KASHi] Fire Force S03E22 MULTi 1080p CR
+        WEBRiP AAC 2.0 x.265 (Enen no Shouboutai, VF, VOSTFR)\">[T3KASHi] Fire Force
+        S03E22 MULTi 1080p CR WEBRiP AAC 2.0 x.265 (Enen no Shouboutai, VF, VOSTFR)</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2085909.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:0c9efa452894406e768c3ddcaa13adaf8c888276&amp;dn=%5BT3KASHi%5D%20Fire%20Force%20S03E22%20MULTi%201080p%20CR%20WEBRiP%20AAC%202.0%20x.265%20%28Enen%20no%20Shouboutai%2C%20VF%2C%20VOSTFR%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">313.2
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1773476738\">2026-03-14
+        08:25</td>\n\n\t\t\t\t<td class=\"text-center\">6</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">323</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_3\" title=\"Anime - Non-English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/1_3.png\" alt=\"Anime - Non-English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/2085895\" title=\"[LoliHouse] \u708E\u708E\u6D88\u9632\u961F
+        \u53C1\u4E4B\u7AE0 / Enen no Shouboutai S3 / Fire Force Season 3 - 22 [WebRip
+        1080p HEVC-10bit AAC][\u7B80\u7E41\u5185\u5C01\u5B57\u5E55](\u68C0\u7D22\u7528\uFF1A\u708E\u708E\u6D88\u9632\u961F
+        \u7B2C\u4E09\u5B63)\">[LoliHouse] \u708E\u708E\u6D88\u9632\u961F \u53C1\u4E4B\u7AE0
+        / Enen no Shouboutai S3 / Fire Force Season 3 - 22 [WebRip 1080p HEVC-10bit
+        AAC][\u7B80\u7E41\u5185\u5C01\u5B57\u5E55](\u68C0\u7D22\u7528\uFF1A\u708E\u708E\u6D88\u9632\u961F
+        \u7B2C\u4E09\u5B63)</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/2085895.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:a182e06c861675171f1d2d5cf1365df1942da620&amp;dn=%5BLoliHouse%5D%20%E7%82%8E%E7%82%8E%E6%B6%88%E9%98%B2%E9%98%9F%20%E5%8F%81%E4%B9%8B%E7%AB%A0%20%2F%20Enen%20no%20Shouboutai%20S3%20%2F%20Fire%20Force%20Season%203%20-%2022%20%5BWebRip%201080p%20HEVC-10bit%20AAC%5D%5B%E7%AE%80%E7%B9%81%E5%86%85%E5%B0%81%E5%AD%97%E5%B9%95%5D%28%E6%A3%80%E7%B4%A2%E7%94%A8%EF%BC%9A%E7%82%8E%E7%82%8E%E6%B6%88%E9%98%B2%E9%98%9F%20%E7%AC%AC%E4%B8%89%E5%AD%A3%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">547.4
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1773469684\">2026-03-14
+        06:28</td>\n\n\t\t\t\t<td class=\"text-center\">4</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">1001</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"danger\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2085824\" title=\"[Judas] Enen no
+        Shouboutai (Fire Force) - S03E22 [1080p][HEVC x265 10bit][Multi-Subs] (Weekly)\">[Judas]
+        Enen no Shouboutai (Fire Force) - S03E22 [1080p][HEVC x265 10bit][Multi-Subs]
+        (Weekly)</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/2085824.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:c91e6619afb4db2123e04bfb5ee17fc9cee78112&amp;dn=%5BJudas%5D%20Enen%20no%20Shouboutai%20%28Fire%20Force%29%20-%20S03E22%20%5B1080p%5D%5BHEVC%20x265%2010bit%5D%5BMulti-Subs%5D%20%28Weekly%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">398.5
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1773428907\">2026-03-13
+        19:08</td>\n\n\t\t\t\t<td class=\"text-center\">27</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">4050</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_3\" title=\"Anime - Non-English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/1_3.png\" alt=\"Anime - Non-English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/2085818\" title=\"Fire.Force.S03E22.MULTi.1080p.WEBRiP.x265-KAF\">Fire.Force.S03E22.MULTi.1080p.WEBRiP.x265-KAF</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2085818.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:8a59a7429c521949c05b9c2f4caad1b7ed21103e&amp;dn=Fire.Force.S03E22.MULTi.1080p.WEBRiP.x265-KAF&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">405.9
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1773426642\">2026-03-13
+        18:30</td>\n\n\t\t\t\t<td class=\"text-center\">6</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">376</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_3\" title=\"Anime - Non-English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/1_3.png\" alt=\"Anime - Non-English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/2085816\" title=\"Fire.Force.S03E22.VOSTFR.1080p.WEBRiP.x265-KAF\">Fire.Force.S03E22.VOSTFR.1080p.WEBRiP.x265-KAF</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2085816.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:688dd3af986f3ec8ee0f39adc949280952c6324b&amp;dn=Fire.Force.S03E22.VOSTFR.1080p.WEBRiP.x265-KAF&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">317.7
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1773426325\">2026-03-13
+        18:25</td>\n\n\t\t\t\t<td class=\"text-center\">10</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">537</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2085806\" title=\"Fire Force S03E22
+        Hero Resurrected 1080p CR WEB-DL MULTi AAC2.0 H 264-VARYG (Enen no Shouboutai,
+        Multi-Audio, Multi-Subs)\">Fire Force S03E22 Hero Resurrected 1080p CR WEB-DL
+        MULTi AAC2.0 H 264-VARYG (Enen no Shouboutai, Multi-Audio, Multi-Subs)</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2085806.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:c997b6385481042d035caf9fce351d2ab4036251&amp;dn=Fire%20Force%20S03E22%20Hero%20Resurrected%201080p%20CR%20WEB-DL%20MULTi%20AAC2.0%20H%20264-VARYG%20%28Enen%20no%20Shouboutai%2C%20Multi-Audio%2C%20Multi-Subs%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">1.7
+        GiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1773423835\">2026-03-13
+        17:43</td>\n\n\t\t\t\t<td class=\"text-center\">2</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">1202</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2085803\" title=\"[Yameii] Fire
+        Force - S03E22 [English Dub] [CR WEB-DL 1080p H264 AAC] [46709648] (En&#39;en/Enen
+        no Shouboutai San no Shou | Season 3 | S3)\">[Yameii] Fire Force - S03E22
+        [English Dub] [CR WEB-DL 1080p H264 AAC] [46709648] (En&#39;en/Enen no Shouboutai
+        San no Shou | Season 3 | S3)</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/2085803.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:b3cc529b79d65452f3bff5364049061be34cb5bd&amp;dn=%5BYameii%5D%20Fire%20Force%20-%20S03E22%20%5BEnglish%20Dub%5D%20%5BCR%20WEB-DL%201080p%20H264%20AAC%5D%20%5B46709648%5D%20%28En%27en%2FEnen%20no%20Shouboutai%20San%20no%20Shou%20%7C%20Season%203%20%7C%20S3%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">1.4
+        GiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1773423631\">2026-03-13
+        17:40</td>\n\n\t\t\t\t<td class=\"text-center\">12</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">1759</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2085801\" title=\"[Yameii] Fire
+        Force - S03E22 [English Dub] [CR WEB-DL 720p H264 AAC] [3130DF1D] (En&#39;en/Enen
+        no Shouboutai San no Shou | Season 3 | S3)\">[Yameii] Fire Force - S03E22
+        [English Dub] [CR WEB-DL 720p H264 AAC] [3130DF1D] (En&#39;en/Enen no Shouboutai
+        San no Shou | Season 3 | S3)</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/2085801.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:95afb114ad570c7706f8fa7859ea26119d51fee6&amp;dn=%5BYameii%5D%20Fire%20Force%20-%20S03E22%20%5BEnglish%20Dub%5D%20%5BCR%20WEB-DL%20720p%20H264%20AAC%5D%20%5B3130DF1D%5D%20%28En%27en%2FEnen%20no%20Shouboutai%20San%20no%20Shou%20%7C%20Season%203%20%7C%20S3%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">724.5
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1773423556\">2026-03-13
+        17:39</td>\n\n\t\t\t\t<td class=\"text-center\">5</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">834</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2085800\" title=\"Fire Force S03E22
+        Scene 22 1080p NF WEB-DL AAC2.0 H 264-VARYG (Enen no Shouboutai, Multi-Subs)\">Fire
+        Force S03E22 Scene 22 1080p NF WEB-DL AAC2.0 H 264-VARYG (Enen no Shouboutai,
+        Multi-Subs)</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/2085800.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:1cc50b906dda7e3be804f9e2c993da4d7b5f998d&amp;dn=Fire%20Force%20S03E22%20Scene%2022%201080p%20NF%20WEB-DL%20AAC2.0%20H%20264-VARYG%20%28Enen%20no%20Shouboutai%2C%20Multi-Subs%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">884.8
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1773423459\">2026-03-13
+        17:37</td>\n\n\t\t\t\t<td class=\"text-center\">3</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">196</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2085799\" title=\"Fire Force S03E22
+        Hero Resurrected 1080p CR WEB-DL DUAL AAC2.0 H 264-VARYG (Enen no Shouboutai,
+        Dual-Audio, Multi-Subs)\">Fire Force S03E22 Hero Resurrected 1080p CR WEB-DL
+        DUAL AAC2.0 H 264-VARYG (Enen no Shouboutai, Dual-Audio, Multi-Subs)</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2085799.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:ebd3e66692c174913e18d73f444b1ddf7f0615d5&amp;dn=Fire%20Force%20S03E22%20Hero%20Resurrected%201080p%20CR%20WEB-DL%20DUAL%20AAC2.0%20H%20264-VARYG%20%28Enen%20no%20Shouboutai%2C%20Dual-Audio%2C%20Multi-Subs%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">1.5
+        GiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1773423142\">2026-03-13
+        17:32</td>\n\n\t\t\t\t<td class=\"text-center\">91</td>\n\t\t\t\t<td class=\"text-center\">1</td>\n\t\t\t\t<td
+        class=\"text-center\">5500</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2085798\" title=\"[ToonsHub] Fire
+        Force S03E22 1080p CR WEB-DL DUAL AAC2.0 H.264 (Enen no Shouboutai, Dual-Audio,
+        Multi-Subs)\">[ToonsHub] Fire Force S03E22 1080p CR WEB-DL DUAL AAC2.0 H.264
+        (Enen no Shouboutai, Dual-Audio, Multi-Subs)</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2085798.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:4e915bc20f765619784db9f84bc7aebad95c307a&amp;dn=%5BToonsHub%5D%20Fire%20Force%20S03E22%201080p%20CR%20WEB-DL%20DUAL%20AAC2.0%20H.264%20%28Enen%20no%20Shouboutai%2C%20Dual-Audio%2C%20Multi-Subs%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">1.5
+        GiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1773423134\">2026-03-13
+        17:32</td>\n\n\t\t\t\t<td class=\"text-center\">12</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">1051</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_3\" title=\"Anime - Non-English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/1_3.png\" alt=\"Anime - Non-English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/2085796\" title=\"Fire Force S03E22 VOSTFR 1080p WEB x264 AAC
+        -Tsundere-Raws (CR) (Enen no Shouboutai: San no Shou Part 2,Fire Force Season
+        3 Part 2)\">Fire Force S03E22 VOSTFR 1080p WEB x264 AAC -Tsundere-Raws (CR)
+        (Enen no Shouboutai: San no Shou Part 2,Fire Force Season 3 Part 2)</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2085796.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:7f294b0b082e10ed13cec844966e791dc2c9f0a5&amp;dn=Fire%20Force%20S03E22%20VOSTFR%201080p%20WEB%20x264%20AAC%20-Tsundere-Raws%20%28CR%29%20%28Enen%20no%20Shouboutai%3A%20San%20no%20Shou%20Part%202%2CFire%20Force%20Season%203%20Part%202%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">1.4
+        GiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1773423122\">2026-03-13
+        17:32</td>\n\n\t\t\t\t<td class=\"text-center\">23</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">1712</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_3\" title=\"Anime - Non-English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/1_3.png\" alt=\"Anime - Non-English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/2085792\" title=\"Fire Force S03E22 VOSTFR 720p WEB x264 AAC
+        -Tsundere-Raws (CR) (Enen no Shouboutai: San no Shou Part 2,Fire Force Season
+        3 Part 2)\">Fire Force S03E22 VOSTFR 720p WEB x264 AAC -Tsundere-Raws (CR)
+        (Enen no Shouboutai: San no Shou Part 2,Fire Force Season 3 Part 2)</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2085792.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:39791cc5434dae0f7f55a422e0e2e5708ad623ca&amp;dn=Fire%20Force%20S03E22%20VOSTFR%20720p%20WEB%20x264%20AAC%20-Tsundere-Raws%20%28CR%29%20%28Enen%20no%20Shouboutai%3A%20San%20no%20Shou%20Part%202%2CFire%20Force%20Season%203%20Part%202%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">713.3
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1773423096\">2026-03-13
+        17:31</td>\n\n\t\t\t\t<td class=\"text-center\">2</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">521</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2085787#comments\" class=\"comments\"
+        title=\"1 comment\">\n\t\t\t\t\t\t<i class=\"fa fa-comments-o\"></i>1</a>\n\t\t\t\t\t<a
+        href=\"/view/2085787\" title=\"[ToonsHub] Fire Force S03E22 1080p NF WEB-DL
+        AAC2.0 H.264 (Enen no Shouboutai, Multi-Subs)\">[ToonsHub] Fire Force S03E22
+        1080p NF WEB-DL AAC2.0 H.264 (Enen no Shouboutai, Multi-Subs)</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2085787.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:035e999173e9a7d6fffcc57a7eb5eb66d61aac94&amp;dn=%5BToonsHub%5D%20Fire%20Force%20S03E22%201080p%20NF%20WEB-DL%20AAC2.0%20H.264%20%28Enen%20no%20Shouboutai%2C%20Multi-Subs%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">884.8
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1773422654\">2026-03-13
+        17:24</td>\n\n\t\t\t\t<td class=\"text-center\">103</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">5496</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2084477#comments\" class=\"comments\"
+        title=\"5 comments\">\n\t\t\t\t\t\t<i class=\"fa fa-comments-o\"></i>5</a>\n\t\t\t\t\t<a
+        href=\"/view/2084477\" title=\"[GetItTwisted] Fire Force S01 [BD 1080p AVC
+        Opus Dual-Audio] | Enen no Shouboutai | Season 1\">[GetItTwisted] Fire Force
+        S01 [BD 1080p AVC Opus Dual-Audio] | Enen no Shouboutai | Season 1</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/2084477.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:a50cb0c9578b1fb53039f8630939dcca24c93bb1&amp;dn=%5BGetItTwisted%5D%20Fire%20Force%20S01%20%5BBD%201080p%20AVC%20Opus%20Dual-Audio%5D%20%7C%20Enen%20no%20Shouboutai%20%7C%20Season%201&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">65.8
+        GiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1773077089\">2026-03-09
+        17:24</td>\n\n\t\t\t\t<td class=\"text-center\">44</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">1749</td>\n\t\t\t</tr>\n\t\t</tbody>\n\t</table>\n</div>\n\n<div
+        class=\"center\">\n\t<div class=\"pagination-page-info\">Displaying results
+        1-75 out of 832 results.<br>\nPlease refine your search results if you can't
+        find what you were looking for.</div>\n\t<ul class=\"pagination\"><li class=\"previous
+        disabled unavailable\"><a> &laquo; </a></li><li class=\"active\"><a>1</a></li><li><a
+        href=\"/?f=0&c=1_0&q=fire+force&p=2\">2</a></li><li><a href=\"/?f=0&c=1_0&q=fire+force&p=3\">3</a></li><li><a
+        href=\"/?f=0&c=1_0&q=fire+force&p=4\">4</a></li><li><a href=\"/?f=0&c=1_0&q=fire+force&p=5\">5</a></li><li
+        class=\"disabled\"><a>...</a></li><li><a href=\"/?f=0&c=1_0&q=fire+force&p=11\">11</a></li><li><a
+        href=\"/?f=0&c=1_0&q=fire+force&p=12\">12</a></li><li class=\"next\"><a href=\"/?f=0&c=1_0&q=fire+force&p=2\">&raquo;</a></li></ul>\n</div>\n\t\t</div>
+        <!-- /container -->\n\n\t\t<footer style=\"text-align: center;\">\n\t\t\t<p>Dark
+        Mode: <a href=\"#\" id=\"themeToggle\">Toggle</a></p>\n\t\t</footer>\n\t</body>\n</html>"
+    headers:
+      Cache-Control:
+      - no-cache, no-store, must-revalidate
+      Connection:
+      - keep-alive
+      Content-Security-Policy:
+      - upgrade-insecure-requests;
+      Content-Type:
+      - text/html; charset=utf-8
+      Keep-Alive:
+      - timeout=60
+      Referrer-Policy:
+      - same-origin
+      Server:
+      - ddos-guard
+      Transfer-Encoding:
+      - chunked
+      X-Proxy-Cache:
+      - EXPIRED
+      X-Robots-Tag:
+      - noarchive
+      content-length:
+      - '124957'
+    status:
+      code: 200
+      message: OK
+version: 1
