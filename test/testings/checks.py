@@ -28,14 +28,15 @@ def check_list_item(item, endpoint: str, category_class):
     assert isinstance(item.id, int) and item.id > 0, item
     assert isinstance(item.category, category_class), item.category
     assert item.url == f'{endpoint}/view/{item.id}'
-    # NOTE: torrent_download_url is deliberately not checked, it is wrong for torrents without a .torrent file (#6).
+    # torrents without a .torrent file (magnet only) have no download link
+    assert item.torrent_download_url in (None, f'{endpoint}/download/{item.id}.torrent'), item.torrent_download_url
     assert item.magnet_url.startswith('magnet:?xt=urn:btih:'), item.magnet_url
     assert item.title
     # sukebei has old torrents which carry 2000-01-01 as their date
     assert _EARLIEST_TIMESTAMP <= item.timestamp < time.time() + 86400, item.timestamp
     assert item.size >= '0 Bytes'
     assert item.comments >= 0 and item.seeders >= 0 and item.leechers >= 0 and item.downloads >= 0
-    assert isinstance(item.is_trusted, bool) and isinstance(item.is_remake, bool)
+    assert isinstance(item.is_trusted, bool) and isinstance(item.is_remake, bool) and isinstance(item.is_hidden, bool)
     assert item.time == item.datetime.isoformat()
 
 
