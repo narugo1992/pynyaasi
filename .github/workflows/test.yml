@@ -13,25 +13,24 @@ jobs:
     if: ${{ !contains(github.event.head_commit.message, 'ci skip') && !contains(github.event.head_commit.message, 'test skip') }}
     # Replay only: every request is answered from test/cassettes, nothing talks to nyaa.si, see test/cassettes/README.md.
     # The weekly live.yml is the other half, it runs the very same tests against the real sites.
-    # The arm64 macOS runners have no Python 3.8, and setup-python has no 3.8/3.9 for the newest Ubuntu that ubuntu-latest points to
-    # ("The version '3.8' with architecture 'x64' was not found for Ubuntu 26.04"), so these two cells stay on 24.04.
+    # Every runner is pinned to a fixed image, "latest" drifts under us (ubuntu-latest became 26.04, which has no setup-python 3.8/3.9).
     strategy:
       fail-fast: false
       matrix:
         include:
           - { os: 'ubuntu-24.04', python-version: '3.8' }
           - { os: 'ubuntu-24.04', python-version: '3.9' }
-          - { os: 'ubuntu-latest', python-version: '3.10' }
-          - { os: 'ubuntu-latest', python-version: '3.11' }
-          - { os: 'ubuntu-latest', python-version: '3.12' }
-          - { os: 'ubuntu-latest', python-version: '3.13' }
-          - { os: 'ubuntu-latest', python-version: '3.14' }
-          - { os: 'windows-latest', python-version: '3.8' }
-          - { os: 'windows-latest', python-version: '3.12' }
-          - { os: 'windows-latest', python-version: '3.14' }
+          - { os: 'ubuntu-24.04', python-version: '3.10' }
+          - { os: 'ubuntu-24.04', python-version: '3.11' }
+          - { os: 'ubuntu-24.04', python-version: '3.12' }
+          - { os: 'ubuntu-24.04', python-version: '3.13' }
+          - { os: 'ubuntu-24.04', python-version: '3.14' }
+          - { os: 'windows-2025', python-version: '3.8' }
+          - { os: 'windows-2025', python-version: '3.12' }
+          - { os: 'windows-2025', python-version: '3.14' }
           - { os: 'macos-15', python-version: '3.9' }
-          - { os: 'macos-latest', python-version: '3.12' }
-          - { os: 'macos-latest', python-version: '3.14' }
+          - { os: 'macos-15', python-version: '3.12' }
+          - { os: 'macos-15', python-version: '3.14' }
 
     steps:
       - name: Checkout code
