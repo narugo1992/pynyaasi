@@ -235,6 +235,15 @@ class BaseClient:
         """
         Iterates through items on the website with paging support.
 
+        Every torrent is yielded once. The iteration ends when the site has nothing more to give, which
+        happens in three different ways (see also :ref:`site limits <site-limits>`):
+
+        * a page without any row, this is the end of a search which has less than 1000 results;
+        * a page which brings no new torrent. A search is cut off at 1000 results, after that the site
+          keeps answering with the last page (HTTP 200) instead of an empty one;
+        * HTTP 403 on a page after the first one. Browsing without a query is cut off at page 100 (7500 torrents),
+          page 101 is forbidden.
+
         :param query: The search query.
         :type query: str
         :param filter: The filter for items.
@@ -247,17 +256,23 @@ class BaseClient:
         :return: An iterator of ListItem objects.
         :rtype: Iterator[ListItem]
         """
+        seen = set()
         page = from_page
         while True:
-            iterator = self.iter_items_by_page(query, filter, category, sort_by, order, page)
-
             try:
-                first_item = next(iterator)
-            except StopIteration:
+                items = list(self.iter_items_by_page(query, filter, category, sort_by, order, page))
+            except requests.HTTPError as err:
+                # the site refuses pages past its limit, but a refusal of the very first page is a real error
+                if page > from_page and err.response is not None and err.response.status_code == 403:
+                    break
+                raise
+
+            new_items = [item for item in items if item.id not in seen]
+            if not new_items:
                 break
 
-            yield first_item
-            yield from iterator
+            seen.update(item.id for item in new_items)
+            yield from new_items
 
             page += 1
 
