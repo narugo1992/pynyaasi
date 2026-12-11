@@ -1,5 +1,5 @@
 Jinja2
-sphinx
+sphinx>=7,<9
 sphinx_rtd_theme
 enum_tools
 sphinx-toolbox
