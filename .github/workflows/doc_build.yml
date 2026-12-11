@@ -22,7 +22,7 @@ jobs:
       python: ${{ steps.rtd.outputs.python }}
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
       - name: Read the build settings of Read the Docs
         id: rtd
         run: |
@@ -42,7 +42,7 @@ jobs:
       READTHEDOCS_OUTPUT: ${{ github.workspace }}/_rtd_output
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           fetch-depth: 20
       - name: Set up system dependencies (build.apt_packages)
@@ -54,7 +54,7 @@ jobs:
             sudo apt-get install --assume-yes --quiet -- $packages
           fi
       - name: Set up python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: ${{ needs.config.outputs.python }}
       - name: Install dependencies (python.install)
@@ -89,7 +89,7 @@ jobs:
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
       - name: Upload the html
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: docs-html
           path: ${{ env.READTHEDOCS_OUTPUT }}/html

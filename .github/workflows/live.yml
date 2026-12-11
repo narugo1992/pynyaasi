@@ -15,7 +15,8 @@ on:
 jobs:
   live:
     name: Live (py${{ matrix.python-version }})
-    runs-on: ubuntu-latest
+    # 3.8 has no setup-python build for the newest Ubuntu, so pin the runner to 24.04
+    runs-on: ubuntu-24.04
     if: ${{ github.repository == 'narugo1992/pynyaasi' }}
     strategy:
       fail-fast: false
@@ -27,7 +28,7 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           fetch-depth: 20
       - name: Set up system dependencies
@@ -35,7 +36,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y make
       - name: Set up python ${{ matrix.python-version }}
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.python-version }}
       - name: Install dependencies

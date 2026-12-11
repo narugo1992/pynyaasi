@@ -12,13 +12,14 @@ jobs:
     if: ${{ !contains(github.event.head_commit.message, 'ci skip') && !contains(github.event.head_commit.message, 'test skip') }}
     # Replay only: every request is answered from test/cassettes, nothing talks to nyaa.si, see test/cassettes/README.md.
     # The weekly live.yml is the other half, it runs the very same tests against the real sites.
-    # (the arm64 macOS runners have no Python 3.8)
+    # The arm64 macOS runners have no Python 3.8, and setup-python has no 3.8/3.9 for the newest Ubuntu that ubuntu-latest points to
+    # ("The version '3.8' with architecture 'x64' was not found for Ubuntu 26.04"), so these two cells stay on 24.04.
     strategy:
       fail-fast: false
       matrix:
         include:
-          - { os: 'ubuntu-latest', python-version: '3.8' }
-          - { os: 'ubuntu-latest', python-version: '3.9' }
+          - { os: 'ubuntu-24.04', python-version: '3.8' }
+          - { os: 'ubuntu-24.04', python-version: '3.9' }
           - { os: 'ubuntu-latest', python-version: '3.10' }
           - { os: 'ubuntu-latest', python-version: '3.11' }
           - { os: 'ubuntu-latest', python-version: '3.12' }
@@ -33,7 +34,7 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           fetch-depth: 20
       - name: Set up system dependencies on Linux
@@ -53,7 +54,7 @@ jobs:
         run: |
           brew install tree cloc make
       - name: Set up python ${{ matrix.python-version }}
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.python-version }}
       - name: Install dependencies
