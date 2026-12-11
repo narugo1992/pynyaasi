@@ -171,14 +171,14 @@ Source________________________________________________Encode
         assert list(client.iter_items('zzqqxx_no_such_thing_8848_qwe')) == []
 
     def test_iter_items_search_cut_off_at_1000(self, client):
-        """The site stops a search at 1000 results and then repeats the last page, the iteration must end (#4)."""
+        """The site stops a search at 1000 results and then repeats the last page, the iteration must end."""
         # starts at the last full page: 75 results of page 13, 25 of page 14, then page 15 is page 14 again
         items = list(islice(client.iter_items('one piece', from_page=13), 500))
         assert len(items) == 100
         check_list(items, NYAASI_ENDPOINT, CategoryType)
 
     def test_iter_items_browse_cut_off_at_page_100(self, client):
-        """Browsing without a keyword stops at page 100 and page 101 is forbidden, the iteration must end (#5)."""
+        """Browsing without a keyword stops at page 100 and page 101 is forbidden, the iteration must end."""
         items = list(islice(client.iter_items(from_page=99), 500))
         assert len(items) == 150
         check_list(items, NYAASI_ENDPOINT, CategoryType)

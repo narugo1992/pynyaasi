@@ -241,20 +241,30 @@ class BaseClient:
         * a page without any row, this is the end of a search which has less than 1000 results;
         * a page which brings no new torrent. A search is cut off at 1000 results, after that the site
           keeps answering with the last page (HTTP 200) instead of an empty one;
-        * HTTP 403 on a page after the first one. Browsing without a query is cut off at page 100 (7500 torrents),
+        * HTTP 403 on a page after the first requested one. Browsing without a query is cut off at page 100 (7500 torrents),
           page 101 is forbidden.
 
-        :param query: The search query.
-        :type query: str
-        :param filter: The filter for items.
-        :param category: The category for items.
-        :param sort_by: The sorting option.
-        :param order: The sorting order (ascending or descending).
-        :type order: Order
-        :param from_page: The page number to start from.
-        :type from_page: 1
-        :return: An iterator of ListItem objects.
+        :param query: The search query, defaults to ``''`` (everything).
+        :type query: str, optional
+        :param filter: The filter for items, defaults to the default filter of the site.
+        :param category: The category for items, defaults to the default category of the site.
+        :param sort_by: The sorting option, defaults to ``None`` (the order of the site, newest first).
+        :type sort_by: SortBy, optional
+        :param order: The sorting order (ascending or descending), only used together with ``sort_by``.
+        :type order: Order, optional
+        :param from_page: The page number to start from, defaults to ``1``.
+        :type from_page: int, optional
+        :return: An iterator of :class:`ListItem` objects, each torrent once.
         :rtype: Iterator[ListItem]
+        :raises requests.HTTPError: If the site refuses a request, other than the 403 which ends the iteration
+            as described above.
+
+        .. code-block:: python
+
+            client = NyaaSiClient()
+            # at most 1000 results, the site does not serve more for one search
+            items = list(client.iter_items('one piece'))
+
         """
         seen = set()
         page = from_page
