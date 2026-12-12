@@ -83,6 +83,29 @@ wrong enum or an unrelated object with a ``value`` attribute raises ``TypeError`
 raises ``ValueError``. If the site adds a new category, an unknown code in a **response** can also
 raise ``ValueError`` while reading a row, after the request has succeeded.
 
+.. _hash-search:
+
+Searching by info hash
+-----------------------
+
+Both clients accept an exact 40-digit hexadecimal or 32-character Base32 info hash as a search
+query. When the site redirects the search to a detail page, the client checks the site, the
+resource URL and the hash shown on the page. A verified match yields one
+:class:`~pynyaasi.client.client.ListItem` from that response.
+
+.. code-block:: python
+
+    from pynyaasi.nyaasi import NyaaSiClient
+
+    digest = '6869cfa3a7c03e41d7004205deca7e6bf62630c6'
+    hits = list(NyaaSiClient().iter_items(digest))
+
+The search starts when you read the first item. The client follows the redirect once and does
+not fetch the detail page again or request page two. An explicit later page (``page=2`` or
+``from_page=2``) still makes a request and gives no items if the site repeats the verified hit.
+An unexpected redirect raises :class:`~pynyaasi.client.client.NyaaParseError`. If the site
+serves an ordinary results table, normal pagination applies.
+
 .. _site-limits:
 
 Limits of the sites

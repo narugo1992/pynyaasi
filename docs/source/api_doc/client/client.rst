@@ -6,6 +6,13 @@ pynyaasi.client.client
 .. automodule:: pynyaasi.client.client
 
 
+NyaaParseError
+-----------------------------------------------------
+
+.. autoclass:: NyaaParseError
+    :members: __init__
+
+
 ListItem
 -----------------------------------------------------
 

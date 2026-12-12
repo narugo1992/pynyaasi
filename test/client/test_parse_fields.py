@@ -24,7 +24,8 @@ class _FakeSession:
         self._html = html
 
     def get(self, url, params=None, **kwargs):
-        return SimpleNamespace(text=self._html, request=SimpleNamespace(url=url), raise_for_status=lambda: None)
+        return SimpleNamespace(text=self._html, request=SimpleNamespace(url=url), history=[],
+                               raise_for_status=lambda: None)
 
 
 def _fetch(url):

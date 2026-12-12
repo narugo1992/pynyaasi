@@ -1,8 +1,8 @@
+import base64
 import re
 import warnings
 from dataclasses import dataclass
 from enum import Enum
-from itertools import chain
 from typing import Optional, Type, Any, Iterator
 from urllib.parse import urljoin
 
@@ -14,6 +14,50 @@ from .directory import DirectoryTreeNode, Directory, File
 from .enum import SortBy, Order
 from .size import SizeProxy
 from ..utils import load_text_from_enum, get_session, unix_timestamp_to_datetime, load_from_enum, DEFAULT_TIMEOUT
+
+# A verified redirect is the entire search. A normal one-row page can still have a successor.
+_END_OF_SEARCH = object()
+
+
+class NyaaParseError(Exception):
+    """
+    The site returned a successful response that the client could not interpret.
+
+    Catch this exception to distinguish a failed lookup from an empty search. Its attributes
+    describe the requested page without exposing the search terms or the response body.
+
+    :param site: The client's base URL.
+    :type site: str
+    :param operation: The operation, ``search`` or ``get_resource``.
+    :type operation: str
+    :param reason: What prevented the client from reading the page.
+    :type reason: str
+    :param page: The search page number, defaults to ``None`` for a detail lookup.
+    :type page: int, optional
+    :param resource_id: The resource ID if known, defaults to ``None``.
+    :type resource_id: int, optional
+
+    Example::
+
+        >>> from pynyaasi.client import NyaaParseError
+        >>> error = NyaaParseError('https://nyaa.si', 'search', 'Unexpected redirect', page=2)
+        >>> error.page
+        2
+    """
+
+    def __init__(self, site: str, operation: str, reason: str, *, page: Optional[int] = None,
+                 resource_id: Optional[int] = None):
+        self.site = site
+        self.operation = operation
+        self.reason = reason
+        self.page = page
+        self.resource_id = resource_id
+        context = [site, operation]
+        if page is not None:
+            context.append(f'page {page}')
+        if resource_id is not None:
+            context.append(f'resource {resource_id}')
+        super().__init__(f'{" ".join(context)}: {reason}')
 
 
 def _deprecated_is_batch(item) -> bool:
@@ -251,6 +295,9 @@ class BaseClient:
         sending a request. Each option accepts a member of the expected enum, its name or its string
         value. Import the category and filter from the same module as the client.
 
+        If the site redirects an exact info hash to its matching resource, page one yields
+        one :class:`ListItem`. A later page with the same redirect is empty.
+
         :param query: The search query, defaults to ``''`` (everything).
         :type query: str, optional
         :param filter: The site's filter, defaults to ``NO_FILTER``.
@@ -267,6 +314,7 @@ class BaseClient:
         :rtype: Iterator[ListItem]
         :raises TypeError: If an option belongs to another enum or has an unsupported type.
         :raises ValueError: If an option string is unknown or the response contains an unknown category.
+        :raises NyaaParseError: If a redirect cannot be verified as an exact hash match.
         :raises requests.HTTPError: If the site refuses the page.
 
         .. code-block:: python
@@ -291,9 +339,14 @@ class BaseClient:
         resp = self.session.get(self.__endpoint__, params=params, timeout=self.timeout)
 
         resp.raise_for_status()
-        page = pq(resp.text)
+        document = pq(resp.text)
+        if resp.history:
+            hit = self._parse_hash_redirect(resp.request.url, document, query, page)
+            if page == 1:
+                yield hit
+            return _END_OF_SEARCH
 
-        main_table = page('table.torrent-list')
+        main_table = document('table.torrent-list')
         for row in main_table('tbody tr').items():
             is_trusted = bool(row.has_class('success'))
             is_remake = bool(row.has_class('danger'))
@@ -330,15 +383,43 @@ class BaseClient:
                 is_trusted, is_remake, is_hidden,
             )
 
+    def _parse_hash_redirect(self, url: str, document: pq, query: str, page: int) -> ListItem:
+        """Read an exact hash hit from the response that Requests already followed."""
+        target = urlsplit(url)
+        site = urlsplit(self.__endpoint__)
+        view = re.fullmatch(r'/view/([1-9][0-9]*)', target.path)
+        if (target.scheme, target.host) != (site.scheme, site.host) or not view:
+            raise NyaaParseError(self.__endpoint__, 'search', 'Unexpected redirect target', page=page)
+
+        id_ = int(view[1])
+        resource = self._parse_resource(id_, document, url)
+        if re.fullmatch('[A-Za-z2-7]{32}', query):
+            query = base64.b32decode(query, casefold=True).hex()
+        if not re.fullmatch('[a-fA-F0-9]{40}', query) or query.lower() != resource.info_hash.lower():
+            raise NyaaParseError(self.__endpoint__, 'search', 'Redirect does not match the requested hash',
+                                 page=page, resource_id=id_)
+
+        comments = re.fullmatch(r'Comments\s*-\s*([0-9]+)', document('#comments .panel-title').text().strip())
+        if not comments:
+            raise NyaaParseError(self.__endpoint__, 'search', 'Missing comment count', page=page, resource_id=id_)
+        return ListItem(
+            id_, resource.category, int(comments[1]), resource.title, urljoin(url, target.path),
+            resource.torrent_download_url, resource.magnet_url, resource.size_raw, resource.timestamp,
+            resource.seeders, resource.leechers, resource.downloads,
+            resource.is_trusted, resource.is_remake, resource.is_hidden,
+        )
+
     # noinspection PyShadowingBuiltins
     def iter_items(self, query: str = '', filter=..., category=..., sort_by=None, order=Order.DESC,
                    from_page: int = 1):
         """
         Iterates through items on the website with paging support.
 
-        Every torrent is yielded once. The iteration ends when the site has nothing more to give, which
-        happens in three different ways (see also :ref:`site limits <site-limits>`):
+        Every torrent is yielded once. Iteration stops in the following cases
+        (see also :ref:`site limits <site-limits>`):
 
+        * a verified :ref:`info hash redirect <hash-search>` supplies the only hit on page one.
+          The client reuses the detail response and never requests a second page;
         * a page without any row, this is the end of a search which has less than 1000 results;
         * a page which brings no new torrent. A search is cut off at 1000 results, after that the site
           keeps answering with the last page (HTTP 200) instead of an empty one;
@@ -364,6 +445,7 @@ class BaseClient:
         :rtype: Iterator[ListItem]
         :raises TypeError: If an option belongs to another enum or has an unsupported type.
         :raises ValueError: If an option string is unknown or the response contains an unknown category.
+        :raises NyaaParseError: If a redirect cannot be verified as an exact hash match.
         :raises requests.HTTPError: If the site refuses a request, other than the 403 which ends the iteration
             as described above.
 
@@ -384,7 +466,7 @@ class BaseClient:
             # The request is sent when the first row is asked for, so this is the only place where the site can
             # refuse the page (raise_for_status). Rows are parsed one by one afterwards and are not guarded.
             try:
-                first_item = next(iterator)
+                item = next(iterator)
             except StopIteration:
                 break
             except requests.HTTPError as err:
@@ -394,15 +476,18 @@ class BaseClient:
                 raise
 
             has_new = False
-            for item in chain((first_item,), iterator):
+            while True:
                 if item.id not in seen:
                     seen.add(item.id)
                     has_new = True
                     yield item
 
-            if not has_new:
-                break
-
+                try:
+                    item = next(iterator)
+                except StopIteration as end:
+                    if end.value is _END_OF_SEARCH or not has_new:
+                        return
+                    break
             page += 1
 
     def get_resource(self, id_: int):
@@ -416,8 +501,10 @@ class BaseClient:
         """
         resp = self.session.get(f'{self.__endpoint__}/view/{id_}', timeout=self.timeout)
         resp.raise_for_status()
-        page = pq(resp.text)
+        return self._parse_resource(id_, pq(resp.text), resp.request.url)
 
+    def _parse_resource(self, id_: int, page: pq, url: str) -> ResourceItem:
+        """Read the detail page shared by a direct lookup and a redirected search."""
         panels = list(page('body > .container > .panel').items())
 
         # basic information
@@ -435,7 +522,7 @@ class BaseClient:
             if 'magnet' in aitem.text().strip().lower():
                 magnet_url = aitem.attr('href')
             else:
-                torrent_download_url = urljoin(resp.request.url, aitem.attr('href'))
+                torrent_download_url = urljoin(url, aitem.attr('href'))
 
         # header arguments
         arguments = {}
@@ -448,15 +535,14 @@ class BaseClient:
                 label_text = re.sub(r'[\W_]+', '_', label.text().lower()).strip('_')
                 content_text = content.text().strip()
                 if label_text == 'category':
-                    category_raw = urlsplit(urljoin(resp.request.url,
-                                                    content('a:nth-last-child(1)').attr('href'))).query_dict['c']
+                    category_raw = urlsplit(urljoin(url, content('a:nth-last-child(1)').attr('href'))).query_dict['c']
                     arguments[label_text] = load_from_enum(category_raw, self.__category_class__)
                 elif label_text == 'date':
                     arguments['timestamp'] = int(content.attr('data-timestamp'))
                 elif label_text == 'submitter':
                     if list(content('a').items()):
                         arguments['submitter'] = content('a').text().strip()
-                        arguments['submitter_url'] = urljoin(resp.request.url, content('a').attr('href'))
+                        arguments['submitter_url'] = urljoin(url, content('a').attr('href'))
                     else:
                         arguments['submitter'] = content.text().strip()
                         arguments['submitter_url'] = None

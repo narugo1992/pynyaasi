@@ -39,6 +39,10 @@ Import `CategoryType` and `FilterType` from the same module as your client. The 
 other site raises `TypeError` before any request. A name such as `'Anime Raw'` or an explicit code
 such as `'1_4'` is looked up on the selected site. An unknown string raises `ValueError`.
 
+You can also search for an exact info hash in hexadecimal or Base32. When the site redirects
+to the matching resource, `iter_items()` yields a single `ListItem` from the detail response
+and stops. An unexpected redirect raises `pynyaasi.client.NyaaParseError`.
+
 ### nyaa.si
 
 ```python
