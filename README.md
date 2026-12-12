@@ -34,6 +34,11 @@ to [Installation](https://pynyaasi.readthedocs.io/en/latest/tutorials/installati
 
 ## Quick Start
 
+Import `CategoryType` and `FilterType` from the same module as your client. The code `'1_4'` means
+`ANIME_RAW` on nyaa.si and `ART_MANGA` on sukebei.nyaa.si. When iteration starts, a member from the
+other site raises `TypeError` before any request. A name such as `'Anime Raw'` or an explicit code
+such as `'1_4'` is looked up on the selected site. An unknown string raises `ValueError`.
+
 ### nyaa.si
 
 ```python
@@ -115,7 +120,7 @@ to [documentation of NyaaSiClient](https://pynyaasi.readthedocs.io/en/latest/api
 
 ### sukebei.nyaa.si
 
-Similar with nyaa.si, you simply need to use a `SukebeiClient`, and oth
+Use `SukebeiClient` with the categories from `pynyaasi.sukebei`.
 
 ```python
 from pynyaasi.client import SortBy
@@ -129,7 +134,8 @@ for item in client.iter_items('euphoria'):
     print(item)
 
 # search `euphoria`, art anime (no human porn) only, order by comments
-client.iter_items('euphoria', category=CategoryType.ART_ANIME, sort_by=SortBy.COMMENTS)
+for item in client.iter_items('euphoria', category=CategoryType.ART_ANIME, sort_by=SortBy.COMMENTS):
+    print(item)
 
 # get resource on sukebei.nyaa.si with id
 resource = client.get_resource(3973877)
