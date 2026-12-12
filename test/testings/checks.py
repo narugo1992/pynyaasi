@@ -47,6 +47,14 @@ def check_list(items: List, endpoint: str, category_class):
     assert len(ids) == len(set(ids)), 'duplicated items'
 
 
+def check_size_order(items: List):
+    """Sort a page locally and compare its endpoints even when displayed sizes tie."""
+    ordered = sorted(items, key=lambda item: item.size)
+    assert all(left.size <= right.size_raw for left, right in zip(ordered, ordered[1:]))
+    assert min(items, key=lambda item: item.size) is ordered[0]
+    assert max(items, key=lambda item: item.size).size == ordered[-1].size
+
+
 def check_resource(resource, endpoint: str, category_class):
     assert isinstance(resource.category, category_class), resource.category
     assert resource.title

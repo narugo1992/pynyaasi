@@ -7,7 +7,7 @@ from pyquery import PyQuery as pq
 from pynyaasi.client import Directory, File, SortBy, Order
 from pynyaasi.sukebei import CategoryType, FilterType, SUKEBEI_ENDPOINT
 from pynyaasi.utils import get_session
-from test.testings.checks import check_list, check_resource, check_sorted, check_category
+from test.testings.checks import check_list, check_resource, check_sorted, check_category, check_size_order
 
 # a search with few results: a small page, but still enough rows to see the order
 _QUERY = 'euphoria'
@@ -136,6 +136,7 @@ class TestSukebeiClient:
         check_list(items, SUKEBEI_ENDPOINT, CategoryType)
         # the site sorts by upload date, newest first, by default
         check_sorted(items, SortBy.DATE, Order.DESC)
+        check_size_order(items)
 
     def test_iter_items_runs_out(self, client):
         """A search which does not fill the last page ends by itself, each torrent is returned once."""
