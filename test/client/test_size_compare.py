@@ -1,3 +1,5 @@
+import operator
+
 import pytest
 
 from pynyaasi.client import SizeProxy
@@ -15,15 +17,31 @@ class TestSizeProxyEquality:
 
     def test_zero_and_repeated_comparisons(self):
         zero = SizeProxy('0 Bytes')
-        assert zero == SizeProxy('0 Bytes')
-        assert zero == 0
+        other = SizeProxy('0 KiB')
         for _ in range(3):
-            assert zero == SizeProxy('0 KiB') or zero != SizeProxy('0 KiB')
+            assert zero == other
+            assert not (other != zero)
+            assert zero <= other <= zero
 
-    def test_equality_with_supported_operands(self):
-        assert SizeProxy('1.0 GiB') == '1024.0 MiB'
-        assert SizeProxy('0 Bytes') == 0
-        assert SizeProxy('1.0 GiB') != '1023.0 MiB'
+    @pytest.mark.parametrize('other', ['1.0 GiB', '1024.0 MiB', 1073741824, 1073741824.0])
+    def test_only_proxies_are_equal_by_size(self, other):
+        size = SizeProxy('1.0 GiB')
+        assert size != other
+        assert other != size
+        assert not (size == other)
+        assert not (other == size)
+
+    def test_comparisons_follow_changes_to_raw(self):
+        size = SizeProxy('1.0 GiB')
+        other = SizeProxy('1024.0 MiB')
+        assert size == other
+        assert size.raw == repr(size) == '1.0 GiB'
+        assert other.raw == repr(other) == '1024.0 MiB'
+        size.raw = '0 Bytes'
+        assert size != other
+        assert size < other
+        assert size != 0
+        assert repr(size) == '0 Bytes'
 
     def test_unrelated_operands_compare_false(self):
         assert (SizeProxy('1.0 GiB') == object()) is False
@@ -56,13 +74,18 @@ class TestSizeProxyOrdering:
         assert a >= b
         assert not (a < b)
         assert not (a > b)
+        assert b <= a
+        assert b >= a
+        assert not (b < a)
+        assert not (b > a)
 
     def test_min_max_and_stable_sort(self):
         sizes = [SizeProxy('2.0 GiB'), SizeProxy('512 MiB'), SizeProxy('1.0 GiB'), SizeProxy('0 Bytes')]
         assert repr(min(sizes)) == '0 Bytes'
         assert repr(max(sizes)) == '2.0 GiB'
         tied = [SizeProxy('1.0 GiB'), SizeProxy('1024.0 MiB')]
-        assert [id(s) for s in sorted(tied)] == [id(s) for s in tied]
+        assert [s.raw for s in sorted(tied)] == ['1.0 GiB', '1024.0 MiB']
+        assert min(tied) is max(tied) is tied[0]
 
     def test_ordering_still_accepts_strings_and_numbers(self):
         size = SizeProxy('13.6 GiB')
@@ -71,3 +94,26 @@ class TestSizeProxyOrdering:
         assert size <= '100G'
         assert size < '100G'
         assert SizeProxy('0 Bytes') >= 0
+        assert 0 < size < 2 ** 34
+        assert '512 MiB' < size <= '13.6 GiB'
+        assert 1024.0 >= SizeProxy('1 KiB') >= 1024.0
+
+    @pytest.mark.parametrize('compare', [operator.lt, operator.le, operator.gt, operator.ge])
+    def test_bad_size_text_preserves_conversion_error(self, compare):
+        size = SizeProxy('1 KiB')
+        for text in ['not-a-size', 'bad Bytes']:
+            with pytest.raises(ValueError):
+                compare(size, text)
+
+    @pytest.mark.parametrize('compare', [operator.lt, operator.le, operator.gt, operator.ge])
+    def test_unsupported_operand(self, compare):
+        with pytest.raises(TypeError):
+            compare(SizeProxy('1 KiB'), object())
+
+    def test_other_operand_can_handle_reflected_ordering(self):
+        class Limit:
+            def __gt__(self, size):
+                return size < '2 GiB'
+
+        assert SizeProxy('1 GiB') < Limit()
+        assert not (SizeProxy('2 GiB') < Limit())
