@@ -1,20 +1,22 @@
 """
-Tests of the fields which were once parsed wrongly: the download link, the description and the hidden flag.
+Tests of names, download links, descriptions and hidden torrents.
 
 The pages are real ones (recorded in the cassettes, or fetched in live mode), changed only where the site would not let
-an anonymous user see the case, i.e. hidden torrents, or where a real example is too rare to pin down, i.e. a
-description with ``& < >``.
+an anonymous user see the case, i.e. hidden torrents, or where a real example is too rare to pin down, such as
+a description with ``& < >`` or a folder name with repeated spaces.
 """
 import re
 import warnings
 from types import SimpleNamespace
+from urllib.parse import parse_qs, urlsplit
 
 import pytest
+from pyquery import PyQuery as pq
 
 from pynyaasi.client import SortBy, Order
 from pynyaasi.nyaasi import NyaaSiClient, NYAASI_ENDPOINT
 from pynyaasi.sukebei import SukebeiClient
-from pynyaasi.utils import get_session
+from pynyaasi.utils import create_session, get_session
 
 
 class _FakeSession:
@@ -24,13 +26,54 @@ class _FakeSession:
         self._html = html
 
     def get(self, url, params=None, **kwargs):
-        return SimpleNamespace(text=self._html, request=SimpleNamespace(url=url), raise_for_status=lambda: None)
+        return SimpleNamespace(text=self._html, request=SimpleNamespace(url=url), history=[],
+                               raise_for_status=lambda: None)
 
 
 def _fetch(url):
     resp = get_session().get(url)
     resp.raise_for_status()
     return resp.text
+
+
+@pytest.mark.unittest
+class TestNames:
+    def test_detail_title_keeps_internal_spaces(self):
+        pages = []
+
+        def record(response, **kwargs):
+            pages.append(response.text)
+
+        with create_session() as session:
+            session.hooks['response'].append(record)
+            client = NyaaSiClient(session=session)
+            resource = client.get_resource(2080519)
+            heading = pq(pages[-1])('.panel-heading .panel-title')[0]
+            raw_title = ''.join(heading.itertext()).strip()
+            matches = list(client.iter_items_by_page('fire force S03E19'))
+
+        assert raw_title.startswith('[EMBER]  Fire Force')
+        assert resource.title == raw_title
+        assert parse_qs(urlsplit(resource.magnet_url).query)['dn'] == [raw_title]
+        # A live search can move this torrent off the page.
+        for item in matches:
+            if item.id == resource.id:
+                assert item.title == resource.title
+
+    def test_tree_names_preserve_spaces(self):
+        page = pq(_fetch(f'{NYAASI_ENDPOINT}/view/1639366'))
+        folder = page('.torrent-file-list a.folder > i')[0]
+        files = page('.torrent-file-list li > i.fa-file')
+        folder.tail = '\n   目录  A & B   \n'
+        files[0].tail = '  some  filename.mkv  '
+        files[1].tail = '  中文 & English.mkv  '
+        client = NyaaSiClient(session=_FakeSession(page.outer_html(method='html')))
+        tree = client.get_resource(1639366).directory_tree
+        assert tree[0].name == 'some  filename.mkv'
+        assert tree[0].size.raw == '1.1 GiB'
+        assert tree[1].name == '中文 & English.mkv'
+        assert tree[1].size.raw == '807.8 MiB'
+        assert tree.name == '目录  A & B'
 
 
 @pytest.mark.unittest

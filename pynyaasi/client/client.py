@@ -1,19 +1,114 @@
+import base64
 import re
 import warnings
 from dataclasses import dataclass
 from enum import Enum
 from itertools import chain
 from typing import Optional, Type, Any, Iterator
-from urllib.parse import urljoin
+from urllib.parse import parse_qs, urljoin
 
 import requests
 from hbutils.system import urlsplit
+from lxml.etree import ParserError
 from pyquery import PyQuery as pq
 
 from .directory import DirectoryTreeNode, Directory, File
 from .enum import SortBy, Order
 from .size import SizeProxy
 from ..utils import load_text_from_enum, get_session, unix_timestamp_to_datetime, load_from_enum, DEFAULT_TIMEOUT
+
+_PAGE_LIMIT = "You've exceeded the maximum number of pages. Please make your search query less broad."
+
+
+class NyaaParseError(Exception):
+    """
+    The site returned a successful response that the client could not interpret.
+
+    Catch this exception to distinguish a failed lookup from an empty search. Its attributes
+    describe the requested page without exposing the search terms or the response body.
+
+    :param site: The client's base URL.
+    :type site: str
+    :param operation: The operation, ``search`` or ``get_resource``.
+    :type operation: str
+    :param reason: What prevented the client from reading the page.
+    :type reason: str
+    :param page: The search page number, defaults to ``None`` for a detail lookup.
+    :type page: int, optional
+    :param resource_id: The resource ID if known, defaults to ``None``.
+    :type resource_id: int, optional
+
+    Example::
+
+        >>> from pynyaasi.client import NyaaParseError
+        >>> error = NyaaParseError('https://nyaa.si', 'search', 'Unexpected redirect', page=2)
+        >>> error.page
+        2
+    """
+
+    def __init__(self, site: str, operation: str, reason: str, *, page: Optional[int] = None,
+                 resource_id: Optional[int] = None):
+        """Identify the failing page without including its contents in the message."""
+        self.site = site
+        self.operation = operation
+        self.reason = reason
+        self.page = page
+        self.resource_id = resource_id
+        # Exception uses args to reconstruct the object when it crosses a process boundary.
+        super().__init__(site, operation, reason)
+
+    def __str__(self) -> str:
+        """
+        Describe the operation and the page that failed.
+
+        :return: The site, operation, available identifiers and reason.
+        :rtype: str
+
+        Example::
+
+            >>> error = NyaaParseError('https://nyaa.si', 'search', 'Unexpected redirect', page=2)
+            >>> str(error)
+            'https://nyaa.si search page 2: Unexpected redirect'
+        """
+        context = [self.site, self.operation]
+        if self.page is not None:
+            context.append(f'page {self.page}')
+        if self.resource_id is not None:
+            context.append(f'resource {self.resource_id}')
+        return f'{" ".join(context)}: {self.reason}'
+
+
+def _document(text: str) -> pq:
+    """Leave unparseable input to the same page checks as an empty response."""
+    try:
+        return pq(text, parser='html')
+    except (ParserError, ValueError):
+        # PyQuery rejects comment-only HTML and decoded text with an XML encoding declaration.
+        return pq([])
+
+
+def _direct_text(elements: pq) -> str:
+    """Read decoded text without folding spaces or including text from child elements."""
+    return ''.join(text for element in elements for text in element.xpath('text()')).strip()
+
+
+def _hex_digest(value: str) -> Optional[str]:
+    """Normalise either encoding of a 20-byte info hash for comparison."""
+    if re.fullmatch('[A-Za-z2-7]{32}', value):
+        return base64.b32decode(value, casefold=True).hex()
+    if re.fullmatch('[a-fA-F0-9]{40}', value):
+        return value.lower()
+    return None
+
+
+def _magnet_matches(link: Optional[str], digest: str) -> bool:
+    """Require a matching BitTorrent info hash in the magnet's exact topics."""
+    if not link or not link.lower().startswith('magnet:?'):
+        return False
+    topics = parse_qs(urlsplit(link).query).get('xt', [])
+    prefix = 'urn:btih:'
+    hashes = {_hex_digest(topic[len(prefix):]) for topic in topics if topic.lower().startswith(prefix)}
+    return hashes == {digest}
 
 
 def _deprecated_is_batch(item) -> bool:
@@ -35,6 +130,8 @@ class ListItem:
     """
     A torrent as it is shown in a list of the site, i.e. in a search or in a category.
 
+    :ivar title: The title with its internal whitespace preserved, including on exact hash matches.
+    :vartype title: str
     :ivar torrent_download_url: Url of the ``.torrent`` file, ``None`` for a torrent which has no such file and is
         only shared by its magnet link.
     :vartype torrent_download_url: Optional[str]
@@ -61,6 +158,10 @@ class ListItem:
     is_trusted: bool
     is_remake: bool
     is_hidden: bool
+
+    # Keep pagination metadata out of dataclass fields, equality and repr. A subclass forwarding
+    # rows preserves the item, even when it discards the page generator's return value.
+    _is_hash_hit = False
 
     @property
     def is_batch(self) -> bool:
@@ -108,6 +209,11 @@ class ResourceItem:
     """
     A torrent as it is shown on its own page.
 
+    :ivar title: The decoded heading without surrounding indentation. Internal spaces are preserved.
+    :vartype title: str
+    :ivar directory_tree: The file tree, or ``None`` when unavailable. File and directory names keep
+        internal whitespace and exclude icons and size labels.
+    :vartype directory_tree: Optional[DirectoryTreeNode]
     :ivar torrent_download_url: Url of the ``.torrent`` file, ``None`` for a torrent which has no such file and is
         only shared by its magnet link.
     :vartype torrent_download_url: Optional[str]
@@ -241,6 +347,15 @@ class BaseClient:
         """
         return self._session if self._session is not None else get_session()
 
+    def _view_id(self, url: str) -> Optional[int]:
+        """Read a resource ID only from a view on this client's site."""
+        target = urlsplit(url)
+        site = urlsplit(self.__endpoint__)
+        view = re.fullmatch(r'/view/([1-9][0-9]*)', target.path)
+        if (target.scheme, target.host) != (site.scheme, site.host) or not view:
+            return None
+        return int(view[1])
+
     # noinspection PyShadowingBuiltins
     def iter_items_by_page(self, query: str = '', filter=..., category=..., sort_by=None, order=Order.DESC,
                            page: int = 1) -> Iterator[ListItem]:
@@ -250,6 +365,10 @@ class BaseClient:
         When iteration starts, the client checks the :ref:`search options <search-options>` before
         sending a request. Each option accepts a member of the expected enum, its name or its string
         value. Import the category and filter from the same module as the client.
+
+        If the site redirects an exact info hash to its matching resource, the client verifies
+        the target, the displayed hash and the magnet link. Page one yields one :class:`ListItem`.
+        A later page with the same verified redirect is empty.
 
         :param query: The search query, defaults to ``''`` (everything).
         :type query: str, optional
@@ -267,6 +386,7 @@ class BaseClient:
         :rtype: Iterator[ListItem]
         :raises TypeError: If an option belongs to another enum or has an unsupported type.
         :raises ValueError: If an option string is unknown or the response contains an unknown category.
+        :raises NyaaParseError: If the page is unrecognisable or a redirect cannot be verified.
         :raises requests.HTTPError: If the site refuses the page.
 
         .. code-block:: python
@@ -291,26 +411,44 @@ class BaseClient:
         resp = self.session.get(self.__endpoint__, params=params, timeout=self.timeout)
 
         resp.raise_for_status()
-        page = pq(resp.text)
+        document = _document(resp.text)
+        if resp.history:
+            hit = self._parse_hash_redirect(resp.request.url, document, query, page)
+            if page == 1:
+                yield hit
+            return
 
-        main_table = page('table.torrent-list')
-        for row in main_table('tbody tr').items():
+        for heading in document('h3').items():
+            if heading.text().strip() != 'No results found':
+                continue
+            if document('table tbody tr, a[href*="/view/"]'):
+                raise NyaaParseError(self.__endpoint__, 'search', 'Results contradict empty heading', page=page)
+            if heading.parent('.container') and not document('table'):
+                return
+
+        main_table = document('table.torrent-list')
+        headers = main_table('thead tr th')
+        body = main_table.children('tbody')
+        if len(main_table) != 1 or not headers or len(body) != 1:
+            raise NyaaParseError(self.__endpoint__, 'search', 'Missing search results table', page=page)
+        if _direct_text(body) or body.children(':not(tr)'):
+            raise NyaaParseError(self.__endpoint__, 'search', 'Unexpected content in results table', page=page)
+
+        rows = body.children('tr')
+        if not rows and not any(header.text().strip() == 'Name' for header in headers.items()):
+            raise NyaaParseError(self.__endpoint__, 'search', 'Unrecognisable empty table', page=page)
+        for row in rows.items():
             is_trusted = bool(row.has_class('success'))
             is_remake = bool(row.has_class('danger'))
             is_hidden = bool(row.has_class('warning'))
-            category_raw = urlsplit(row('td:nth-child(1) a').attr('href')).query_dict['c']
-            category = load_from_enum(category_raw, self.__category_class__)
-
-            comment_boxes = list(row('td:nth-child(2) a.comments').items())
-            if comment_boxes:
-                comments = int(comment_boxes[0].text())
-            else:
-                comments = 0
-
+            category_raw = urlsplit(row('td:nth-child(1) a').attr('href') or '').query_dict.get('c')
             ta = row('td:nth-child(2) a:nth-last-child(1)')
             title = ta.attr('title')
             url = urljoin(resp.request.url, ta.attr('href'))
-            id_ = int(urlsplit(url).path_segments[-1])
+            id_ = self._view_id(url)
+            if not category_raw or not title or id_ is None:
+                raise NyaaParseError(self.__endpoint__, 'search', 'Incomplete result row', page=page)
+            category = load_from_enum(category_raw, self.__category_class__)
 
             # torrents without a .torrent file have no download link, urljoin(base, None) would return the base url
             torrent_href = row('td:nth-child(3) i.fa-download').parent('a').attr('href')
@@ -318,10 +456,20 @@ class BaseClient:
             magnet_url = row('td:nth-child(3) i.fa-magnet').parent('a').attr('href')
 
             size_raw = row('td:nth-child(4)').text().strip()
-            timestamp = int(row('td:nth-child(5)').attr('data-timestamp'))
-            seeders = int(row('td:nth-child(6)').text())
-            leechers = int(row('td:nth-child(7)').text())
-            downloads = int(row('td:nth-child(8)').text())
+            if not size_raw or not magnet_url:
+                raise NyaaParseError(self.__endpoint__, 'search', 'Missing size or magnet link',
+                                     page=page, resource_id=id_)
+            comment_link = row('td:nth-child(2) a.comments')
+            try:
+                comments = int(comment_link.text()) if comment_link else 0
+                timestamp = int(row('td:nth-child(5)').attr('data-timestamp') or '')
+                seeders = int(row('td:nth-child(6)').text())
+                leechers = int(row('td:nth-child(7)').text())
+                downloads = int(row('td:nth-child(8)').text())
+            except ValueError as err:
+                # int() rejects a missing or non-numeric date or counter.
+                raise NyaaParseError(self.__endpoint__, 'search', 'Invalid date or count',
+                                     page=page, resource_id=id_) from err
 
             yield ListItem(
                 id_, category, comments, title, url,
@@ -330,20 +478,52 @@ class BaseClient:
                 is_trusted, is_remake, is_hidden,
             )
 
+    def _parse_hash_redirect(self, url: str, document: pq, query: str, page: int) -> ListItem:
+        """Read an exact hash hit from the response that Requests already followed."""
+        id_ = self._view_id(url)
+        if id_ is None:
+            raise NyaaParseError(self.__endpoint__, 'search', 'Unexpected redirect target', page=page)
+
+        resource = self._parse_resource(id_, document, url, search_page=page)
+        digest = _hex_digest(query)
+        if digest is None or digest != resource.info_hash.lower():
+            raise NyaaParseError(self.__endpoint__, 'search', 'Redirect does not match the requested hash',
+                                 page=page, resource_id=id_)
+        if not _magnet_matches(resource.magnet_url, digest):
+            raise NyaaParseError(self.__endpoint__, 'search', 'Missing or inconsistent magnet link',
+                                 page=page, resource_id=id_)
+
+        comments = re.fullmatch(r'Comments\s*-\s*([0-9]+)', document('#comments .panel-title').text().strip())
+        if not comments:
+            raise NyaaParseError(self.__endpoint__, 'search', 'Missing comment count', page=page, resource_id=id_)
+        hit = ListItem(
+            id_, resource.category, int(comments[1]), resource.title, urljoin(url, f'/view/{id_}'),
+            resource.torrent_download_url, resource.magnet_url, resource.size_raw, resource.timestamp,
+            resource.seeders, resource.leechers, resource.downloads,
+            resource.is_trusted, resource.is_remake, resource.is_hidden,
+        )
+        hit._is_hash_hit = True
+        return hit
+
     # noinspection PyShadowingBuiltins
     def iter_items(self, query: str = '', filter=..., category=..., sort_by=None, order=Order.DESC,
                    from_page: int = 1):
         """
         Iterates through items on the website with paging support.
 
-        Every torrent is yielded once. The iteration ends when the site has nothing more to give, which
-        happens in three different ways (see also :ref:`site limits <site-limits>`):
+        Every torrent is yielded once. Iteration stops in the following cases
+        (see also :ref:`site limits <site-limits>`):
 
-        * a page without any row, this is the end of a search which has less than 1000 results;
-        * a page which brings no new torrent. A search is cut off at 1000 results, after that the site
-          keeps answering with the last page (HTTP 200) instead of an empty one;
-        * HTTP 403 on a page after the first requested one. Browsing without a query is cut off at page 100 (7500 torrents),
-          page 101 is forbidden.
+        * A verified :ref:`info hash redirect <hash-search>` supplies the only hit on page one.
+          The client reuses the detail response and never requests a second page.
+        * The site shows a no-match heading or a valid empty results table.
+        * A page adds no new torrents. After the 1000-result limit the site repeats the last
+          page with HTTP 200.
+        * An automatically requested page returns HTTP 403 with the site's page-limit message.
+          This happens on page 101 when browsing without a query.
+
+        Other refusals propagate as :class:`requests.HTTPError`, including a refusal of
+        the starting page and an unrelated 403 after earlier results.
 
         The :ref:`search options <search-options>` accept the same enum members, names and string values
         as :meth:`iter_items_by_page`. Validation runs when iteration starts, before the first request.
@@ -364,6 +544,7 @@ class BaseClient:
         :rtype: Iterator[ListItem]
         :raises TypeError: If an option belongs to another enum or has an unsupported type.
         :raises ValueError: If an option string is unknown or the response contains an unknown category.
+        :raises NyaaParseError: If a page is unrecognisable or a redirect cannot be verified.
         :raises requests.HTTPError: If the site refuses a request, other than the 403 which ends the iteration
             as described above.
 
@@ -388,11 +569,13 @@ class BaseClient:
             except StopIteration:
                 break
             except requests.HTTPError as err:
-                # the site refuses the pages past its limit, but a refusal of the page the caller asked for is an error
-                if page > from_page and err.response is not None and err.response.status_code == 403:
+                # raise_for_status() also reports ordinary refusals as 403. Only the site's limit ends a search.
+                if (page > from_page and err.response is not None and err.response.status_code == 403
+                        and ' '.join(err.response.text.split()) == _PAGE_LIMIT):
                     break
                 raise
 
+            single_hit = isinstance(first_item, ListItem) and first_item._is_hash_hit
             has_new = False
             for item in chain((first_item,), iterator):
                 if item.id not in seen:
@@ -400,25 +583,46 @@ class BaseClient:
                     has_new = True
                     yield item
 
-            if not has_new:
+            if single_hit or not has_new:
                 break
-
             page += 1
 
     def get_resource(self, id_: int):
         """
-        Retrieves detailed information about a resource.
+        Retrieve a resource from its detail page.
+
+        A missing description or file list is represented by ``None``. A successful response
+        without recognisable resource details raises :class:`NyaaParseError`.
 
         :param id_: The ID of the resource.
         :type id_: int
-        :return: A ResourceItem object with resource details.
+        :return: A :class:`ResourceItem` with resource details.
         :rtype: ResourceItem
+        :raises requests.HTTPError: If the site refuses the request or the ID is not found.
+        :raises NyaaParseError: If the page is unrecognisable or redirects to a different site or ID.
+        :raises ValueError: If the page contains an unknown category.
+
+        .. code-block:: python
+
+            from pynyaasi.nyaasi import NyaaSiClient
+
+            resource = NyaaSiClient().get_resource(1639366)
         """
         resp = self.session.get(f'{self.__endpoint__}/view/{id_}', timeout=self.timeout)
         resp.raise_for_status()
-        page = pq(resp.text)
+        if resp.history and self._view_id(resp.request.url) != id_:
+            raise NyaaParseError(self.__endpoint__, 'get_resource', 'Unexpected redirect target', resource_id=id_)
+        return self._parse_resource(id_, _document(resp.text), resp.request.url)
+
+    def _parse_resource(self, id_: int, page: pq, url: str, *, search_page: Optional[int] = None) -> ResourceItem:
+        """Read the detail page shared by a direct lookup and a redirected search."""
+        def error(reason: str) -> NyaaParseError:
+            operation = 'search' if search_page is not None else 'get_resource'
+            return NyaaParseError(self.__endpoint__, operation, reason, page=search_page, resource_id=id_)
 
         panels = list(page('body > .container > .panel').items())
+        if len(panels) < 3:
+            raise error('Missing resource panels')
 
         # basic information
         first_block = panels[0]
@@ -426,7 +630,9 @@ class BaseClient:
         is_remake = first_block.has_class('panel-danger')
         # the panel has no warning style, a hidden torrent only gets a dark gray heading
         is_hidden = 'darkgray' in (first_block('.panel-heading').attr('style') or '').replace(' ', '').lower()
-        title = first_block('.panel-heading .panel-title').text()
+        title = _direct_text(first_block('.panel-heading .panel-title'))
+        if not title:
+            raise error('Missing resource title')
 
         torrent_download_url = None
         magnet_url = None
@@ -435,39 +641,49 @@ class BaseClient:
             if 'magnet' in aitem.text().strip().lower():
                 magnet_url = aitem.attr('href')
             else:
-                torrent_download_url = urljoin(resp.request.url, aitem.attr('href'))
+                torrent_download_url = urljoin(url, aitem.attr('href'))
 
         # header arguments
         arguments = {}
         for row in first_block('.panel-body .row').items():
             labels = list(row('.col-md-1').items())
             contents = list(row('.col-md-5').items())
-            assert len(labels) == len(contents), f'Labels ({len(labels)}) and contents {len(contents)} not match.'
+            if len(labels) != len(contents):
+                raise error('Unpaired resource labels and values')
 
             for label, content in zip(labels, contents):
                 label_text = re.sub(r'[\W_]+', '_', label.text().lower()).strip('_')
                 content_text = content.text().strip()
                 if label_text == 'category':
-                    category_raw = urlsplit(urljoin(resp.request.url,
-                                                    content('a:nth-last-child(1)').attr('href'))).query_dict['c']
+                    category_raw = urlsplit(content('a:nth-last-child(1)').attr('href') or '').query_dict.get('c')
+                    if not category_raw:
+                        raise error('Missing resource category')
                     arguments[label_text] = load_from_enum(category_raw, self.__category_class__)
-                elif label_text == 'date':
-                    arguments['timestamp'] = int(content.attr('data-timestamp'))
+                elif label_text in {'date', 'seeders', 'leechers', 'completed'}:
+                    key = {'date': 'timestamp', 'completed': 'downloads'}.get(label_text, label_text)
+                    value = content.attr('data-timestamp') if label_text == 'date' else content_text
+                    try:
+                        arguments[key] = int(value or '')
+                    except ValueError as err:
+                        # int() rejects a missing or non-numeric date or counter.
+                        raise error('Invalid date or count') from err
                 elif label_text == 'submitter':
                     if list(content('a').items()):
                         arguments['submitter'] = content('a').text().strip()
-                        arguments['submitter_url'] = urljoin(resp.request.url, content('a').attr('href'))
+                        arguments['submitter_url'] = urljoin(url, content('a').attr('href'))
                     else:
                         arguments['submitter'] = content.text().strip()
                         arguments['submitter_url'] = None
-                elif label_text in {'seeders', 'leechers'}:
-                    arguments[label_text] = int(content.text().strip())
-                elif label_text == 'completed':
-                    arguments['downloads'] = int(content.text().strip())
                 elif label_text == 'file_size':
-                    arguments['size_raw'] = content_text.strip()
+                    arguments['size_raw'] = content_text
                 else:
-                    arguments[label_text] = content_text.strip()
+                    arguments[label_text] = content_text
+
+        fields = {'category', 'timestamp', 'submitter', 'submitter_url', 'seeders', 'leechers', 'downloads',
+                  'size_raw', 'information', 'info_hash'}
+        if (arguments.keys() != fields or not arguments['size_raw']
+                or not re.fullmatch('[a-fA-F0-9]{40}', arguments['info_hash'])):
+            raise error('Incomplete or unrecognisable resource details')
 
         # description
         # The site escapes the markdown source and the browser renders the text content of the div. Serializing the
@@ -482,18 +698,19 @@ class BaseClient:
 
         def _recursive_extraction(element):
             if list(element.children('a.folder')):
-                _folder_name = element.children('a.folder').text().strip()
+                _folder_name = _direct_text(element.children('a.folder'))
                 items = element.children('ul').children('li')
                 return Directory(_folder_name, [_recursive_extraction(item) for item in items.items()])
 
             elif list(element.children('i.fa-file')):
                 _file_raw_size = element('.file-size').text().strip().strip('(').strip(')').strip()
-                element.remove('.file-size')
-                _file_name = element.text().strip()
+                _file_name = _direct_text(element)
+                if not _file_name or not _file_raw_size:
+                    raise error('Missing file name or size')
                 return File(_file_name, _file_raw_size)
 
             else:
-                assert False, f'Unknown element in folder extraction - {element!r}.'  # pragma: no cover
+                raise error('Unknown entry in file list')
 
         if list_header:
             file_node = _recursive_extraction(list_header)
