@@ -119,3 +119,30 @@ Use a size string or a numeric byte count as a threshold with ``<``, ``<=``, ``>
 For equality, compare two proxies. For example, ``SizeProxy('1 KiB') == 1024`` and
 ``SizeProxy('1 KiB') == '1 KiB'`` are both false. The original text remains available in
 ``raw``. Changing it updates subsequent comparisons, so a proxy cannot be a set member or dictionary key.
+
+Converting displayed sizes to bytes
+---------------------------------------
+
+Use ``item.size.bytes`` or ``int(item.size)`` on a search result, resource, file or folder.
+Both read the current display text without a network request. The ``bytes`` property is read-only.
+Changing ``raw`` updates the next conversion. Invalid size text raises ``ValueError`` when converted.
+
+.. code-block:: python
+
+    from pynyaasi.client import Directory, File, SizeProxy
+
+    size = SizeProxy('1.0 GiB')
+    assert size.bytes == int(size) == int(SizeProxy('1024 MiB')) == 1073741824
+    assert size.raw == '1.0 GiB'
+    assert int(SizeProxy('1 Byte')) == 1
+    assert int(SizeProxy('1.2 KiB')) == 1229
+
+    folder = Directory('folder', [File('a', '1024 Bytes'), File('b', '513 Bytes')])
+    assert sum(int(file.size) for file in folder) == 1537
+    assert folder.size.raw == '1.5 KiB'
+    assert folder.size.bytes == 1536
+
+The converter rounds fractional bytes to the nearest integer. The site may already have rounded a file
+size before displaying it, so the result is an estimate of the original length. Folders introduce
+another rounding step when formatting the total. To avoid that step, walk the children and add the
+displayed file sizes. Exact lengths require the original file metadata.

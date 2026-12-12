@@ -156,5 +156,10 @@ sizes = [SizeProxy('1 GiB'), SizeProxy('512 MiB'), SizeProxy('1024 MiB')]
 assert [s.raw for s in sorted(sizes)] == ['512 MiB', '1 GiB', '1024 MiB']
 assert sizes[0] == sizes[2]
 assert sizes[1] < '1 GiB'
+assert sizes[0].bytes == int(sizes[2]) == 1073741824
 ```
+
+Use `item.size.bytes` or `int(item.size)` for the byte count represented by the displayed size.
+The site rounds sizes, so this count is an estimate. A folder's displayed size can also differ
+from the sum of its files.
 

@@ -1,7 +1,6 @@
 """Compare the displayed sizes of search results, resources and files."""
 
 import operator
-import re
 import warnings
 from contextlib import contextmanager
 from dataclasses import dataclass
@@ -18,12 +17,16 @@ def _suppress_warning():
 
 
 def _text_to_bytes(text):
-    """Read the sites' plural byte labels and delegate other units to hbutils."""
-    if isinstance(text, str) and 'bytes' in text.lower():
-        return int(' '.join(re.split(r'\s+', text)[:-1]))
-    else:
-        with _suppress_warning():
-            return size_to_bytes(text)
+    """Read the sites' integer byte labels consistently across converter versions."""
+    if isinstance(text, str):
+        parts = text.lower().rsplit(maxsplit=1)
+        if len(parts) == 2:
+            count, unit = parts
+            # The plural label requires an integer. Older converters also reject the site's singular "1 Byte".
+            if unit == 'bytes' or (unit == 'byte' and count.isdecimal()):
+                return int(count)
+    with _suppress_warning():
+        return size_to_bytes(text)
 
 
 @dataclass(eq=False)
@@ -34,7 +37,8 @@ class SizeProxy:
     Two proxies are equal when their displayed sizes represent the same byte
     count. Strings and numbers can be used as ordering thresholds but compare
     unequal to a proxy. Changing :attr:`raw` affects subsequent comparisons,
-    so proxies are unhashable.
+    so proxies are unhashable. Use :attr:`bytes` or :func:`int` to obtain the
+    integer byte count used for comparisons.
 
     :param raw: The size as displayed by the site. Conversion happens on demand.
     :type raw: str
@@ -70,14 +74,14 @@ class SizeProxy:
     def _compare(self, other, operation):
         """Order sizes by byte count, allowing reflected comparisons for other types."""
         if isinstance(other, SizeProxy):
-            other_bytes = other._bytes
+            other_bytes = other.bytes
         else:
             try:
                 other_bytes = _text_to_bytes(other)
             except TypeError:
                 # size_to_bytes rejects unsupported operand types. Invalid size text still raises ValueError.
                 return NotImplemented
-        return operation(self._bytes, other_bytes)
+        return operation(self.bytes, other_bytes)
 
     def __eq__(self, other):
         """
@@ -98,12 +102,48 @@ class SizeProxy:
         """
         if not isinstance(other, SizeProxy):
             return NotImplemented
-        return self._bytes == other._bytes
+        return self.bytes == other.bytes
 
     @property
-    def _bytes(self):
-        """Read the display text on each access because it is mutable."""
+    def bytes(self) -> int:
+        """
+        Convert the current display text to an integer number of bytes.
+
+        This read-only property reads :attr:`raw` on each access. It accepts
+        integer byte labels such as ``1 Byte`` and ``2 Bytes``. Converting a
+        larger unit can yield fractional bytes, which are rounded to the
+        nearest integer. The site rounds displayed sizes, so the result
+        can only estimate the original file length.
+
+        :return: The byte count represented by the current display text.
+        :rtype: int
+        :raises ValueError: If the display text cannot be parsed as a size.
+
+        Example::
+
+            >>> size = SizeProxy('1.5 KiB')
+            >>> size.bytes
+            1536
+            >>> size.raw = '1 Byte'
+            >>> size.bytes
+            1
+        """
         return _text_to_bytes(self.raw)
+
+    def __int__(self) -> int:
+        """
+        Return :attr:`bytes` for use with :func:`int`.
+
+        :return: The byte count represented by the current display text.
+        :rtype: int
+        :raises ValueError: If the display text cannot be parsed as a size.
+
+        Example::
+
+            >>> int(SizeProxy('1.0 GiB'))
+            1073741824
+        """
+        return self.bytes
 
     def __gt__(self, other):
         """
