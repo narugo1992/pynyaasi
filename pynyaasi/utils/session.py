@@ -8,8 +8,7 @@ session per thread.
 * :func:`get_session` - The session of the current thread
 """
 import threading
-from functools import lru_cache
-from typing import Callable, Optional
+from typing import Callable, Optional, Tuple
 
 import requests
 from requests.adapters import HTTPAdapter
@@ -104,25 +103,28 @@ def create_session(retries: int = 3, backoff_factor: float = 1.0, max_retry_afte
     return session
 
 
-_GLOBAL_BACKEND_FACTORY: BACKEND_FACTORY_T = create_session
+_HTTP_BACKEND: Tuple[BACKEND_FACTORY_T, threading.local] = (create_session, threading.local())
 
 
 def configure_http_backend(backend_factory: BACKEND_FACTORY_T = create_session) -> None:
     """
-    Configure the HTTP backend by providing a ``backend_factory``.
+    Set the session factory for all clients that use the default HTTP backend.
 
     Every request that the clients of ``pynyaasi`` make, unless a session is given to the client explicitly,
     goes through a :class:`requests.Session` created by this factory. This is useful when a script runs in an
     environment which needs a custom configuration, such as a proxy or custom certificates.
 
-    Since :class:`requests.Session` is not guaranteed to be thread-safe, :func:`get_session` creates one session
-    per thread, all of them from the same factory. They are cached (up to 128, to avoid leaking memory when
-    thousands of threads are spawned), and the cache is cleared whenever this function is called.
+    Each call resets the default sessions for all threads, even when the factory stays the same.
+    An existing client picks up the new factory on its next session lookup. A lookup already in progress
+    can finish using the old factory without affecting subsequent lookups.
 
     See `this issue <https://github.com/psf/requests/issues/2766>`_ to know more about the thread-safety of ``requests``.
 
-    :param backend_factory: A callable which returns a new :class:`requests.Session`.
-    :type backend_factory: Callable[[], requests.Session]
+    :param backend_factory: A callable that returns a fresh :class:`requests.Session` for each thread.
+        Defaults to :func:`create_session`.
+    :type backend_factory: Callable[[], requests.Session], optional
+    :return: None.
+    :rtype: None
 
     Example::
 
@@ -140,29 +142,34 @@ def configure_http_backend(backend_factory: BACKEND_FACTORY_T = create_session) 
         >>>
         >>> # the clients use get_session() unless they are given a session
         >>> session = get_session()
+        >>> configure_http_backend()
+        >>> get_session() is session
+        False
     """
-    global _GLOBAL_BACKEND_FACTORY
-    _GLOBAL_BACKEND_FACTORY = backend_factory
-    _get_session_from_cache.cache_clear()
+    global _HTTP_BACKEND
+    _HTTP_BACKEND = (backend_factory, threading.local())
 
 
 def get_session() -> requests.Session:
     """
-    Get a :class:`requests.Session` of the current thread, created by the factory given to :func:`configure_http_backend`.
+    Return the default HTTP session for the current thread.
 
-    The session is created on the first call in each thread and reused afterwards, see :func:`configure_http_backend`.
+    The first call in a thread creates a session. Further calls reuse it until the thread exits or
+    :func:`configure_http_backend` resets the backend. A new thread gets its own session even if the
+    operating system reuses a thread identifier.
 
     :return: The session of the current thread.
     :rtype: requests.Session
-    """
-    return _get_session_from_cache(thread_ident=threading.get_ident())
 
+    Example::
 
-@lru_cache(maxsize=128)
-def _get_session_from_cache(thread_ident: int) -> requests.Session:
+        >>> from pynyaasi.utils import get_session
+        >>> session = get_session()
+        >>> get_session() is session
+        True
     """
-    Create a new session per thread using global factory. Using LRU cache (maxsize 128) to avoid memory leaks when
-    using thousands of threads. Cache is cleared when `configure_http_backend` is called.
-    """
-    _ = thread_ident
-    return _GLOBAL_BACKEND_FACTORY()
+    # Keep an in-flight factory call paired with its own storage if the backend changes.
+    factory, sessions = _HTTP_BACKEND
+    if not hasattr(sessions, 'session'):
+        sessions.session = factory()
+    return sessions.session
