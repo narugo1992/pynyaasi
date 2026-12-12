@@ -45,12 +45,28 @@ def _text_to_bytes(text):
             return size_to_bytes(text)
 
 
-@dataclass
+@dataclass(eq=False)
 class SizeProxy:
     """
     Represents a proxy for managing and comparing sizes.
 
     The `SizeProxy` data class is designed to handle and compare sizes represented as text.
+
+    Comparisons use the byte value the display text stands for, not the text itself, so
+    equivalent units are equal::
+
+        >>> sorted([SizeProxy('2.0 GiB'), SizeProxy('512 MiB')])
+        [512 MiB, 2.0 GiB]
+        >>> SizeProxy('1.0 GiB') == SizeProxy('1024.0 MiB')
+        True
+        >>> SizeProxy('2.0 GiB') > SizeProxy('512 MiB')
+        True
+
+    ``<``, ``<=``, ``>`` and ``>=``, and ``==``, accept another ``SizeProxy``, an ``int``,
+    a ``float`` or a size string such as ``'10G'``. Any other operand is not comparable:
+    ordering raises the converter's error and ``==`` returns ``False``. The display string
+    in :attr:`raw` is kept as written and does not take part in comparisons. The value is
+    mutable, so it stays unhashable and cannot be used as a set member or dictionary key.
 
     :param str raw: The raw text representation of the size.
 
@@ -62,6 +78,43 @@ class SizeProxy:
 
     def __repr__(self):
         return self.raw
+
+    @staticmethod
+    def _as_bytes(other):
+        """
+        Convert an operand of a comparison to a byte count.
+
+        A ``SizeProxy`` is read through its own value, so two proxies compare by
+        the same number that ordering uses. Supported plain operands (``int``,
+        ``float``, ``str``) keep the behaviour they had.
+
+        :param other: The operand to convert.
+        :return: The size in bytes, or ``NotImplemented`` for an unsupported type.
+        :rtype: int or NotImplemented
+        """
+        if isinstance(other, SizeProxy):
+            return other._bytes
+        try:
+            return _text_to_bytes(other)
+        except (TypeError, ValueError):
+            return NotImplemented
+
+    def __eq__(self, other):
+        """
+        Compare two sizes by their byte value.
+
+        ``SizeProxy('1.0 GiB') == SizeProxy('1024.0 MiB')`` is ``True``: the
+        display string is preserved but does not decide equality. The value stays
+        mutable, so it stays unhashable (``hash()`` raises ``TypeError``).
+
+        :param other: The size to compare with.
+        :return: True if both sizes are the same number of bytes.
+        :rtype: bool
+        """
+        other_bytes = self._as_bytes(other)
+        if other_bytes is NotImplemented:
+            return NotImplemented
+        return self._bytes == other_bytes
 
     @property
     def _bytes(self):
@@ -83,7 +136,7 @@ class SizeProxy:
         :rtype: bool
         """
         with _suppress_warning():
-            return self._bytes > _text_to_bytes(other)
+            return self._bytes > self._as_bytes(other)
 
     def __ge__(self, other):
         """
@@ -95,7 +148,7 @@ class SizeProxy:
         :rtype: bool
         """
         with _suppress_warning():
-            return self._bytes >= _text_to_bytes(other)
+            return self._bytes >= self._as_bytes(other)
 
     def __lt__(self, other):
         """
@@ -107,7 +160,7 @@ class SizeProxy:
         :rtype: bool
         """
         with _suppress_warning():
-            return self._bytes < _text_to_bytes(other)
+            return self._bytes < self._as_bytes(other)
 
     def __le__(self, other):
         """
@@ -119,4 +172,4 @@ class SizeProxy:
         :rtype: bool
         """
         with _suppress_warning():
-            return self._bytes <= _text_to_bytes(other)
+            return self._bytes <= self._as_bytes(other)
