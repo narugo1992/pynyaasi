@@ -177,10 +177,13 @@ Source________________________________________________Encode
         assert len(items) == 100
         check_list(items, NYAASI_ENDPOINT, CategoryType)
 
-    def test_iter_items_browse_cut_off_at_page_100(self, client):
+    def test_iter_items_browse_cut_off_at_page_100(self, client, browse_trace):
         """Browsing without a keyword stops at page 100 and page 101 is forbidden, the iteration must end."""
         items = list(islice(client.iter_items(from_page=99), 500))
-        assert len(items) == 150
+        pages, ids = browse_trace
+        assert pages == [(99, 200), (100, 200), (101, 403)]
+        assert len(ids) == 150
+        assert [item.id for item in items] == list(dict.fromkeys(ids))
         check_list(items, NYAASI_ENDPOINT, CategoryType)
 
     def test_iter_items_first_page_forbidden(self, client):

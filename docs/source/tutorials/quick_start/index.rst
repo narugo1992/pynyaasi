@@ -142,6 +142,12 @@ The sites do not serve every result of a search, whatever the client asks for:
 * listing without a keyword (the home page, or one category) serves **100 pages**, i.e. 7500 results at most;
   page 101 answers ``403 FORBIDDEN``.
 
-``iter_items`` knows both limits. It yields every torrent once and simply ends where the site stops serving,
+``iter_items`` yields each torrent once. It stops when a page adds no new results or when
+an automatic request receives a 403 with the site's page-limit message. A different 403
+raises ``requests.HTTPError``, even after earlier results. If you explicitly request the
+forbidden page with ``iter_items(from_page=101)`` or ``iter_items_by_page(page=101)``, the
+error also propagates.
+
+A repeated page adds no new torrents,
 so ``list(client.iter_items('one piece'))`` gives the 1000 results the site is willing to give. To see more,
 narrow the search with a category, a filter or a more precise keyword, and run several searches.

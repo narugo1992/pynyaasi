@@ -3,6 +3,7 @@ from itertools import islice
 from urllib.parse import urlsplit
 
 import pytest
+import requests
 
 from pynyaasi.client import ListItem, NyaaParseError
 from pynyaasi.nyaasi import CategoryType as NyaaCategory, NyaaSiClient, NYAASI_ENDPOINT
@@ -102,6 +103,27 @@ class TestPageRecognition:
         error = caught.value
         assert (error.operation, error.page, error.resource_id) == ('search', 1, 42)
         assert len(local_server.requests) == 2
+
+
+@pytest.mark.unittest
+class TestSearchRefusal:
+    @pytest.mark.parametrize('query', ['fire force', ''])
+    def test_forbidden_continuation(self, local_server, query):
+        local_server.script(_listing(42), Reply(403, body='Access denied'))
+        items = _local_client(local_server).iter_items(query)
+        assert next(items).id == 42
+        with pytest.raises(requests.HTTPError) as caught:
+            next(items)
+        assert caught.value.response.status_code == 403
+        assert caught.value.response.text == 'Access denied'
+        assert len(local_server.requests) == 2
+
+    def test_explicit_limit_page(self, local_server):
+        message = "You've exceeded the maximum number of pages. Please make your search query less broad."
+        local_server.script(Reply(403, body=message))
+        with pytest.raises(requests.HTTPError) as caught:
+            list(_local_client(local_server).iter_items_by_page(page=101))
+        assert caught.value.response.status_code == 403
 
 
 @pytest.mark.unittest

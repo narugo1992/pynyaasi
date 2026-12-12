@@ -18,6 +18,7 @@ from ..utils import load_text_from_enum, get_session, unix_timestamp_to_datetime
 
 # A verified redirect is the entire search. A normal one-row page can still have a successor.
 _END_OF_SEARCH = object()
+_PAGE_LIMIT = "You've exceeded the maximum number of pages. Please make your search query less broad."
 
 
 class NyaaParseError(Exception):
@@ -443,8 +444,11 @@ class BaseClient:
         * a page without any row, this is the end of a search which has less than 1000 results;
         * a page which brings no new torrent. A search is cut off at 1000 results, after that the site
           keeps answering with the last page (HTTP 200) instead of an empty one;
-        * HTTP 403 on a page after the first requested one. Browsing without a query is cut off at page 100 (7500 torrents),
-          page 101 is forbidden.
+        * an automatically requested page returns HTTP 403 with the site's page-limit message.
+          This happens on page 101 when browsing without a query.
+
+        Other refusals propagate as :class:`requests.HTTPError`, including a refusal of
+        the starting page and an unrelated 403 after earlier results.
 
         The :ref:`search options <search-options>` accept the same enum members, names and string values
         as :meth:`iter_items_by_page`. Validation runs when iteration starts, before the first request.
@@ -490,8 +494,9 @@ class BaseClient:
             except StopIteration:
                 break
             except requests.HTTPError as err:
-                # the site refuses the pages past its limit, but a refusal of the page the caller asked for is an error
-                if page > from_page and err.response is not None and err.response.status_code == 403:
+                # raise_for_status() also reports ordinary refusals as 403. Only the site's limit ends a search.
+                if (page > from_page and err.response is not None and err.response.status_code == 403
+                        and ' '.join(err.response.text.split()) == _PAGE_LIMIT):
                     break
                 raise
 
