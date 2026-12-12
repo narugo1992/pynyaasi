@@ -52,11 +52,112 @@ def _local_client(server, client_class=NyaaSiClient):
 
 
 @pytest.mark.unittest
-def test_detail_error_context():
-    error = NyaaParseError(NYAASI_ENDPOINT, 'get_resource', 'Missing title', resource_id=42)
-    assert error.page is None
-    assert error.reason == 'Missing title'
-    assert 'resource 42' in str(error)
+@pytest.mark.parametrize('client_class', [NyaaSiClient, SukebeiClient])
+class TestPageRecognition:
+    def test_both_empty_pages(self, local_server, client_class):
+        client = _local_client(local_server, client_class)
+        for body in [
+            '<html><body><div class="container"><h3>No results found</h3></div></body></html>',
+            '<table class="torrent-list"><thead><tr><th>Name</th></tr></thead><tbody></tbody></table>',
+        ]:
+            local_server.script(Reply(body=body))
+            assert list(client.iter_items('nothing here')) == []
+            assert len(local_server.requests) == 1
+
+    def test_unrecognised_page(self, local_server, client_class):
+        client = _local_client(local_server, client_class)
+        local_server.script(Reply(body='<html><body>Maintenance</body></html>'))
+        with pytest.raises(NyaaParseError) as caught:
+            list(client.iter_items_by_page('fire force', page=3))
+        error = caught.value
+        assert (error.site, error.operation, error.page) == (local_server.url, 'search', 3)
+        assert error.resource_id is None
+        assert error.reason and error.reason in str(error)
+        assert 'page 3' in str(error)
+        assert 'fire force' not in str(error) and 'Maintenance' not in str(error)
+
+    def test_unrecognised_page_after_one_hit(self, local_server, client_class):
+        local_server.script(_listing(42), Reply(body='<html><body>Maintenance</body></html>'))
+        items = _local_client(local_server, client_class).iter_items('fire force')
+        assert next(items).id == 42
+        with pytest.raises(NyaaParseError) as caught:
+            next(items)
+        assert caught.value.operation == 'search'
+        assert caught.value.page == 2
+        assert len(local_server.requests) == 2
+
+    def test_unrecognised_page_on_lookup(self, local_server, client_class):
+        local_server.script(Reply(body='<html><body>Maintenance</body></html>'))
+        with pytest.raises(NyaaParseError) as caught:
+            _local_client(local_server, client_class).get_resource(42)
+        error = caught.value
+        assert (error.site, error.operation, error.resource_id) == (local_server.url, 'get_resource', 42)
+        assert error.page is None
+        assert 'resource 42' in str(error) and 'Maintenance' not in str(error)
+
+    def test_unrecognised_page_after_redirect(self, local_server, client_class):
+        local_server.script(_REDIRECT, Reply(body='<html><body>Maintenance</body></html>'))
+        with pytest.raises(NyaaParseError) as caught:
+            list(_local_client(local_server, client_class).iter_items(_DIGEST))
+        error = caught.value
+        assert (error.operation, error.page, error.resource_id) == ('search', 1, 42)
+        assert len(local_server.requests) == 2
+
+
+@pytest.mark.unittest
+class TestIncompletePage:
+    @pytest.mark.parametrize('body', [
+        pytest.param('', id='empty'),
+        pytest.param('<!-- offline -->', id='comment'),
+        pytest.param('<!DOCTYPE html>', id='doctype'),
+        pytest.param('<?xml version="1.0" encoding="UTF-8"?><error />', id='xml'),
+    ])
+    def test_missing_document(self, local_server, body):
+        local_server.script(Reply(body=body))
+        client = _local_client(local_server)
+        with pytest.raises(NyaaParseError) as caught:
+            list(client.iter_items('fire force'))
+        assert caught.value.page == 1
+        with pytest.raises(NyaaParseError) as caught:
+            client.get_resource(42)
+        assert caught.value.resource_id == 42
+
+    @pytest.mark.parametrize('body', [
+        pytest.param('<script>message = "No results found"</script>', id='script'),
+        pytest.param(_listing(42).body.replace('torrent-list', 'search-results'), id='renamed-table'),
+        pytest.param(_listing(42).body.replace('tbody', 'tfoot'), id='missing-body'),
+        pytest.param('<table class="torrent-list"><tbody></tbody></table>', id='missing-header'),
+        pytest.param(_listing(42).body.replace('/view/42', '/view/oops'), id='missing-id'),
+        pytest.param(_listing(42).body.replace('data-timestamp', 'data-date'), id='missing-date'),
+        pytest.param(_listing(42).body.replace('?c=', '?category='), id='missing-category'),
+        pytest.param(_listing(42).body.replace('<td>12</td>', ''), id='missing-count'),
+    ])
+    def test_incomplete_listing(self, local_server, body):
+        local_server.script(Reply(body=body))
+        with pytest.raises(NyaaParseError) as caught:
+            list(_local_client(local_server).iter_items_by_page())
+        assert caught.value.operation == 'search'
+        assert caught.value.page == 1
+
+    @pytest.mark.parametrize('body', [
+        pytest.param(_DETAIL.split('<div class="panel-body">')[0], id='heading-only'),
+        pytest.param(_DETAIL.replace('A title', ''), id='missing-title'),
+        pytest.param(_DETAIL.replace('col-md-5', 'value', 1), id='unpaired-label'),
+        pytest.param(_DETAIL.replace('data-timestamp', 'data-date'), id='missing-date'),
+        pytest.param(_DETAIL.replace('?c=', '?category='), id='missing-category'),
+        pytest.param(_DETAIL.replace('Info hash:', 'Info:'), id='missing-hash'),
+        pytest.param(_DETAIL.replace(_DIGEST, 'incomplete'), id='incomplete-hash'),
+        pytest.param(_DETAIL.replace('>12</div>', '>?</div>'), id='unreadable-count'),
+        pytest.param(_DETAIL.replace('File list is not available for this torrent.</h3>',
+                                     'File list</h3><div class="panel-body"><ul><li>unknown</li></ul></div>'),
+                     id='unrecognised-file'),
+    ])
+    def test_incomplete_detail(self, local_server, body):
+        local_server.script(Reply(body=body))
+        with pytest.raises(NyaaParseError) as caught:
+            _local_client(local_server).get_resource(42)
+        assert caught.value.resource_id == 42
+        assert caught.value.operation == 'get_resource'
 
 
 @pytest.mark.unittest

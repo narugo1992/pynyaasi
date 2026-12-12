@@ -9,6 +9,8 @@ from pynyaasi.sukebei import SukebeiClient
 from pynyaasi.utils import configure_http_backend, create_session, DEFAULT_TIMEOUT
 from test.testings.local_server import Reply
 
+_NO_RESULTS = Reply(body='<html><body><div class="container"><h3>No results found</h3></div></body></html>')
+
 
 class _RecordingSession(requests.Session):
     """A session which notes which thread sends each request through it."""
@@ -44,13 +46,13 @@ class TestClientNetwork:
     def test_default_timeout(self, local_server, log, client_class):
         client = _local_client(local_server.url, client_class)()
         assert client.timeout == DEFAULT_TIMEOUT
-        local_server.script(Reply())
+        local_server.script(_NO_RESULTS)
         list(client.iter_items_by_page())
         assert [timeout for _, _, timeout in log] == [DEFAULT_TIMEOUT]
 
     def test_every_request_has_the_timeout(self, local_server, log):
         client = _local_client(local_server.url)(timeout=7)
-        local_server.script(Reply(), Reply(404))
+        local_server.script(_NO_RESULTS, Reply(404))
         list(client.iter_items_by_page())
         with pytest.raises(requests.HTTPError):
             client.get_resource(1)
@@ -70,7 +72,7 @@ class TestClientNetwork:
 
     def test_one_session_per_thread(self, local_server, log):
         client = _local_client(local_server.url)()
-        local_server.script(Reply())
+        local_server.script(_NO_RESULTS)
 
         list(client.iter_items_by_page())
         thread = threading.Thread(target=lambda: list(client.iter_items_by_page()))
@@ -87,7 +89,7 @@ class TestClientNetwork:
         log = []
         configure_http_backend(lambda: _RecordingSession(log))
         try:
-            local_server.script(Reply())
+            local_server.script(_NO_RESULTS)
             list(client.iter_items_by_page())
         finally:
             configure_http_backend()
@@ -97,7 +99,7 @@ class TestClientNetwork:
         log = []
         session = _RecordingSession(log)
         client = _local_client(local_server.url)(session=session)
-        local_server.script(Reply())
+        local_server.script(_NO_RESULTS)
 
         list(client.iter_items_by_page())
         thread = threading.Thread(target=lambda: list(client.iter_items_by_page()))

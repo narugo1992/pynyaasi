@@ -106,6 +106,30 @@ not fetch the detail page again or request page two. An explicit later page (``p
 An unexpected redirect raises :class:`~pynyaasi.client.client.NyaaParseError`. If the site
 serves an ordinary results table, normal pagination applies.
 
+Recognising incomplete results
+------------------------------
+
+The sites can show a ``No results found`` heading or an empty results table. Both end a search
+normally. A maintenance page can also arrive with HTTP status 200. In that case the client
+raises :class:`~pynyaasi.client.client.NyaaParseError`. Catch it around the iteration so that
+a later failure cannot leave you treating a partial search as complete.
+
+.. code-block:: python
+
+    from pynyaasi.client import NyaaParseError
+    from pynyaasi.nyaasi import NyaaSiClient
+
+    try:
+        items = list(NyaaSiClient().iter_items('fire force'))
+    except NyaaParseError as error:
+        print(error.site, error.page, error.reason)
+        raise
+
+The exception includes the site, the operation (``search`` or ``get_resource``), a reason,
+the search page number (``page``) and the resource ID (``resource_id``) when known.
+A direct detail lookup has no page number. A redirected search can have both a page number
+and a resource ID. HTTP errors such as a missing resource still raise ``requests.HTTPError``.
+
 .. _site-limits:
 
 Limits of the sites

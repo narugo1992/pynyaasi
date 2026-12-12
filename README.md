@@ -41,7 +41,12 @@ such as `'1_4'` is looked up on the selected site. An unknown string raises `Val
 
 You can also search for an exact info hash in hexadecimal or Base32. When the site redirects
 to the matching resource, `iter_items()` yields a single `ListItem` from the detail response
-and stops. An unexpected redirect raises `pynyaasi.client.NyaaParseError`.
+and stops.
+
+A search with no matches yields no items. If a successful response contains an unexpected
+page or an unverified redirect, both clients raise `pynyaasi.client.NyaaParseError`. This can
+happen after earlier results have already been yielded. Check `error.page` for a search or
+`error.resource_id` for a detail lookup.
 
 ### nyaa.si
 
