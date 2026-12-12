@@ -61,7 +61,10 @@ The retries are set with :func:`pynyaasi.utils.session.configure_http_backend`, 
     # back to the default
     configure_http_backend()
 
-The change also applies to the clients which already exist.
+Calling :func:`pynyaasi.utils.session.configure_http_backend` resets the default sessions in all threads.
+Even a worker that already has a client will use the new factory on its next session lookup. A lookup
+already in progress can finish with the previous factory. Calling the function without arguments restores
+the default factory.
 
 Threads
 -------
@@ -80,5 +83,10 @@ several threads:
     with ThreadPoolExecutor(4) as pool:
         resources = list(pool.map(client.get_resource, [1174590, 1639366, 915257]))
 
+Each worker reuses its session across tasks, including any cookies or headers set by an earlier task.
+When the worker exits, the library releases its reference to that session. A new worker starts with a fresh
+session even if it gets the same thread identifier. If you supply a custom factory, have it create a new
+session on each call.
+
 A session given to the constructor (``NyaaSiClient(session=...)``) is used as it is by every thread, without retries
-unless it has its own. It is yours to keep it safe.
+unless it has its own. Changing the backend leaves that session alone. It is yours to keep it safe.
