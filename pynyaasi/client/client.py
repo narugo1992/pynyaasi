@@ -245,19 +245,36 @@ class BaseClient:
     def iter_items_by_page(self, query: str = '', filter=..., category=..., sort_by=None, order=Order.DESC,
                            page: int = 1) -> Iterator[ListItem]:
         """
-        Iterates through items on the website by page.
+        Iterate over one page of search results.
 
-        :param query: The search query.
-        :type query: str
-        :param filter: The filter for items.
-        :param category: The category for items.
-        :param sort_by: The sorting option.
-        :param order: The sorting order (ascending or descending).
-        :type order: Order
-        :param page: The page number to start from.
-        :type page: 1
-        :return: An iterator of ListItem objects.
+        When iteration starts, the client checks the :ref:`search options <search-options>` before
+        sending a request. Each option accepts a member of the expected enum, its name or its string
+        value. Import the category and filter from the same module as the client.
+
+        :param query: The search query, defaults to ``''`` (everything).
+        :type query: str, optional
+        :param filter: The site's filter, defaults to ``NO_FILTER``.
+        :type filter: pynyaasi.nyaasi.enum.FilterType or pynyaasi.sukebei.enum.FilterType or str, optional
+        :param category: The site's category, defaults to ``ALL_CATEGORIES``.
+        :type category: pynyaasi.nyaasi.enum.CategoryType or pynyaasi.sukebei.enum.CategoryType or str, optional
+        :param sort_by: The sort key, defaults to ``None`` (the site's own ordering).
+        :type sort_by: SortBy or str, optional
+        :param order: The sort direction, defaults to ``Order.DESC``. Ignored unless ``sort_by`` is set.
+        :type order: Order or str, optional
+        :param page: The page to fetch, defaults to ``1``.
+        :type page: int, optional
+        :return: An iterator of :class:`ListItem` objects.
         :rtype: Iterator[ListItem]
+        :raises TypeError: If an option belongs to another enum or has an unsupported type.
+        :raises ValueError: If an option string is unknown or the response contains an unknown category.
+        :raises requests.HTTPError: If the site refuses the page.
+
+        .. code-block:: python
+
+            from pynyaasi.nyaasi import NyaaSiClient, CategoryType
+
+            client = NyaaSiClient()
+            items = list(client.iter_items_by_page('fire force', category=CategoryType.ANIME_RAW))
         """
         params = {
             'f': load_text_from_enum(filter if filter is not ... else self.__default_filter__,
@@ -328,22 +345,31 @@ class BaseClient:
         * HTTP 403 on a page after the first requested one. Browsing without a query is cut off at page 100 (7500 torrents),
           page 101 is forbidden.
 
+        The :ref:`search options <search-options>` accept the same enum members, names and string values
+        as :meth:`iter_items_by_page`. Validation runs when iteration starts, before the first request.
+
         :param query: The search query, defaults to ``''`` (everything).
         :type query: str, optional
-        :param filter: The filter for items, defaults to the default filter of the site.
-        :param category: The category for items, defaults to the default category of the site.
-        :param sort_by: The sorting option, defaults to ``None`` (the order of the site, newest first).
-        :type sort_by: SortBy, optional
-        :param order: The sorting order (ascending or descending), only used together with ``sort_by``.
-        :type order: Order, optional
+        :param filter: The site's filter, defaults to ``NO_FILTER``.
+        :type filter: pynyaasi.nyaasi.enum.FilterType or pynyaasi.sukebei.enum.FilterType or str, optional
+        :param category: The site's category, defaults to ``ALL_CATEGORIES``.
+        :type category: pynyaasi.nyaasi.enum.CategoryType or pynyaasi.sukebei.enum.CategoryType or str, optional
+        :param sort_by: The sort key, defaults to ``None`` (the site's own ordering).
+        :type sort_by: SortBy or str, optional
+        :param order: The sort direction, defaults to ``Order.DESC``. Ignored unless ``sort_by`` is set.
+        :type order: Order or str, optional
         :param from_page: The page number to start from, defaults to ``1``.
         :type from_page: int, optional
         :return: An iterator of :class:`ListItem` objects, each torrent once.
         :rtype: Iterator[ListItem]
+        :raises TypeError: If an option belongs to another enum or has an unsupported type.
+        :raises ValueError: If an option string is unknown or the response contains an unknown category.
         :raises requests.HTTPError: If the site refuses a request, other than the 403 which ends the iteration
             as described above.
 
         .. code-block:: python
+
+            from pynyaasi.nyaasi import NyaaSiClient
 
             client = NyaaSiClient()
             # at most 1000 results, the site does not serve more for one search

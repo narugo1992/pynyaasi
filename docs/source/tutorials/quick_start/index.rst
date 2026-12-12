@@ -63,6 +63,26 @@ sukebei.nyaa.si
     # get resource on sukebei.nyaa.si with id
     resource = client.get_resource(3973877)
 
+.. _search-options:
+
+Search options
+-------------------
+
+Import ``CategoryType`` and ``FilterType`` from the same module as the client. For example, the code
+``'1_4'`` means ``ANIME_RAW`` on nyaa.si and ``ART_MANGA`` on sukebei.nyaa.si. Passing the category
+member keeps that distinction. Passing the string ``'1_4'`` explicitly selects the client's own category.
+
+Both ``iter_items`` and ``iter_items_by_page`` accept enum members, exact string values and names
+such as ``'Anime Raw'``. Names ignore case, spaces, underscores and punctuation. By default the client
+searches all categories without a filter and uses the site's ordering. Both clients share
+:class:`~pynyaasi.client.enum.SortBy` and :class:`~pynyaasi.client.enum.Order`. The client uses
+``order`` only when you supply ``sort_by``.
+
+The first attempt to read an item checks the options before sending a request. A member of the
+wrong enum or an unrelated object with a ``value`` attribute raises ``TypeError``. An unknown string
+raises ``ValueError``. If the site adds a new category, an unknown code in a **response** can also
+raise ``ValueError`` while reading a row, after the request has succeeded.
+
 .. _site-limits:
 
 Limits of the sites
