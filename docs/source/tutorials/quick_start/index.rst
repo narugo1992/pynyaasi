@@ -98,3 +98,24 @@ The sites do not serve every result of a search, whatever the client asks for:
 ``iter_items`` knows both limits. It yields every torrent once and simply ends where the site stops serving,
 so ``list(client.iter_items('one piece'))`` gives the 1000 results the site is willing to give. To see more,
 narrow the search with a category, a filter or a more precise keyword, and run several searches.
+
+Comparing sizes
+-------------------
+
+Use ``sorted(items, key=lambda item: item.size)`` to sort results you have already fetched.
+The same key works with ``min`` and ``max``. A :class:`~pynyaasi.client.size.SizeProxy`
+compares displayed sizes in bytes, so equivalent units tie and sorting preserves their input order.
+
+.. code-block:: python
+
+    from pynyaasi.client import SizeProxy
+
+    sizes = [SizeProxy('1 GiB'), SizeProxy('512 MiB'), SizeProxy('1024 MiB')]
+    assert [s.raw for s in sorted(sizes)] == ['512 MiB', '1 GiB', '1024 MiB']
+    assert sizes[0] == sizes[2]
+    assert 0 < sizes[1] < '1 GiB'
+
+Use a size string or a numeric byte count as a threshold with ``<``, ``<=``, ``>`` or ``>=``.
+For equality, compare two proxies. For example, ``SizeProxy('1 KiB') == 1024`` and
+``SizeProxy('1 KiB') == '1 KiB'`` are both false. The original text remains available in
+``raw``. Changing it updates subsequent comparisons, so a proxy cannot be a set member or dictionary key.
