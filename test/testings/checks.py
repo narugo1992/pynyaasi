@@ -10,13 +10,12 @@ import time
 from typing import List
 
 from pynyaasi.client import SortBy, Order
-from pynyaasi.client.size import _text_to_bytes
 
 _EARLIEST_TIMESTAMP = 946684800  # 2000-01-01T00:00:00Z
 
 _SORT_KEY = {
     SortBy.COMMENTS: lambda item: item.comments,
-    SortBy.SIZE: lambda item: _text_to_bytes(item.size_raw),
+    SortBy.SIZE: lambda item: item.size.bytes,
     SortBy.DATE: lambda item: item.id,
     SortBy.SEEDERS: lambda item: item.seeders,
     SortBy.LEECHERS: lambda item: item.leechers,
@@ -35,6 +34,7 @@ def check_list_item(item, endpoint: str, category_class):
     # sukebei has old torrents which carry 2000-01-01 as their date
     assert _EARLIEST_TIMESTAMP <= item.timestamp < time.time() + 86400, item.timestamp
     assert item.size >= '0 Bytes'
+    assert item.size.bytes == int(item.size) >= 0
     assert item.comments >= 0 and item.seeders >= 0 and item.leechers >= 0 and item.downloads >= 0
     assert isinstance(item.is_trusted, bool) and isinstance(item.is_remake, bool) and isinstance(item.is_hidden, bool)
     assert item.time == item.datetime.isoformat()
@@ -45,6 +45,21 @@ def check_list(items: List, endpoint: str, category_class):
         check_list_item(item, endpoint, category_class)
     ids = [item.id for item in items]
     assert len(ids) == len(set(ids)), 'duplicated items'
+
+
+def check_size_order(items: List):
+    """Sort a page locally and compare its endpoints even when displayed sizes tie."""
+    ordered = sorted(items, key=lambda item: item.size)
+    assert all(left.size <= right.size_raw for left, right in zip(ordered, ordered[1:]))
+    assert min(items, key=lambda item: item.size) is ordered[0]
+    assert max(items, key=lambda item: item.size).size == ordered[-1].size
+
+
+def _file_total(node):
+    """Add displayed file sizes without rounding a second time at each folder."""
+    if node.is_folder:
+        return sum(_file_total(child) for child in node)
+    return int(node.size)
 
 
 def check_resource(resource, endpoint: str, category_class):
@@ -59,11 +74,12 @@ def check_resource(resource, endpoint: str, category_class):
     assert resource.submitter
     assert resource.seeders >= 0 and resource.leechers >= 0 and resource.downloads >= 0
     assert resource.size >= '0 Bytes'
+    assert resource.size.bytes == int(resource.size) >= 0
 
     tree = resource.directory_tree
     if tree is not None:
         # the sizes on the site are rounded, so the sum of the files is only close to the size of the torrent
-        total, expected = tree._bytes_count(), _text_to_bytes(resource.size_raw)
+        total, expected = _file_total(tree), resource.size.bytes
         assert abs(total - expected) <= max(expected * 0.06, 2048), (total, expected)
 
 

@@ -1,4 +1,6 @@
-import re
+"""Compare the displayed sizes of search results, resources and files."""
+
+import operator
 import warnings
 from contextlib import contextmanager
 from dataclasses import dataclass
@@ -8,115 +10,209 @@ from hbutils.scale import size_to_bytes
 
 @contextmanager
 def _suppress_warning():
-    """
-    A context manager that suppresses warnings temporarily.
-
-    This context manager captures and temporarily suppresses warnings that occur within the context. It can be used to avoid displaying warning messages in specific parts of the code.
-
-    Usage:
-    ```python
-    with _suppress_warning():
-        # Code where warnings are temporarily suppressed
-    ```
-
-    :raises: Any exceptions or warnings that occur within the context are not displayed.
-    """
+    """Suppress conversion warnings about rounding fractional bytes."""
     with warnings.catch_warnings():
         warnings.filterwarnings('ignore')
         yield
 
 
 def _text_to_bytes(text):
-    """
-    Convert a text representation of size to bytes.
-
-    This function takes a text representation of a size (e.g., "1.5 GB") and converts it to the equivalent number of bytes.
-
-    :param str text: The text representation of the size.
-    :return: The size in bytes.
-    :rtype: int
-
-    :raises: It may raise warnings related to size conversions, which are temporarily suppressed during the conversion.
-    """
-    if isinstance(text, str) and 'bytes' in text.lower():
-        return int(' '.join(re.split(r'\s+', text)[:-1]))
-    else:
-        with _suppress_warning():
-            return size_to_bytes(text)
+    """Read the sites' integer byte labels consistently across converter versions."""
+    if isinstance(text, str):
+        parts = text.lower().rsplit(maxsplit=1)
+        if len(parts) == 2:
+            count, unit = parts
+            # The plural label requires an integer. Older converters also reject the site's singular "1 Byte".
+            if unit == 'bytes' or (unit == 'byte' and count.isdecimal()):
+                return int(count)
+    with _suppress_warning():
+        return size_to_bytes(text)
 
 
-@dataclass
+@dataclass(eq=False)
 class SizeProxy:
     """
-    Represents a proxy for managing and comparing sizes.
+    Keep a size's original display text and compare its value in bytes.
 
-    The `SizeProxy` data class is designed to handle and compare sizes represented as text.
+    Two proxies are equal when their displayed sizes represent the same byte
+    count. Strings and numbers can be used as ordering thresholds but compare
+    unequal to a proxy. Changing :attr:`raw` affects subsequent comparisons,
+    so proxies are unhashable. Use :attr:`bytes` or :func:`int` to obtain the
+    integer byte count used for comparisons.
 
-    :param str raw: The raw text representation of the size.
-
-    :ivar raw: The raw text representation of the size.
+    :param raw: The size as displayed by the site. Conversion happens on demand.
+    :type raw: str
+    :ivar raw: The current display text, including its unit.
     :vartype raw: str
+
+    Example::
+
+        >>> sorted([SizeProxy('2.0 GiB'), SizeProxy('512 MiB')])
+        [512 MiB, 2.0 GiB]
+        >>> SizeProxy('1.0 GiB') == SizeProxy('1024.0 MiB')
+        True
+        >>> SizeProxy('1 KiB') == 1024
+        False
     """
 
     raw: str
 
     def __repr__(self):
+        """
+        Show the original size with its unit and precision.
+
+        :return: The current value of :attr:`raw`.
+        :rtype: str
+
+        Example::
+
+            >>> repr(SizeProxy('1.0 GiB'))
+            '1.0 GiB'
+        """
         return self.raw
 
-    @property
-    def _bytes(self):
-        """
-        Get the size in bytes.
+    def _compare(self, other, operation):
+        """Order sizes by byte count, allowing reflected comparisons for other types."""
+        if isinstance(other, SizeProxy):
+            other_bytes = other.bytes
+        else:
+            try:
+                other_bytes = _text_to_bytes(other)
+            except TypeError:
+                # size_to_bytes rejects unsupported operand types. Invalid size text still raises ValueError.
+                return NotImplemented
+        return operation(self.bytes, other_bytes)
 
-        :return: The size in bytes.
+    def __eq__(self, other):
+        """
+        Compare the byte counts of two proxies, even if their units differ.
+
+        :param other: The value to compare with this size.
+        :type other: object
+        :return: Whether the counts match, or ``NotImplemented`` for other types.
+        :rtype: bool or NotImplemented
+        :raises ValueError: If either proxy contains invalid size text.
+
+        Example::
+
+            >>> SizeProxy('1 KiB') == SizeProxy('1024 Bytes')
+            True
+            >>> SizeProxy('1 KiB') == '1024 Bytes'
+            False
+        """
+        if not isinstance(other, SizeProxy):
+            return NotImplemented
+        return self.bytes == other.bytes
+
+    @property
+    def bytes(self) -> int:
+        """
+        Convert the current display text to an integer number of bytes.
+
+        This read-only property reads :attr:`raw` on each access. It accepts
+        integer byte labels such as ``1 Byte`` and ``2 Bytes``. Converting a
+        larger unit can yield fractional bytes, which are rounded to the
+        nearest integer. The site rounds displayed sizes, so the result
+        can only estimate the original file length.
+
+        :return: The byte count represented by the current display text.
         :rtype: int
+        :raises ValueError: If the display text cannot be parsed as a size.
+
+        Example::
+
+            >>> size = SizeProxy('1.5 KiB')
+            >>> size.bytes
+            1536
+            >>> size.raw = '1 Byte'
+            >>> size.bytes
+            1
         """
         return _text_to_bytes(self.raw)
 
+    def __int__(self) -> int:
+        """
+        Return :attr:`bytes` for use with :func:`int`.
+
+        :return: The byte count represented by the current display text.
+        :rtype: int
+        :raises ValueError: If the display text cannot be parsed as a size.
+
+        Example::
+
+            >>> int(SizeProxy('1.0 GiB'))
+            1073741824
+        """
+        return self.bytes
+
     def __gt__(self, other):
         """
-        Compare if the size is greater than another size.
+        Check whether this size is greater than another size in bytes.
 
-        :param other: The size to compare with.
-        :type other: str
-        :return: True if the size is greater than the other size, False otherwise.
-        :rtype: bool
+        :param other: A proxy, a size string or a numeric byte count.
+        :type other: SizeProxy or str or int or float
+        :return: The comparison result, or ``NotImplemented`` for an unsupported operand.
+        :rtype: bool or NotImplemented
+        :raises ValueError: If either size contains invalid text.
+        :raises TypeError: If neither operand supports the comparison.
+
+        Example::
+
+            >>> SizeProxy('1 GiB') > '512 MiB'
+            True
         """
-        with _suppress_warning():
-            return self._bytes > _text_to_bytes(other)
+        return self._compare(other, operator.gt)
 
     def __ge__(self, other):
         """
-        Compare if the size is greater than or equal to another size.
+        Check whether this size is greater than or equal to another size in bytes.
 
-        :param other: The size to compare with.
-        :type other: str
-        :return: True if the size is greater than or equal to the other size, False otherwise.
-        :rtype: bool
+        :param other: A proxy, a size string or a numeric byte count.
+        :type other: SizeProxy or str or int or float
+        :return: The comparison result, or ``NotImplemented`` for an unsupported operand.
+        :rtype: bool or NotImplemented
+        :raises ValueError: If either size contains invalid text.
+        :raises TypeError: If neither operand supports the comparison.
+
+        Example::
+
+            >>> SizeProxy('1 KiB') >= 1024
+            True
         """
-        with _suppress_warning():
-            return self._bytes >= _text_to_bytes(other)
+        return self._compare(other, operator.ge)
 
     def __lt__(self, other):
         """
-        Compare if the size is less than another size.
+        Check whether this size is less than another size in bytes.
 
-        :param other: The size to compare with.
-        :type other: str
-        :return: True if the size is less than the other size, False otherwise.
-        :rtype: bool
+        :param other: A proxy, a size string or a numeric byte count.
+        :type other: SizeProxy or str or int or float
+        :return: The comparison result, or ``NotImplemented`` for an unsupported operand.
+        :rtype: bool or NotImplemented
+        :raises ValueError: If either size contains invalid text.
+        :raises TypeError: If neither operand supports the comparison.
+
+        Example::
+
+            >>> SizeProxy('1 KiB') < '2 KiB'
+            True
         """
-        with _suppress_warning():
-            return self._bytes < _text_to_bytes(other)
+        return self._compare(other, operator.lt)
 
     def __le__(self, other):
         """
-        Compare if the size is less than or equal to another size.
+        Check whether this size is less than or equal to another size in bytes.
 
-        :param other: The size to compare with.
-        :type other: str
-        :return: True if the size is less than or equal to the other size, False otherwise.
-        :rtype: bool
+        :param other: A proxy, a size string or a numeric byte count.
+        :type other: SizeProxy or str or int or float
+        :return: The comparison result, or ``NotImplemented`` for an unsupported operand.
+        :rtype: bool or NotImplemented
+        :raises ValueError: If either size contains invalid text.
+        :raises TypeError: If neither operand supports the comparison.
+
+        Example::
+
+            >>> SizeProxy('1 GiB') <= SizeProxy('1024 MiB')
+            True
         """
-        with _suppress_warning():
-            return self._bytes <= _text_to_bytes(other)
+        return self._compare(other, operator.le)
