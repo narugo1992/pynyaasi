@@ -52,6 +52,9 @@ happen after earlier results have already been yielded. Check `error.page` for a
 advancing automatically. Other refusals raise `requests.HTTPError`, including a 403 on
 the first page you request.
 
+Titles, file names and directory names keep their internal spaces. A detail lookup and
+a matching hash search read the title from the same heading.
+
 ### nyaa.si
 
 ```python

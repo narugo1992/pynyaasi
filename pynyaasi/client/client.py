@@ -72,6 +72,11 @@ def _document(text: str) -> pq:
         return pq([])
 
 
+def _name_text(elements: pq) -> str:
+    """Keep decoded name text and its spaces, excluding child icons, sizes and nested lists."""
+    return ''.join(text for element in elements for text in element.xpath('text()')).strip()
+
+
 def _deprecated_is_batch(item) -> bool:
     """
     Warn that ``is_batch`` is deprecated, and give the value of ``is_hidden``.
@@ -91,6 +96,8 @@ class ListItem:
     """
     A torrent as it is shown in a list of the site, i.e. in a search or in a category.
 
+    :ivar title: The title with its internal whitespace preserved, including on exact hash matches.
+    :vartype title: str
     :ivar torrent_download_url: Url of the ``.torrent`` file, ``None`` for a torrent which has no such file and is
         only shared by its magnet link.
     :vartype torrent_download_url: Optional[str]
@@ -164,6 +171,11 @@ class ResourceItem:
     """
     A torrent as it is shown on its own page.
 
+    :ivar title: The decoded heading without surrounding indentation. Internal spaces are preserved.
+    :vartype title: str
+    :ivar directory_tree: The file tree, or ``None`` when unavailable. File and directory names keep
+        internal whitespace and exclude icons and size labels.
+    :vartype directory_tree: Optional[DirectoryTreeNode]
     :ivar torrent_download_url: Url of the ``.torrent`` file, ``None`` for a torrent which has no such file and is
         only shared by its magnet link.
     :vartype torrent_download_url: Optional[str]
@@ -556,7 +568,7 @@ class BaseClient:
         is_remake = first_block.has_class('panel-danger')
         # the panel has no warning style, a hidden torrent only gets a dark gray heading
         is_hidden = 'darkgray' in (first_block('.panel-heading').attr('style') or '').replace(' ', '').lower()
-        title = first_block('.panel-heading .panel-title').text()
+        title = _name_text(first_block('.panel-heading .panel-title'))
         if not title:
             raise error('Missing resource title')
 
@@ -623,15 +635,13 @@ class BaseClient:
 
         def _recursive_extraction(element):
             if list(element.children('a.folder')):
-                _folder_name = element.children('a.folder').text().strip()
+                _folder_name = _name_text(element.children('a.folder'))
                 items = element.children('ul').children('li')
                 return Directory(_folder_name, [_recursive_extraction(item) for item in items.items()])
 
             elif list(element.children('i.fa-file')):
                 _file_raw_size = element('.file-size').text().strip().strip('(').strip(')').strip()
-                element.remove('.file-size')
-                _file_name = element.text().strip()
-                return File(_file_name, _file_raw_size)
+                return File(_name_text(element), _file_raw_size)
 
             else:
                 raise error('Unknown entry in file list')

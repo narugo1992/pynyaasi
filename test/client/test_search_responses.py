@@ -231,6 +231,17 @@ class TestHashSearch:
         assert item.torrent_download_url is None
         assert [urlsplit(path).path for path in local_server.requests] == ['/', '/view/42']
 
+    def test_listing_and_redirect_keep_the_same_title(self, local_server):
+        title = 'Movie  A &amp; B'
+        listing = _listing(42).body.replace('A title', title)
+        detail = _DETAIL.replace('A title', '\n  ' + title + '  \n')
+        local_server.script(Reply(body=listing), _REDIRECT, Reply(body=detail))
+        client = _local_client(local_server)
+        listed, = client.iter_items_by_page('Movie')
+        hit, = client.iter_items(_DIGEST)
+        assert listed.id == hit.id == 42
+        assert listed.title == hit.title == 'Movie  A & B'
+
     def test_explicit_later_hash_page(self, local_server):
         client = _local_client(local_server)
         for items in [client.iter_items_by_page(_DIGEST, page=2), client.iter_items(_DIGEST, from_page=2)]:
