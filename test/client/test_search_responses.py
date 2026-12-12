@@ -1,4 +1,6 @@
 import base64
+import pickle
+from dataclasses import asdict
 from itertools import islice
 from urllib.parse import urlsplit
 
@@ -57,17 +59,51 @@ def _local_client(server, client_class=NyaaSiClient):
 class TestPageRecognition:
     def test_both_empty_pages(self, local_server, client_class):
         client = _local_client(local_server, client_class)
+        empty_table = '<table class="torrent-list"><thead><tr><th>Name</th></tr></thead><tbody></tbody></table>'
         for body in [
             '<html><body><div class="container"><h3>No results found</h3></div></body></html>',
-            '<table class="torrent-list"><thead><tr><th>Name</th></tr></thead><tbody></tbody></table>',
+            empty_table,
+            f'<html><body><div class="container"><h3>No results found</h3>{empty_table}</div></body></html>',
         ]:
             local_server.script(Reply(body=body))
             assert list(client.iter_items('nothing here')) == []
             assert len(local_server.requests) == 1
 
+    @pytest.mark.parametrize('table_class', ['torrent-list', 'search-results'])
+    @pytest.mark.parametrize('page', [1, 2])
+    def test_empty_heading_with_visible_results(self, local_server, client_class, table_class, page):
+        body = _listing(42).body.replace('torrent-list', table_class)
+        body = body.replace('<table', '<h3>No results found</h3><table')
+        client = _local_client(local_server, client_class)
+        if page == 1:
+            local_server.script(Reply(body=body))
+            items = client.iter_items_by_page()
+        else:
+            absolute = body.replace('/view/42', local_server.url + '/view/42')
+            wrapped = absolute.replace('<h3>', '<div class="table-responsive"><h3>')
+            local_server.script(_listing(41), Reply(body=wrapped.replace('</table>', '</table></div>')))
+            items = client.iter_items()
+            assert next(items).id == 41
+        with pytest.raises(NyaaParseError) as caught:
+            next(items)
+        assert caught.value.page == page
+        assert len(local_server.requests) == page
+
+    def test_empty_table_with_unrecognised_header(self, local_server, client_class):
+        table = '<table class="torrent-list"><thead><tr><th>Maintenance</th></tr></thead><tbody></tbody></table>'
+        local_server.script(_listing(41), Reply(body=table))
+        items = _local_client(local_server, client_class).iter_items()
+        assert next(items).id == 41
+        with pytest.raises(NyaaParseError) as caught:
+            next(items)
+        assert caught.value.page == 2
+
     def test_unrecognised_page(self, local_server, client_class):
         client = _local_client(local_server, client_class)
         local_server.script(Reply(body='<html><body>Maintenance</body></html>'))
+        with pytest.raises(NyaaParseError) as caught:
+            list(client.iter_items('fire force'))
+        assert caught.value.page == 1
         with pytest.raises(NyaaParseError) as caught:
             list(client.iter_items_by_page('fire force', page=3))
         error = caught.value
@@ -104,6 +140,25 @@ class TestPageRecognition:
         assert (error.operation, error.page, error.resource_id) == ('search', 1, 42)
         assert len(local_server.requests) == 2
 
+    @pytest.mark.parametrize('other_site', [False, True])
+    def test_detail_redirect_must_preserve_identity(self, local_server, client_class, other_site):
+        url = local_server.url.replace('127.0.0.1', 'localhost') + '/view/7' if other_site else '/view/42'
+        local_server.script(Reply(302, headers={'Location': url}), Reply(body=_DETAIL))
+        with pytest.raises(NyaaParseError) as caught:
+            _local_client(local_server, client_class).get_resource(7)
+        error = caught.value
+        assert (error.operation, error.resource_id, error.page) == ('get_resource', 7, None)
+        assert len(local_server.requests) == 2
+
+    def test_same_resource_redirect(self, local_server, client_class):
+        redirect = Reply(302, headers={'Location': '/view/42?canonical=1'})
+        local_server.script(redirect, Reply(body=_DETAIL))
+        assert _local_client(local_server, client_class).get_resource(42).id == 42
+        local_server.script(_REDIRECT, Reply(404))
+        with pytest.raises(requests.HTTPError) as caught:
+            _local_client(local_server, client_class).get_resource(7)
+        assert caught.value.response.status_code == 404
+
 
 @pytest.mark.unittest
 class TestSearchRefusal:
@@ -128,6 +183,29 @@ class TestSearchRefusal:
 
 @pytest.mark.unittest
 class TestIncompletePage:
+    def test_error_context_survives_pickle(self, local_server):
+        local_server.script(_REDIRECT, Reply(body='<html><body>Maintenance</body></html>'))
+        with pytest.raises(NyaaParseError) as caught:
+            list(_local_client(local_server).iter_items(_DIGEST))
+        restored = pickle.loads(pickle.dumps(caught.value))
+        assert (restored.site, restored.operation) == (local_server.url, 'search')
+        assert (restored.page, restored.resource_id) == (1, 42)
+        assert restored.reason == caught.value.reason
+        assert str(restored) == str(caught.value)
+
+    @pytest.mark.parametrize('content', [
+        pytest.param('Maintenance', id='text'),
+        pytest.param('<div><a href="/view/42">A title</a></div>', id='changed-row'),
+    ])
+    def test_nonempty_body_without_result_rows(self, local_server, content):
+        table = f'<table class="torrent-list"><thead><tr><th>Name</th></tr></thead><tbody>{content}</tbody></table>'
+        local_server.script(_listing(42), Reply(body=table))
+        items = _local_client(local_server).iter_items('fire force')
+        assert next(items).id == 42
+        with pytest.raises(NyaaParseError) as caught:
+            next(items)
+        assert caught.value.page == 2
+
     @pytest.mark.parametrize('body', [
         pytest.param('', id='empty'),
         pytest.param('<!-- offline -->', id='comment'),
@@ -146,13 +224,18 @@ class TestIncompletePage:
 
     @pytest.mark.parametrize('body', [
         pytest.param('<script>message = "No results found"</script>', id='script'),
+        pytest.param('<html><body><h3>Maintenance</h3></body></html>', id='unrelated-heading'),
+        pytest.param('<form><h3>No results found</h3></form>', id='unrelated-form'),
         pytest.param(_listing(42).body.replace('torrent-list', 'search-results'), id='renamed-table'),
         pytest.param(_listing(42).body.replace('tbody', 'tfoot'), id='missing-body'),
         pytest.param('<table class="torrent-list"><tbody></tbody></table>', id='missing-header'),
         pytest.param(_listing(42).body.replace('/view/42', '/view/oops'), id='missing-id'),
+        pytest.param(_listing(42).body.replace('/view/42', 'https://elsewhere.invalid/view/42'), id='other-site'),
         pytest.param(_listing(42).body.replace('data-timestamp', 'data-date'), id='missing-date'),
         pytest.param(_listing(42).body.replace('?c=', '?category='), id='missing-category'),
         pytest.param(_listing(42).body.replace('<td>12</td>', ''), id='missing-count'),
+        pytest.param(_listing(42).body.replace('fa-magnet', 'unknown'), id='missing-magnet'),
+        pytest.param(_listing(42).body.replace('10 MiB', ''), id='missing-size'),
     ])
     def test_incomplete_listing(self, local_server, body):
         local_server.script(Reply(body=body))
@@ -169,10 +252,8 @@ class TestIncompletePage:
         pytest.param(_DETAIL.replace('?c=', '?category='), id='missing-category'),
         pytest.param(_DETAIL.replace('Info hash:', 'Info:'), id='missing-hash'),
         pytest.param(_DETAIL.replace(_DIGEST, 'incomplete'), id='incomplete-hash'),
+        pytest.param(_DETAIL.replace('10 MiB', ''), id='missing-size'),
         pytest.param(_DETAIL.replace('>12</div>', '>?</div>'), id='unreadable-count'),
-        pytest.param(_DETAIL.replace('File list is not available for this torrent.</h3>',
-                                     'File list</h3><div class="panel-body"><ul><li>unknown</li></ul></div>'),
-                     id='unrecognised-file'),
     ])
     def test_incomplete_detail(self, local_server, body):
         local_server.script(Reply(body=body))
@@ -181,9 +262,54 @@ class TestIncompletePage:
         assert caught.value.resource_id == 42
         assert caught.value.operation == 'get_resource'
 
+    @pytest.mark.parametrize('entry', [
+        pytest.param('unknown', id='unrecognised-file'),
+        pytest.param('<i class="fa-file"></i>movie.mkv', id='missing-file-size'),
+        pytest.param('<i class="fa-file"></i><span class="file-size">(1 GiB)</span>', id='missing-file-name'),
+    ])
+    def test_incomplete_file(self, local_server, entry):
+        body = _DETAIL.replace('File list is not available for this torrent.</h3>',
+                               f'File list</h3><div class="panel-body"><ul><li>{entry}</li></ul></div>')
+        local_server.script(Reply(body=body))
+        with pytest.raises(NyaaParseError) as caught:
+            _local_client(local_server).get_resource(42)
+        assert caught.value.resource_id == 42
+
+    def test_unknown_category_still_raises_value_error(self, local_server):
+        listing = _listing(42).body.replace('?c=1_4', '?c=9_9')
+        detail = _DETAIL.replace('?c=1_4', '?c=9_9')
+        local_server.script(Reply(body=listing), Reply(body=detail))
+        client = _local_client(local_server)
+        with pytest.raises(ValueError, match='9_9'):
+            list(client.iter_items_by_page())
+        with pytest.raises(ValueError, match='9_9'):
+            client.get_resource(42)
+
 
 @pytest.mark.unittest
 class TestHashSearch:
+    @pytest.mark.parametrize('client_class', [NyaaSiClient, SukebeiClient])
+    @pytest.mark.parametrize('extra', [Reply(403, body='refused'), _listing(777)], ids=['refusal', 'extra-row'])
+    @pytest.mark.parametrize('forward', ['yield-from', 'for-loop'])
+    def test_forwarded_hash_hit_stops_pagination(self, local_server, client_class, extra, forward):
+        class ForwardingClient(client_class):
+            __endpoint__ = local_server.url
+
+            def iter_items_by_page(self, *args, **kwargs):
+                rows = super().iter_items_by_page(*args, **kwargs)
+                if forward == 'yield-from':
+                    yield from rows
+                else:
+                    for row in rows:
+                        yield row
+
+        local_server.script(_REDIRECT, Reply(body=_DETAIL), extra)
+        hit, = ForwardingClient().iter_items(_DIGEST)
+        assert hit.id == 42
+        assert type(hit) is ListItem
+        assert ListItem(**asdict(hit)) == hit
+        assert len(local_server.requests) == 2
+
     @pytest.mark.parametrize('client_class, endpoint, digest, expected_id, category, title, timestamp, size', [
         pytest.param(NyaaSiClient, NYAASI_ENDPOINT, _DIGEST,
                      1639366, NyaaCategory.ANIME_RAW, '[AI-Raws] 炎炎ノ消防隊 / Fire Force S1 BDRip 1080p MKV',
@@ -287,3 +413,31 @@ class TestHashSearch:
         with pytest.raises(NyaaParseError) as caught:
             list(_local_client(local_server).iter_items(_DIGEST))
         assert caught.value.resource_id == 42
+
+    def test_missing_magnet_on_hash_hit(self, local_server):
+        local_server.script(_REDIRECT, Reply(body=_DETAIL.replace('class="panel-footer"', 'class="unavailable"')))
+        with pytest.raises(NyaaParseError) as caught:
+            list(_local_client(local_server).iter_items(_DIGEST))
+        assert (caught.value.page, caught.value.resource_id) == (1, 42)
+
+    @pytest.mark.parametrize('link', [
+        pytest.param('magnet:?xt=urn:btih:' + '0' * 40, id='different-digest'),
+        pytest.param('magnet:?dn=urn:btih:' + _DIGEST, id='display-name-only'),
+        pytest.param('magnet:?xt=urn:btmh:' + _DIGEST, id='unrelated-topic'),
+        pytest.param('magnet:?xt=urn:btih:' + _DIGEST + '&amp;xt=urn:btih:' + '0' * 40, id='conflicting-hashes'),
+        pytest.param('https://example.invalid/?xt=urn:btih:' + _DIGEST, id='wrong-scheme'),
+    ])
+    def test_unverified_magnet_on_hash_hit(self, local_server, link):
+        detail = _DETAIL.replace(f'magnet:?xt=urn:btih:{_DIGEST}', link)
+        local_server.script(_REDIRECT, Reply(body=detail))
+        with pytest.raises(NyaaParseError) as caught:
+            list(_local_client(local_server).iter_items(_DIGEST))
+        assert (caught.value.page, caught.value.resource_id) == (1, 42)
+
+    def test_encoded_magnet_topic(self, local_server):
+        encoded = base64.b32encode(bytes.fromhex(_DIGEST)).decode('ascii')
+        link = f'magnet:?xt=urn%3Abtih%3A{encoded}'
+        detail = _DETAIL.replace(f'magnet:?xt=urn:btih:{_DIGEST}', link)
+        local_server.script(_REDIRECT, Reply(body=detail))
+        item, = _local_client(local_server).iter_items(_DIGEST)
+        assert item.magnet_url == link

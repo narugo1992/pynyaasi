@@ -89,8 +89,9 @@ Searching by info hash
 -----------------------
 
 Both clients accept an exact 40-digit hexadecimal or 32-character Base32 info hash as a search
-query. When the site redirects the search to a detail page, the client checks the site, the
-resource URL and the hash shown on the page. A verified match yields one
+query. When the site redirects the search to a detail page, the client checks the site and
+resource URL. Both the displayed info hash and the magnet link's ``xt`` parameter must
+identify the requested torrent. A verified match yields one
 :class:`~pynyaasi.client.client.ListItem` from that response.
 
 .. code-block:: python
@@ -109,10 +110,12 @@ serves an ordinary results table, normal pagination applies.
 Recognising incomplete results
 ------------------------------
 
-The sites can show a ``No results found`` heading or an empty results table. Both end a search
-normally. A maintenance page can also arrive with HTTP status 200. In that case the client
-raises :class:`~pynyaasi.client.client.NyaaParseError`. Catch it around the iteration so that
-a later failure cannot leave you treating a partial search as complete.
+The sites can show a ``No results found`` heading or an empty results table with a ``Name``
+column. Both end a search normally. A maintenance page, a heading that conflicts with
+visible results or an unreadable table can also arrive with HTTP status 200. In these
+cases the client raises
+:class:`~pynyaasi.client.client.NyaaParseError`. Catch it around the iteration so that a
+later failure cannot leave you treating a partial search as complete.
 
 .. code-block:: python
 
@@ -127,8 +130,9 @@ a later failure cannot leave you treating a partial search as complete.
 
 The exception includes the site, the operation (``search`` or ``get_resource``), a reason,
 the search page number (``page``) and the resource ID (``resource_id``) when known.
-A direct detail lookup has no page number. A redirected search can have both a page number
-and a resource ID. HTTP errors such as a missing resource still raise ``requests.HTTPError``.
+A redirected search can have both a page number and a resource ID. A direct detail lookup
+has no page number. If a detail request redirects to another site or ID, the error records
+the ID you requested. HTTP errors such as a missing resource still raise ``requests.HTTPError``.
 
 .. _site-limits:
 

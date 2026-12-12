@@ -10,7 +10,7 @@ NyaaParseError
 -----------------------------------------------------
 
 .. autoclass:: NyaaParseError
-    :members: __init__
+    :members: __init__,__str__
 
 
 ListItem

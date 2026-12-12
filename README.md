@@ -40,8 +40,8 @@ other site raises `TypeError` before any request. A name such as `'Anime Raw'` o
 such as `'1_4'` is looked up on the selected site. An unknown string raises `ValueError`.
 
 You can also search for an exact info hash in hexadecimal or Base32. When the site redirects
-to the matching resource, `iter_items()` yields a single `ListItem` from the detail response
-and stops.
+to the matching resource, the client verifies the page and magnet link against the query.
+`iter_items()` yields a single `ListItem` from that response and stops.
 
 A search with no matches yields no items. If a successful response contains an unexpected
 page or an unverified redirect, both clients raise `pynyaasi.client.NyaaParseError`. This can
