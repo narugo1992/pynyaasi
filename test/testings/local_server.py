@@ -17,6 +17,7 @@ class Reply:
     body: str = EMPTY_PAGE
     headers: Dict[str, str] = field(default_factory=dict)
     delay: float = 0.0
+    body_delay: float = 0.0
 
 
 class LocalServer:
@@ -42,6 +43,12 @@ class LocalServer:
                     self.send_header('Content-Type', 'text/html; charset=utf-8')
                     self.send_header('Content-Length', str(len(data)))
                     self.end_headers()
+                    if reply.body_delay:
+                        # Start the response body, then stall with bytes still due.
+                        self.wfile.write(data[:1])
+                        self.wfile.flush()
+                        data = data[1:]
+                        time.sleep(reply.body_delay)
                     self.wfile.write(data)
                 except (BrokenPipeError, ConnectionResetError):
                     # the client gave up waiting (a timeout), nobody reads the answer any more
