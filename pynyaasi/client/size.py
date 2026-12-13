@@ -18,12 +18,23 @@ def _suppress_warning():
 
 
 def _text_to_bytes(text):
-    """Read the sites' plural byte labels and delegate other units to hbutils."""
-    if isinstance(text, str) and 'bytes' in text.lower():
-        return int(' '.join(re.split(r'\s+', text)[:-1]))
-    else:
-        with _suppress_warning():
-            return size_to_bytes(text)
+    """Read byte labels from the sites and from formatted folder totals."""
+    if isinstance(text, str):
+        parts = text.rsplit(maxsplit=1)
+        if len(parts) == 2:
+            count, unit = parts
+            if unit.lower() == 'bytes':
+                return int(count)
+            # The folder formatter emits zero in bits and whole bytes with one decimal
+            # place. Older bitmath versions cannot read their own labels back.
+            if count == '0.0' and unit in ('Bit', 'b'):
+                return 0
+            if unit.lower() == 'byte' or unit == 'B':
+                whole = re.fullmatch(r'(\d+)(?:\.0)?', count)
+                if whole:
+                    return int(whole[1])
+    with _suppress_warning():
+        return size_to_bytes(text)
 
 
 @dataclass(eq=False)
@@ -36,7 +47,10 @@ class SizeProxy:
     unequal to a proxy. Changing :attr:`raw` affects subsequent comparisons,
     so proxies are unhashable.
 
-    :param raw: The size as displayed by the site. Conversion happens on demand.
+    Files use the site's size labels. Folders use the formatted sum of their
+    files, including zero and byte counts below one KiB.
+
+    :param raw: The displayed file or folder size. Conversion happens on demand.
     :type raw: str
     :ivar raw: The current display text, including its unit.
     :vartype raw: str

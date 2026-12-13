@@ -101,7 +101,7 @@ class TestSizeProxyOrdering:
     @pytest.mark.parametrize('compare', [operator.lt, operator.le, operator.gt, operator.ge])
     def test_bad_size_text_preserves_conversion_error(self, compare):
         size = SizeProxy('1 KiB')
-        for text in ['not-a-size', 'bad Bytes']:
+        for text in ['not-a-size', 'bad Byte', 'bad Bytes', '1.5 Bytes', '1 unknownbytes', '1 Bytes/Y']:
             with pytest.raises(ValueError):
                 compare(size, text)
 

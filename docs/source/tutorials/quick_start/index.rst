@@ -86,6 +86,11 @@ Use ``sorted(items, key=lambda item: item.size)`` to sort results you have alrea
 The same key works with ``min`` and ``max``. A :class:`~pynyaasi.client.size.SizeProxy`
 compares displayed sizes in bytes, so equivalent units tie and sorting preserves their input order.
 
+Use the same key on a directory to compare its immediate children. A folder containing only
+a ``14 Bytes`` file compares equal in size to that file, even when the formatter shows
+``14.0 Byte`` or ``14.0 B``. A folder containing only zero-byte files compares equal to
+``SizeProxy('0 Bytes')``.
+
 .. code-block:: python
 
     from pynyaasi.client import SizeProxy

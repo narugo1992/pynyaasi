@@ -142,6 +142,8 @@ to [documentation of SukebeiClient](https://pynyaasi.readthedocs.io/en/latest/ap
 
 Use `sorted(items, key=lambda item: item.size)` to sort results you already have.
 Sizes with the same byte value keep their input order and original display text.
+You can also sort the files and folders in a directory by `node.size`, including
+folders smaller than 1 KiB.
 
 ```python
 from pynyaasi.client import SizeProxy
