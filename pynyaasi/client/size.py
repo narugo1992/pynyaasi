@@ -1,6 +1,7 @@
 """Compare the displayed sizes of search results, resources and files."""
 
 import operator
+import re
 import warnings
 from contextlib import contextmanager
 from dataclasses import dataclass
@@ -17,14 +18,21 @@ def _suppress_warning():
 
 
 def _text_to_bytes(text):
-    """Read the sites' integer byte labels consistently across converter versions."""
+    """Read byte labels from the sites and from formatted folder totals."""
     if isinstance(text, str):
-        parts = text.lower().rsplit(maxsplit=1)
+        parts = text.rsplit(maxsplit=1)
         if len(parts) == 2:
             count, unit = parts
-            # The plural label requires an integer. Older converters also reject the site's singular "1 Byte".
-            if unit == 'bytes' or (unit == 'byte' and count.isdecimal()):
+            if unit.lower() == 'bytes':
                 return int(count)
+            # The folder formatter emits zero in bits and whole bytes with one decimal
+            # place. Older bitmath versions cannot read their own labels back.
+            if count == '0.0' and unit in ('Bit', 'b'):
+                return 0
+            if unit.lower() == 'byte' or unit == 'B':
+                whole = re.fullmatch(r'(\d+)(?:\.0)?', count)
+                if whole:
+                    return int(whole[1])
     with _suppress_warning():
         return size_to_bytes(text)
 
@@ -40,7 +48,10 @@ class SizeProxy:
     so proxies are unhashable. Use :attr:`bytes` or :func:`int` to obtain the
     integer byte count used for comparisons.
 
-    :param raw: The size as displayed by the site. Conversion happens on demand.
+    Files use the site's size labels. Folders use the formatted sum of their
+    files, including zero and byte counts below one KiB.
+
+    :param raw: The displayed file or folder size. Conversion happens on demand.
     :type raw: str
     :ivar raw: The current display text, including its unit.
     :vartype raw: str
@@ -110,7 +121,8 @@ class SizeProxy:
         Convert the current display text to an integer number of bytes.
 
         This read-only property reads :attr:`raw` on each access. It accepts
-        integer byte labels such as ``1 Byte`` and ``2 Bytes``. Converting a
+        integer byte labels such as ``1 Byte`` and ``2 Bytes`` and the folder
+        formatter's labels such as ``0.0 Bit`` and ``14.0 Byte``. Converting a
         larger unit can yield fractional bytes, which are rounded to the
         nearest integer. The site rounds displayed sizes, so the result
         can only estimate the original file length.

@@ -1,0 +1,1030 @@
+interactions:
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+    method: GET
+    uri: https://nyaa.si/?f=0&c=0_0&q=&s=size&o=asc&p=2
+  response:
+    body:
+      string: "<!DOCTYPE html>\n<html lang=\"en\">\n\t<head>\n\t\t<meta charset=\"utf-8\">\n\t\t<title>Browse
+        :: Nyaa</title>\n\n\t\t<meta name=\"viewport\" content=\"width=480px\">\n\t\t<meta
+        http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n\t\t<link rel=\"shortcut
+        icon\" type=\"image/png\" href=\"/static/favicon.png\">\n\t\t<link rel=\"icon\"
+        type=\"image/png\" href=\"/static/favicon.png\">\n\t\t<link rel=\"mask-icon\"
+        href=\"/static/pinned-tab.svg\" color=\"#3582F7\">\n\t\t<link rel=\"alternate\"
+        type=\"application/rss+xml\" href=\"https://nyaa.si/?page=rss&amp;c=0_0&amp;f=0\"
+        />\n\n\t\t<meta property=\"og:site_name\" content=\"Nyaa\">\n\t\t<meta property=\"og:title\"
+        content=\"Browse :: Nyaa\">\n\t\t<meta property=\"og:image\" content=\"/static/img/avatar/default.png\">\n<meta
+        name=\"description\" content=\"A BitTorrent community focused on Eastern Asian
+        media including anime, manga, music, and more\">\n<meta name=\"keywords\"
+        content=\"torrents, bittorrent, torrent, anime, manga, sukebei, download,
+        nyaa, magnet, magnets\">\n<meta property=\"og:description\" content=\"Nyaa
+        homepage\">\n\n\t\t<!-- Bootstrap core CSS -->\n\t\t<!--\n\t\t\tNote: This
+        has been customized at http://getbootstrap.com/customize/ to\n\t\t\tset the
+        column breakpoint to tablet mode, instead of mobile. This is to\n\t\t\tmake
+        the navbar not look awful on tablets.\n\t\t-->\n\t\t<link href=\"/static/css/bootstrap.min.css?t=1608007388\"
+        rel=\"stylesheet\" id=\"bsThemeLink\">\n\t\t<link href=\"/static/css/bootstrap-xl-mod.css?t=1608007388\"
+        rel=\"stylesheet\">\n\t\t<!--\n\t\t\tThis theme changer script needs to be
+        inline and right under the above stylesheet link to prevent FOUC (Flash Of
+        Unstyled Content)\n\t\t\tDevelopment version is commented out in static/js/main.js
+        at the bottom of the file\n\t\t-->\n\t\t<script>function toggleDarkMode(){\"dark\"===localStorage.getItem(\"theme\")?setThemeLight():setThemeDark()}function
+        setThemeDark(){bsThemeLink.href=\"/static/css/bootstrap-dark.min.css?t=1608007388\",localStorage.setItem(\"theme\",\"dark\"),document.body!==null&&document.body.classList.add('dark')}function
+        setThemeLight(){bsThemeLink.href=\"/static/css/bootstrap.min.css?t=1608007388\",localStorage.setItem(\"theme\",\"light\"),document.body!==null&&document.body.classList.remove('dark')}if(\"undefined\"!=typeof
+        Storage){var bsThemeLink=document.getElementById(\"bsThemeLink\");\"dark\"===localStorage.getItem(\"theme\")&&setThemeDark()}</script>\n\t\t<script>window.markdown_proxy_images=true;</script>\n\t\t<link
+        rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/bootstrap-select/1.12.2/css/bootstrap-select.min.css\"
+        integrity=\"sha256-an4uqLnVJ2flr7w0U74xiF4PJjO2N5Df91R2CUmCLCA=\" crossorigin=\"anonymous\"
+        />\n\t\t<link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css\"
+        integrity=\"sha256-eZrrJcwDc/3uDhsdt61sL2oOBY362qM3lon1gyExkL0=\" crossorigin=\"anonymous\"
+        />\n\n\t\t<!-- Custom styles for this template -->\n\t\t<link href=\"/static/css/main.css?t=1683696976\"
+        rel=\"stylesheet\">\n\n\t\t<!-- Core JavaScript -->\n\t\t<script src=\"https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js\"
+        integrity=\"sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4=\" crossorigin=\"anonymous\"></script>\n\t\t<script
+        src=\"https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.3.7/js/bootstrap.min.js\"
+        integrity=\"sha256-U5ZEeKfGNOja007MMD3YBI0A3OSZOQbeG6z2f2Y0hu8=\" crossorigin=\"anonymous\"></script>\n\t\t<script
+        src=\"https://cdnjs.cloudflare.com/ajax/libs/markdown-it/8.3.1/markdown-it.min.js\"
+        integrity=\"sha256-3WZyZQOe+ql3pLo90lrkRtALrlniGdnf//gRpW0UQks=\" crossorigin=\"anonymous\"></script>\n\t\t<!--
+        Modified to not apply border-radius to selectpickers and stuff so our navbar
+        looks cool -->\n\t\t<script src=\"/static/js/bootstrap-select.min.js?t=1623304983\"></script>\n\t\t<script
+        src=\"/static/js/main.min.js?t=1683696976\"></script>\n\n\t\t<!-- HTML5 shim
+        and Respond.js for IE8 support of HTML5 elements and media queries -->\n\t\t<!--[if
+        lt IE 9]>\n\t\t\t<script src=\"https://oss.maxcdn.com/html5shiv/3.7.3/html5shiv.min.js\"></script>\n\t\t\t<script
+        src=\"https://oss.maxcdn.com/respond/1.4.2/respond.min.js\"></script>\n\t\t<![endif]-->\n\n\t\t<link
+        rel=\"search\" type=\"application/opensearchdescription+xml\" title=\"Nyaa.si\"
+        href=\"/static/search.xml\">\n\t</head>\n\t<body>\n\t\t<!-- Fixed navbar -->\n\t\t<nav
+        class=\"navbar navbar-default navbar-static-top navbar-inverse\">\n\t\t\t<div
+        class=\"container\">\n\t\t\t\t<div class=\"navbar-header\">\n\t\t\t\t\t<button
+        type=\"button\" class=\"navbar-toggle collapsed\" data-toggle=\"collapse\"
+        data-target=\"#navbar\" aria-expanded=\"false\" aria-controls=\"navbar\">\n\t\t\t\t\t<span
+        class=\"sr-only\">Toggle navigation</span>\n\t\t\t\t\t<span class=\"icon-bar\"></span>\n\t\t\t\t\t<span
+        class=\"icon-bar\"></span>\n\t\t\t\t\t<span class=\"icon-bar\"></span>\n\t\t\t\t\t</button>\n\t\t\t\t\t<a
+        class=\"navbar-brand\" href=\"/\">Nyaa</a>\n\t\t\t\t</div><!--/.navbar-header
+        -->\n\t\t\t\t<div id=\"navbar\" class=\"navbar-collapse collapse\">\n\t\t\t\t\t<ul
+        class=\"nav navbar-nav\">\n\t\t\t\t\t\t<li ><a href=\"/upload\">Upload</a></li>\n\t\t\t\t\t\t<li
+        class=\"dropdown\">\n\t\t\t\t\t\t\t<a href=\"#\" class=\"dropdown-toggle\"
+        data-toggle=\"dropdown\" role=\"button\" aria-haspopup=\"true\" aria-expanded=\"false\">\n\t\t\t\t\t\t\t\tInfo\n\t\t\t\t\t\t\t\t<span
+        class=\"caret\"></span>\n\t\t\t\t\t\t\t</a>\n\t\t\t\t\t\t\t<ul class=\"dropdown-menu\">\n\t\t\t\t\t\t\t\t<li
+        ><a href=\"/rules\">Rules</a></li>\n\t\t\t\t\t\t\t\t<li ><a href=\"/help\">Help</a></li>\n\t\t\t\t\t\t\t</ul>\n\t\t\t\t\t\t</li>\n\t\t\t\t\t\t<li><a
+        href=\"/?page=rss&amp;c=0_0&amp;f=0\">RSS</a></li>\n\t\t\t\t\t\t<li><a href=\"https://twitter.com/NyaaV2\">Twitter</a></li>\n\t\t\t\t\t\t<li><a
+        href=\"//sukebei.nyaa.si\">Fap</a></li>\n\t\t\t\t\t</ul>\n\n\t\t\t\t\t<ul
+        class=\"nav navbar-nav navbar-right\">\n\t\t\t\t\t\t<li class=\"dropdown\">\n\t\t\t\t\t\t\t<a
+        href=\"#\" class=\"dropdown-toggle visible-lg visible-sm visible-xs\" data-toggle=\"dropdown\"
+        role=\"button\" aria-haspopup=\"true\" aria-expanded=\"false\">\n\t\t\t\t\t\t\t\t<i
+        class=\"fa fa-user fa-fw\"></i>\n\t\t\t\t\t\t\t\tGuest\n\t\t\t\t\t\t\t\t<span
+        class=\"caret\"></span>\n\t\t\t\t\t\t\t</a>\n\t\t\t\t\t\t\t<a href=\"#\" class=\"dropdown-toggle
+        hidden-lg hidden-sm hidden-xs\" data-toggle=\"dropdown\" role=\"button\" aria-haspopup=\"true\"
+        aria-expanded=\"false\">\n\t\t\t\t\t\t\t\t<i class=\"fa fa-user fa-fw\"></i>\n\t\t\t\t\t\t\t\t<span
+        class=\"caret\"></span>\n\t\t\t\t\t\t\t</a>\n\t\t\t\t\t\t\t<ul class=\"dropdown-menu\">\n\t\t\t\t\t\t\t\t<li>\n\t\t\t\t\t\t\t\t\t<a
+        href=\"/login\">\n\t\t\t\t\t\t\t\t\t\t<i class=\"fa fa-sign-in fa-fw\"></i>\n\t\t\t\t\t\t\t\t\t\tLogin\n\t\t\t\t\t\t\t\t\t</a>\n\t\t\t\t\t\t\t\t</li>\n\t\t\t\t\t\t\t\t<li>\n\t\t\t\t\t\t\t\t\t<a
+        href=\"/register\">\n\t\t\t\t\t\t\t\t\t\t<i class=\"fa fa-pencil fa-fw\"></i>\n\t\t\t\t\t\t\t\t\t\tRegister\n\t\t\t\t\t\t\t\t\t</a>\n\t\t\t\t\t\t\t\t</li>\n\t\t\t\t\t\t\t</ul>\n\t\t\t\t\t\t</li>\n\t\t\t\t\t</ul>\n\n\n\n\t\t\t\t\t<div
+        class=\"search-container visible-xs visible-sm\">\n\t\t\t\t\t\t<form class=\"navbar-form
+        navbar-right form\" action=\"/\" method=\"get\">\n\n\t\t\t\t\t\t\t<input type=\"text\"
+        class=\"form-control\" name=\"q\" placeholder=\"Search...\" value=\"\">\n\t\t\t\t\t\t\t<br>\n\n\t\t\t\t\t\t\t<select
+        class=\"form-control\" title=\"Filter\" data-width=\"120px\" name=\"f\">\n\t\t\t\t\t\t\t\t<option
+        value=\"0\" title=\"No filter\" selected>No filter</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"1\" title=\"No remakes\" >No remakes</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"2\" title=\"Trusted only\" >Trusted only</option>\n\t\t\t\t\t\t\t</select>\n\n\t\t\t\t\t\t\t<br>\n\n\t\t\t\t\t\t\t<select
+        class=\"form-control\" title=\"Category\" data-width=\"200px\" name=\"c\">\n\t\t\t\t\t\t\t\t<option
+        value=\"0_0\" title=\"All categories\" selected>\n\t\t\t\t\t\t\t\t\tAll categories\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"1_0\" title=\"Anime\" >\n\t\t\t\t\t\t\t\t\tAnime\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"1_1\" title=\"Anime - AMV\" >\n\t\t\t\t\t\t\t\t\t- Anime Music Video\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"1_2\" title=\"Anime - English\" >\n\t\t\t\t\t\t\t\t\t- English-translated\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"1_3\" title=\"Anime - Non-English\" >\n\t\t\t\t\t\t\t\t\t- Non-English-translated\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"1_4\" title=\"Anime - Raw\" >\n\t\t\t\t\t\t\t\t\t- Raw\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"2_0\" title=\"Audio\" >\n\t\t\t\t\t\t\t\t\tAudio\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"2_1\" title=\"Audio - Lossless\" >\n\t\t\t\t\t\t\t\t\t- Lossless\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"2_2\" title=\"Audio - Lossy\" >\n\t\t\t\t\t\t\t\t\t- Lossy\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"3_0\" title=\"Literature\" >\n\t\t\t\t\t\t\t\t\tLiterature\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"3_1\" title=\"Literature - English\" >\n\t\t\t\t\t\t\t\t\t- English-translated\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"3_2\" title=\"Literature - Non-English\" >\n\t\t\t\t\t\t\t\t\t- Non-English-translated\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"3_3\" title=\"Literature - Raw\" >\n\t\t\t\t\t\t\t\t\t- Raw\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"4_0\" title=\"Live Action\" >\n\t\t\t\t\t\t\t\t\tLive Action\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"4_1\" title=\"Live Action - English\" >\n\t\t\t\t\t\t\t\t\t- English-translated\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"4_2\" title=\"Live Action - Idol/PV\" >\n\t\t\t\t\t\t\t\t\t- Idol/Promotional
+        Video\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option value=\"4_3\" title=\"Live
+        Action - Non-English\" >\n\t\t\t\t\t\t\t\t\t- Non-English-translated\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"4_4\" title=\"Live Action - Raw\" >\n\t\t\t\t\t\t\t\t\t- Raw\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"5_0\" title=\"Pictures\" >\n\t\t\t\t\t\t\t\t\tPictures\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"5_1\" title=\"Pictures - Graphics\" >\n\t\t\t\t\t\t\t\t\t- Graphics\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"5_2\" title=\"Pictures - Photos\" >\n\t\t\t\t\t\t\t\t\t- Photos\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"6_0\" title=\"Software\" >\n\t\t\t\t\t\t\t\t\tSoftware\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"6_1\" title=\"Software - Apps\" >\n\t\t\t\t\t\t\t\t\t- Applications\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"6_2\" title=\"Software - Games\" >\n\t\t\t\t\t\t\t\t\t- Games\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t</select>\n\n\t\t\t\t\t\t\t<br>\n\n\t\t\t\t\t\t\t<button
+        class=\"btn btn-primary form-control\" type=\"submit\">\n\t\t\t\t\t\t\t\t<i
+        class=\"fa fa-search fa-fw\"></i> Search\n\t\t\t\t\t\t\t</button>\n\t\t\t\t\t\t</form>\n\t\t\t\t\t</div><!--/.search-container
+        -->\n\n\t\t\t\t\t<form class=\"navbar-form navbar-right form\" action=\"/\"
+        method=\"get\">\n\t\t\t\t\t\t<div class=\"input-group search-container hidden-xs
+        hidden-sm\">\n\t\t\t\t\t\t\t<div class=\"input-group-btn nav-filter\" id=\"navFilter-criteria\">\n\t\t\t\t\t\t\t\t<select
+        class=\"selectpicker show-tick\" title=\"Filter\" data-width=\"120px\" name=\"f\">\n\t\t\t\t\t\t\t\t\t<option
+        value=\"0\" title=\"No filter\" selected>No filter</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"1\" title=\"No remakes\" >No remakes</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"2\" title=\"Trusted only\" >Trusted only</option>\n\t\t\t\t\t\t\t\t</select>\n\t\t\t\t\t\t\t</div>\n\n\t\t\t\t\t\t\t<div
+        class=\"input-group-btn nav-filter\" id=\"navFilter-category\">\n\t\t\t\t\t\t\t\t<!--\n\t\t\t\t\t\t\t\t\tOn
+        narrow viewports, there isn't enough room to fit the full stuff in the selectpicker,
+        so we show a full-width one on wide viewports, but squish it on narrow ones.\n\t\t\t\t\t\t\t\t-->\n\t\t\t\t\t\t\t\t<select
+        class=\"selectpicker show-tick\" title=\"Category\" data-width=\"130px\" name=\"c\">\n\t\t\t\t\t\t\t\t\t<option
+        value=\"0_0\" title=\"All categories\" selected>\n\t\t\t\t\t\t\t\t\t\tAll
+        categories\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option value=\"1_0\"
+        title=\"Anime\" >\n\t\t\t\t\t\t\t\t\t\tAnime\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"1_1\" title=\"Anime - AMV\" >\n\t\t\t\t\t\t\t\t\t\t- Anime Music Video\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"1_2\" title=\"Anime - English\" >\n\t\t\t\t\t\t\t\t\t\t- English-translated\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"1_3\" title=\"Anime - Non-English\" >\n\t\t\t\t\t\t\t\t\t\t- Non-English-translated\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"1_4\" title=\"Anime - Raw\" >\n\t\t\t\t\t\t\t\t\t\t- Raw\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"2_0\" title=\"Audio\" >\n\t\t\t\t\t\t\t\t\t\tAudio\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"2_1\" title=\"Audio - Lossless\" >\n\t\t\t\t\t\t\t\t\t\t- Lossless\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"2_2\" title=\"Audio - Lossy\" >\n\t\t\t\t\t\t\t\t\t\t- Lossy\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"3_0\" title=\"Literature\" >\n\t\t\t\t\t\t\t\t\t\tLiterature\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"3_1\" title=\"Literature - English\" >\n\t\t\t\t\t\t\t\t\t\t- English-translated\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"3_2\" title=\"Literature - Non-English\" >\n\t\t\t\t\t\t\t\t\t\t-
+        Non-English-translated\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"3_3\" title=\"Literature - Raw\" >\n\t\t\t\t\t\t\t\t\t\t- Raw\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"4_0\" title=\"Live Action\" >\n\t\t\t\t\t\t\t\t\t\tLive Action\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"4_1\" title=\"Live Action - English\" >\n\t\t\t\t\t\t\t\t\t\t- English-translated\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"4_2\" title=\"Live Action - Idol/PV\" >\n\t\t\t\t\t\t\t\t\t\t- Idol/Promotional
+        Video\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option value=\"4_3\"
+        title=\"Live Action - Non-English\" >\n\t\t\t\t\t\t\t\t\t\t- Non-English-translated\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"4_4\" title=\"Live Action - Raw\" >\n\t\t\t\t\t\t\t\t\t\t- Raw\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"5_0\" title=\"Pictures\" >\n\t\t\t\t\t\t\t\t\t\tPictures\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"5_1\" title=\"Pictures - Graphics\" >\n\t\t\t\t\t\t\t\t\t\t- Graphics\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"5_2\" title=\"Pictures - Photos\" >\n\t\t\t\t\t\t\t\t\t\t- Photos\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"6_0\" title=\"Software\" >\n\t\t\t\t\t\t\t\t\t\tSoftware\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"6_1\" title=\"Software - Apps\" >\n\t\t\t\t\t\t\t\t\t\t- Applications\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"6_2\" title=\"Software - Games\" >\n\t\t\t\t\t\t\t\t\t\t- Games\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t</select>\n\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t<input
+        type=\"text\" class=\"form-control search-bar\" name=\"q\" placeholder=\"Search...\"
+        value=\"\" />\n\t\t\t\t\t\t\t<div class=\"input-group-btn search-btn\">\n\t\t\t\t\t\t\t\t<button
+        class=\"btn btn-primary\" type=\"submit\">\n\t\t\t\t\t\t\t\t\t<i class=\"fa
+        fa-search fa-fw\"></i>\n\t\t\t\t\t\t\t\t</button>\n\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t</div>\n\t\t\t\t\t</form>\n\t\t\t\t</div><!--/.nav-collapse
+        -->\n\t\t\t</div><!--/.container -->\n\t\t</nav>\n\n\t\t<div class=\"container\">\n\n\n\n\n\n<div
+        class=\"table-responsive\">\n\t<table class=\"table table-bordered table-hover
+        table-striped torrent-list\">\n\t\t<thead>\n\t\t\t<tr>\n\t\t\t\t<th class=\"hdr-category
+        text-center\" style=\"width:80px;\">Category</th>\n\t\t\t\t<th class=\"hdr-name\"
+        style=\"width:auto;\">Name</th>\n\t\t\t\t<th class=\"hdr-comments sorting
+        text-center\" title=\"Comments\" style=\"width:50px;\"><a href=\"/?f=0&amp;c=0_0&amp;q=&amp;s=comments&amp;o=desc\"></a><i
+        class=\"fa fa-comments-o\"></i></th>\n\t\t\t\t<th class=\"hdr-link text-center\"
+        style=\"width:70px;\">Link</th>\n\t\t\t\t<th class=\"hdr-size sorting_asc
+        text-center\" style=\"width:100px;\"><a href=\"/?f=0&amp;c=0_0&amp;q=&amp;s=size&amp;o=desc\"></a>Size</th>\n\t\t\t\t<th
+        class=\"hdr-date sorting text-center\" title=\"In UTC\" style=\"width:140px;\"><a
+        href=\"/?f=0&amp;c=0_0&amp;q=&amp;s=id&amp;o=desc\"></a>Date</th>\n\n\t\t\t\t<th
+        class=\"hdr-seeders sorting text-center\" title=\"Seeders\" style=\"width:50px;\"><a
+        href=\"/?f=0&amp;c=0_0&amp;q=&amp;s=seeders&amp;o=desc\"></a><i class=\"fa
+        fa-arrow-up\" aria-hidden=\"true\"></i></th>\n\t\t\t\t<th class=\"hdr-leechers
+        sorting text-center\" title=\"Leechers\" style=\"width:50px;\"><a href=\"/?f=0&amp;c=0_0&amp;q=&amp;s=leechers&amp;o=desc\"></a><i
+        class=\"fa fa-arrow-down\" aria-hidden=\"true\"></i></th>\n\t\t\t\t<th class=\"hdr-downloads
+        sorting text-center\" title=\"Completed downloads\" style=\"width:50px;\"><a
+        href=\"/?f=0&amp;c=0_0&amp;q=&amp;s=downloads&amp;o=desc\"></a><i class=\"fa
+        fa-check\" aria-hidden=\"true\"></i></th>\n\t\t\t</tr>\n\t\t</thead>\n\t\t<tbody>\n\t\t\t<tr
+        class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a href=\"/?c=1_2\" title=\"Anime
+        - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/1239607#comments\" class=\"comments\"
+        title=\"10 comments\">\n\t\t\t\t\t\t<i class=\"fa fa-comments-o\"></i>10</a>\n\t\t\t\t\t<a
+        href=\"/view/1239607\" title=\"[KiruaSubs] Yesterday wo Utatte - Extra 03\">[KiruaSubs]
+        Yesterday wo Utatte - Extra 03</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/1239607.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:871440f3c2c52e77af811f2775aee15e9e93f796&amp;dn=%5BKiruaSubs%5D%20Yesterday%20wo%20Utatte%20-%20Extra%2003&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">3.0
+        KiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1587252502\">2020-04-18
+        23:28</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">316</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/1356056\" title=\"[Arjix] Maou Gakuin
+        - Silver Light (Ending song).ass\">[Arjix] Maou Gakuin - Silver Light (Ending
+        song).ass</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/1356056.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:71b6864ae90931166eaebfba640894090ceddb2f&amp;dn=%5BArjix%5D%20Maou%20Gakuin%20-%20Silver%20Light%20%28Ending%20song%29.ass&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">3.1
+        KiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1615535946\">2021-03-12
+        07:59</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">8</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_3\" title=\"Anime - Non-English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/1_3.png\" alt=\"Anime - Non-English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/916365\" title=\"[ASnF] Souryo to Majiwaru Shikiyoku no Yoru
+        ni... - 02 (Espa\xF1ol).ass\">[ASnF] Souryo to Majiwaru Shikiyoku no Yoru
+        ni... - 02 (Espa\xF1ol).ass</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/916365.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:a4f2014add066124dd152fc7fb8f48227b2c0f00&amp;dn=%5BASnF%5D%20Souryo%20to%20Majiwaru%20Shikiyoku%20no%20Yoru%20ni...%20-%2002%20%28Espa%C3%B1ol%29.ass&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">3.2
+        KiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1491902700\">2017-04-11
+        09:25</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/1251087#comments\" class=\"comments\"
+        title=\"5 comments\">\n\t\t\t\t\t\t<i class=\"fa fa-comments-o\"></i>5</a>\n\t\t\t\t\t<a
+        href=\"/view/1251087\" title=\"[KiruaSubs] Yesterday wo Utatte - Extra 05\">[KiruaSubs]
+        Yesterday wo Utatte - Extra 05</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/1251087.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:c28ed2ce8e581baa03a72c48c8b04238604c0a8f&amp;dn=%5BKiruaSubs%5D%20Yesterday%20wo%20Utatte%20-%20Extra%2005&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">3.3
+        KiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1590875583\">2020-05-30
+        21:53</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">337</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/915960\" title=\"Souryo to Majiwaru
+        Shikiyoku no Yoru ni... 02 English Sub.ass\">Souryo to Majiwaru Shikiyoku
+        no Yoru ni... 02 English Sub.ass</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/915960.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:22865d772c9d4ff0b5f97c9d9e60ff235f925a45&amp;dn=Souryo%20to%20Majiwaru%20Shikiyoku%20no%20Yoru%20ni...%2002%20English%20Sub.ass&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">3.3
+        KiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1491767700\">2017-04-09
+        19:55</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">4</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/537090\" title=\"\u300CFAIRY TAIL\u300D
+        PV.ass\">\u300CFAIRY TAIL\u300D PV.ass</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/537090.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:ffffa07aca32f4511b76e03b49a766efb887ff9b&amp;dn=%E3%80%8CFAIRY%20TAIL%E3%80%8D%20PV.ass&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">3.4
+        KiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1396027860\">2014-03-28
+        17:31</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_3\" title=\"Anime - Non-English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/1_3.png\" alt=\"Anime - Non-English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/916254\" title=\"[ASnF] Souryo to Majiwaru Shikiyoku no Yoru
+        ni... - 02 (Espa\xF1ol).ass\">[ASnF] Souryo to Majiwaru Shikiyoku no Yoru
+        ni... - 02 (Espa\xF1ol).ass</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/916254.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:0c7d04c7e1ffa73244dc20093713d355824fa3db&amp;dn=%5BASnF%5D%20Souryo%20to%20Majiwaru%20Shikiyoku%20no%20Yoru%20ni...%20-%2002%20%28Espa%C3%B1ol%29.ass&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">3.4
+        KiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1491849780\">2017-04-10
+        18:43</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/676945\" title=\"[Last-Subs] Vampire
+        Holmes - 02.ass\">[Last-Subs] Vampire Holmes - 02.ass</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/676945.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:c5fd9c84d89396d80645c16a7249e9cc66763770&amp;dn=%5BLast-Subs%5D%20Vampire%20Holmes%20-%2002.ass&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">3.5
+        KiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1428745080\">2015-04-11
+        09:38</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=2_1\" title=\"Audio - Lossless\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/2_1.png\"
+        alt=\"Audio - Lossless\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/195975\" title=\"[EAC][110223] \u30E8\u30B9\u30AC\u30CE\u30BD\u30E9
+        \u30AA\u30EA\u30B8\u30CA\u30EB\u30B5\u30A6\u30F3\u30C9\u30C8\u30E9\u30C3\u30AF\uFF0DNew\uFF0D.cue(fomer
+        cue with no track name)\">[EAC][110223] \u30E8\u30B9\u30AC\u30CE\u30BD\u30E9
+        \u30AA\u30EA\u30B8\u30CA\u30EB\u30B5\u30A6\u30F3\u30C9\u30C8\u30E9\u30C3\u30AF\uFF0DNew\uFF0D.cue(fomer
+        cue with no track name)</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/195975.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:467c4fdc8226f14ca320ecae7519bfe4f59b157c&amp;dn=%5BEAC%5D%5B110223%5D%20%E3%83%A8%E3%82%B9%E3%82%AC%E3%83%8E%E3%82%BD%E3%83%A9%20%E3%82%AA%E3%83%AA%E3%82%B8%E3%83%8A%E3%83%AB%E3%82%B5%E3%82%A6%E3%83%B3%E3%83%89%E3%83%88%E3%83%A9%E3%83%83%E3%82%AF%EF%BC%8DNew%EF%BC%8D.cue%28fomer%20cue%20with%20no%20track%20name%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">3.6
+        KiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1298539980\">2011-02-24
+        09:33</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">1</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/1256421#comments\" class=\"comments\"
+        title=\"2 comments\">\n\t\t\t\t\t\t<i class=\"fa fa-comments-o\"></i>2</a>\n\t\t\t\t\t<a
+        href=\"/view/1256421\" title=\"[KiruaSubs] Yesterday wo Utatte - Extra 06\">[KiruaSubs]
+        Yesterday wo Utatte - Extra 06</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/1256421.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:d3d58366a831e541b8f416adfd3bf749aae3898b&amp;dn=%5BKiruaSubs%5D%20Yesterday%20wo%20Utatte%20-%20Extra%2006&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">3.7
+        KiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1592689455\">2020-06-20
+        21:44</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">4202</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/822596\" title=\"[Leopard-Raws]
+        Kuromukuro - 11 RAW (BS11 1280x720 x264 AAC).casval.v2.srt\">[Leopard-Raws]
+        Kuromukuro - 11 RAW (BS11 1280x720 x264 AAC).casval.v2.srt</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/822596.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:2b9968af7d0a74fd46efbb4368d8fa60133365f1&amp;dn=%5BLeopard-Raws%5D%20Kuromukuro%20-%2011%20RAW%20%28BS11%201280x720%20x264%20AAC%29.casval.v2.srt&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">3.8
+        KiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1466457780\">2016-06-20
+        21:23</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_3\" title=\"Anime - Non-English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/1_3.png\" alt=\"Anime - Non-English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/809432\" title=\"[PeakSpiderFansub]Anime Tenchou OVA.ass\">[PeakSpiderFansub]Anime
+        Tenchou OVA.ass</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/809432.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:1aefcfa04f2b777d1a711886184daff6247f6338&amp;dn=%5BPeakSpiderFansub%5DAnime%20Tenchou%20OVA.ass&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">4.1
+        KiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1462553400\">2016-05-06
+        16:50</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/1260981#comments\" class=\"comments\"
+        title=\"2 comments\">\n\t\t\t\t\t\t<i class=\"fa fa-comments-o\"></i>2</a>\n\t\t\t\t\t<a
+        href=\"/view/1260981\" title=\"[Anon] Valkyrie no Shokutaku (Cooking with
+        Valkyries) - 01 (YouTube 1920x1080 x264 AAC).ass\">[Anon] Valkyrie no Shokutaku
+        (Cooking with Valkyries) - 01 (YouTube 1920x1080 x264 AAC).ass</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/1260981.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:17efb3835d222a86efa02c78263cc5e5e4c6df32&amp;dn=%5BAnon%5D%20Valkyrie%20no%20Shokutaku%20%28Cooking%20with%20Valkyries%29%20-%2001%20%28YouTube%201920x1080%20x264%20AAC%29.ass&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">4.1
+        KiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1594233902\">2020-07-08
+        18:45</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">46</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/673595\" title=\"[Last-Subs] Vampire
+        Holmes - 01.ass\">[Last-Subs] Vampire Holmes - 01.ass</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/673595.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:785d45abe7e319fb88c1555461e57890bd740398&amp;dn=%5BLast-Subs%5D%20Vampire%20Holmes%20-%2001.ass&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">4.2
+        KiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1428086160\">2015-04-03
+        18:36</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">1</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_3\" title=\"Anime - Non-English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/1_3.png\" alt=\"Anime - Non-English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/674753\" title=\"Shokugeki no Soma - OP Kibou no Uta\">Shokugeki
+        no Soma - OP Kibou no Uta</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/674753.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:f40f6a804f3fe6aeddcf8d6c22e9c05bee79ea1b&amp;dn=Shokugeki%20no%20Soma%20-%20OP%20Kibou%20no%20Uta&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">4.5
+        KiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1428306720\">2015-04-06
+        07:52</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/913847\" title=\"[I love herkz]
+        Souryo to Majiwaru Shikiyoku no Yoru ni.. EP01 Eng Sub\">[I love herkz] Souryo
+        to Majiwaru Shikiyoku no Yoru ni.. EP01 Eng Sub</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/913847.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:c40ba64adde02307aa2411fdecfde4a4ef280039&amp;dn=%5BI%20love%20herkz%5D%20Souryo%20to%20Majiwaru%20Shikiyoku%20no%20Yoru%20ni..%20EP01%20Eng%20Sub&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">4.5
+        KiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1491207240\">2017-04-03
+        08:14</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_3\" title=\"Anime - Non-English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/1_3.png\" alt=\"Anime - Non-English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/510424\" title=\"Pupa - 01 - Sub Espa\xF1ol - [Zero-Raws].ass\">Pupa
+        - 01 - Sub Espa\xF1ol - [Zero-Raws].ass</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/510424.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:200699054819cc7110aa8780586c3456a7febea3&amp;dn=Pupa%20-%2001%20-%20Sub%20Espa%C3%B1ol%20-%20%5BZero-Raws%5D.ass&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">4.6
+        KiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1389297300\">2014-01-09
+        19:55</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/680103\" title=\"[Last-Subs] Vampire
+        Holmes - 03.ass\">[Last-Subs] Vampire Holmes - 03.ass</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/680103.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:cdc76c5937e863b5481c50c68462bcbf28259be0&amp;dn=%5BLast-Subs%5D%20Vampire%20Holmes%20-%2003.ass&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">4.6
+        KiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1429363500\">2015-04-18
+        13:25</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">1</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/825130\" title=\"[DameDame!] Look
+        Like Nekojiro\">[DameDame!] Look Like Nekojiro</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/825130.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:b0bdf7666cf4058ff80a3f686bb18b5af4d37c00&amp;dn=%5BDameDame%21%5D%20Look%20Like%20Nekojiro&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">4.6
+        KiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1467144540\">2016-06-28
+        20:09</td>\n\n\t\t\t\t<td class=\"text-center\">1</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">35</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/878641\" title=\"[Heretic] Wake
+        Up, Girls! Please leave the Miyagi PR to us!\">[Heretic] Wake Up, Girls! Please
+        leave the Miyagi PR to us!</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/878641.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:457a10ebf3cbf7b9ac4681a4c39fbcb7fa770d61&amp;dn=%5BHeretic%5D%20Wake%20Up%2C%20Girls%21%20Please%20leave%20the%20Miyagi%20PR%20to%20us%21&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">4.6
+        KiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1481288220\">2016-12-09
+        12:57</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">56</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/964256\" title=\"Onara Gorou 12
+        - English ASS format\">Onara Gorou 12 - English ASS format</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/964256.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:8710a3285acf7418e644b0b02eaea3a99155e23c&amp;dn=Onara%20Gorou%2012%20-%20English%20ASS%20format&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">4.6
+        KiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1506827100\">2017-10-01
+        03:05</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">89</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_3\" title=\"Anime - Non-English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/1_3.png\" alt=\"Anime - Non-English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/1118415\" title=\"[Youkai] Ame-iro Cocoa - Side G - 06 [Arabic]\">[Youkai]
+        Ame-iro Cocoa - Side G - 06 [Arabic]</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/1118415.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:b3f9a12e99a4a60ddfad8bace64638dca0d20df0&amp;dn=%5BYoukai%5D%20Ame-iro%20Cocoa%20-%20Side%20G%20-%2006%20%5BArabic%5D&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">4.7
+        KiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1549996663\">2019-02-12
+        18:37</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">4</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_3\" title=\"Anime - Non-English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/1_3.png\" alt=\"Anime - Non-English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/1194535\" title=\"[LockemindMY] awakening of the dark seele -
+        Honkai Impact 3rd animation (subtitle timing)\">[LockemindMY] awakening of
+        the dark seele - Honkai Impact 3rd animation (subtitle timing)</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/1194535.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:a6c58c80912d9be79262ffef8d39e48358cf0a8f&amp;dn=%5BLockemindMY%5D%20awakening%20of%20the%20dark%20seele%20-%20Honkai%20Impact%203rd%20animation%20%28subtitle%20timing%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">4.7
+        KiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1573789400\">2019-11-15
+        03:43</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">33</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/1181191\" title=\"[OP] Chuubyou
+        Gekihatsu Boy [romaji-ing]\">[OP] Chuubyou Gekihatsu Boy [romaji-ing]</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/1181191.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:247de6b159e2c0edf46447b578b5060bef6b694c&amp;dn=%5BOP%5D%20Chuubyou%20Gekihatsu%20Boy%20%5Bromaji-ing%5D&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">4.7
+        KiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1570205322\">2019-10-04
+        16:08</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">10</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/484965\" title=\"[Linguistic&amp;Valoon]
+        Koroshiya-san 01 (eng) bigger subtitles!\">[Linguistic&amp;Valoon] Koroshiya-san
+        01 (eng) bigger subtitles!</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/484965.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:20c536c4c8fb47a15cca63d627033ec073bdef74&amp;dn=%5BLinguistic%26Valoon%5D%20Koroshiya-san%2001%20%28eng%29%20bigger%20subtitles%21&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">4.7
+        KiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1382272980\">2013-10-20
+        12:43</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/964009#comments\" class=\"comments\"
+        title=\"5 comments\">\n\t\t\t\t\t\t<i class=\"fa fa-comments-o\"></i>5</a>\n\t\t\t\t\t<a
+        href=\"/view/964009\" title=\"Onara Gorou 11 - English ASS format\">Onara
+        Gorou 11 - English ASS format</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/964009.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:e401cf7748d44c72e5317cd0640de1c38fe9ebd9&amp;dn=Onara%20Gorou%2011%20-%20English%20ASS%20format&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">4.8
+        KiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1506769112\">2017-09-30
+        10:58</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">47</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_3\" title=\"Anime - Non-English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/1_3.png\" alt=\"Anime - Non-English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/945362\" title=\"[www.iqbalrifai.net] Netsuzou TRap NTR - 05\">[www.iqbalrifai.net]
+        Netsuzou TRap NTR - 05</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/945362.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:69965942201bc90b56d522d2285fc776e867145c&amp;dn=%5Bwww.iqbalrifai.net%5D%20Netsuzou%20TRap%20NTR%20-%2005&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">4.8
+        KiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1501685978\">2017-08-02
+        14:59</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">1</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/1331730#comments\" class=\"comments\"
+        title=\"1 comment\">\n\t\t\t\t\t\t<i class=\"fa fa-comments-o\"></i>1</a>\n\t\t\t\t\t<a
+        href=\"/view/1331730\" title=\"[SnF] Ore dake Haireru Kakushi Dungeon OP Romaji
+        + Kanji.ass\">[SnF] Ore dake Haireru Kakushi Dungeon OP Romaji + Kanji.ass</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/1331730.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:e7e8c7e917c90d8fc75def564daddb1126c9c982&amp;dn=%5BSnF%5D%20Ore%20dake%20Haireru%20Kakushi%20Dungeon%20OP%20Romaji%20%2B%20Kanji.ass&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">4.9
+        KiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1611374405\">2021-01-23
+        04:00</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">22</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/546338\" title=\"[Fafnyr] Black
+        Bullet ED TL (Script only)\">[Fafnyr] Black Bullet ED TL (Script only)</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/546338.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:3c0b123ab1835c360da167a29418c68c309cd913&amp;dn=%5BFafnyr%5D%20Black%20Bullet%20ED%20TL%20%28Script%20only%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">4.9
+        KiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1398189420\">2014-04-22
+        17:57</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/737029\" title=\"[Glitch] Hibike!
+        Euphonium - Specials 03 (BD 1280x720 x264 AAC).ass\">[Glitch] Hibike! Euphonium
+        - Specials 03 (BD 1280x720 x264 AAC).ass</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/737029.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:c4ea52f3ed7b50d391f94c4dc87646e93c7cd31e&amp;dn=%5BGlitch%5D%20Hibike%21%20Euphonium%20-%20Specials%2003%20%28BD%201280x720%20x264%20AAC%29.ass&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">4.9
+        KiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1443065280\">2015-09-24
+        03:28</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">55</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_3\" title=\"Anime - Non-English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/1_3.png\" alt=\"Anime - Non-English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/916253\" title=\"[ASnF] Souryo to Majiwaru Shikiyoku no Yoru
+        ni... - 01 (Espa\xF1ol).ass\">[ASnF] Souryo to Majiwaru Shikiyoku no Yoru
+        ni... - 01 (Espa\xF1ol).ass</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/916253.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:61a9f298b86db22cd869505a1847d9ca1b5ffbe0&amp;dn=%5BASnF%5D%20Souryo%20to%20Majiwaru%20Shikiyoku%20no%20Yoru%20ni...%20-%2001%20%28Espa%C3%B1ol%29.ass&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">5.0
+        KiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1491849540\">2017-04-10
+        18:39</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/131499\" title=\"[CrunchyRip]_nyoron_churuya_san_13.ass\">[CrunchyRip]_nyoron_churuya_san_13.ass</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/131499.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:af4f68d1f0a6a369b86534851153e3ca8d62661b&amp;dn=%5BCrunchyRip%5D_nyoron_churuya_san_13.ass&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">5.0
+        KiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1274224140\">2010-05-18
+        23:09</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/770046\" title=\"[FuniOCR] Doamaiger-D
+        - 11.ass\">[FuniOCR] Doamaiger-D - 11.ass</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/770046.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:269cc976bf793965ad0a7b22ff1c2cb4d10e69e4&amp;dn=%5BFuniOCR%5D%20Doamaiger-D%20-%2011.ass&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">5.1
+        KiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1451248080\">2015-12-27
+        20:28</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/1102833#comments\" class=\"comments\"
+        title=\"5 comments\">\n\t\t\t\t\t\t<i class=\"fa fa-comments-o\"></i>5</a>\n\t\t\t\t\t<a
+        href=\"/view/1102833\" title=\"[CrazySubs] Shingeki no Bahamut: Manaria Friends
+        - 1 (Abema) English Subs\">[CrazySubs] Shingeki no Bahamut: Manaria Friends
+        - 1 (Abema) English Subs</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/1102833.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:de276c2805e69564a9faee0e99907b34fa39abd0&amp;dn=%5BCrazySubs%5D%20Shingeki%20no%20Bahamut%3A%20Manaria%20Friends%20-%201%20%28Abema%29%20English%20Subs&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">5.2
+        KiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1544979101\">2018-12-16
+        16:51</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">402</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/964321\" title=\"Onara Gorou 13
+        - English ASS format\">Onara Gorou 13 - English ASS format</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/964321.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:11aea531a3866f31dff9c123abc97430ef5b9899&amp;dn=Onara%20Gorou%2013%20-%20English%20ASS%20format&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">5.2
+        KiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1506848232\">2017-10-01
+        08:57</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">69</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/711473\" title=\"[Glitch] Makura
+        no Danshi - 01 (SUN 1280x720 x264 AAC).ass\">[Glitch] Makura no Danshi - 01
+        (SUN 1280x720 x264 AAC).ass</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/711473.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:c923c09f7d2c3b869c76406a98ae5455f7a7ef1e&amp;dn=%5BGlitch%5D%20Makura%20no%20Danshi%20-%2001%20%28SUN%201280x720%20x264%20AAC%29.ass&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">5.2
+        KiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1436800620\">2015-07-13
+        15:17</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">1</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/719650\" title=\"[Glitch] Suzakinishi
+        The Animation - 03 (MX 1280x720 x264 AAC).ass\">[Glitch] Suzakinishi The Animation
+        - 03 (MX 1280x720 x264 AAC).ass</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/719650.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:3b785b3495aaee4d5987074cadf16436d6d4a59d&amp;dn=%5BGlitch%5D%20Suzakinishi%20The%20Animation%20-%2003%20%28MX%201280x720%20x264%20AAC%29.ass&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">5.2
+        KiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1438697460\">2015-08-04
+        14:11</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/761141\" title=\"[FuniOCR] Doamaiger-D
+        - 02.ass\">[FuniOCR] Doamaiger-D - 02.ass</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/761141.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:635eeb1fd3252c6ee0bea0202fcbbcbd52d4068d&amp;dn=%5BFuniOCR%5D%20Doamaiger-D%20-%2002.ass&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">5.2
+        KiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1448716740\">2015-11-28
+        13:19</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/764445\" title=\"[Glitch] Hibike!
+        Euphonium - Specials 06 (BD 1280x720 x264 AAC).ass\">[Glitch] Hibike! Euphonium
+        - Specials 06 (BD 1280x720 x264 AAC).ass</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/764445.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:7808ff7c9e94abbdd206e41a399dc1328f587c0d&amp;dn=%5BGlitch%5D%20Hibike%21%20Euphonium%20-%20Specials%2006%20%28BD%201280x720%20x264%20AAC%29.ass&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">5.3
+        KiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1449653220\">2015-12-09
+        09:27</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">34</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/885338#comments\" class=\"comments\"
+        title=\"1 comment\">\n\t\t\t\t\t\t<i class=\"fa fa-comments-o\"></i>1</a>\n\t\t\t\t\t<a
+        href=\"/view/885338\" title=\"[Heretic] Wake Up, Girls Zoo! Miyagi PR de GO!\">[Heretic]
+        Wake Up, Girls Zoo! Miyagi PR de GO!</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/885338.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:7efbe790cdccca9aa59852094c7c586919366187&amp;dn=%5BHeretic%5D%20Wake%20Up%2C%20Girls%20Zoo%21%20Miyagi%20PR%20de%20GO%21&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">5.3
+        KiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1483148340\">2016-12-31
+        01:39</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">59</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/1592249#comments\" class=\"comments\"
+        title=\"2 comments\">\n\t\t\t\t\t\t<i class=\"fa fa-comments-o\"></i>2</a>\n\t\t\t\t\t<a
+        href=\"/view/1592249\" title=\"[Metaljerk] Shinobi no Ittoki - 01 Subtitles
+        Only [CR] (English Dub)\">[Metaljerk] Shinobi no Ittoki - 01 Subtitles Only
+        [CR] (English Dub)</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/1592249.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:d30c1720784caff4c777cd9a63201dc046d2d556&amp;dn=%5BMetaljerk%5D%20Shinobi%20no%20Ittoki%20-%2001%20Subtitles%20Only%20%5BCR%5D%20%28English%20Dub%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">5.4
+        KiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1666129085\">2022-10-18
+        21:38</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">28</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_1\" title=\"Anime - Anime Music Video\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_1.png\"
+        alt=\"Anime - Anime Music Video\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/543462\" title=\"[fafnyr] Soul Eater
+        Not! OP TL (script only)\">[fafnyr] Soul Eater Not! OP TL (script only)</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/543462.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:544b2fb7bfa965364c24d0b60bea3de8b1cc6f83&amp;dn=%5Bfafnyr%5D%20Soul%20Eater%20Not%21%20OP%20TL%20%28script%20only%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">5.4
+        KiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1397571720\">2014-04-15
+        14:22</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/705684\" title=\"[nImEHuntet] Shokugeki
+        no Souma - ED &#39;Spice&#39; (ENG).ass\">[nImEHuntet] Shokugeki no Souma
+        - ED &#39;Spice&#39; (ENG).ass</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/705684.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:fd93169e8de88047339f068a1857451476242dbb&amp;dn=%5BnImEHuntet%5D%20Shokugeki%20no%20Souma%20-%20ED%20%27Spice%27%20%28ENG%29.ass&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">5.4
+        KiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1435402680\">2015-06-27
+        10:58</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/709699\" title=\"[Glitch] Suzakinishi
+        The Animation - 01 (SUN 1280x720 x264 AAC).ass\">[Glitch] Suzakinishi The
+        Animation - 01 (SUN 1280x720 x264 AAC).ass</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/709699.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:c0abe61195efde442147c7e7bb71f513f81ef2f7&amp;dn=%5BGlitch%5D%20Suzakinishi%20The%20Animation%20-%2001%20%28SUN%201280x720%20x264%20AAC%29.ass&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">5.4
+        KiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1436429520\">2015-07-09
+        08:12</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/761214\" title=\"[FuniOCR] Doamaiger-D
+        - 07.ass\">[FuniOCR] Doamaiger-D - 07.ass</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/761214.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:762343f9fd1cb673e1370a8816c5109b4425ff04&amp;dn=%5BFuniOCR%5D%20Doamaiger-D%20-%2007.ass&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">5.4
+        KiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1448730060\">2015-11-28
+        17:01</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">1</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=6_1\" title=\"Software - Applications\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/6_1.png\"
+        alt=\"Software - Applications\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/119803#comments\" class=\"comments\"
+        title=\"1 comment\">\n\t\t\t\t\t\t<i class=\"fa fa-comments-o\"></i>1</a>\n\t\t\t\t\t<a
+        href=\"/view/119803\" title=\"Cross Days Full Clear Save\">Cross Days Full
+        Clear Save</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/119803.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:253d29f257f707a94542e9c3af2ac1c3e8f58cdf&amp;dn=Cross%20Days%20Full%20Clear%20Save&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">5.5
+        KiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1269003780\">2010-03-19
+        13:03</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/547497\" title=\"[Fafnyr] selector
+        infected WIXOSS - killy killy JOKER (OP script only)\">[Fafnyr] selector infected
+        WIXOSS - killy killy JOKER (OP script only)</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/547497.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:c9815d86008377fd8d3bd40755bca0428bea5b9f&amp;dn=%5BFafnyr%5D%20selector%20infected%20WIXOSS%20-%20killy%20killy%20JOKER%20%28OP%20script%20only%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">5.5
+        KiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1398460980\">2014-04-25
+        21:23</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/678814\" title=\"[InsaneSubs] Grisaia
+        no Kajitsu Specials - 01.ass\">[InsaneSubs] Grisaia no Kajitsu Specials -
+        01.ass</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/678814.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:36abcfcbd6803068c1a1e8b2428cae01a1339b62&amp;dn=%5BInsaneSubs%5D%20Grisaia%20no%20Kajitsu%20Specials%20-%2001.ass&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">5.5
+        KiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1429102080\">2015-04-15
+        12:48</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/141930\" title=\"Bleach 278 SUB\">Bleach
+        278 SUB</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/141930.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:f7054805bdc4ac3c20971766f63fb019d757e7b3&amp;dn=Bleach%20278%20SUB&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">5.6
+        KiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1278433380\">2010-07-06
+        16:23</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/406559\" title=\"Hellsing - The
+        Dawn - Episode 3 - EngSub SRT\">Hellsing - The Dawn - Episode 3 - EngSub SRT</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/406559.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:ca03e50ca0e611fa82fd885e53f58c556124667a&amp;dn=Hellsing%20-%20The%20Dawn%20-%20Episode%203%20-%20EngSub%20SRT&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">5.6
+        KiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1361511600\">2013-02-22
+        05:40</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/761212\" title=\"[FuniOCR] Doamaiger-D
+        - 05.ass\">[FuniOCR] Doamaiger-D - 05.ass</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/761212.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:755f4ccbd672db1c76ea65768b1a6e5ee2f3b91d&amp;dn=%5BFuniOCR%5D%20Doamaiger-D%20-%2005.ass&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">5.6
+        KiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1448730060\">2015-11-28
+        17:01</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/98488\" title=\"[Yuurisan-Subs]_Darker_than_Black_-_Gemini_of_the_Meteor_-_01v2_[65274FDE].patch.7z\">[Yuurisan-Subs]_Darker_than_Black_-_Gemini_of_the_Meteor_-_01v2_[65274FDE].patch.7z</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/98488.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:339416cac4d824c117f565258ed108322f083d85&amp;dn=%5BYuurisan-Subs%5D_Darker_than_Black_-_Gemini_of_the_Meteor_-_01v2_%5B65274FDE%5D.patch.7z&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">5.7
+        KiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1258236360\">2009-11-14
+        22:06</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/705718\" title=\"[nImEHuntet] Shokugeki
+        no Soma OP &#39;Song Of Hope - UltraTower&#39; [Eng+Romaji+Kanji].ass\">[nImEHuntet]
+        Shokugeki no Soma OP &#39;Song Of Hope - UltraTower&#39; [Eng+Romaji+Kanji].ass</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/705718.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:e8f43319e164c29ef6b3bcd9b8584932ad4128d9&amp;dn=%5BnImEHuntet%5D%20Shokugeki%20no%20Soma%20OP%20%27Song%20Of%20Hope%20-%20UltraTower%27%20%5BEng%2BRomaji%2BKanji%5D.ass&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">5.7
+        KiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1435409280\">2015-06-27
+        12:48</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">1</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/712126\" title=\"[Glitch] Suzakinishi
+        The Animation - 02 (MX 1280x720 x264 AAC).ass\">[Glitch] Suzakinishi The Animation
+        - 02 (MX 1280x720 x264 AAC).ass</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/712126.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:af7843454820cebe06ba8480a987b7ba336daccc&amp;dn=%5BGlitch%5D%20Suzakinishi%20The%20Animation%20-%2002%20%28MX%201280x720%20x264%20AAC%29.ass&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">5.7
+        KiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1436963040\">2015-07-15
+        12:24</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">1</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/761143\" title=\"[FuniOCR] Doamaiger-D
+        - 04.ass\">[FuniOCR] Doamaiger-D - 04.ass</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/761143.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:d824bce11a25bb515f4c77fdb064a02da0c33b6b&amp;dn=%5BFuniOCR%5D%20Doamaiger-D%20-%2004.ass&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">5.7
+        KiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1448716740\">2015-11-28
+        13:19</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">2</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_3\" title=\"Anime - Non-English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/1_3.png\" alt=\"Anime - Non-English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/75163\" title=\"[Taku-Fansub]-Spice-And-Wolf-OAV-Sub-French_HD-mp4\">[Taku-Fansub]-Spice-And-Wolf-OAV-Sub-French_HD-mp4</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/75163.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:f2ceced3f8a3779551a72155f1fcfc44866c11ec&amp;dn=%5BTaku-Fansub%5D-Spice-And-Wolf-OAV-Sub-French_HD-mp4&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">5.8
+        KiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1247731740\">2009-07-16
+        08:09</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/389740\" title=\"Boku-no-imoutowa&#34;Osaka-okan&#34;
+        Episode 2.srt\">Boku-no-imoutowa&#34;Osaka-okan&#34; Episode 2.srt</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/389740.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:ec5b2d1910ed9fbaba402048722bbbfc3499f95c&amp;dn=Boku-no-imoutowa%22Osaka-okan%22%20Episode%202.srt&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">5.8
+        KiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1357365540\">2013-01-05
+        05:59</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/2179589\" title=\"Mairimashita!
+        Iruma-kun Season One OP-ED Lyrics.txt\">Mairimashita! Iruma-kun Season One
+        OP-ED Lyrics.txt</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/2179589.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:8327b7f9801c9320cfd54369cb99f30dcbd960c9&amp;dn=Mairimashita%21%20Iruma-kun%20Season%20One%20OP-ED%20Lyrics.txt&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">5.9
+        KiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1793157630\">2026-10-28
+        03:20</td>\n\n\t\t\t\t<td class=\"text-center\">2</td>\n\t\t\t\t<td class=\"text-center\">1</td>\n\t\t\t\t<td
+        class=\"text-center\">26</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_3\" title=\"Anime - Non-English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/1_3.png\" alt=\"Anime - Non-English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/227805\" title=\"[Vostfr by srt] Usagi Drop 01.zip\">[Vostfr
+        by srt] Usagi Drop 01.zip</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/227805.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:764e419b33fc86239fd1dcb5a681d21fd7080ced&amp;dn=%5BVostfr%20by%20srt%5D%20Usagi%20Drop%2001.zip&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">5.9
+        KiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1310466540\">2011-07-12
+        10:29</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_1\" title=\"Anime - Anime Music Video\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_1.png\"
+        alt=\"Anime - Anime Music Video\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/543442\" title=\"[fafnyr] Ryuugajou
+        Nanana ED TL (Script only)\">[fafnyr] Ryuugajou Nanana ED TL (Script only)</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/543442.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:0644c2245f901442c73078a1a9afaadb127584a6&amp;dn=%5Bfafnyr%5D%20Ryuugajou%20Nanana%20ED%20TL%20%28Script%20only%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">5.9
+        KiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1397567280\">2014-04-15
+        13:08</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/737030\" title=\"[Glitch] Hibike!
+        Euphonium - Specials 04 (BD 1280x720 x264 AAC).ass\">[Glitch] Hibike! Euphonium
+        - Specials 04 (BD 1280x720 x264 AAC).ass</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/737030.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:015c2a32ae341b70c12701a5ea83d66370e091ea&amp;dn=%5BGlitch%5D%20Hibike%21%20Euphonium%20-%20Specials%2004%20%28BD%201280x720%20x264%20AAC%29.ass&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">5.9
+        KiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1443065280\">2015-09-24
+        03:28</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">41</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/761213\" title=\"[FuniOCR] Doamaiger-D
+        - 06.ass\">[FuniOCR] Doamaiger-D - 06.ass</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/761213.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:218794560f2fd2a93e2ff626de32a60f3358b4bd&amp;dn=%5BFuniOCR%5D%20Doamaiger-D%20-%2006.ass&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">5.9
+        KiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1448730060\">2015-11-28
+        17:01</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">1</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/770043\" title=\"[FuniOCR] Doamaiger-D
+        - 08.ass\">[FuniOCR] Doamaiger-D - 08.ass</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/770043.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:deab3008a5d8fb9c5d41147dd4b52a919dd93c99&amp;dn=%5BFuniOCR%5D%20Doamaiger-D%20-%2008.ass&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">5.9
+        KiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1451248080\">2015-12-27
+        20:28</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/761142\" title=\"[FuniOCR] Doamaiger-D
+        - 03.ass\">[FuniOCR] Doamaiger-D - 03.ass</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/761142.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:58f76505f8824ef2ef11fb10a5b9c18ccf67497b&amp;dn=%5BFuniOCR%5D%20Doamaiger-D%20-%2003.ass&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">6.0
+        KiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1448716740\">2015-11-28
+        13:19</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">2</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/768129\" title=\"[Glitch] Hibike!
+        Euphonium - Specials 07 (BD 1280x720 x264 AAC).ass\">[Glitch] Hibike! Euphonium
+        - Specials 07 (BD 1280x720 x264 AAC).ass</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/768129.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:cf9cda919c5445cd291f0b89b9c05129e8cbfd42&amp;dn=%5BGlitch%5D%20Hibike%21%20Euphonium%20-%20Specials%2007%20%28BD%201280x720%20x264%20AAC%29.ass&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">6.0
+        KiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1450710540\">2015-12-21
+        15:09</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">46</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/45011\" title=\"Bounen no Xamdou
+        02 (.ass subtitles)\">Bounen no Xamdou 02 (.ass subtitles)</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/45011.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:b062d43b1d1a55420c8beb3b431d4b360758d771&amp;dn=Bounen%20no%20Xamdou%2002%20%28.ass%20subtitles%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">6.1
+        KiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1230672720\">2008-12-30
+        21:32</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/98489\" title=\"[Yuurisan-Subs]_Darker_than_Black_-_Gemini_of_the_Meteor_-_02v2_[217FFEF6].patch.7z\">[Yuurisan-Subs]_Darker_than_Black_-_Gemini_of_the_Meteor_-_02v2_[217FFEF6].patch.7z</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/98489.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:b1a486240735264cc1fc23fc8dedba5fe13852ec&amp;dn=%5BYuurisan-Subs%5D_Darker_than_Black_-_Gemini_of_the_Meteor_-_02v2_%5B217FFEF6%5D.patch.7z&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">6.1
+        KiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1258236360\">2009-11-14
+        22:06</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/119767\" title=\"[CrunchyRip]_phantom_thief_reinya_10.ass\">[CrunchyRip]_phantom_thief_reinya_10.ass</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/119767.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:4983e8b716e483ceb184e0094bc60b203dede81d&amp;dn=%5BCrunchyRip%5D_phantom_thief_reinya_10.ass&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">6.1
+        KiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1268996220\">2010-03-19
+        10:57</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/140333\" title=\"Bleach 277 SUB\">Bleach
+        277 SUB</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/140333.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:a12d64f2c77d8bbe3a8ab6ce487108250140b167&amp;dn=Bleach%20277%20SUB&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">6.1
+        KiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1277803260\">2010-06-29
+        09:21</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/719651\" title=\"[Glitch] Suzakinishi
+        The Animation - 04 (MX 1280x720 x264 AAC).ass\">[Glitch] Suzakinishi The Animation
+        - 04 (MX 1280x720 x264 AAC).ass</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/719651.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:16ee6b51602421e8a351ed35abd985e3fb6f3a02&amp;dn=%5BGlitch%5D%20Suzakinishi%20The%20Animation%20-%2004%20%28MX%201280x720%20x264%20AAC%29.ass&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">6.1
+        KiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1438697460\">2015-08-04
+        14:11</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">1</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/770044\" title=\"[FuniOCR] Doamaiger-D
+        - 09.ass\">[FuniOCR] Doamaiger-D - 09.ass</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/770044.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:ebe8b6e648ebcb382a4782aaa911ff76216d0329&amp;dn=%5BFuniOCR%5D%20Doamaiger-D%20-%2009.ass&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">6.1
+        KiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1451248080\">2015-12-27
+        20:28</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_1\" title=\"Anime - Anime Music Video\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_1.png\"
+        alt=\"Anime - Anime Music Video\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/918259\" title=\"ME! ME! ME! - Teddyloid
+        ft Daoko English Sub .ass\">ME! ME! ME! - Teddyloid ft Daoko English Sub .ass</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/918259.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:9347c30f72b00552c425f93560be5556ffc74d05&amp;dn=ME%21%20ME%21%20ME%21%20-%20Teddyloid%20ft%20Daoko%20English%20Sub%20.ass&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">6.2
+        KiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1492431540\">2017-04-17
+        12:19</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">6</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_3\" title=\"Anime - Non-English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/1_3.png\" alt=\"Anime - Non-English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/1108592#comments\" class=\"comments\" title=\"1 comment\">\n\t\t\t\t\t\t<i
+        class=\"fa fa-comments-o\"></i>1</a>\n\t\t\t\t\t<a href=\"/view/1108592\"
+        title=\"[Tauji] Yakusoku no Neverland -  Opening - Romaji T-Kara.ass\">[Tauji]
+        Yakusoku no Neverland -  Opening - Romaji T-Kara.ass</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/1108592.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:4ffd6658cd1c941cdfd46c67db42d371a7fe2992&amp;dn=%5BTauji%5D%20Yakusoku%20no%20Neverland%20-%20%20Opening%20-%20Romaji%20T-Kara.ass&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">6.3
+        KiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1547089367\">2019-01-10
+        03:02</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">28</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_3\" title=\"Anime - Non-English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/1_3.png\" alt=\"Anime - Non-English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/74384\" title=\"[N.I.A.]Aoi Hana 02 Russian Subtitles (Soft,
+        for Zero-Raws) - .ass\">[N.I.A.]Aoi Hana 02 Russian Subtitles (Soft, for Zero-Raws)
+        - .ass</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/74384.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:2908fb8fee4088765307ade756af1561af74cbc8&amp;dn=%5BN.I.A.%5DAoi%20Hana%2002%20Russian%20Subtitles%20%28Soft%2C%20for%20Zero-Raws%29%20-%20.ass&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">6.3
+        KiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1247277300\">2009-07-11
+        01:55</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"default\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=1_2\" title=\"Anime - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/1_2.png\"
+        alt=\"Anime - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/136042\" title=\"Bleach 274 SUB\">Bleach
+        274 SUB</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/136042.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:0769dbbc56cb52eb4b964a3cd841809e26092cea&amp;dn=Bleach%20274%20SUB&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">6.3
+        KiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1275992100\">2010-06-08
+        10:15</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t</tbody>\n\t</table>\n</div>\n\n<div
+        class=\"center\">\n\t<nav>\n  <ul class=\"pagination\">\n    <li><a rel=\"prev\"
+        href=\"/?f=0&amp;c=0_0&amp;q=&amp;s=size&amp;o=asc&amp;p=1\">&laquo;</a></li>\n
+        \       <li><a href=\"/?f=0&amp;c=0_0&amp;q=&amp;s=size&amp;o=asc&amp;p=1\">1</a></li>\n
+        \       <li class=\"active\"><a href=\"#\">2 <span class=\"sr-only\">(current)</span></a></li>\n
+        \       <li><a href=\"/?f=0&amp;c=0_0&amp;q=&amp;s=size&amp;o=asc&amp;p=3\">3</a></li>\n
+        \       <li><a href=\"/?f=0&amp;c=0_0&amp;q=&amp;s=size&amp;o=asc&amp;p=4\">4</a></li>\n
+        \       <li><a href=\"/?f=0&amp;c=0_0&amp;q=&amp;s=size&amp;o=asc&amp;p=5\">5</a></li>\n
+        \       <li><a href=\"/?f=0&amp;c=0_0&amp;q=&amp;s=size&amp;o=asc&amp;p=6\">6</a></li>\n
+        \       <li><a href=\"/?f=0&amp;c=0_0&amp;q=&amp;s=size&amp;o=asc&amp;p=7\">7</a></li>\n\n
+        \   <li><a rel=\"next\" href=\"/?f=0&amp;c=0_0&amp;q=&amp;s=size&amp;o=asc&amp;p=3\">&raquo;</a></li>\n</ul>\n</nav>\n\n</div>\n\t\t</div>
+        <!-- /container -->\n\n\t\t<footer style=\"text-align: center;\">\n\t\t\t<p>Dark
+        Mode: <a href=\"#\" id=\"themeToggle\">Toggle</a></p>\n\t\t</footer>\n\t</body>\n</html>"
+    headers:
+      Cache-Control:
+      - no-cache, no-store, must-revalidate
+      Connection:
+      - keep-alive
+      Content-Security-Policy:
+      - upgrade-insecure-requests;
+      Content-Type:
+      - text/html; charset=utf-8
+      Keep-Alive:
+      - timeout=60
+      Referrer-Policy:
+      - same-origin
+      Server:
+      - ddos-guard
+      Transfer-Encoding:
+      - chunked
+      X-Proxy-Cache:
+      - MISS
+      X-Robots-Tag:
+      - noarchive
+      content-length:
+      - '108207'
+    status:
+      code: 200
+      message: OK
+version: 1
