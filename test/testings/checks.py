@@ -7,6 +7,8 @@ leechers, downloads, comments) and the order of equal values, is therefore check
 """
 import re
 import time
+import warnings
+from datetime import datetime
 from typing import List
 
 from pynyaasi.client import SortBy, Order
@@ -23,6 +25,19 @@ _SORT_KEY = {
 }
 
 
+def _check_upload_time(item):
+    # Sukebei has old torrents which carry 2000-01-01 as their date.
+    assert _EARLIEST_TIMESTAMP <= item.timestamp < time.time() + 86400, item.timestamp
+    with warnings.catch_warnings():
+        warnings.simplefilter('error', DeprecationWarning)
+        value = item.datetime
+        text = item.time
+    assert value.utcoffset() is not None
+    assert value.timestamp() == item.timestamp
+    assert text == value.isoformat()
+    assert datetime.fromisoformat(text).timestamp() == item.timestamp
+
+
 def check_list_item(item, endpoint: str, category_class):
     assert isinstance(item.id, int) and item.id > 0, item
     assert isinstance(item.category, category_class), item.category
@@ -31,13 +46,11 @@ def check_list_item(item, endpoint: str, category_class):
     assert item.torrent_download_url in (None, f'{endpoint}/download/{item.id}.torrent'), item.torrent_download_url
     assert item.magnet_url.startswith('magnet:?xt=urn:btih:'), item.magnet_url
     assert item.title
-    # sukebei has old torrents which carry 2000-01-01 as their date
-    assert _EARLIEST_TIMESTAMP <= item.timestamp < time.time() + 86400, item.timestamp
+    _check_upload_time(item)
     assert item.size >= '0 Bytes'
     assert item.size.bytes == int(item.size) >= 0
     assert item.comments >= 0 and item.seeders >= 0 and item.leechers >= 0 and item.downloads >= 0
     assert isinstance(item.is_trusted, bool) and isinstance(item.is_remake, bool) and isinstance(item.is_hidden, bool)
-    assert item.time == item.datetime.isoformat()
 
 
 def check_list(items: List, endpoint: str, category_class):
@@ -70,7 +83,7 @@ def check_resource(resource, endpoint: str, category_class):
     assert resource.info_hash in resource.magnet_url
     if resource.torrent_download_url is not None:
         assert resource.torrent_download_url == f'{endpoint}/download/{resource.id}.torrent'
-    assert _EARLIEST_TIMESTAMP <= resource.timestamp < time.time() + 86400
+    _check_upload_time(resource)
     assert resource.submitter
     assert resource.seeders >= 0 and resource.leechers >= 0 and resource.downloads >= 0
     assert resource.size >= '0 Bytes'

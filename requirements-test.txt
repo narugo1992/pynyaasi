@@ -1,4 +1,5 @@
 coverage>=5
+packaging
 pytest>=7
 pytest-cov>=3.0.0
 pytest-timeout>=2.0.2

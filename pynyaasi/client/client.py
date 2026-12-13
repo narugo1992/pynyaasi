@@ -222,20 +222,42 @@ class ListItem:
     @property
     def datetime(self):
         """
-        Get the datetime of the item's timestamp.
+        Read the upload time in the host's local time zone.
 
-        :return: The datetime of the item.
+        :return: An aware datetime for the Unix seconds in ``timestamp``.
         :rtype: datetime.datetime
+        :raises ValueError: If the timestamp gives an invalid date.
+        :raises OverflowError: If the timestamp is outside the supported range.
+        :raises OSError: If the platform cannot convert the timestamp.
+        :raises KeyError: If the configured local time zone is unknown.
+
+        .. code-block:: python
+
+            from pynyaasi.nyaasi import NyaaSiClient
+
+            item = next(NyaaSiClient().iter_items('fire force'))
+            print(item.datetime.utcoffset())
         """
         return unix_timestamp_to_datetime(self.timestamp)
 
     @property
     def time(self) -> str:
         """
-        Get the timestamp of the item in ISO format.
+        Format the upload time as ISO 8601 with its local UTC offset.
 
-        :return: The timestamp of the item in ISO format.
+        :return: The result of calling ``isoformat()`` on :attr:`datetime`.
         :rtype: str
+        :raises ValueError: If the timestamp gives an invalid date.
+        :raises OverflowError: If the timestamp is outside the supported range.
+        :raises OSError: If the platform cannot convert the timestamp.
+        :raises KeyError: If the configured local time zone is unknown.
+
+        .. code-block:: python
+
+            from pynyaasi.nyaasi import NyaaSiClient
+
+            item = next(NyaaSiClient().iter_items('fire force'))
+            print(item.time)
         """
         return self.datetime.isoformat()
 
@@ -302,20 +324,42 @@ class ResourceItem:
     @property
     def datetime(self):
         """
-        Get the datetime of the item's timestamp.
+        Read the upload time in the host's local time zone.
 
-        :return: The datetime of the item.
+        :return: An aware datetime for the Unix seconds in ``timestamp``.
         :rtype: datetime.datetime
+        :raises ValueError: If the timestamp gives an invalid date.
+        :raises OverflowError: If the timestamp is outside the supported range.
+        :raises OSError: If the platform cannot convert the timestamp.
+        :raises KeyError: If the configured local time zone is unknown.
+
+        .. code-block:: python
+
+            from pynyaasi.nyaasi import NyaaSiClient
+
+            item = NyaaSiClient().get_resource(1639366)
+            print(item.datetime.utcoffset())
         """
         return unix_timestamp_to_datetime(self.timestamp)
 
     @property
     def time(self) -> str:
         """
-        Get the timestamp of the item in ISO format.
+        Format the upload time as ISO 8601 with its local UTC offset.
 
-        :return: The timestamp of the item in ISO format.
+        :return: The result of calling ``isoformat()`` on :attr:`datetime`.
         :rtype: str
+        :raises ValueError: If the timestamp gives an invalid date.
+        :raises OverflowError: If the timestamp is outside the supported range.
+        :raises OSError: If the platform cannot convert the timestamp.
+        :raises KeyError: If the configured local time zone is unknown.
+
+        .. code-block:: python
+
+            from pynyaasi.nyaasi import NyaaSiClient
+
+            item = NyaaSiClient().get_resource(1639366)
+            print(item.time)
         """
         return self.datetime.isoformat()
 

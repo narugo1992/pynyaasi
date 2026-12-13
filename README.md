@@ -23,14 +23,17 @@ Python client for [nyaa.si](https://nyaa.si) and [sukebei.nyaa.si](https://sukeb
 
 ## Installation
 
-You can simply install it with `pip` command line from the official PyPI site.
+Install from PyPI with Python 3.8 or later.
 
 ```shell
-pip install pynyaasi
+python -m pip install pynyaasi
 ```
 
-For more information about installation, you can refer
-to [Installation](https://pynyaasi.readthedocs.io/en/latest/tutorials/installation/index.html).
+If you pin dependencies, the default session needs urllib3 1.26.0 or later on
+Python 3.8–3.11 and 1.26.5 or later on Python 3.12+. For urllib3 2.x, use a
+compatible version of Requests starting with 2.30.
+See [Installation](https://pynyaasi.readthedocs.io/en/latest/tutorials/installation/index.html)
+for a check that creates both clients' sessions without contacting either site.
 
 ## Quick Start
 
@@ -94,7 +97,7 @@ resource = client.get_resource(1639366)
 # see basic information
 print(resource.id)  # 1639366
 print(resource.title)  # [AI-Raws] 炎炎ノ消防隊 / Fire Force S1 BDRip 1080p MKV
-print(resource.time)  # 2023-02-19T03:48:04+00:00
+print(resource.time)  # 2023-02-19T03:48:04+00:00 on a host set to UTC
 print(resource.is_trusted)  # False
 print(resource.is_remake)  # False
 print(resource.magnet_url)  # magnet:?xt=urn:btih:6869cfa3a7c03e41d7004205deca7e6bf62630c6&dn=%5BAI-Raws%5D%20%E7%82%8E%E7%82%8E%E3%83%8E%E6%B6%88%E9%98%B2%E9%9A%8A%20%2F%20Fire%20Force%20S1%20BDRip%201080p%20MKV&tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce
@@ -137,6 +140,11 @@ print(resource.directory_tree)
 # └── [AI-Raws] 炎炎の消防隊 ノンクレジットOP2 (BD HEVC 1920x1080 yuv444p10le FLAC)[B452057F].mkv [file, 78.5 MiB]
 
 ```
+
+Both list and detail items keep the upload instant in `timestamp` (Unix seconds).
+`datetime` is timezone-aware and uses the host's local time zone. `time` is its ISO 8601
+representation. For the same timestamp, `1676778484`, a host set to `Asia/Shanghai`
+shows `2023-02-19T11:48:04+08:00`.
 
 For more usage, refer
 to [documentation of NyaaSiClient](https://pynyaasi.readthedocs.io/en/latest/api_doc/nyaasi/index.html#pynyaasi.nyaasi.NyaaSiClient).
