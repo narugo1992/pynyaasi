@@ -6,6 +6,7 @@ from pynyaasi.sukebei import SukebeiClient
 
 
 def _check_size(size, expected):
+    assert size.bytes == int(size) == expected
     assert size == SizeProxy(f'{expected} Bytes')
     assert expected <= size <= expected
     assert size < '1 KiB'
@@ -28,6 +29,7 @@ class TestSmallSizes:
         size = SizeProxy(text)
         assert expected <= size <= expected
         assert size == SizeProxy(f'{expected} Bytes')
+        assert size.bytes == int(size) == expected
 
     @pytest.mark.parametrize('text', ['0 Bytes', '0.0 Bit', '0.0 b'])
     def test_zero(self, text):
@@ -51,7 +53,9 @@ class TestSmallSizes:
         _check_size(empty.size, 0)
         _check_size(single.size, 1)
         _check_size(small.size, 1023)
-        assert Directory('parent', [single, small]).size == SizeProxy('1 KiB')
+        parent = Directory('parent', [single, small])
+        assert parent.size == SizeProxy('1 KiB')
+        assert parent.size.bytes == int(parent.size) == 1024
 
 
 @pytest.mark.unittest

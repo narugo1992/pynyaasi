@@ -7,6 +7,13 @@ from pynyaasi.client.directory import Directory, File
 
 @pytest.mark.unittest
 class TestClientDirectory:
+    def test_displayed_folder_size_can_round_the_sum(self):
+        folder = Directory('folder', [File('a', '1024 Bytes'), File('b', '513 Bytes')])
+        assert [file.size.bytes for file in folder] == [1024, 513]
+        assert sum(int(file.size) for file in folder) == 1537
+        assert folder.size.raw == '1.5 KiB'
+        assert folder.size.bytes == int(folder.size) == 1536
+
     def test_simple(self, simple_dir, complex_dir, text_aligner):
         assert simple_dir == simple_dir
         assert simple_dir == copy.deepcopy(simple_dir)
