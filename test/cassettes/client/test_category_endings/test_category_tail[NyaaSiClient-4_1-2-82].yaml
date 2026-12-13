@@ -1,0 +1,1520 @@
+interactions:
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+    method: GET
+    uri: https://nyaa.si/?f=2&c=4_1&q=&p=81
+  response:
+    body:
+      string: "<!DOCTYPE html>\n<html lang=\"en\">\n\t<head>\n\t\t<meta charset=\"utf-8\">\n\t\t<title>Browse
+        :: Nyaa</title>\n\n\t\t<meta name=\"viewport\" content=\"width=480px\">\n\t\t<meta
+        http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n\t\t<link rel=\"shortcut
+        icon\" type=\"image/png\" href=\"/static/favicon.png\">\n\t\t<link rel=\"icon\"
+        type=\"image/png\" href=\"/static/favicon.png\">\n\t\t<link rel=\"mask-icon\"
+        href=\"/static/pinned-tab.svg\" color=\"#3582F7\">\n\t\t<link rel=\"alternate\"
+        type=\"application/rss+xml\" href=\"https://nyaa.si/?page=rss&amp;c=4_1&amp;f=2\"
+        />\n\n\t\t<meta property=\"og:site_name\" content=\"Nyaa\">\n\t\t<meta property=\"og:title\"
+        content=\"Browse :: Nyaa\">\n\t\t<meta property=\"og:image\" content=\"/static/img/avatar/default.png\">\n<meta
+        name=\"description\" content=\"A BitTorrent community focused on Eastern Asian
+        media including anime, manga, music, and more\">\n<meta name=\"keywords\"
+        content=\"torrents, bittorrent, torrent, anime, manga, sukebei, download,
+        nyaa, magnet, magnets\">\n<meta property=\"og:description\" content=\"Nyaa
+        homepage\">\n\n\t\t<!-- Bootstrap core CSS -->\n\t\t<!--\n\t\t\tNote: This
+        has been customized at http://getbootstrap.com/customize/ to\n\t\t\tset the
+        column breakpoint to tablet mode, instead of mobile. This is to\n\t\t\tmake
+        the navbar not look awful on tablets.\n\t\t-->\n\t\t<link href=\"/static/css/bootstrap.min.css?t=1608007388\"
+        rel=\"stylesheet\" id=\"bsThemeLink\">\n\t\t<link href=\"/static/css/bootstrap-xl-mod.css?t=1608007388\"
+        rel=\"stylesheet\">\n\t\t<!--\n\t\t\tThis theme changer script needs to be
+        inline and right under the above stylesheet link to prevent FOUC (Flash Of
+        Unstyled Content)\n\t\t\tDevelopment version is commented out in static/js/main.js
+        at the bottom of the file\n\t\t-->\n\t\t<script>function toggleDarkMode(){\"dark\"===localStorage.getItem(\"theme\")?setThemeLight():setThemeDark()}function
+        setThemeDark(){bsThemeLink.href=\"/static/css/bootstrap-dark.min.css?t=1608007388\",localStorage.setItem(\"theme\",\"dark\"),document.body!==null&&document.body.classList.add('dark')}function
+        setThemeLight(){bsThemeLink.href=\"/static/css/bootstrap.min.css?t=1608007388\",localStorage.setItem(\"theme\",\"light\"),document.body!==null&&document.body.classList.remove('dark')}if(\"undefined\"!=typeof
+        Storage){var bsThemeLink=document.getElementById(\"bsThemeLink\");\"dark\"===localStorage.getItem(\"theme\")&&setThemeDark()}</script>\n\t\t<script>window.markdown_proxy_images=true;</script>\n\t\t<link
+        rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/bootstrap-select/1.12.2/css/bootstrap-select.min.css\"
+        integrity=\"sha256-an4uqLnVJ2flr7w0U74xiF4PJjO2N5Df91R2CUmCLCA=\" crossorigin=\"anonymous\"
+        />\n\t\t<link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css\"
+        integrity=\"sha256-eZrrJcwDc/3uDhsdt61sL2oOBY362qM3lon1gyExkL0=\" crossorigin=\"anonymous\"
+        />\n\n\t\t<!-- Custom styles for this template -->\n\t\t<link href=\"/static/css/main.css?t=1683696976\"
+        rel=\"stylesheet\">\n\n\t\t<!-- Core JavaScript -->\n\t\t<script src=\"https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js\"
+        integrity=\"sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4=\" crossorigin=\"anonymous\"></script>\n\t\t<script
+        src=\"https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.3.7/js/bootstrap.min.js\"
+        integrity=\"sha256-U5ZEeKfGNOja007MMD3YBI0A3OSZOQbeG6z2f2Y0hu8=\" crossorigin=\"anonymous\"></script>\n\t\t<script
+        src=\"https://cdnjs.cloudflare.com/ajax/libs/markdown-it/8.3.1/markdown-it.min.js\"
+        integrity=\"sha256-3WZyZQOe+ql3pLo90lrkRtALrlniGdnf//gRpW0UQks=\" crossorigin=\"anonymous\"></script>\n\t\t<!--
+        Modified to not apply border-radius to selectpickers and stuff so our navbar
+        looks cool -->\n\t\t<script src=\"/static/js/bootstrap-select.min.js?t=1623304983\"></script>\n\t\t<script
+        src=\"/static/js/main.min.js?t=1683696976\"></script>\n\n\t\t<!-- HTML5 shim
+        and Respond.js for IE8 support of HTML5 elements and media queries -->\n\t\t<!--[if
+        lt IE 9]>\n\t\t\t<script src=\"https://oss.maxcdn.com/html5shiv/3.7.3/html5shiv.min.js\"></script>\n\t\t\t<script
+        src=\"https://oss.maxcdn.com/respond/1.4.2/respond.min.js\"></script>\n\t\t<![endif]-->\n\n\t\t<link
+        rel=\"search\" type=\"application/opensearchdescription+xml\" title=\"Nyaa.si\"
+        href=\"/static/search.xml\">\n\t</head>\n\t<body>\n\t\t<!-- Fixed navbar -->\n\t\t<nav
+        class=\"navbar navbar-default navbar-static-top navbar-inverse\">\n\t\t\t<div
+        class=\"container\">\n\t\t\t\t<div class=\"navbar-header\">\n\t\t\t\t\t<button
+        type=\"button\" class=\"navbar-toggle collapsed\" data-toggle=\"collapse\"
+        data-target=\"#navbar\" aria-expanded=\"false\" aria-controls=\"navbar\">\n\t\t\t\t\t<span
+        class=\"sr-only\">Toggle navigation</span>\n\t\t\t\t\t<span class=\"icon-bar\"></span>\n\t\t\t\t\t<span
+        class=\"icon-bar\"></span>\n\t\t\t\t\t<span class=\"icon-bar\"></span>\n\t\t\t\t\t</button>\n\t\t\t\t\t<a
+        class=\"navbar-brand\" href=\"/\">Nyaa</a>\n\t\t\t\t</div><!--/.navbar-header
+        -->\n\t\t\t\t<div id=\"navbar\" class=\"navbar-collapse collapse\">\n\t\t\t\t\t<ul
+        class=\"nav navbar-nav\">\n\t\t\t\t\t\t<li ><a href=\"/upload\">Upload</a></li>\n\t\t\t\t\t\t<li
+        class=\"dropdown\">\n\t\t\t\t\t\t\t<a href=\"#\" class=\"dropdown-toggle\"
+        data-toggle=\"dropdown\" role=\"button\" aria-haspopup=\"true\" aria-expanded=\"false\">\n\t\t\t\t\t\t\t\tInfo\n\t\t\t\t\t\t\t\t<span
+        class=\"caret\"></span>\n\t\t\t\t\t\t\t</a>\n\t\t\t\t\t\t\t<ul class=\"dropdown-menu\">\n\t\t\t\t\t\t\t\t<li
+        ><a href=\"/rules\">Rules</a></li>\n\t\t\t\t\t\t\t\t<li ><a href=\"/help\">Help</a></li>\n\t\t\t\t\t\t\t</ul>\n\t\t\t\t\t\t</li>\n\t\t\t\t\t\t<li><a
+        href=\"/?page=rss&amp;c=4_1&amp;f=2\">RSS</a></li>\n\t\t\t\t\t\t<li><a href=\"https://twitter.com/NyaaV2\">Twitter</a></li>\n\t\t\t\t\t\t<li><a
+        href=\"//sukebei.nyaa.si\">Fap</a></li>\n\t\t\t\t\t</ul>\n\n\t\t\t\t\t<ul
+        class=\"nav navbar-nav navbar-right\">\n\t\t\t\t\t\t<li class=\"dropdown\">\n\t\t\t\t\t\t\t<a
+        href=\"#\" class=\"dropdown-toggle visible-lg visible-sm visible-xs\" data-toggle=\"dropdown\"
+        role=\"button\" aria-haspopup=\"true\" aria-expanded=\"false\">\n\t\t\t\t\t\t\t\t<i
+        class=\"fa fa-user fa-fw\"></i>\n\t\t\t\t\t\t\t\tGuest\n\t\t\t\t\t\t\t\t<span
+        class=\"caret\"></span>\n\t\t\t\t\t\t\t</a>\n\t\t\t\t\t\t\t<a href=\"#\" class=\"dropdown-toggle
+        hidden-lg hidden-sm hidden-xs\" data-toggle=\"dropdown\" role=\"button\" aria-haspopup=\"true\"
+        aria-expanded=\"false\">\n\t\t\t\t\t\t\t\t<i class=\"fa fa-user fa-fw\"></i>\n\t\t\t\t\t\t\t\t<span
+        class=\"caret\"></span>\n\t\t\t\t\t\t\t</a>\n\t\t\t\t\t\t\t<ul class=\"dropdown-menu\">\n\t\t\t\t\t\t\t\t<li>\n\t\t\t\t\t\t\t\t\t<a
+        href=\"/login\">\n\t\t\t\t\t\t\t\t\t\t<i class=\"fa fa-sign-in fa-fw\"></i>\n\t\t\t\t\t\t\t\t\t\tLogin\n\t\t\t\t\t\t\t\t\t</a>\n\t\t\t\t\t\t\t\t</li>\n\t\t\t\t\t\t\t\t<li>\n\t\t\t\t\t\t\t\t\t<a
+        href=\"/register\">\n\t\t\t\t\t\t\t\t\t\t<i class=\"fa fa-pencil fa-fw\"></i>\n\t\t\t\t\t\t\t\t\t\tRegister\n\t\t\t\t\t\t\t\t\t</a>\n\t\t\t\t\t\t\t\t</li>\n\t\t\t\t\t\t\t</ul>\n\t\t\t\t\t\t</li>\n\t\t\t\t\t</ul>\n\n\n\n\t\t\t\t\t<div
+        class=\"search-container visible-xs visible-sm\">\n\t\t\t\t\t\t<form class=\"navbar-form
+        navbar-right form\" action=\"/\" method=\"get\">\n\n\t\t\t\t\t\t\t<input type=\"text\"
+        class=\"form-control\" name=\"q\" placeholder=\"Search...\" value=\"\">\n\t\t\t\t\t\t\t<br>\n\n\t\t\t\t\t\t\t<select
+        class=\"form-control\" title=\"Filter\" data-width=\"120px\" name=\"f\">\n\t\t\t\t\t\t\t\t<option
+        value=\"0\" title=\"No filter\" selected>No filter</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"1\" title=\"No remakes\" >No remakes</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"2\" title=\"Trusted only\" selected>Trusted only</option>\n\t\t\t\t\t\t\t</select>\n\n\t\t\t\t\t\t\t<br>\n\n\t\t\t\t\t\t\t<select
+        class=\"form-control\" title=\"Category\" data-width=\"200px\" name=\"c\">\n\t\t\t\t\t\t\t\t<option
+        value=\"0_0\" title=\"All categories\" selected>\n\t\t\t\t\t\t\t\t\tAll categories\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"1_0\" title=\"Anime\" >\n\t\t\t\t\t\t\t\t\tAnime\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"1_1\" title=\"Anime - AMV\" >\n\t\t\t\t\t\t\t\t\t- Anime Music Video\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"1_2\" title=\"Anime - English\" >\n\t\t\t\t\t\t\t\t\t- English-translated\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"1_3\" title=\"Anime - Non-English\" >\n\t\t\t\t\t\t\t\t\t- Non-English-translated\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"1_4\" title=\"Anime - Raw\" >\n\t\t\t\t\t\t\t\t\t- Raw\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"2_0\" title=\"Audio\" >\n\t\t\t\t\t\t\t\t\tAudio\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"2_1\" title=\"Audio - Lossless\" >\n\t\t\t\t\t\t\t\t\t- Lossless\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"2_2\" title=\"Audio - Lossy\" >\n\t\t\t\t\t\t\t\t\t- Lossy\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"3_0\" title=\"Literature\" >\n\t\t\t\t\t\t\t\t\tLiterature\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"3_1\" title=\"Literature - English\" >\n\t\t\t\t\t\t\t\t\t- English-translated\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"3_2\" title=\"Literature - Non-English\" >\n\t\t\t\t\t\t\t\t\t- Non-English-translated\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"3_3\" title=\"Literature - Raw\" >\n\t\t\t\t\t\t\t\t\t- Raw\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"4_0\" title=\"Live Action\" >\n\t\t\t\t\t\t\t\t\tLive Action\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"4_1\" title=\"Live Action - English\" selected>\n\t\t\t\t\t\t\t\t\t-
+        English-translated\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option value=\"4_2\"
+        title=\"Live Action - Idol/PV\" >\n\t\t\t\t\t\t\t\t\t- Idol/Promotional Video\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"4_3\" title=\"Live Action - Non-English\" >\n\t\t\t\t\t\t\t\t\t- Non-English-translated\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"4_4\" title=\"Live Action - Raw\" >\n\t\t\t\t\t\t\t\t\t- Raw\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"5_0\" title=\"Pictures\" >\n\t\t\t\t\t\t\t\t\tPictures\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"5_1\" title=\"Pictures - Graphics\" >\n\t\t\t\t\t\t\t\t\t- Graphics\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"5_2\" title=\"Pictures - Photos\" >\n\t\t\t\t\t\t\t\t\t- Photos\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"6_0\" title=\"Software\" >\n\t\t\t\t\t\t\t\t\tSoftware\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"6_1\" title=\"Software - Apps\" >\n\t\t\t\t\t\t\t\t\t- Applications\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"6_2\" title=\"Software - Games\" >\n\t\t\t\t\t\t\t\t\t- Games\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t</select>\n\n\t\t\t\t\t\t\t<br>\n\n\t\t\t\t\t\t\t<button
+        class=\"btn btn-primary form-control\" type=\"submit\">\n\t\t\t\t\t\t\t\t<i
+        class=\"fa fa-search fa-fw\"></i> Search\n\t\t\t\t\t\t\t</button>\n\t\t\t\t\t\t</form>\n\t\t\t\t\t</div><!--/.search-container
+        -->\n\n\t\t\t\t\t<form class=\"navbar-form navbar-right form\" action=\"/\"
+        method=\"get\">\n\t\t\t\t\t\t<div class=\"input-group search-container hidden-xs
+        hidden-sm\">\n\t\t\t\t\t\t\t<div class=\"input-group-btn nav-filter\" id=\"navFilter-criteria\">\n\t\t\t\t\t\t\t\t<select
+        class=\"selectpicker show-tick\" title=\"Filter\" data-width=\"120px\" name=\"f\">\n\t\t\t\t\t\t\t\t\t<option
+        value=\"0\" title=\"No filter\" selected>No filter</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"1\" title=\"No remakes\" >No remakes</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"2\" title=\"Trusted only\" selected>Trusted only</option>\n\t\t\t\t\t\t\t\t</select>\n\t\t\t\t\t\t\t</div>\n\n\t\t\t\t\t\t\t<div
+        class=\"input-group-btn nav-filter\" id=\"navFilter-category\">\n\t\t\t\t\t\t\t\t<!--\n\t\t\t\t\t\t\t\t\tOn
+        narrow viewports, there isn't enough room to fit the full stuff in the selectpicker,
+        so we show a full-width one on wide viewports, but squish it on narrow ones.\n\t\t\t\t\t\t\t\t-->\n\t\t\t\t\t\t\t\t<select
+        class=\"selectpicker show-tick\" title=\"Category\" data-width=\"130px\" name=\"c\">\n\t\t\t\t\t\t\t\t\t<option
+        value=\"0_0\" title=\"All categories\" selected>\n\t\t\t\t\t\t\t\t\t\tAll
+        categories\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option value=\"1_0\"
+        title=\"Anime\" >\n\t\t\t\t\t\t\t\t\t\tAnime\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"1_1\" title=\"Anime - AMV\" >\n\t\t\t\t\t\t\t\t\t\t- Anime Music Video\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"1_2\" title=\"Anime - English\" >\n\t\t\t\t\t\t\t\t\t\t- English-translated\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"1_3\" title=\"Anime - Non-English\" >\n\t\t\t\t\t\t\t\t\t\t- Non-English-translated\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"1_4\" title=\"Anime - Raw\" >\n\t\t\t\t\t\t\t\t\t\t- Raw\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"2_0\" title=\"Audio\" >\n\t\t\t\t\t\t\t\t\t\tAudio\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"2_1\" title=\"Audio - Lossless\" >\n\t\t\t\t\t\t\t\t\t\t- Lossless\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"2_2\" title=\"Audio - Lossy\" >\n\t\t\t\t\t\t\t\t\t\t- Lossy\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"3_0\" title=\"Literature\" >\n\t\t\t\t\t\t\t\t\t\tLiterature\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"3_1\" title=\"Literature - English\" >\n\t\t\t\t\t\t\t\t\t\t- English-translated\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"3_2\" title=\"Literature - Non-English\" >\n\t\t\t\t\t\t\t\t\t\t-
+        Non-English-translated\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"3_3\" title=\"Literature - Raw\" >\n\t\t\t\t\t\t\t\t\t\t- Raw\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"4_0\" title=\"Live Action\" >\n\t\t\t\t\t\t\t\t\t\tLive Action\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"4_1\" title=\"Live Action - English\" selected>\n\t\t\t\t\t\t\t\t\t\t-
+        English-translated\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"4_2\" title=\"Live Action - Idol/PV\" >\n\t\t\t\t\t\t\t\t\t\t- Idol/Promotional
+        Video\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option value=\"4_3\"
+        title=\"Live Action - Non-English\" >\n\t\t\t\t\t\t\t\t\t\t- Non-English-translated\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"4_4\" title=\"Live Action - Raw\" >\n\t\t\t\t\t\t\t\t\t\t- Raw\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"5_0\" title=\"Pictures\" >\n\t\t\t\t\t\t\t\t\t\tPictures\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"5_1\" title=\"Pictures - Graphics\" >\n\t\t\t\t\t\t\t\t\t\t- Graphics\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"5_2\" title=\"Pictures - Photos\" >\n\t\t\t\t\t\t\t\t\t\t- Photos\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"6_0\" title=\"Software\" >\n\t\t\t\t\t\t\t\t\t\tSoftware\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"6_1\" title=\"Software - Apps\" >\n\t\t\t\t\t\t\t\t\t\t- Applications\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"6_2\" title=\"Software - Games\" >\n\t\t\t\t\t\t\t\t\t\t- Games\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t</select>\n\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t<input
+        type=\"text\" class=\"form-control search-bar\" name=\"q\" placeholder=\"Search...\"
+        value=\"\" />\n\t\t\t\t\t\t\t<div class=\"input-group-btn search-btn\">\n\t\t\t\t\t\t\t\t<button
+        class=\"btn btn-primary\" type=\"submit\">\n\t\t\t\t\t\t\t\t\t<i class=\"fa
+        fa-search fa-fw\"></i>\n\t\t\t\t\t\t\t\t</button>\n\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t</div>\n\t\t\t\t\t</form>\n\t\t\t\t</div><!--/.nav-collapse
+        -->\n\t\t\t</div><!--/.container -->\n\t\t</nav>\n\n\t\t<div class=\"container\">\n\n\n\n\n\n<div
+        class=\"table-responsive\">\n\t<table class=\"table table-bordered table-hover
+        table-striped torrent-list\">\n\t\t<thead>\n\t\t\t<tr>\n\t\t\t\t<th class=\"hdr-category
+        text-center\" style=\"width:80px;\">Category</th>\n\t\t\t\t<th class=\"hdr-name\"
+        style=\"width:auto;\">Name</th>\n\t\t\t\t<th class=\"hdr-comments sorting
+        text-center\" title=\"Comments\" style=\"width:50px;\"><a href=\"/?f=2&amp;c=4_1&amp;q=&amp;s=comments&amp;o=desc\"></a><i
+        class=\"fa fa-comments-o\"></i></th>\n\t\t\t\t<th class=\"hdr-link text-center\"
+        style=\"width:70px;\">Link</th>\n\t\t\t\t<th class=\"hdr-size sorting text-center\"
+        style=\"width:100px;\"><a href=\"/?f=2&amp;c=4_1&amp;q=&amp;s=size&amp;o=desc\"></a>Size</th>\n\t\t\t\t<th
+        class=\"hdr-date sorting_desc text-center\" title=\"In UTC\" style=\"width:140px;\"><a
+        href=\"/?f=2&amp;c=4_1&amp;q=&amp;s=id&amp;o=asc\"></a>Date</th>\n\n\t\t\t\t<th
+        class=\"hdr-seeders sorting text-center\" title=\"Seeders\" style=\"width:50px;\"><a
+        href=\"/?f=2&amp;c=4_1&amp;q=&amp;s=seeders&amp;o=desc\"></a><i class=\"fa
+        fa-arrow-up\" aria-hidden=\"true\"></i></th>\n\t\t\t\t<th class=\"hdr-leechers
+        sorting text-center\" title=\"Leechers\" style=\"width:50px;\"><a href=\"/?f=2&amp;c=4_1&amp;q=&amp;s=leechers&amp;o=desc\"></a><i
+        class=\"fa fa-arrow-down\" aria-hidden=\"true\"></i></th>\n\t\t\t\t<th class=\"hdr-downloads
+        sorting text-center\" title=\"Completed downloads\" style=\"width:50px;\"><a
+        href=\"/?f=2&amp;c=4_1&amp;q=&amp;s=downloads&amp;o=desc\"></a><i class=\"fa
+        fa-check\" aria-hidden=\"true\"></i></th>\n\t\t\t</tr>\n\t\t</thead>\n\t\t<tbody>\n\t\t\t<tr
+        class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a href=\"/?c=4_1\" title=\"Live
+        Action - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/4_1.png\"
+        alt=\"Live Action - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/138969\" title=\"[HaroRangers]Keibuho_Yabe_Kenzo_-_03[HD][E2D41CE5].mkv\">[HaroRangers]Keibuho_Yabe_Kenzo_-_03[HD][E2D41CE5].mkv</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/138969.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:c4d58ca81f4d98cda0357d6cc40437df1b072234&amp;dn=%5BHaroRangers%5DKeibuho_Yabe_Kenzo_-_03%5BHD%5D%5BE2D41CE5%5D.mkv&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">691.3
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1277253000\">2010-06-23
+        00:30</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=4_1\" title=\"Live Action - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/4_1.png\" alt=\"Live Action - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/137099\" title=\"[HaroRangers_&amp;_SOS]Toubousha_-_04_v2[252AE994].mkv\">[HaroRangers_&amp;_SOS]Toubousha_-_04_v2[252AE994].mkv</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/137099.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:d47d8d163b7273eb10c3b4645f69dbfa654b9609&amp;dn=%5BHaroRangers_%26_SOS%5DToubousha_-_04_v2%5B252AE994%5D.mkv&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">499.1
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1276434660\">2010-06-13
+        13:11</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=4_1\" title=\"Live Action - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/4_1.png\" alt=\"Live Action - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/135665\" title=\"[HaroRangers_&amp;_SOS]Toubousha_-_03_v2[86385E4F].mkv\">[HaroRangers_&amp;_SOS]Toubousha_-_03_v2[86385E4F].mkv</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/135665.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:6134098983bd38f617c7e36fe1f1c264f2ad1efb&amp;dn=%5BHaroRangers_%26_SOS%5DToubousha_-_03_v2%5B86385E4F%5D.mkv&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">498.7
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1275833580\">2010-06-06
+        14:13</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=4_1\" title=\"Live Action - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/4_1.png\" alt=\"Live Action - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/134863\" title=\"[HaroRangers]Ningen_no_Shoumei_01-10_finale[SD]\">[HaroRangers]Ningen_no_Shoumei_01-10_finale[SD]</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/134863.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:0c3812f55542fecb5170a0de09046ae187bceef3&amp;dn=%5BHaroRangers%5DNingen_no_Shoumei_01-10_finale%5BSD%5D&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">4.4
+        GiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1275535680\">2010-06-03
+        03:28</td>\n\n\t\t\t\t<td class=\"text-center\">1</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">8</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=4_1\" title=\"Live Action - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/4_1.png\" alt=\"Live Action - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/134799\" title=\"(W-Time) Kamen Rider X Kamen Rider W &amp; Decade
+        - Movie Taisen 2010 (Blu-Ray 1280x720 x264 Dolby TrueHD 5.1ch 24fps)\">(W-Time)
+        Kamen Rider X Kamen Rider W &amp; Decade - Movie Taisen 2010 (Blu-Ray 1280x720
+        x264 Dolby TrueHD 5.1ch 24fps)</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/134799.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:6c87aa7ecc12eb98c8518a053c6b2fc337960fa4&amp;dn=%28W-Time%29%20Kamen%20Rider%20X%20Kamen%20Rider%20W%20%26%20Decade%20-%20Movie%20Taisen%202010%20%28Blu-Ray%201280x720%20x264%20Dolby%20TrueHD%205.1ch%2024fps%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">4.8
+        GiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1275492540\">2010-06-02
+        15:29</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=4_1\" title=\"Live Action - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/4_1.png\" alt=\"Live Action - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/134505\" title=\"Nodame Cantabile Movie 1 TV-Version HD (SARS-Fansubs)\">Nodame
+        Cantabile Movie 1 TV-Version HD (SARS-Fansubs)</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/134505.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:d4c8064d4ea1fea6c89052ac6bf1b5012e2b960e&amp;dn=Nodame%20Cantabile%20Movie%201%20TV-Version%20HD%20%28SARS-Fansubs%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">1.3
+        GiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1275370680\">2010-06-01
+        05:38</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">2</td>\n\t\t\t\t<td
+        class=\"text-center\">15</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=4_1\" title=\"Live Action - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/4_1.png\" alt=\"Live Action - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/134326\" title=\"[HaroRangers]_Ningen_no_Shoumei_10_finale[729A8119].mp4\">[HaroRangers]_Ningen_no_Shoumei_10_finale[729A8119].mp4</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/134326.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:d1421922ad8b9983c12934bd6dabe4a267f42ad6&amp;dn=%5BHaroRangers%5D_Ningen_no_Shoumei_10_finale%5B729A8119%5D.mp4&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">440.3
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1275294180\">2010-05-31
+        08:23</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=4_1\" title=\"Live Action - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/4_1.png\" alt=\"Live Action - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/134179\" title=\"[HaroRangers]_Ningen_no_Shoumei_09[95703681].mp4\">[HaroRangers]_Ningen_no_Shoumei_09[95703681].mp4</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/134179.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:1a9a9d57925098411f13de4ce81b3ca8215ba957&amp;dn=%5BHaroRangers%5D_Ningen_no_Shoumei_09%5B95703681%5D.mp4&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">448.0
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1275224400\">2010-05-30
+        13:00</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=4_1\" title=\"Live Action - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/4_1.png\" alt=\"Live Action - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/132511\" title=\"[HaroRangers_&amp;_SOS]Toubousha_-_02_v2[0C7B0E1E].mkv\">[HaroRangers_&amp;_SOS]Toubousha_-_02_v2[0C7B0E1E].mkv</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/132511.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:57808296131c7ee66d5939a5269f145ee2e37d44&amp;dn=%5BHaroRangers_%26_SOS%5DToubousha_-_02_v2%5B0C7B0E1E%5D.mkv&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">497.5
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1274609700\">2010-05-23
+        10:15</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=4_1\" title=\"Live Action - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/4_1.png\" alt=\"Live Action - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/131397\" title=\"[HaroRangers]Keibuho_Yabe_Kenzo_-_02[HD][3F32DC0C].mkv\">[HaroRangers]Keibuho_Yabe_Kenzo_-_02[HD][3F32DC0C].mkv</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/131397.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:3163fd8c5160a8f52776678eefe439f0f11c3a1f&amp;dn=%5BHaroRangers%5DKeibuho_Yabe_Kenzo_-_02%5BHD%5D%5B3F32DC0C%5D.mkv&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">629.3
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1274180280\">2010-05-18
+        10:58</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=4_1\" title=\"Live Action - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/4_1.png\" alt=\"Live Action - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/129178\" title=\"[HaroRangers]Untouchable_-_01-09_finale[HD]\">[HaroRangers]Untouchable_-_01-09_finale[HD]</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/129178.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:b5907699265317581fd4e090e0dedabd42dfcec2&amp;dn=%5BHaroRangers%5DUntouchable_-_01-09_finale%5BHD%5D&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">5.5
+        GiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1273240200\">2010-05-07
+        13:50</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">1</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=4_1\" title=\"Live Action - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/4_1.png\" alt=\"Live Action - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/129092#comments\" class=\"comments\" title=\"1 comment\">\n\t\t\t\t\t\t<i
+        class=\"fa fa-comments-o\"></i>1</a>\n\t\t\t\t\t<a href=\"/view/129092\" title=\"Gokusen
+        2009 Movie HD (SARS-Fansubs)\">Gokusen 2009 Movie HD (SARS-Fansubs)</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/129092.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:634e3ffc0d7d923a092ebc95a34eda8ca4698fcc&amp;dn=Gokusen%202009%20Movie%20HD%20%28SARS-Fansubs%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">1.1
+        GiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1273218660\">2010-05-07
+        07:51</td>\n\n\t\t\t\t<td class=\"text-center\">6</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">1298</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=4_1\" title=\"Live Action - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/4_1.png\" alt=\"Live Action - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/129058\" title=\"Gokusen 2009 Movie SD (SARS-Fansubs)\">Gokusen
+        2009 Movie SD (SARS-Fansubs)</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/129058.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:6b72515da08b972f4cf1b6b583c8ffe3adcc56ed&amp;dn=Gokusen%202009%20Movie%20SD%20%28SARS-Fansubs%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">1.3
+        GiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1273201860\">2010-05-07
+        03:11</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=4_1\" title=\"Live Action - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/4_1.png\" alt=\"Live Action - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/128644\" title=\"[HaroRangers]Keibuho_Yabe_Kenzo_-_01[HD][9A8DD8E8].mkv\">[HaroRangers]Keibuho_Yabe_Kenzo_-_01[HD][9A8DD8E8].mkv</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/128644.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:1d4909822a8818001e9e599be4572bf2ed00b64a&amp;dn=%5BHaroRangers%5DKeibuho_Yabe_Kenzo_-_01%5BHD%5D%5B9A8DD8E8%5D.mkv&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">784.8
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1273018740\">2010-05-05
+        00:19</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=4_1\" title=\"Live Action - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/4_1.png\" alt=\"Live Action - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/127588\" title=\"[HaroRangers]Untouchable_-_09_finale[HD][4C0C018A].mkv\">[HaroRangers]Untouchable_-_09_finale[HD][4C0C018A].mkv</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/127588.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:f236bc6da8ab4573b0ec18b1fc6b2f85703aada9&amp;dn=%5BHaroRangers%5DUntouchable_-_09_finale%5BHD%5D%5B4C0C018A%5D.mkv&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">615.2
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1272569160\">2010-04-29
+        19:26</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">1</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=4_1\" title=\"Live Action - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/4_1.png\" alt=\"Live Action - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/126667\" title=\"[HaroRangers]Toubousha_-_01_v2[A13B0D5C].mkv\">[HaroRangers]Toubousha_-_01_v2[A13B0D5C].mkv</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/126667.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:d7f2664a4703b8310afbfc906fc4c807c3abc15a&amp;dn=%5BHaroRangers%5DToubousha_-_01_v2%5BA13B0D5C%5D.mkv&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">596.8
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1272189420\">2010-04-25
+        09:57</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=4_1\" title=\"Live Action - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/4_1.png\" alt=\"Live Action - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/125644\" title=\"[HaroRangers]Untouchable_-_08[HD][6F72F556].mkv\">[HaroRangers]Untouchable_-_08[HD][6F72F556].mkv</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/125644.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:1d2bac0a348c53491c4c49ca44cd9d4232f8a371&amp;dn=%5BHaroRangers%5DUntouchable_-_08%5BHD%5D%5B6F72F556%5D.mkv&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">585.8
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1271764500\">2010-04-20
+        11:55</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">1</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=4_1\" title=\"Live Action - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/4_1.png\" alt=\"Live Action - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/123959\" title=\"[HaroRangers]Untouchable_-_07[HD][E768D775].mkv\">[HaroRangers]Untouchable_-_07[HD][E768D775].mkv</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/123959.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:d98b2252a8fe1acdd0bef3d043bb540560067780&amp;dn=%5BHaroRangers%5DUntouchable_-_07%5BHD%5D%5BE768D775%5D.mkv&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">682.4
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1270985580\">2010-04-11
+        11:33</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">1</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=4_1\" title=\"Live Action - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/4_1.png\" alt=\"Live Action - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/121947#comments\" class=\"comments\" title=\"1 comment\">\n\t\t\t\t\t\t<i
+        class=\"fa fa-comments-o\"></i>1</a>\n\t\t\t\t\t<a href=\"/view/121947\" title=\"[OZC]G-Saviour
+        The Movie (Dual Audio)\">[OZC]G-Saviour The Movie (Dual Audio)</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/121947.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:b0750c572804ffaa8cc4a0a1e28e70bde9d5e835&amp;dn=%5BOZC%5DG-Saviour%20The%20Movie%20%28Dual%20Audio%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">689.1
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1270087320\">2010-04-01
+        02:02</td>\n\n\t\t\t\t<td class=\"text-center\">1</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">315</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=4_1\" title=\"Live Action - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/4_1.png\" alt=\"Live Action - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/121723\" title=\"[HaroRangers]Untouchable_-_06[HD][0454E03E].mkv\">[HaroRangers]Untouchable_-_06[HD][0454E03E].mkv</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/121723.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:927e22ee529b54a59f5bafa3221787a12f83d40b&amp;dn=%5BHaroRangers%5DUntouchable_-_06%5BHD%5D%5B0454E03E%5D.mkv&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">601.5
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1269964140\">2010-03-30
+        15:49</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">1</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=4_1\" title=\"Live Action - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/4_1.png\" alt=\"Live Action - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/119906\" title=\"[HaroRangers_&amp;_OZ]Kamen_Rider_Double_24[HD][702E86A2].mkv\">[HaroRangers_&amp;_OZ]Kamen_Rider_Double_24[HD][702E86A2].mkv</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/119906.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:41534c61103fca2d1ada348dc39d4b3deb195681&amp;dn=%5BHaroRangers_%26_OZ%5DKamen_Rider_Double_24%5BHD%5D%5B702E86A2%5D.mkv&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">381.3
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1269063060\">2010-03-20
+        05:31</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=4_1\" title=\"Live Action - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/4_1.png\" alt=\"Live Action - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/118774\" title=\"[HaroRangers]Untouchable_-_05[HD][F5604B3D].mkv\">[HaroRangers]Untouchable_-_05[HD][F5604B3D].mkv</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/118774.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:d1d546da9ec45a2629784a0e63d2e5940047bc90&amp;dn=%5BHaroRangers%5DUntouchable_-_05%5BHD%5D%5BF5604B3D%5D.mkv&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">601.5
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1268522640\">2010-03-13
+        23:24</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">1</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=4_1\" title=\"Live Action - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/4_1.png\" alt=\"Live Action - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/118542\" title=\"[HaroRangers_&amp;_OZ]Kamen_Rider_Double_23[HD][F0FF014B].mkv\">[HaroRangers_&amp;_OZ]Kamen_Rider_Double_23[HD][F0FF014B].mkv</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/118542.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:a083dbca06ec25ed616182bf783391dba671f828&amp;dn=%5BHaroRangers_%26_OZ%5DKamen_Rider_Double_23%5BHD%5D%5BF0FF014B%5D.mkv&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">380.8
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1268424180\">2010-03-12
+        20:03</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=4_1\" title=\"Live Action - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/4_1.png\" alt=\"Live Action - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/117071\" title=\"[HaroRangers_&amp;_OZ]Kamen_Rider_Double_22[HD][A03FF6C7].mkv\">[HaroRangers_&amp;_OZ]Kamen_Rider_Double_22[HD][A03FF6C7].mkv</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/117071.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:b5f0bee570adae0bfb343bf6a3adcfd5b463ab80&amp;dn=%5BHaroRangers_%26_OZ%5DKamen_Rider_Double_22%5BHD%5D%5BA03FF6C7%5D.mkv&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">387.7
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1267714380\">2010-03-04
+        14:53</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=4_1\" title=\"Live Action - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/4_1.png\" alt=\"Live Action - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/116517\" title=\"Birth of Biohazard\">Birth of Biohazard</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/116517.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:937ed5a17cd38269b9002eceeaebbbc83fe3fcd9&amp;dn=Birth%20of%20Biohazard&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">279.0
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1267413600\">2010-03-01
+        03:20</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=4_1\" title=\"Live Action - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/4_1.png\" alt=\"Live Action - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/116225\" title=\"Liar Game Season 2 - Episode 07-09 HD (SARS-Fansubs)\">Liar
+        Game Season 2 - Episode 07-09 HD (SARS-Fansubs)</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/116225.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:7d8c0fc92412fa49b79a48b2b9dd4f0f89e9dcca&amp;dn=Liar%20Game%20Season%202%20-%20Episode%2007-09%20HD%20%28SARS-Fansubs%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">1.4
+        GiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1267268220\">2010-02-27
+        10:57</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=4_1\" title=\"Live Action - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/4_1.png\" alt=\"Live Action - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/116057\" title=\"[HaroRangers]Untouchable_-_04[HD][052A0356].mkv\">[HaroRangers]Untouchable_-_04[HD][052A0356].mkv</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/116057.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:5aab1ea5e33a36b2486400cdd6b751b5d49f6b5a&amp;dn=%5BHaroRangers%5DUntouchable_-_04%5BHD%5D%5B052A0356%5D.mkv&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">601.5
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1267183440\">2010-02-26
+        11:24</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">1</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=4_1\" title=\"Live Action - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/4_1.png\" alt=\"Live Action - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/115424\" title=\"[HaroRangers]_Ningen_no_Shoumei_08[562DFDD5].mp4\">[HaroRangers]_Ningen_no_Shoumei_08[562DFDD5].mp4</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/115424.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:f8145773ba8a4148b61b95b4263e3cbf662e1b45&amp;dn=%5BHaroRangers%5D_Ningen_no_Shoumei_08%5B562DFDD5%5D.mp4&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">456.6
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1266852240\">2010-02-22
+        15:24</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=4_1\" title=\"Live Action - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/4_1.png\" alt=\"Live Action - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/115281\" title=\"[HaroRangers_&amp;_OZ]Kamen_Rider_Double_21[HD][4AF20E73].mkv\">[HaroRangers_&amp;_OZ]Kamen_Rider_Double_21[HD][4AF20E73].mkv</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/115281.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:f84fbd4553cba0c6965246435f605e94e0ab5337&amp;dn=%5BHaroRangers_%26_OZ%5DKamen_Rider_Double_21%5BHD%5D%5B4AF20E73%5D.mkv&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">392.5
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1266770040\">2010-02-21
+        16:34</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=4_1\" title=\"Live Action - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/4_1.png\" alt=\"Live Action - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/114804\" title=\"[HaroRangers]Untouchable_-_03[HD][F55683D8].mkv\">[HaroRangers]Untouchable_-_03[HD][F55683D8].mkv</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/114804.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:80df2ab57c2cda95aaf178eb3ad5d73869ae2dad&amp;dn=%5BHaroRangers%5DUntouchable_-_03%5BHD%5D%5BF55683D8%5D.mkv&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">601.5
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1266515340\">2010-02-18
+        17:49</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">1</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=4_1\" title=\"Live Action - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/4_1.png\" alt=\"Live Action - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/114488\" title=\"Zantika Pub Incident\">Zantika Pub Incident</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/114488.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:b2b71e94cb74fc8e03b695158e400da8c2e520e4&amp;dn=Zantika%20Pub%20Incident&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">549.0
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1266378120\">2010-02-17
+        03:42</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=4_1\" title=\"Live Action - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/4_1.png\" alt=\"Live Action - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/113729\" title=\"[HaroRangers_&amp;_OZ]Kamen_Rider_Double_17[HD][3D717CB7].mkv\">[HaroRangers_&amp;_OZ]Kamen_Rider_Double_17[HD][3D717CB7].mkv</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/113729.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:a0313f4bce1390feaae07b8cf4ebd08517319032&amp;dn=%5BHaroRangers_%26_OZ%5DKamen_Rider_Double_17%5BHD%5D%5B3D717CB7%5D.mkv&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">392.0
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1265978160\">2010-02-12
+        12:36</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=4_1\" title=\"Live Action - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/4_1.png\" alt=\"Live Action - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/113512\" title=\"[SG]_Orange_Range_-_Hana_[DE07857B].avi\">[SG]_Orange_Range_-_Hana_[DE07857B].avi</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/113512.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:b45a6b9c9d72cb1f9ca3ea9ce221ef3a41858978&amp;dn=%5BSG%5D_Orange_Range_-_Hana_%5BDE07857B%5D.avi&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">71.6
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1265866200\">2010-02-11
+        05:30</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=4_1\" title=\"Live Action - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/4_1.png\" alt=\"Live Action - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/113071\" title=\"[HaroRangers_&amp;_OZ]Kamen_Rider_Double_20[HD][3EF770F6].mkv\">[HaroRangers_&amp;_OZ]Kamen_Rider_Double_20[HD][3EF770F6].mkv</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/113071.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:473d1d06509fa467985839b27eff53ef99375da1&amp;dn=%5BHaroRangers_%26_OZ%5DKamen_Rider_Double_20%5BHD%5D%5B3EF770F6%5D.mkv&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">381.5
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1265610840\">2010-02-08
+        06:34</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=4_1\" title=\"Live Action - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/4_1.png\" alt=\"Live Action - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/112815\" title=\"[HaroRangers]Untouchable_-_02[HD][15045024].mkv\">[HaroRangers]Untouchable_-_02[HD][15045024].mkv</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/112815.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:4499b16fddd75e4d16fdb9448f6a6867e6010d88&amp;dn=%5BHaroRangers%5DUntouchable_-_02%5BHD%5D%5B15045024%5D.mkv&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">601.5
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1265495760\">2010-02-06
+        22:36</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">1</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=4_1\" title=\"Live Action - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/4_1.png\" alt=\"Live Action - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/112776\" title=\"Shinigami no Ballad(Live Action)\">Shinigami
+        no Ballad(Live Action)</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/112776.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:27a21da3616f4e4a445881911c6b4cdbe9ecb921&amp;dn=Shinigami%20no%20Ballad%28Live%20Action%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">2.0
+        GiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1265472180\">2010-02-06
+        16:03</td>\n\n\t\t\t\t<td class=\"text-center\">2</td>\n\t\t\t\t<td class=\"text-center\">1</td>\n\t\t\t\t<td
+        class=\"text-center\">63</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=4_1\" title=\"Live Action - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/4_1.png\" alt=\"Live Action - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/112703\" title=\"[HaroRangers_&amp;_OZ]Kamen_Rider_Double_16[HD][A1682FD7].mkv\">[HaroRangers_&amp;_OZ]Kamen_Rider_Double_16[HD][A1682FD7].mkv</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/112703.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:21e454923363758e6f66c554609fde59cb6518e8&amp;dn=%5BHaroRangers_%26_OZ%5DKamen_Rider_Double_16%5BHD%5D%5BA1682FD7%5D.mkv&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">387.6
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1265438640\">2010-02-06
+        06:44</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=4_1\" title=\"Live Action - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/4_1.png\" alt=\"Live Action - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/112652\" title=\"Grave of the Fireflies (Live action, widescreen)\">Grave
+        of the Fireflies (Live action, widescreen)</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/112652.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:4936b1053f9e3cecd85a8facaa9e47668b9c0adb&amp;dn=Grave%20of%20the%20Fireflies%20%28Live%20action%2C%20widescreen%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">1.2
+        GiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1265409180\">2010-02-05
+        22:33</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=4_1\" title=\"Live Action - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/4_1.png\" alt=\"Live Action - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/112406\" title=\"[SG]_Miho_Fukuhara_-_Let_It_Out_[F0E4896A].avi\">[SG]_Miho_Fukuhara_-_Let_It_Out_[F0E4896A].avi</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/112406.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:129ea0a1cff42807cad33e133d90ab8590394262&amp;dn=%5BSG%5D_Miho_Fukuhara_-_Let_It_Out_%5BF0E4896A%5D.avi&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">75.2
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1265283600\">2010-02-04
+        11:40</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=4_1\" title=\"Live Action - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/4_1.png\" alt=\"Live Action - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/111650\" title=\"[HaroRangers_&amp;_OZ]Kamen_Rider_Double_19[HD][8518B672].mkv\">[HaroRangers_&amp;_OZ]Kamen_Rider_Double_19[HD][8518B672].mkv</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/111650.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:650f3d204a239afec944fa5d85d6176a7672a357&amp;dn=%5BHaroRangers_%26_OZ%5DKamen_Rider_Double_19%5BHD%5D%5B8518B672%5D.mkv&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">396.4
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1264907400\">2010-01-31
+        03:10</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=4_1\" title=\"Live Action - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/4_1.png\" alt=\"Live Action - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/111551\" title=\"[HaroRangers]Untouchable_-_01[HD][549F1F15].mkv\">[HaroRangers]Untouchable_-_01[HD][549F1F15].mkv</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/111551.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:22f2fb33c9149896d232738d8e7189d15aa4d158&amp;dn=%5BHaroRangers%5DUntouchable_-_01%5BHD%5D%5B549F1F15%5D.mkv&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">738.5
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1264850280\">2010-01-30
+        11:18</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">1</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=4_1\" title=\"Live Action - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/4_1.png\" alt=\"Live Action - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/110951\" title=\"[HaroRangers_&amp;_OZ]Kamen_Rider_Double_18[HD][1D955E5F].mkv\">[HaroRangers_&amp;_OZ]Kamen_Rider_Double_18[HD][1D955E5F].mkv</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/110951.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:c3c6dab1b840941d0c77dec26246a105667ef7b3&amp;dn=%5BHaroRangers_%26_OZ%5DKamen_Rider_Double_18%5BHD%5D%5B1D955E5F%5D.mkv&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">377.0
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1264533180\">2010-01-26
+        19:13</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=4_1\" title=\"Live Action - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/4_1.png\" alt=\"Live Action - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/110583\" title=\"[SG]_L&#39;Arc_En_Ciel_-_Ready,_Steady,_Go!_[44AD2ABA].avi\">[SG]_L&#39;Arc_En_Ciel_-_Ready,_Steady,_Go!_[44AD2ABA].avi</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/110583.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:55789808f9d3a32d022473c5c917225ad90b5d81&amp;dn=%5BSG%5D_L%27Arc_En_Ciel_-_Ready%2C_Steady%2C_Go%21_%5B44AD2ABA%5D.avi&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">75.2
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1264345080\">2010-01-24
+        14:58</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=4_1\" title=\"Live Action - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/4_1.png\" alt=\"Live Action - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/109166\" title=\"Kamen Rider Show Live in Thailand 2006\">Kamen
+        Rider Show Live in Thailand 2006</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/109166.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:7ce95703a406f074d6faf0ff7aecf15c515a9288&amp;dn=Kamen%20Rider%20Show%20Live%20in%20Thailand%202006&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">756.0
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1263625800\">2010-01-16
+        07:10</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=4_1\" title=\"Live Action - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/4_1.png\" alt=\"Live Action - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/108774\" title=\"Kamen Rider Show live in Thailand 2005\">Kamen
+        Rider Show live in Thailand 2005</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/108774.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:bab0d40ef493f9232c3908737cf0ff1e6bcb8776&amp;dn=Kamen%20Rider%20Show%20live%20in%20Thailand%202005&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">652.0
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1263453540\">2010-01-14
+        07:19</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=4_1\" title=\"Live Action - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/4_1.png\" alt=\"Live Action - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/108528\" title=\"[Film_Hive_Division]_Metal_Gear_Solid_Philanthropy\">[Film_Hive_Division]_Metal_Gear_Solid_Philanthropy</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/108528.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:7d702e10dc947ae32a2becb53ade62b071d5aa55&amp;dn=%5BFilm_Hive_Division%5D_Metal_Gear_Solid_Philanthropy&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">2.3
+        GiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1263285180\">2010-01-12
+        08:33</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=4_1\" title=\"Live Action - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/4_1.png\" alt=\"Live Action - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/106159\" title=\"[SG]_L&#39;Arc_En_Ciel_-_Daybreak&#39;s_Bell_[B25EC133].avi\">[SG]_L&#39;Arc_En_Ciel_-_Daybreak&#39;s_Bell_[B25EC133].avi</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/106159.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:48c7643c750a2e35243226998a2d1fb72143dade&amp;dn=%5BSG%5D_L%27Arc_En_Ciel_-_Daybreak%27s_Bell_%5BB25EC133%5D.avi&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">75.1
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1262004540\">2009-12-28
+        12:49</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=4_1\" title=\"Live Action - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/4_1.png\" alt=\"Live Action - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/105879\" title=\"[HaroRangers_&amp;_OZ]Kamen_Rider_Double_15[HD][495C5F51].mkv\">[HaroRangers_&amp;_OZ]Kamen_Rider_Double_15[HD][495C5F51].mkv</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/105879.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:04c64e6bc0d198a1180c2610342fdce76966610d&amp;dn=%5BHaroRangers_%26_OZ%5DKamen_Rider_Double_15%5BHD%5D%5B495C5F51%5D.mkv&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">364.9
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1261899900\">2009-12-27
+        07:45</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=4_1\" title=\"Live Action - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/4_1.png\" alt=\"Live Action - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/104473\" title=\"[HaroRangers_&amp;_OZ]Kamen_Rider_Double_14[HD][B07E361C].mkv\">[HaroRangers_&amp;_OZ]Kamen_Rider_Double_14[HD][B07E361C].mkv</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/104473.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:2d84eefd0b23f0077ce033bc3b73183c2088fcdb&amp;dn=%5BHaroRangers_%26_OZ%5DKamen_Rider_Double_14%5BHD%5D%5BB07E361C%5D.mkv&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">354.7
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1261118760\">2009-12-18
+        06:46</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=4_1\" title=\"Live Action - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/4_1.png\" alt=\"Live Action - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/103434\" title=\"[HaroRangers_&amp;_OZ]Kamen_Rider_Double_13[HD][FF0C5042].mkv\">[HaroRangers_&amp;_OZ]Kamen_Rider_Double_13[HD][FF0C5042].mkv</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/103434.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:3819024b6be74ba4155a58c32bf92afef4a31f21&amp;dn=%5BHaroRangers_%26_OZ%5DKamen_Rider_Double_13%5BHD%5D%5BFF0C5042%5D.mkv&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">371.1
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1260561780\">2009-12-11
+        20:03</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=4_1\" title=\"Live Action - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/4_1.png\" alt=\"Live Action - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/102126\" title=\"Seth et Holth.mpg\">Seth et Holth.mpg</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/102126.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:42eeebea0f11af8e121ec109470b0816d9786fb5&amp;dn=Seth%20et%20Holth.mpg&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">428.9
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1260023280\">2009-12-05
+        14:28</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=4_1\" title=\"Live Action - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/4_1.png\" alt=\"Live Action - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/101746\" title=\"[HaroRangers_&amp;_OZ]Kamen_Rider_Double_12[HD][ACE814E0].mkv\">[HaroRangers_&amp;_OZ]Kamen_Rider_Double_12[HD][ACE814E0].mkv</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/101746.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:7199778de99bf27bf1a9b4dce9c2a61d739e4d6f&amp;dn=%5BHaroRangers_%26_OZ%5DKamen_Rider_Double_12%5BHD%5D%5BACE814E0%5D.mkv&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">393.3
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1259836680\">2009-12-03
+        10:38</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=4_1\" title=\"Live Action - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/4_1.png\" alt=\"Live Action - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/101564\" title=\"[mSubs] Five Riders VS King Dark (LQ-H264)(4BD66F79)\">[mSubs]
+        Five Riders VS King Dark (LQ-H264)(4BD66F79)</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/101564.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:1bc47b48ce983292255df642e9a8628e93187bec&amp;dn=%5BmSubs%5D%20Five%20Riders%20VS%20King%20Dark%20%28LQ-H264%29%284BD66F79%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">240.6
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1259717520\">2009-12-02
+        01:32</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=4_1\" title=\"Live Action - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/4_1.png\" alt=\"Live Action - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/101563\" title=\"[mSubs] Five Riders VS King Dark (HQ-H264)(9ABF8D82)\">[mSubs]
+        Five Riders VS King Dark (HQ-H264)(9ABF8D82)</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/101563.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:7bae510e7ae02ca3a4998fc3e721c0214a8bdfd0&amp;dn=%5BmSubs%5D%20Five%20Riders%20VS%20King%20Dark%20%28HQ-H264%29%289ABF8D82%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">369.6
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1259717520\">2009-12-02
+        01:32</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">27</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=4_1\" title=\"Live Action - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/4_1.png\" alt=\"Live Action - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/100366\" title=\"[HaroRangers_&amp;_OZ]Kamen_Rider_Double_11[HD][CD7350B9].mkv\">[HaroRangers_&amp;_OZ]Kamen_Rider_Double_11[HD][CD7350B9].mkv</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/100366.torrent\"><i
+        class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:0989d52394506e15cf1772aec531d9f076d80d3f&amp;dn=%5BHaroRangers_%26_OZ%5DKamen_Rider_Double_11%5BHD%5D%5BCD7350B9%5D.mkv&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">392.5
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1259252280\">2009-11-26
+        16:18</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=4_1\" title=\"Live Action - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/4_1.png\" alt=\"Live Action - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/99381\" title=\"[HaroRangers_&amp;_OZ]Kamen_Rider_Double_10[HD][3E4FB28F].mkv\">[HaroRangers_&amp;_OZ]Kamen_Rider_Double_10[HD][3E4FB28F].mkv</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/99381.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:d1068ab39ae13cd467ec01b7cdc1291cd6226419&amp;dn=%5BHaroRangers_%26_OZ%5DKamen_Rider_Double_10%5BHD%5D%5B3E4FB28F%5D.mkv&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">373.5
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1258720560\">2009-11-20
+        12:36</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=4_1\" title=\"Live Action - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/4_1.png\" alt=\"Live Action - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/98314\" title=\"[HaroRangers_&amp;_OZ]Kamen_Rider_Double_09[HD][4E978E5C].mkv\">[HaroRangers_&amp;_OZ]Kamen_Rider_Double_09[HD][4E978E5C].mkv</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/98314.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:adfa9e58d4be741c106343546c49163616a2170a&amp;dn=%5BHaroRangers_%26_OZ%5DKamen_Rider_Double_09%5BHD%5D%5B4E978E5C%5D.mkv&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">344.6
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1258144200\">2009-11-13
+        20:30</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=4_1\" title=\"Live Action - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/4_1.png\" alt=\"Live Action - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/96786\" title=\"[SG]_Yui_-_Rolling_Star_[FD8629E3].avi\">[SG]_Yui_-_Rolling_Star_[FD8629E3].avi</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/96786.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:6da2148950db6f3f78b8733872e218949dc99dd1&amp;dn=%5BSG%5D_Yui_-_Rolling_Star_%5BFD8629E3%5D.avi&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">74.7
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1257314580\">2009-11-04
+        06:03</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=4_1\" title=\"Live Action - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/4_1.png\" alt=\"Live Action - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/96017\" title=\"[HaroRangers_&amp;_OZ]Kamen_Rider_Double_08[HD][5110F4BD].mkv\">[HaroRangers_&amp;_OZ]Kamen_Rider_Double_08[HD][5110F4BD].mkv</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/96017.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:88af59b6aba40eafa1015000b751093c54b30819&amp;dn=%5BHaroRangers_%26_OZ%5DKamen_Rider_Double_08%5BHD%5D%5B5110F4BD%5D.mkv&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">339.1
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1256908860\">2009-10-30
+        13:21</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=4_1\" title=\"Live Action - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/4_1.png\" alt=\"Live Action - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/92622\" title=\"[HaroRangers_&amp;_OZ]Kamen_Rider_Double_07[HD][5043AC9B].mkv\">[HaroRangers_&amp;_OZ]Kamen_Rider_Double_07[HD][5043AC9B].mkv</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/92622.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:8b4dfbda950b32ba3e90d4eed57be7a3722ab6f3&amp;dn=%5BHaroRangers_%26_OZ%5DKamen_Rider_Double_07%5BHD%5D%5B5043AC9B%5D.mkv&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">349.4
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1256368080\">2009-10-24
+        07:08</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=4_1\" title=\"Live Action - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/4_1.png\" alt=\"Live Action - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/92499\" title=\"[HaroRangers_&amp;_OZ]Kamen_Rider_Double_06[HD][9D050199].mkv\">[HaroRangers_&amp;_OZ]Kamen_Rider_Double_06[HD][9D050199].mkv</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/92499.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:91b9e8b242f67ca86afd34a64fdc3116d82af8a1&amp;dn=%5BHaroRangers_%26_OZ%5DKamen_Rider_Double_06%5BHD%5D%5B9D050199%5D.mkv&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">341.4
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1256309100\">2009-10-23
+        14:45</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=4_1\" title=\"Live Action - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/4_1.png\" alt=\"Live Action - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/89851\" title=\"[HaroRangers_&amp;_OZ]Kamen_Rider_Double_05[HD][8C4012AF].mkv\">[HaroRangers_&amp;_OZ]Kamen_Rider_Double_05[HD][8C4012AF].mkv</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/89851.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:2f9f020ff42704fd56e23e0abc7f2f72b33d4fbc&amp;dn=%5BHaroRangers_%26_OZ%5DKamen_Rider_Double_05%5BHD%5D%5B8C4012AF%5D.mkv&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">350.3
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1255085940\">2009-10-09
+        10:59</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=4_1\" title=\"Live Action - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/4_1.png\" alt=\"Live Action - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/89704\" title=\"[SG]_An_Cafe_-_Kakusei_Heroism_[22754AE0].avi\">[SG]_An_Cafe_-_Kakusei_Heroism_[22754AE0].avi</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/89704.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:48dffebc040595aeede5036eaf3796cedabf1284&amp;dn=%5BSG%5D_An_Cafe_-_Kakusei_Heroism_%5B22754AE0%5D.avi&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">75.0
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1255006980\">2009-10-08
+        13:03</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=4_1\" title=\"Live Action - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/4_1.png\" alt=\"Live Action - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/88776\" title=\"[SG]_Yui_-_Again_[21958FFC].avi\">[SG]_Yui_-_Again_[21958FFC].avi</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/88776.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:eb940c1450af476273df8111634eea4e46cf1035&amp;dn=%5BSG%5D_Yui_-_Again_%5B21958FFC%5D.avi&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">74.9
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1254536580\">2009-10-03
+        02:23</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=4_1\" title=\"Live Action - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/4_1.png\" alt=\"Live Action - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/88578\" title=\"[HaroRangers_&amp;_OZ]Kamen_Rider_Double_01-03[HD]\">[HaroRangers_&amp;_OZ]Kamen_Rider_Double_01-03[HD]</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/88578.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:921845f0738d1dd32835b7085570512a10ed95e7&amp;dn=%5BHaroRangers_%26_OZ%5DKamen_Rider_Double_01-03%5BHD%5D&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">1.0
+        GiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1254421440\">2009-10-01
+        18:24</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=4_1\" title=\"Live Action - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/4_1.png\" alt=\"Live Action - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/88535\" title=\"[HaroRangers_&amp;_OZ]Kamen_Rider_Double_04[HD][44618F22].mkv\">[HaroRangers_&amp;_OZ]Kamen_Rider_Double_04[HD][44618F22].mkv</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/88535.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:de400af7085aa2da8d0f5cdb21b27bc35e35cb66&amp;dn=%5BHaroRangers_%26_OZ%5DKamen_Rider_Double_04%5BHD%5D%5B44618F22%5D.mkv&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">325.5
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1254398220\">2009-10-01
+        11:57</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=4_1\" title=\"Live Action - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/4_1.png\" alt=\"Live Action - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/88361\" title=\"[SG]_L&#39;Arc_En_Ciel_-_Link_[E71E9464].avi\">[SG]_L&#39;Arc_En_Ciel_-_Link_[E71E9464].avi</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/88361.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:6b6a3c8bc15c03c1eae22c6a440ca81738f2d7ff&amp;dn=%5BSG%5D_L%27Arc_En_Ciel_-_Link_%5BE71E9464%5D.avi&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">75.1
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1254285060\">2009-09-30
+        04:31</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=4_1\" title=\"Live Action - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/4_1.png\" alt=\"Live Action - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/87544\" title=\"[SG]_Tommy_Heavenly6_-_Papermoon_[55CFA971].avi\">[SG]_Tommy_Heavenly6_-_Papermoon_[55CFA971].avi</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/87544.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:38c58c52ebd337be44b69edcf45c3d8295528fbe&amp;dn=%5BSG%5D_Tommy_Heavenly6_-_Papermoon_%5B55CFA971%5D.avi&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">74.9
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1253850180\">2009-09-25
+        03:43</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=4_1\" title=\"Live Action - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/4_1.png\" alt=\"Live Action - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/87212\" title=\"[SG]_Kana_-_Koi_no_Katachi_[85F82EEE].avi\">[SG]_Kana_-_Koi_no_Katachi_[85F82EEE].avi</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/87212.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:4a3ae6c8fb8f6184101000453de628e2af7d9097&amp;dn=%5BSG%5D_Kana_-_Koi_no_Katachi_%5B85F82EEE%5D.avi&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">73.9
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1253626200\">2009-09-22
+        13:30</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=4_1\" title=\"Live Action - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/4_1.png\" alt=\"Live Action - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/87080\" title=\"[SG]_Olivia_inspi&#39;_Reira_-_A_Little_Pain_[0310D36D].avi\">[SG]_Olivia_inspi&#39;_Reira_-_A_Little_Pain_[0310D36D].avi</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/87080.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:a9e96b209809387f96597b85195c059a1ca6612d&amp;dn=%5BSG%5D_Olivia_inspi%27_Reira_-_A_Little_Pain_%5B0310D36D%5D.avi&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">75.0
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1253539320\">2009-09-21
+        13:22</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=4_1\" title=\"Live Action - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/4_1.png\" alt=\"Live Action - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/86814\" title=\"[SG]_Abingdon_Boys_School_-_Innocent_Sorrow_[4BCACC41].avi\">[SG]_Abingdon_Boys_School_-_Innocent_Sorrow_[4BCACC41].avi</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/86814.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:d3c1b9ca0faa1231a5e3f38a5d8aad4b11971323&amp;dn=%5BSG%5D_Abingdon_Boys_School_-_Innocent_Sorrow_%5B4BCACC41%5D.avi&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">74.9
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1253420340\">2009-09-20
+        04:19</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=4_1\" title=\"Live Action - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/4_1.png\" alt=\"Live Action - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/86549\" title=\"[SG]_Chieko_Kawabe_ -_Be_Your_Girl_[EDA6FC44].avi\">[SG]_Chieko_Kawabe_
+        -_Be_Your_Girl_[EDA6FC44].avi</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/86549.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:3389596085b5d85b21067a7fcb405c08b9ca0a2d&amp;dn=%5BSG%5D_Chieko_Kawabe_%20-_Be_Your_Girl_%5BEDA6FC44%5D.avi&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">74.8
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1253245020\">2009-09-18
+        03:37</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=4_1\" title=\"Live Action - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/4_1.png\" alt=\"Live Action - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/86370\" title=\"[SG]_Sphere_-_Future_Stream_[16F2C8A9].avi\">[SG]_Sphere_-_Future_Stream_[16F2C8A9].avi</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/86370.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:bb83d23b156b92b93fd5ae9798f07502f23061e1&amp;dn=%5BSG%5D_Sphere_-_Future_Stream_%5B16F2C8A9%5D.avi&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">74.7
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1253161740\">2009-09-17
+        04:29</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=4_1\" title=\"Live Action - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/4_1.png\" alt=\"Live Action - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/84504\" title=\"[DVDISO] ANIMELO Summer LIVE 2008 -Challenge-\">[DVDISO]
+        ANIMELO Summer LIVE 2008 -Challenge-</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/84504.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:24a27424a732c635e4c0f221dd08098ee90ddc22&amp;dn=%5BDVDISO%5D%20ANIMELO%20Summer%20LIVE%202008%20-Challenge-&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">43.8
+        GiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1252163400\">2009-09-05
+        15:10</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">2</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=4_1\" title=\"Live Action - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/4_1.png\" alt=\"Live Action - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/79555\" title=\"[mSubs] Kamen Rider Black RX - 01 (LQ-H264)(6559DDEA)\">[mSubs]
+        Kamen Rider Black RX - 01 (LQ-H264)(6559DDEA)</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/79555.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:9ccf951695fbb6b1ab8c87a4460815ae6c0cee5e&amp;dn=%5BmSubs%5D%20Kamen%20Rider%20Black%20RX%20-%2001%20%28LQ-H264%29%286559DDEA%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">220.1
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1249882860\">2009-08-10
+        05:41</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t</tbody>\n\t</table>\n</div>\n\n<div
+        class=\"center\">\n\t<nav>\n  <ul class=\"pagination\">\n    <li><a rel=\"prev\"
+        href=\"/?f=2&amp;c=4_1&amp;q=&amp;p=80\">&laquo;</a></li>\n        <li><a
+        href=\"/?f=2&amp;c=4_1&amp;q=&amp;p=1\">1</a></li>\n        <li><a href=\"/?f=2&amp;c=4_1&amp;q=&amp;p=2\">2</a></li>\n
+        \     <li class=\"disabled\"><a href=\"#\">\u2026</a></li>\n        <li><a
+        href=\"/?f=2&amp;c=4_1&amp;q=&amp;p=75\">75</a></li>\n        <li><a href=\"/?f=2&amp;c=4_1&amp;q=&amp;p=76\">76</a></li>\n
+        \       <li><a href=\"/?f=2&amp;c=4_1&amp;q=&amp;p=77\">77</a></li>\n        <li><a
+        href=\"/?f=2&amp;c=4_1&amp;q=&amp;p=78\">78</a></li>\n        <li><a href=\"/?f=2&amp;c=4_1&amp;q=&amp;p=79\">79</a></li>\n
+        \       <li><a href=\"/?f=2&amp;c=4_1&amp;q=&amp;p=80\">80</a></li>\n        <li
+        class=\"active\"><a href=\"#\">81 <span class=\"sr-only\">(current)</span></a></li>\n
+        \       <li><a href=\"/?f=2&amp;c=4_1&amp;q=&amp;p=82\">82</a></li>\n\n    <li><a
+        rel=\"next\" href=\"/?f=2&amp;c=4_1&amp;q=&amp;p=82\">&raquo;</a></li>\n</ul>\n</nav>\n\n</div>\n\t\t</div>
+        <!-- /container -->\n\n\t\t<footer style=\"text-align: center;\">\n\t\t\t<p>Dark
+        Mode: <a href=\"#\" id=\"themeToggle\">Toggle</a></p>\n\t\t</footer>\n\t</body>\n</html>"
+    headers:
+      Cache-Control:
+      - no-cache, no-store, must-revalidate
+      Connection:
+      - keep-alive
+      Content-Security-Policy:
+      - upgrade-insecure-requests;
+      Content-Type:
+      - text/html; charset=utf-8
+      Keep-Alive:
+      - timeout=60
+      Referrer-Policy:
+      - same-origin
+      Server:
+      - ddos-guard
+      Transfer-Encoding:
+      - chunked
+      X-Proxy-Cache:
+      - MISS
+      X-Robots-Tag:
+      - noarchive
+      content-length:
+      - '107599'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+    method: GET
+    uri: https://nyaa.si/?f=2&c=4_1&q=&p=82
+  response:
+    body:
+      string: "<!DOCTYPE html>\n<html lang=\"en\">\n\t<head>\n\t\t<meta charset=\"utf-8\">\n\t\t<title>Browse
+        :: Nyaa</title>\n\n\t\t<meta name=\"viewport\" content=\"width=480px\">\n\t\t<meta
+        http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n\t\t<link rel=\"shortcut
+        icon\" type=\"image/png\" href=\"/static/favicon.png\">\n\t\t<link rel=\"icon\"
+        type=\"image/png\" href=\"/static/favicon.png\">\n\t\t<link rel=\"mask-icon\"
+        href=\"/static/pinned-tab.svg\" color=\"#3582F7\">\n\t\t<link rel=\"alternate\"
+        type=\"application/rss+xml\" href=\"https://nyaa.si/?page=rss&amp;c=4_1&amp;f=2\"
+        />\n\n\t\t<meta property=\"og:site_name\" content=\"Nyaa\">\n\t\t<meta property=\"og:title\"
+        content=\"Browse :: Nyaa\">\n\t\t<meta property=\"og:image\" content=\"/static/img/avatar/default.png\">\n<meta
+        name=\"description\" content=\"A BitTorrent community focused on Eastern Asian
+        media including anime, manga, music, and more\">\n<meta name=\"keywords\"
+        content=\"torrents, bittorrent, torrent, anime, manga, sukebei, download,
+        nyaa, magnet, magnets\">\n<meta property=\"og:description\" content=\"Nyaa
+        homepage\">\n\n\t\t<!-- Bootstrap core CSS -->\n\t\t<!--\n\t\t\tNote: This
+        has been customized at http://getbootstrap.com/customize/ to\n\t\t\tset the
+        column breakpoint to tablet mode, instead of mobile. This is to\n\t\t\tmake
+        the navbar not look awful on tablets.\n\t\t-->\n\t\t<link href=\"/static/css/bootstrap.min.css?t=1608007388\"
+        rel=\"stylesheet\" id=\"bsThemeLink\">\n\t\t<link href=\"/static/css/bootstrap-xl-mod.css?t=1608007388\"
+        rel=\"stylesheet\">\n\t\t<!--\n\t\t\tThis theme changer script needs to be
+        inline and right under the above stylesheet link to prevent FOUC (Flash Of
+        Unstyled Content)\n\t\t\tDevelopment version is commented out in static/js/main.js
+        at the bottom of the file\n\t\t-->\n\t\t<script>function toggleDarkMode(){\"dark\"===localStorage.getItem(\"theme\")?setThemeLight():setThemeDark()}function
+        setThemeDark(){bsThemeLink.href=\"/static/css/bootstrap-dark.min.css?t=1608007388\",localStorage.setItem(\"theme\",\"dark\"),document.body!==null&&document.body.classList.add('dark')}function
+        setThemeLight(){bsThemeLink.href=\"/static/css/bootstrap.min.css?t=1608007388\",localStorage.setItem(\"theme\",\"light\"),document.body!==null&&document.body.classList.remove('dark')}if(\"undefined\"!=typeof
+        Storage){var bsThemeLink=document.getElementById(\"bsThemeLink\");\"dark\"===localStorage.getItem(\"theme\")&&setThemeDark()}</script>\n\t\t<script>window.markdown_proxy_images=true;</script>\n\t\t<link
+        rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/bootstrap-select/1.12.2/css/bootstrap-select.min.css\"
+        integrity=\"sha256-an4uqLnVJ2flr7w0U74xiF4PJjO2N5Df91R2CUmCLCA=\" crossorigin=\"anonymous\"
+        />\n\t\t<link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css\"
+        integrity=\"sha256-eZrrJcwDc/3uDhsdt61sL2oOBY362qM3lon1gyExkL0=\" crossorigin=\"anonymous\"
+        />\n\n\t\t<!-- Custom styles for this template -->\n\t\t<link href=\"/static/css/main.css?t=1683696976\"
+        rel=\"stylesheet\">\n\n\t\t<!-- Core JavaScript -->\n\t\t<script src=\"https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js\"
+        integrity=\"sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4=\" crossorigin=\"anonymous\"></script>\n\t\t<script
+        src=\"https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.3.7/js/bootstrap.min.js\"
+        integrity=\"sha256-U5ZEeKfGNOja007MMD3YBI0A3OSZOQbeG6z2f2Y0hu8=\" crossorigin=\"anonymous\"></script>\n\t\t<script
+        src=\"https://cdnjs.cloudflare.com/ajax/libs/markdown-it/8.3.1/markdown-it.min.js\"
+        integrity=\"sha256-3WZyZQOe+ql3pLo90lrkRtALrlniGdnf//gRpW0UQks=\" crossorigin=\"anonymous\"></script>\n\t\t<!--
+        Modified to not apply border-radius to selectpickers and stuff so our navbar
+        looks cool -->\n\t\t<script src=\"/static/js/bootstrap-select.min.js?t=1623304983\"></script>\n\t\t<script
+        src=\"/static/js/main.min.js?t=1683696976\"></script>\n\n\t\t<!-- HTML5 shim
+        and Respond.js for IE8 support of HTML5 elements and media queries -->\n\t\t<!--[if
+        lt IE 9]>\n\t\t\t<script src=\"https://oss.maxcdn.com/html5shiv/3.7.3/html5shiv.min.js\"></script>\n\t\t\t<script
+        src=\"https://oss.maxcdn.com/respond/1.4.2/respond.min.js\"></script>\n\t\t<![endif]-->\n\n\t\t<link
+        rel=\"search\" type=\"application/opensearchdescription+xml\" title=\"Nyaa.si\"
+        href=\"/static/search.xml\">\n\t</head>\n\t<body>\n\t\t<!-- Fixed navbar -->\n\t\t<nav
+        class=\"navbar navbar-default navbar-static-top navbar-inverse\">\n\t\t\t<div
+        class=\"container\">\n\t\t\t\t<div class=\"navbar-header\">\n\t\t\t\t\t<button
+        type=\"button\" class=\"navbar-toggle collapsed\" data-toggle=\"collapse\"
+        data-target=\"#navbar\" aria-expanded=\"false\" aria-controls=\"navbar\">\n\t\t\t\t\t<span
+        class=\"sr-only\">Toggle navigation</span>\n\t\t\t\t\t<span class=\"icon-bar\"></span>\n\t\t\t\t\t<span
+        class=\"icon-bar\"></span>\n\t\t\t\t\t<span class=\"icon-bar\"></span>\n\t\t\t\t\t</button>\n\t\t\t\t\t<a
+        class=\"navbar-brand\" href=\"/\">Nyaa</a>\n\t\t\t\t</div><!--/.navbar-header
+        -->\n\t\t\t\t<div id=\"navbar\" class=\"navbar-collapse collapse\">\n\t\t\t\t\t<ul
+        class=\"nav navbar-nav\">\n\t\t\t\t\t\t<li ><a href=\"/upload\">Upload</a></li>\n\t\t\t\t\t\t<li
+        class=\"dropdown\">\n\t\t\t\t\t\t\t<a href=\"#\" class=\"dropdown-toggle\"
+        data-toggle=\"dropdown\" role=\"button\" aria-haspopup=\"true\" aria-expanded=\"false\">\n\t\t\t\t\t\t\t\tInfo\n\t\t\t\t\t\t\t\t<span
+        class=\"caret\"></span>\n\t\t\t\t\t\t\t</a>\n\t\t\t\t\t\t\t<ul class=\"dropdown-menu\">\n\t\t\t\t\t\t\t\t<li
+        ><a href=\"/rules\">Rules</a></li>\n\t\t\t\t\t\t\t\t<li ><a href=\"/help\">Help</a></li>\n\t\t\t\t\t\t\t</ul>\n\t\t\t\t\t\t</li>\n\t\t\t\t\t\t<li><a
+        href=\"/?page=rss&amp;c=4_1&amp;f=2\">RSS</a></li>\n\t\t\t\t\t\t<li><a href=\"https://twitter.com/NyaaV2\">Twitter</a></li>\n\t\t\t\t\t\t<li><a
+        href=\"//sukebei.nyaa.si\">Fap</a></li>\n\t\t\t\t\t</ul>\n\n\t\t\t\t\t<ul
+        class=\"nav navbar-nav navbar-right\">\n\t\t\t\t\t\t<li class=\"dropdown\">\n\t\t\t\t\t\t\t<a
+        href=\"#\" class=\"dropdown-toggle visible-lg visible-sm visible-xs\" data-toggle=\"dropdown\"
+        role=\"button\" aria-haspopup=\"true\" aria-expanded=\"false\">\n\t\t\t\t\t\t\t\t<i
+        class=\"fa fa-user fa-fw\"></i>\n\t\t\t\t\t\t\t\tGuest\n\t\t\t\t\t\t\t\t<span
+        class=\"caret\"></span>\n\t\t\t\t\t\t\t</a>\n\t\t\t\t\t\t\t<a href=\"#\" class=\"dropdown-toggle
+        hidden-lg hidden-sm hidden-xs\" data-toggle=\"dropdown\" role=\"button\" aria-haspopup=\"true\"
+        aria-expanded=\"false\">\n\t\t\t\t\t\t\t\t<i class=\"fa fa-user fa-fw\"></i>\n\t\t\t\t\t\t\t\t<span
+        class=\"caret\"></span>\n\t\t\t\t\t\t\t</a>\n\t\t\t\t\t\t\t<ul class=\"dropdown-menu\">\n\t\t\t\t\t\t\t\t<li>\n\t\t\t\t\t\t\t\t\t<a
+        href=\"/login\">\n\t\t\t\t\t\t\t\t\t\t<i class=\"fa fa-sign-in fa-fw\"></i>\n\t\t\t\t\t\t\t\t\t\tLogin\n\t\t\t\t\t\t\t\t\t</a>\n\t\t\t\t\t\t\t\t</li>\n\t\t\t\t\t\t\t\t<li>\n\t\t\t\t\t\t\t\t\t<a
+        href=\"/register\">\n\t\t\t\t\t\t\t\t\t\t<i class=\"fa fa-pencil fa-fw\"></i>\n\t\t\t\t\t\t\t\t\t\tRegister\n\t\t\t\t\t\t\t\t\t</a>\n\t\t\t\t\t\t\t\t</li>\n\t\t\t\t\t\t\t</ul>\n\t\t\t\t\t\t</li>\n\t\t\t\t\t</ul>\n\n\n\n\t\t\t\t\t<div
+        class=\"search-container visible-xs visible-sm\">\n\t\t\t\t\t\t<form class=\"navbar-form
+        navbar-right form\" action=\"/\" method=\"get\">\n\n\t\t\t\t\t\t\t<input type=\"text\"
+        class=\"form-control\" name=\"q\" placeholder=\"Search...\" value=\"\">\n\t\t\t\t\t\t\t<br>\n\n\t\t\t\t\t\t\t<select
+        class=\"form-control\" title=\"Filter\" data-width=\"120px\" name=\"f\">\n\t\t\t\t\t\t\t\t<option
+        value=\"0\" title=\"No filter\" selected>No filter</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"1\" title=\"No remakes\" >No remakes</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"2\" title=\"Trusted only\" selected>Trusted only</option>\n\t\t\t\t\t\t\t</select>\n\n\t\t\t\t\t\t\t<br>\n\n\t\t\t\t\t\t\t<select
+        class=\"form-control\" title=\"Category\" data-width=\"200px\" name=\"c\">\n\t\t\t\t\t\t\t\t<option
+        value=\"0_0\" title=\"All categories\" selected>\n\t\t\t\t\t\t\t\t\tAll categories\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"1_0\" title=\"Anime\" >\n\t\t\t\t\t\t\t\t\tAnime\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"1_1\" title=\"Anime - AMV\" >\n\t\t\t\t\t\t\t\t\t- Anime Music Video\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"1_2\" title=\"Anime - English\" >\n\t\t\t\t\t\t\t\t\t- English-translated\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"1_3\" title=\"Anime - Non-English\" >\n\t\t\t\t\t\t\t\t\t- Non-English-translated\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"1_4\" title=\"Anime - Raw\" >\n\t\t\t\t\t\t\t\t\t- Raw\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"2_0\" title=\"Audio\" >\n\t\t\t\t\t\t\t\t\tAudio\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"2_1\" title=\"Audio - Lossless\" >\n\t\t\t\t\t\t\t\t\t- Lossless\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"2_2\" title=\"Audio - Lossy\" >\n\t\t\t\t\t\t\t\t\t- Lossy\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"3_0\" title=\"Literature\" >\n\t\t\t\t\t\t\t\t\tLiterature\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"3_1\" title=\"Literature - English\" >\n\t\t\t\t\t\t\t\t\t- English-translated\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"3_2\" title=\"Literature - Non-English\" >\n\t\t\t\t\t\t\t\t\t- Non-English-translated\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"3_3\" title=\"Literature - Raw\" >\n\t\t\t\t\t\t\t\t\t- Raw\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"4_0\" title=\"Live Action\" >\n\t\t\t\t\t\t\t\t\tLive Action\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"4_1\" title=\"Live Action - English\" selected>\n\t\t\t\t\t\t\t\t\t-
+        English-translated\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option value=\"4_2\"
+        title=\"Live Action - Idol/PV\" >\n\t\t\t\t\t\t\t\t\t- Idol/Promotional Video\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"4_3\" title=\"Live Action - Non-English\" >\n\t\t\t\t\t\t\t\t\t- Non-English-translated\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"4_4\" title=\"Live Action - Raw\" >\n\t\t\t\t\t\t\t\t\t- Raw\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"5_0\" title=\"Pictures\" >\n\t\t\t\t\t\t\t\t\tPictures\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"5_1\" title=\"Pictures - Graphics\" >\n\t\t\t\t\t\t\t\t\t- Graphics\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"5_2\" title=\"Pictures - Photos\" >\n\t\t\t\t\t\t\t\t\t- Photos\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"6_0\" title=\"Software\" >\n\t\t\t\t\t\t\t\t\tSoftware\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"6_1\" title=\"Software - Apps\" >\n\t\t\t\t\t\t\t\t\t- Applications\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"6_2\" title=\"Software - Games\" >\n\t\t\t\t\t\t\t\t\t- Games\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t</select>\n\n\t\t\t\t\t\t\t<br>\n\n\t\t\t\t\t\t\t<button
+        class=\"btn btn-primary form-control\" type=\"submit\">\n\t\t\t\t\t\t\t\t<i
+        class=\"fa fa-search fa-fw\"></i> Search\n\t\t\t\t\t\t\t</button>\n\t\t\t\t\t\t</form>\n\t\t\t\t\t</div><!--/.search-container
+        -->\n\n\t\t\t\t\t<form class=\"navbar-form navbar-right form\" action=\"/\"
+        method=\"get\">\n\t\t\t\t\t\t<div class=\"input-group search-container hidden-xs
+        hidden-sm\">\n\t\t\t\t\t\t\t<div class=\"input-group-btn nav-filter\" id=\"navFilter-criteria\">\n\t\t\t\t\t\t\t\t<select
+        class=\"selectpicker show-tick\" title=\"Filter\" data-width=\"120px\" name=\"f\">\n\t\t\t\t\t\t\t\t\t<option
+        value=\"0\" title=\"No filter\" selected>No filter</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"1\" title=\"No remakes\" >No remakes</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"2\" title=\"Trusted only\" selected>Trusted only</option>\n\t\t\t\t\t\t\t\t</select>\n\t\t\t\t\t\t\t</div>\n\n\t\t\t\t\t\t\t<div
+        class=\"input-group-btn nav-filter\" id=\"navFilter-category\">\n\t\t\t\t\t\t\t\t<!--\n\t\t\t\t\t\t\t\t\tOn
+        narrow viewports, there isn't enough room to fit the full stuff in the selectpicker,
+        so we show a full-width one on wide viewports, but squish it on narrow ones.\n\t\t\t\t\t\t\t\t-->\n\t\t\t\t\t\t\t\t<select
+        class=\"selectpicker show-tick\" title=\"Category\" data-width=\"130px\" name=\"c\">\n\t\t\t\t\t\t\t\t\t<option
+        value=\"0_0\" title=\"All categories\" selected>\n\t\t\t\t\t\t\t\t\t\tAll
+        categories\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option value=\"1_0\"
+        title=\"Anime\" >\n\t\t\t\t\t\t\t\t\t\tAnime\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"1_1\" title=\"Anime - AMV\" >\n\t\t\t\t\t\t\t\t\t\t- Anime Music Video\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"1_2\" title=\"Anime - English\" >\n\t\t\t\t\t\t\t\t\t\t- English-translated\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"1_3\" title=\"Anime - Non-English\" >\n\t\t\t\t\t\t\t\t\t\t- Non-English-translated\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"1_4\" title=\"Anime - Raw\" >\n\t\t\t\t\t\t\t\t\t\t- Raw\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"2_0\" title=\"Audio\" >\n\t\t\t\t\t\t\t\t\t\tAudio\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"2_1\" title=\"Audio - Lossless\" >\n\t\t\t\t\t\t\t\t\t\t- Lossless\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"2_2\" title=\"Audio - Lossy\" >\n\t\t\t\t\t\t\t\t\t\t- Lossy\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"3_0\" title=\"Literature\" >\n\t\t\t\t\t\t\t\t\t\tLiterature\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"3_1\" title=\"Literature - English\" >\n\t\t\t\t\t\t\t\t\t\t- English-translated\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"3_2\" title=\"Literature - Non-English\" >\n\t\t\t\t\t\t\t\t\t\t-
+        Non-English-translated\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"3_3\" title=\"Literature - Raw\" >\n\t\t\t\t\t\t\t\t\t\t- Raw\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"4_0\" title=\"Live Action\" >\n\t\t\t\t\t\t\t\t\t\tLive Action\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"4_1\" title=\"Live Action - English\" selected>\n\t\t\t\t\t\t\t\t\t\t-
+        English-translated\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"4_2\" title=\"Live Action - Idol/PV\" >\n\t\t\t\t\t\t\t\t\t\t- Idol/Promotional
+        Video\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option value=\"4_3\"
+        title=\"Live Action - Non-English\" >\n\t\t\t\t\t\t\t\t\t\t- Non-English-translated\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"4_4\" title=\"Live Action - Raw\" >\n\t\t\t\t\t\t\t\t\t\t- Raw\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"5_0\" title=\"Pictures\" >\n\t\t\t\t\t\t\t\t\t\tPictures\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"5_1\" title=\"Pictures - Graphics\" >\n\t\t\t\t\t\t\t\t\t\t- Graphics\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"5_2\" title=\"Pictures - Photos\" >\n\t\t\t\t\t\t\t\t\t\t- Photos\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"6_0\" title=\"Software\" >\n\t\t\t\t\t\t\t\t\t\tSoftware\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"6_1\" title=\"Software - Apps\" >\n\t\t\t\t\t\t\t\t\t\t- Applications\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"6_2\" title=\"Software - Games\" >\n\t\t\t\t\t\t\t\t\t\t- Games\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t</select>\n\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t<input
+        type=\"text\" class=\"form-control search-bar\" name=\"q\" placeholder=\"Search...\"
+        value=\"\" />\n\t\t\t\t\t\t\t<div class=\"input-group-btn search-btn\">\n\t\t\t\t\t\t\t\t<button
+        class=\"btn btn-primary\" type=\"submit\">\n\t\t\t\t\t\t\t\t\t<i class=\"fa
+        fa-search fa-fw\"></i>\n\t\t\t\t\t\t\t\t</button>\n\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t</div>\n\t\t\t\t\t</form>\n\t\t\t\t</div><!--/.nav-collapse
+        -->\n\t\t\t</div><!--/.container -->\n\t\t</nav>\n\n\t\t<div class=\"container\">\n\n\n\n\n\n<div
+        class=\"table-responsive\">\n\t<table class=\"table table-bordered table-hover
+        table-striped torrent-list\">\n\t\t<thead>\n\t\t\t<tr>\n\t\t\t\t<th class=\"hdr-category
+        text-center\" style=\"width:80px;\">Category</th>\n\t\t\t\t<th class=\"hdr-name\"
+        style=\"width:auto;\">Name</th>\n\t\t\t\t<th class=\"hdr-comments sorting
+        text-center\" title=\"Comments\" style=\"width:50px;\"><a href=\"/?f=2&amp;c=4_1&amp;q=&amp;s=comments&amp;o=desc\"></a><i
+        class=\"fa fa-comments-o\"></i></th>\n\t\t\t\t<th class=\"hdr-link text-center\"
+        style=\"width:70px;\">Link</th>\n\t\t\t\t<th class=\"hdr-size sorting text-center\"
+        style=\"width:100px;\"><a href=\"/?f=2&amp;c=4_1&amp;q=&amp;s=size&amp;o=desc\"></a>Size</th>\n\t\t\t\t<th
+        class=\"hdr-date sorting_desc text-center\" title=\"In UTC\" style=\"width:140px;\"><a
+        href=\"/?f=2&amp;c=4_1&amp;q=&amp;s=id&amp;o=asc\"></a>Date</th>\n\n\t\t\t\t<th
+        class=\"hdr-seeders sorting text-center\" title=\"Seeders\" style=\"width:50px;\"><a
+        href=\"/?f=2&amp;c=4_1&amp;q=&amp;s=seeders&amp;o=desc\"></a><i class=\"fa
+        fa-arrow-up\" aria-hidden=\"true\"></i></th>\n\t\t\t\t<th class=\"hdr-leechers
+        sorting text-center\" title=\"Leechers\" style=\"width:50px;\"><a href=\"/?f=2&amp;c=4_1&amp;q=&amp;s=leechers&amp;o=desc\"></a><i
+        class=\"fa fa-arrow-down\" aria-hidden=\"true\"></i></th>\n\t\t\t\t<th class=\"hdr-downloads
+        sorting text-center\" title=\"Completed downloads\" style=\"width:50px;\"><a
+        href=\"/?f=2&amp;c=4_1&amp;q=&amp;s=downloads&amp;o=desc\"></a><i class=\"fa
+        fa-check\" aria-hidden=\"true\"></i></th>\n\t\t\t</tr>\n\t\t</thead>\n\t\t<tbody>\n\t\t\t<tr
+        class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a href=\"/?c=4_1\" title=\"Live
+        Action - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/4_1.png\"
+        alt=\"Live Action - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/79554\" title=\"[mSubs] Kamen Rider
+        Black RX - 01 (HQ-H264)(74A0C2D1)\">[mSubs] Kamen Rider Black RX - 01 (HQ-H264)(74A0C2D1)</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/79554.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:7c727e57f62e49d84095cdc9b9a67f5933540f27&amp;dn=%5BmSubs%5D%20Kamen%20Rider%20Black%20RX%20-%2001%20%28HQ-H264%29%2874A0C2D1%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">350.4
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1249882860\">2009-08-10
+        05:41</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=4_1\" title=\"Live Action - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/4_1.png\" alt=\"Live Action - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/77473\" title=\"brother[h264.aac][niizk].mkv\">brother[h264.aac][niizk].mkv</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/77473.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:df022cbde7c15c35eb8a6a81a23d1487a61ba13f&amp;dn=brother%5Bh264.aac%5D%5Bniizk%5D.mkv&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">2.0
+        GiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1248802980\">2009-07-28
+        17:43</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">1</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=4_1\" title=\"Live Action - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/4_1.png\" alt=\"Live Action - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/73477\" title=\"saam_gaang_yi_-_three_extremes[h264.ac3][niizk].mkv\">saam_gaang_yi_-_three_extremes[h264.ac3][niizk].mkv</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/73477.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:28609932943d7ce9b47fdb016978454c208aa7e4&amp;dn=saam_gaang_yi_-_three_extremes%5Bh264.ac3%5D%5Bniizk%5D.mkv&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">2.0
+        GiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1246782420\">2009-07-05
+        08:27</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=4_1\" title=\"Live Action - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/4_1.png\" alt=\"Live Action - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/72948\" title=\"sonatine[h264.vorbis][niizk].mkv\">sonatine[h264.vorbis][niizk].mkv</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/72948.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:965bd3497b6035f18c6f0fc5b3e978a7ac794234&amp;dn=sonatine%5Bh264.vorbis%5D%5Bniizk%5D.mkv&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">1.4
+        GiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1246540500\">2009-07-02
+        13:15</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">1</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=4_1\" title=\"Live Action - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/4_1.png\" alt=\"Live Action - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/72947\" title=\"kantoku_banzai[h264.ac3][niizk].mkv\">kantoku_banzai[h264.ac3][niizk].mkv</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/72947.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:66258ba92562691bc23dfa328984da3c733437a0&amp;dn=kantoku_banzai%5Bh264.ac3%5D%5Bniizk%5D.mkv&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">1.4
+        GiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1246540500\">2009-07-02
+        13:15</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=4_1\" title=\"Live Action - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/4_1.png\" alt=\"Live Action - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/72946\" title=\"honey_and_clover_live-action[h264.ac3][niizk].mkv\">honey_and_clover_live-action[h264.ac3][niizk].mkv</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/72946.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:f1510f4f818dee7d928d326c5a3e6ea43667b0aa&amp;dn=honey_and_clover_live-action%5Bh264.ac3%5D%5Bniizk%5D.mkv&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">1.4
+        GiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1246540440\">2009-07-02
+        13:14</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">66</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=4_1\" title=\"Live Action - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/4_1.png\" alt=\"Live Action - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/72945#comments\" class=\"comments\" title=\"1 comment\">\n\t\t\t\t\t\t<i
+        class=\"fa fa-comments-o\"></i>1</a>\n\t\t\t\t\t<a href=\"/view/72945\" title=\"hana-bi[h264.vorbis][niizk].mkv\">hana-bi[h264.vorbis][niizk].mkv</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/72945.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:54eb0380ae954ece2d78766ab9d92d178ccbb151&amp;dn=hana-bi%5Bh264.vorbis%5D%5Bniizk%5D.mkv&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">1.4
+        GiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1246540440\">2009-07-02
+        13:14</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">1</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=4_1\" title=\"Live Action - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/4_1.png\" alt=\"Live Action - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/70121\" title=\"[Rumbel]_Bleach\u200B_Rock_Musical_(XviD)_[663685F5].\u200Bavi\">[Rumbel]_Bleach\u200B_Rock_Musical_(XviD)_[663685F5].\u200Bavi</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/70121.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:11d73bb2d5be737f6dca956bd6324ba66861e623&amp;dn=%5BRumbel%5D_Bleach%E2%80%8B_Rock_Musical_%28XviD%29_%5B663685F5%5D.%E2%80%8Bavi&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">1007.6
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1245094920\">2009-06-15
+        19:42</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">2</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=4_1\" title=\"Live Action - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/4_1.png\" alt=\"Live Action - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/66383\" title=\"Crows ZERO 2 (CAM)\">Crows ZERO 2 (CAM)</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/66383.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:5d684f79516a6a0d42ec11a887978c23ed4c694e&amp;dn=Crows%20ZERO%202%20%28CAM%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">857.1
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1243343340\">2009-05-26
+        13:09</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">1</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=4_1\" title=\"Live Action - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/4_1.png\" alt=\"Live Action - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/52331\" title=\"[ValdikSS]Detroit Metal City Movie (720x464 h264
+        aac 6ch DVD9-rip softsub)\">[ValdikSS]Detroit Metal City Movie (720x464 h264
+        aac 6ch DVD9-rip softsub)</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/52331.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:f4cc7e42388718d204f6edcf4fc5cea53d171778&amp;dn=%5BValdikSS%5DDetroit%20Metal%20City%20Movie%20%28720x464%20h264%20aac%206ch%20DVD9-rip%20softsub%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">1.2
+        GiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1235731620\">2009-02-27
+        10:47</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=4_1\" title=\"Live Action - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/4_1.png\" alt=\"Live Action - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/52165\" title=\"Detroit Metal City Movie eng softsub CiELO\">Detroit
+        Metal City Movie eng softsub CiELO</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/52165.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:c2409492edbec328318c70756ae5a2db54d1f04f&amp;dn=Detroit%20Metal%20City%20Movie%20eng%20softsub%20CiELO&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">86.3
+        KiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1235630820\">2009-02-26
+        06:47</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=4_1\" title=\"Live Action - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/4_1.png\" alt=\"Live Action - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/41168#comments\" class=\"comments\" title=\"1 comment\">\n\t\t\t\t\t\t<i
+        class=\"fa fa-comments-o\"></i>1</a>\n\t\t\t\t\t<a href=\"/view/41168\" title=\"[DVDISO][081121]
+        \u5287\u5834\u7248 \u3072\u3050\u3089\u3057\u306E\u306A\u304F\u9803\u306B
+        \u30B3\u30EC\u30AF\u30BF\u30FC\u30BA\u30A8\u30C7\u30A3\u30B7\u30E7\u30F3(ISO+MDS+WAV+CUE+JPG+rr3)\">[DVDISO][081121]
+        \u5287\u5834\u7248 \u3072\u3050\u3089\u3057\u306E\u306A\u304F\u9803\u306B
+        \u30B3\u30EC\u30AF\u30BF\u30FC\u30BA\u30A8\u30C7\u30A3\u30B7\u30E7\u30F3(ISO+MDS+WAV+CUE+JPG+rr3)</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/41168.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:f6b6adb758493b6f725111835e5429ac6f890e06&amp;dn=%5BDVDISO%5D%5B081121%5D%20%E5%8A%87%E5%A0%B4%E7%89%88%20%E3%81%B2%E3%81%90%E3%82%89%E3%81%97%E3%81%AE%E3%81%AA%E3%81%8F%E9%A0%83%E3%81%AB%20%E3%82%B3%E3%83%AC%E3%82%AF%E3%82%BF%E3%83%BC%E3%82%BA%E3%82%A8%E3%83%87%E3%82%A3%E3%82%B7%E3%83%A7%E3%83%B3%28ISO%2BMDS%2BWAV%2BCUE%2BJPG%2Brr3%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">8.2
+        GiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1227619020\">2008-11-25
+        13:17</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">2</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t</tbody>\n\t</table>\n</div>\n\n<div
+        class=\"center\">\n\t<nav>\n  <ul class=\"pagination\">\n    <li><a rel=\"prev\"
+        href=\"/?f=2&amp;c=4_1&amp;q=&amp;p=81\">&laquo;</a></li>\n        <li><a
+        href=\"/?f=2&amp;c=4_1&amp;q=&amp;p=1\">1</a></li>\n        <li><a href=\"/?f=2&amp;c=4_1&amp;q=&amp;p=2\">2</a></li>\n
+        \     <li class=\"disabled\"><a href=\"#\">\u2026</a></li>\n        <li><a
+        href=\"/?f=2&amp;c=4_1&amp;q=&amp;p=76\">76</a></li>\n        <li><a href=\"/?f=2&amp;c=4_1&amp;q=&amp;p=77\">77</a></li>\n
+        \       <li><a href=\"/?f=2&amp;c=4_1&amp;q=&amp;p=78\">78</a></li>\n        <li><a
+        href=\"/?f=2&amp;c=4_1&amp;q=&amp;p=79\">79</a></li>\n        <li><a href=\"/?f=2&amp;c=4_1&amp;q=&amp;p=80\">80</a></li>\n
+        \       <li><a href=\"/?f=2&amp;c=4_1&amp;q=&amp;p=81\">81</a></li>\n        <li
+        class=\"active\"><a href=\"#\">82 <span class=\"sr-only\">(current)</span></a></li>\n\n
+        \   <li class=\"disabled\"><a href=\"#\">&raquo;</a></li>\n</ul>\n</nav>\n\n</div>\n\t\t</div>
+        <!-- /container -->\n\n\t\t<footer style=\"text-align: center;\">\n\t\t\t<p>Dark
+        Mode: <a href=\"#\" id=\"themeToggle\">Toggle</a></p>\n\t\t</footer>\n\t</body>\n</html>"
+    headers:
+      Cache-Control:
+      - no-cache, no-store, must-revalidate
+      Connection:
+      - keep-alive
+      Content-Security-Policy:
+      - upgrade-insecure-requests;
+      Content-Type:
+      - text/html; charset=utf-8
+      Keep-Alive:
+      - timeout=60
+      Referrer-Policy:
+      - same-origin
+      Server:
+      - ddos-guard
+      Transfer-Encoding:
+      - chunked
+      X-Proxy-Cache:
+      - MISS
+      X-Robots-Tag:
+      - noarchive
+      content-length:
+      - '30618'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+    method: GET
+    uri: https://nyaa.si/?f=2&c=4_1&q=&p=83
+  response:
+    body:
+      string: "<!DOCTYPE html>\n<html lang=\"en\">\n\t<head>\n\t\t<meta charset=\"utf-8\">\n\t\t<title>404
+        Not Found :: Nyaa</title>\n\n\t\t<meta name=\"viewport\" content=\"width=480px\">\n\t\t<meta
+        http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n\t\t<link rel=\"shortcut
+        icon\" type=\"image/png\" href=\"/static/favicon.png\">\n\t\t<link rel=\"icon\"
+        type=\"image/png\" href=\"/static/favicon.png\">\n\t\t<link rel=\"mask-icon\"
+        href=\"/static/pinned-tab.svg\" color=\"#3582F7\">\n\t\t<link rel=\"alternate\"
+        type=\"application/rss+xml\" href=\"https://nyaa.si/?page=rss\" />\n\n\t\t<meta
+        property=\"og:site_name\" content=\"Nyaa\">\n\t\t<meta property=\"og:title\"
+        content=\"404 Not Found :: Nyaa\">\n\t\t<meta property=\"og:image\" content=\"/static/img/avatar/default.png\">\n<meta
+        property=\"og:description\" content=\"Nothing here.\">\n\n\t\t<!-- Bootstrap
+        core CSS -->\n\t\t<!--\n\t\t\tNote: This has been customized at http://getbootstrap.com/customize/
+        to\n\t\t\tset the column breakpoint to tablet mode, instead of mobile. This
+        is to\n\t\t\tmake the navbar not look awful on tablets.\n\t\t-->\n\t\t<link
+        href=\"/static/css/bootstrap.min.css?t=1608007388\" rel=\"stylesheet\" id=\"bsThemeLink\">\n\t\t<link
+        href=\"/static/css/bootstrap-xl-mod.css?t=1608007388\" rel=\"stylesheet\">\n\t\t<!--\n\t\t\tThis
+        theme changer script needs to be inline and right under the above stylesheet
+        link to prevent FOUC (Flash Of Unstyled Content)\n\t\t\tDevelopment version
+        is commented out in static/js/main.js at the bottom of the file\n\t\t-->\n\t\t<script>function
+        toggleDarkMode(){\"dark\"===localStorage.getItem(\"theme\")?setThemeLight():setThemeDark()}function
+        setThemeDark(){bsThemeLink.href=\"/static/css/bootstrap-dark.min.css?t=1608007388\",localStorage.setItem(\"theme\",\"dark\"),document.body!==null&&document.body.classList.add('dark')}function
+        setThemeLight(){bsThemeLink.href=\"/static/css/bootstrap.min.css?t=1608007388\",localStorage.setItem(\"theme\",\"light\"),document.body!==null&&document.body.classList.remove('dark')}if(\"undefined\"!=typeof
+        Storage){var bsThemeLink=document.getElementById(\"bsThemeLink\");\"dark\"===localStorage.getItem(\"theme\")&&setThemeDark()}</script>\n\t\t<script>window.markdown_proxy_images=true;</script>\n\t\t<link
+        rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/bootstrap-select/1.12.2/css/bootstrap-select.min.css\"
+        integrity=\"sha256-an4uqLnVJ2flr7w0U74xiF4PJjO2N5Df91R2CUmCLCA=\" crossorigin=\"anonymous\"
+        />\n\t\t<link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css\"
+        integrity=\"sha256-eZrrJcwDc/3uDhsdt61sL2oOBY362qM3lon1gyExkL0=\" crossorigin=\"anonymous\"
+        />\n\n\t\t<!-- Custom styles for this template -->\n\t\t<link href=\"/static/css/main.css?t=1683696976\"
+        rel=\"stylesheet\">\n\n\t\t<!-- Core JavaScript -->\n\t\t<script src=\"https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js\"
+        integrity=\"sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4=\" crossorigin=\"anonymous\"></script>\n\t\t<script
+        src=\"https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.3.7/js/bootstrap.min.js\"
+        integrity=\"sha256-U5ZEeKfGNOja007MMD3YBI0A3OSZOQbeG6z2f2Y0hu8=\" crossorigin=\"anonymous\"></script>\n\t\t<script
+        src=\"https://cdnjs.cloudflare.com/ajax/libs/markdown-it/8.3.1/markdown-it.min.js\"
+        integrity=\"sha256-3WZyZQOe+ql3pLo90lrkRtALrlniGdnf//gRpW0UQks=\" crossorigin=\"anonymous\"></script>\n\t\t<!--
+        Modified to not apply border-radius to selectpickers and stuff so our navbar
+        looks cool -->\n\t\t<script src=\"/static/js/bootstrap-select.min.js?t=1623304983\"></script>\n\t\t<script
+        src=\"/static/js/main.min.js?t=1683696976\"></script>\n\n\t\t<!-- HTML5 shim
+        and Respond.js for IE8 support of HTML5 elements and media queries -->\n\t\t<!--[if
+        lt IE 9]>\n\t\t\t<script src=\"https://oss.maxcdn.com/html5shiv/3.7.3/html5shiv.min.js\"></script>\n\t\t\t<script
+        src=\"https://oss.maxcdn.com/respond/1.4.2/respond.min.js\"></script>\n\t\t<![endif]-->\n\n\t\t<link
+        rel=\"search\" type=\"application/opensearchdescription+xml\" title=\"Nyaa.si\"
+        href=\"/static/search.xml\">\n\t</head>\n\t<body>\n\t\t<!-- Fixed navbar -->\n\t\t<nav
+        class=\"navbar navbar-default navbar-static-top navbar-inverse\">\n\t\t\t<div
+        class=\"container\">\n\t\t\t\t<div class=\"navbar-header\">\n\t\t\t\t\t<button
+        type=\"button\" class=\"navbar-toggle collapsed\" data-toggle=\"collapse\"
+        data-target=\"#navbar\" aria-expanded=\"false\" aria-controls=\"navbar\">\n\t\t\t\t\t<span
+        class=\"sr-only\">Toggle navigation</span>\n\t\t\t\t\t<span class=\"icon-bar\"></span>\n\t\t\t\t\t<span
+        class=\"icon-bar\"></span>\n\t\t\t\t\t<span class=\"icon-bar\"></span>\n\t\t\t\t\t</button>\n\t\t\t\t\t<a
+        class=\"navbar-brand\" href=\"/\">Nyaa</a>\n\t\t\t\t</div><!--/.navbar-header
+        -->\n\t\t\t\t<div id=\"navbar\" class=\"navbar-collapse collapse\">\n\t\t\t\t\t<ul
+        class=\"nav navbar-nav\">\n\t\t\t\t\t\t<li ><a href=\"/upload\">Upload</a></li>\n\t\t\t\t\t\t<li
+        class=\"dropdown\">\n\t\t\t\t\t\t\t<a href=\"#\" class=\"dropdown-toggle\"
+        data-toggle=\"dropdown\" role=\"button\" aria-haspopup=\"true\" aria-expanded=\"false\">\n\t\t\t\t\t\t\t\tInfo\n\t\t\t\t\t\t\t\t<span
+        class=\"caret\"></span>\n\t\t\t\t\t\t\t</a>\n\t\t\t\t\t\t\t<ul class=\"dropdown-menu\">\n\t\t\t\t\t\t\t\t<li
+        ><a href=\"/rules\">Rules</a></li>\n\t\t\t\t\t\t\t\t<li ><a href=\"/help\">Help</a></li>\n\t\t\t\t\t\t\t</ul>\n\t\t\t\t\t\t</li>\n\t\t\t\t\t\t<li><a
+        href=\"/?page=rss\">RSS</a></li>\n\t\t\t\t\t\t<li><a href=\"https://twitter.com/NyaaV2\">Twitter</a></li>\n\t\t\t\t\t\t<li><a
+        href=\"//sukebei.nyaa.si\">Fap</a></li>\n\t\t\t\t\t</ul>\n\n\t\t\t\t\t<ul
+        class=\"nav navbar-nav navbar-right\">\n\t\t\t\t\t\t<li class=\"dropdown\">\n\t\t\t\t\t\t\t<a
+        href=\"#\" class=\"dropdown-toggle visible-lg visible-sm visible-xs\" data-toggle=\"dropdown\"
+        role=\"button\" aria-haspopup=\"true\" aria-expanded=\"false\">\n\t\t\t\t\t\t\t\t<i
+        class=\"fa fa-user fa-fw\"></i>\n\t\t\t\t\t\t\t\tGuest\n\t\t\t\t\t\t\t\t<span
+        class=\"caret\"></span>\n\t\t\t\t\t\t\t</a>\n\t\t\t\t\t\t\t<a href=\"#\" class=\"dropdown-toggle
+        hidden-lg hidden-sm hidden-xs\" data-toggle=\"dropdown\" role=\"button\" aria-haspopup=\"true\"
+        aria-expanded=\"false\">\n\t\t\t\t\t\t\t\t<i class=\"fa fa-user fa-fw\"></i>\n\t\t\t\t\t\t\t\t<span
+        class=\"caret\"></span>\n\t\t\t\t\t\t\t</a>\n\t\t\t\t\t\t\t<ul class=\"dropdown-menu\">\n\t\t\t\t\t\t\t\t<li>\n\t\t\t\t\t\t\t\t\t<a
+        href=\"/login\">\n\t\t\t\t\t\t\t\t\t\t<i class=\"fa fa-sign-in fa-fw\"></i>\n\t\t\t\t\t\t\t\t\t\tLogin\n\t\t\t\t\t\t\t\t\t</a>\n\t\t\t\t\t\t\t\t</li>\n\t\t\t\t\t\t\t\t<li>\n\t\t\t\t\t\t\t\t\t<a
+        href=\"/register\">\n\t\t\t\t\t\t\t\t\t\t<i class=\"fa fa-pencil fa-fw\"></i>\n\t\t\t\t\t\t\t\t\t\tRegister\n\t\t\t\t\t\t\t\t\t</a>\n\t\t\t\t\t\t\t\t</li>\n\t\t\t\t\t\t\t</ul>\n\t\t\t\t\t\t</li>\n\t\t\t\t\t</ul>\n\n\n\n\t\t\t\t\t<div
+        class=\"search-container visible-xs visible-sm\">\n\t\t\t\t\t\t<form class=\"navbar-form
+        navbar-right form\" action=\"/\" method=\"get\">\n\n\t\t\t\t\t\t\t<input type=\"text\"
+        class=\"form-control\" name=\"q\" placeholder=\"Search...\" value=\"\">\n\t\t\t\t\t\t\t<br>\n\n\t\t\t\t\t\t\t<select
+        class=\"form-control\" title=\"Filter\" data-width=\"120px\" name=\"f\">\n\t\t\t\t\t\t\t\t<option
+        value=\"0\" title=\"No filter\" selected>No filter</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"1\" title=\"No remakes\" >No remakes</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"2\" title=\"Trusted only\" >Trusted only</option>\n\t\t\t\t\t\t\t</select>\n\n\t\t\t\t\t\t\t<br>\n\n\t\t\t\t\t\t\t<select
+        class=\"form-control\" title=\"Category\" data-width=\"200px\" name=\"c\">\n\t\t\t\t\t\t\t\t<option
+        value=\"0_0\" title=\"All categories\" selected>\n\t\t\t\t\t\t\t\t\tAll categories\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"1_0\" title=\"Anime\" >\n\t\t\t\t\t\t\t\t\tAnime\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"1_1\" title=\"Anime - AMV\" >\n\t\t\t\t\t\t\t\t\t- Anime Music Video\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"1_2\" title=\"Anime - English\" >\n\t\t\t\t\t\t\t\t\t- English-translated\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"1_3\" title=\"Anime - Non-English\" >\n\t\t\t\t\t\t\t\t\t- Non-English-translated\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"1_4\" title=\"Anime - Raw\" >\n\t\t\t\t\t\t\t\t\t- Raw\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"2_0\" title=\"Audio\" >\n\t\t\t\t\t\t\t\t\tAudio\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"2_1\" title=\"Audio - Lossless\" >\n\t\t\t\t\t\t\t\t\t- Lossless\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"2_2\" title=\"Audio - Lossy\" >\n\t\t\t\t\t\t\t\t\t- Lossy\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"3_0\" title=\"Literature\" >\n\t\t\t\t\t\t\t\t\tLiterature\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"3_1\" title=\"Literature - English\" >\n\t\t\t\t\t\t\t\t\t- English-translated\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"3_2\" title=\"Literature - Non-English\" >\n\t\t\t\t\t\t\t\t\t- Non-English-translated\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"3_3\" title=\"Literature - Raw\" >\n\t\t\t\t\t\t\t\t\t- Raw\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"4_0\" title=\"Live Action\" >\n\t\t\t\t\t\t\t\t\tLive Action\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"4_1\" title=\"Live Action - English\" >\n\t\t\t\t\t\t\t\t\t- English-translated\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"4_2\" title=\"Live Action - Idol/PV\" >\n\t\t\t\t\t\t\t\t\t- Idol/Promotional
+        Video\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option value=\"4_3\" title=\"Live
+        Action - Non-English\" >\n\t\t\t\t\t\t\t\t\t- Non-English-translated\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"4_4\" title=\"Live Action - Raw\" >\n\t\t\t\t\t\t\t\t\t- Raw\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"5_0\" title=\"Pictures\" >\n\t\t\t\t\t\t\t\t\tPictures\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"5_1\" title=\"Pictures - Graphics\" >\n\t\t\t\t\t\t\t\t\t- Graphics\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"5_2\" title=\"Pictures - Photos\" >\n\t\t\t\t\t\t\t\t\t- Photos\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"6_0\" title=\"Software\" >\n\t\t\t\t\t\t\t\t\tSoftware\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"6_1\" title=\"Software - Apps\" >\n\t\t\t\t\t\t\t\t\t- Applications\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"6_2\" title=\"Software - Games\" >\n\t\t\t\t\t\t\t\t\t- Games\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t</select>\n\n\t\t\t\t\t\t\t<br>\n\n\t\t\t\t\t\t\t<button
+        class=\"btn btn-primary form-control\" type=\"submit\">\n\t\t\t\t\t\t\t\t<i
+        class=\"fa fa-search fa-fw\"></i> Search\n\t\t\t\t\t\t\t</button>\n\t\t\t\t\t\t</form>\n\t\t\t\t\t</div><!--/.search-container
+        -->\n\n\t\t\t\t\t<form class=\"navbar-form navbar-right form\" action=\"/\"
+        method=\"get\">\n\t\t\t\t\t\t<div class=\"input-group search-container hidden-xs
+        hidden-sm\">\n\t\t\t\t\t\t\t<div class=\"input-group-btn nav-filter\" id=\"navFilter-criteria\">\n\t\t\t\t\t\t\t\t<select
+        class=\"selectpicker show-tick\" title=\"Filter\" data-width=\"120px\" name=\"f\">\n\t\t\t\t\t\t\t\t\t<option
+        value=\"0\" title=\"No filter\" selected>No filter</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"1\" title=\"No remakes\" >No remakes</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"2\" title=\"Trusted only\" >Trusted only</option>\n\t\t\t\t\t\t\t\t</select>\n\t\t\t\t\t\t\t</div>\n\n\t\t\t\t\t\t\t<div
+        class=\"input-group-btn nav-filter\" id=\"navFilter-category\">\n\t\t\t\t\t\t\t\t<!--\n\t\t\t\t\t\t\t\t\tOn
+        narrow viewports, there isn't enough room to fit the full stuff in the selectpicker,
+        so we show a full-width one on wide viewports, but squish it on narrow ones.\n\t\t\t\t\t\t\t\t-->\n\t\t\t\t\t\t\t\t<select
+        class=\"selectpicker show-tick\" title=\"Category\" data-width=\"130px\" name=\"c\">\n\t\t\t\t\t\t\t\t\t<option
+        value=\"0_0\" title=\"All categories\" selected>\n\t\t\t\t\t\t\t\t\t\tAll
+        categories\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option value=\"1_0\"
+        title=\"Anime\" >\n\t\t\t\t\t\t\t\t\t\tAnime\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"1_1\" title=\"Anime - AMV\" >\n\t\t\t\t\t\t\t\t\t\t- Anime Music Video\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"1_2\" title=\"Anime - English\" >\n\t\t\t\t\t\t\t\t\t\t- English-translated\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"1_3\" title=\"Anime - Non-English\" >\n\t\t\t\t\t\t\t\t\t\t- Non-English-translated\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"1_4\" title=\"Anime - Raw\" >\n\t\t\t\t\t\t\t\t\t\t- Raw\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"2_0\" title=\"Audio\" >\n\t\t\t\t\t\t\t\t\t\tAudio\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"2_1\" title=\"Audio - Lossless\" >\n\t\t\t\t\t\t\t\t\t\t- Lossless\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"2_2\" title=\"Audio - Lossy\" >\n\t\t\t\t\t\t\t\t\t\t- Lossy\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"3_0\" title=\"Literature\" >\n\t\t\t\t\t\t\t\t\t\tLiterature\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"3_1\" title=\"Literature - English\" >\n\t\t\t\t\t\t\t\t\t\t- English-translated\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"3_2\" title=\"Literature - Non-English\" >\n\t\t\t\t\t\t\t\t\t\t-
+        Non-English-translated\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"3_3\" title=\"Literature - Raw\" >\n\t\t\t\t\t\t\t\t\t\t- Raw\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"4_0\" title=\"Live Action\" >\n\t\t\t\t\t\t\t\t\t\tLive Action\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"4_1\" title=\"Live Action - English\" >\n\t\t\t\t\t\t\t\t\t\t- English-translated\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"4_2\" title=\"Live Action - Idol/PV\" >\n\t\t\t\t\t\t\t\t\t\t- Idol/Promotional
+        Video\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option value=\"4_3\"
+        title=\"Live Action - Non-English\" >\n\t\t\t\t\t\t\t\t\t\t- Non-English-translated\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"4_4\" title=\"Live Action - Raw\" >\n\t\t\t\t\t\t\t\t\t\t- Raw\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"5_0\" title=\"Pictures\" >\n\t\t\t\t\t\t\t\t\t\tPictures\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"5_1\" title=\"Pictures - Graphics\" >\n\t\t\t\t\t\t\t\t\t\t- Graphics\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"5_2\" title=\"Pictures - Photos\" >\n\t\t\t\t\t\t\t\t\t\t- Photos\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"6_0\" title=\"Software\" >\n\t\t\t\t\t\t\t\t\t\tSoftware\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"6_1\" title=\"Software - Apps\" >\n\t\t\t\t\t\t\t\t\t\t- Applications\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"6_2\" title=\"Software - Games\" >\n\t\t\t\t\t\t\t\t\t\t- Games\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t</select>\n\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t<input
+        type=\"text\" class=\"form-control search-bar\" name=\"q\" placeholder=\"Search...\"
+        value=\"\" />\n\t\t\t\t\t\t\t<div class=\"input-group-btn search-btn\">\n\t\t\t\t\t\t\t\t<button
+        class=\"btn btn-primary\" type=\"submit\">\n\t\t\t\t\t\t\t\t\t<i class=\"fa
+        fa-search fa-fw\"></i>\n\t\t\t\t\t\t\t\t</button>\n\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t</div>\n\t\t\t\t\t</form>\n\t\t\t\t</div><!--/.nav-collapse
+        -->\n\t\t\t</div><!--/.container -->\n\t\t</nav>\n\n\t\t<div class=\"container\">\n\n<h1>404
+        Not Found</h1>\n<p>The path you requested does not exist on this server.</p>\n\t\t</div>
+        <!-- /container -->\n\n\t\t<footer style=\"text-align: center;\">\n\t\t\t<p>Dark
+        Mode: <a href=\"#\" id=\"themeToggle\">Toggle</a></p>\n\t\t</footer>\n\t</body>\n</html>"
+    headers:
+      Cache-Control:
+      - no-cache, no-store, must-revalidate
+      Connection:
+      - keep-alive
+      Content-Security-Policy:
+      - upgrade-insecure-requests;
+      Content-Type:
+      - text/html; charset=utf-8
+      Keep-Alive:
+      - timeout=60
+      Referrer-Policy:
+      - same-origin
+      Server:
+      - ddos-guard
+      Transfer-Encoding:
+      - chunked
+      X-Robots-Tag:
+      - noarchive
+      content-length:
+      - '13069'
+    status:
+      code: 404
+      message: NOT FOUND
+version: 1

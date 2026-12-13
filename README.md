@@ -55,8 +55,9 @@ happen after earlier results have already been yielded. Check `error.page` for a
 
 When you browse a specific category without keywords, `iter_items()` yields the entire
 last page and stops if the navigation confirms the end before page 100. A short page
-alone is inconclusive. An unavailable starting page or a 404 while following a next
-link raises `requests.HTTPError`.
+or a disabled arrow alone is inconclusive. If the page also advertises a next link,
+the client keeps paging. An unavailable starting page or a 404 on the next request
+raises `requests.HTTPError`.
 
 `iter_items()` stops at a 403 only when it receives the site's page-limit message while
 advancing automatically. Other refusals raise `requests.HTTPError`, including a 403 on

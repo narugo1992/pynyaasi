@@ -1,0 +1,1548 @@
+interactions:
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+    method: GET
+    uri: https://nyaa.si/?f=2&c=3_1&q=&p=81
+  response:
+    body:
+      string: "<!DOCTYPE html>\n<html lang=\"en\">\n\t<head>\n\t\t<meta charset=\"utf-8\">\n\t\t<title>Browse
+        :: Nyaa</title>\n\n\t\t<meta name=\"viewport\" content=\"width=480px\">\n\t\t<meta
+        http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n\t\t<link rel=\"shortcut
+        icon\" type=\"image/png\" href=\"/static/favicon.png\">\n\t\t<link rel=\"icon\"
+        type=\"image/png\" href=\"/static/favicon.png\">\n\t\t<link rel=\"mask-icon\"
+        href=\"/static/pinned-tab.svg\" color=\"#3582F7\">\n\t\t<link rel=\"alternate\"
+        type=\"application/rss+xml\" href=\"https://nyaa.si/?page=rss&amp;c=3_1&amp;f=2\"
+        />\n\n\t\t<meta property=\"og:site_name\" content=\"Nyaa\">\n\t\t<meta property=\"og:title\"
+        content=\"Browse :: Nyaa\">\n\t\t<meta property=\"og:image\" content=\"/static/img/avatar/default.png\">\n<meta
+        name=\"description\" content=\"A BitTorrent community focused on Eastern Asian
+        media including anime, manga, music, and more\">\n<meta name=\"keywords\"
+        content=\"torrents, bittorrent, torrent, anime, manga, sukebei, download,
+        nyaa, magnet, magnets\">\n<meta property=\"og:description\" content=\"Nyaa
+        homepage\">\n\n\t\t<!-- Bootstrap core CSS -->\n\t\t<!--\n\t\t\tNote: This
+        has been customized at http://getbootstrap.com/customize/ to\n\t\t\tset the
+        column breakpoint to tablet mode, instead of mobile. This is to\n\t\t\tmake
+        the navbar not look awful on tablets.\n\t\t-->\n\t\t<link href=\"/static/css/bootstrap.min.css?t=1608007388\"
+        rel=\"stylesheet\" id=\"bsThemeLink\">\n\t\t<link href=\"/static/css/bootstrap-xl-mod.css?t=1608007388\"
+        rel=\"stylesheet\">\n\t\t<!--\n\t\t\tThis theme changer script needs to be
+        inline and right under the above stylesheet link to prevent FOUC (Flash Of
+        Unstyled Content)\n\t\t\tDevelopment version is commented out in static/js/main.js
+        at the bottom of the file\n\t\t-->\n\t\t<script>function toggleDarkMode(){\"dark\"===localStorage.getItem(\"theme\")?setThemeLight():setThemeDark()}function
+        setThemeDark(){bsThemeLink.href=\"/static/css/bootstrap-dark.min.css?t=1608007388\",localStorage.setItem(\"theme\",\"dark\"),document.body!==null&&document.body.classList.add('dark')}function
+        setThemeLight(){bsThemeLink.href=\"/static/css/bootstrap.min.css?t=1608007388\",localStorage.setItem(\"theme\",\"light\"),document.body!==null&&document.body.classList.remove('dark')}if(\"undefined\"!=typeof
+        Storage){var bsThemeLink=document.getElementById(\"bsThemeLink\");\"dark\"===localStorage.getItem(\"theme\")&&setThemeDark()}</script>\n\t\t<script>window.markdown_proxy_images=true;</script>\n\t\t<link
+        rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/bootstrap-select/1.12.2/css/bootstrap-select.min.css\"
+        integrity=\"sha256-an4uqLnVJ2flr7w0U74xiF4PJjO2N5Df91R2CUmCLCA=\" crossorigin=\"anonymous\"
+        />\n\t\t<link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css\"
+        integrity=\"sha256-eZrrJcwDc/3uDhsdt61sL2oOBY362qM3lon1gyExkL0=\" crossorigin=\"anonymous\"
+        />\n\n\t\t<!-- Custom styles for this template -->\n\t\t<link href=\"/static/css/main.css?t=1683696976\"
+        rel=\"stylesheet\">\n\n\t\t<!-- Core JavaScript -->\n\t\t<script src=\"https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js\"
+        integrity=\"sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4=\" crossorigin=\"anonymous\"></script>\n\t\t<script
+        src=\"https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.3.7/js/bootstrap.min.js\"
+        integrity=\"sha256-U5ZEeKfGNOja007MMD3YBI0A3OSZOQbeG6z2f2Y0hu8=\" crossorigin=\"anonymous\"></script>\n\t\t<script
+        src=\"https://cdnjs.cloudflare.com/ajax/libs/markdown-it/8.3.1/markdown-it.min.js\"
+        integrity=\"sha256-3WZyZQOe+ql3pLo90lrkRtALrlniGdnf//gRpW0UQks=\" crossorigin=\"anonymous\"></script>\n\t\t<!--
+        Modified to not apply border-radius to selectpickers and stuff so our navbar
+        looks cool -->\n\t\t<script src=\"/static/js/bootstrap-select.min.js?t=1623304983\"></script>\n\t\t<script
+        src=\"/static/js/main.min.js?t=1683696976\"></script>\n\n\t\t<!-- HTML5 shim
+        and Respond.js for IE8 support of HTML5 elements and media queries -->\n\t\t<!--[if
+        lt IE 9]>\n\t\t\t<script src=\"https://oss.maxcdn.com/html5shiv/3.7.3/html5shiv.min.js\"></script>\n\t\t\t<script
+        src=\"https://oss.maxcdn.com/respond/1.4.2/respond.min.js\"></script>\n\t\t<![endif]-->\n\n\t\t<link
+        rel=\"search\" type=\"application/opensearchdescription+xml\" title=\"Nyaa.si\"
+        href=\"/static/search.xml\">\n\t</head>\n\t<body>\n\t\t<!-- Fixed navbar -->\n\t\t<nav
+        class=\"navbar navbar-default navbar-static-top navbar-inverse\">\n\t\t\t<div
+        class=\"container\">\n\t\t\t\t<div class=\"navbar-header\">\n\t\t\t\t\t<button
+        type=\"button\" class=\"navbar-toggle collapsed\" data-toggle=\"collapse\"
+        data-target=\"#navbar\" aria-expanded=\"false\" aria-controls=\"navbar\">\n\t\t\t\t\t<span
+        class=\"sr-only\">Toggle navigation</span>\n\t\t\t\t\t<span class=\"icon-bar\"></span>\n\t\t\t\t\t<span
+        class=\"icon-bar\"></span>\n\t\t\t\t\t<span class=\"icon-bar\"></span>\n\t\t\t\t\t</button>\n\t\t\t\t\t<a
+        class=\"navbar-brand\" href=\"/\">Nyaa</a>\n\t\t\t\t</div><!--/.navbar-header
+        -->\n\t\t\t\t<div id=\"navbar\" class=\"navbar-collapse collapse\">\n\t\t\t\t\t<ul
+        class=\"nav navbar-nav\">\n\t\t\t\t\t\t<li ><a href=\"/upload\">Upload</a></li>\n\t\t\t\t\t\t<li
+        class=\"dropdown\">\n\t\t\t\t\t\t\t<a href=\"#\" class=\"dropdown-toggle\"
+        data-toggle=\"dropdown\" role=\"button\" aria-haspopup=\"true\" aria-expanded=\"false\">\n\t\t\t\t\t\t\t\tInfo\n\t\t\t\t\t\t\t\t<span
+        class=\"caret\"></span>\n\t\t\t\t\t\t\t</a>\n\t\t\t\t\t\t\t<ul class=\"dropdown-menu\">\n\t\t\t\t\t\t\t\t<li
+        ><a href=\"/rules\">Rules</a></li>\n\t\t\t\t\t\t\t\t<li ><a href=\"/help\">Help</a></li>\n\t\t\t\t\t\t\t</ul>\n\t\t\t\t\t\t</li>\n\t\t\t\t\t\t<li><a
+        href=\"/?page=rss&amp;c=3_1&amp;f=2\">RSS</a></li>\n\t\t\t\t\t\t<li><a href=\"https://twitter.com/NyaaV2\">Twitter</a></li>\n\t\t\t\t\t\t<li><a
+        href=\"//sukebei.nyaa.si\">Fap</a></li>\n\t\t\t\t\t</ul>\n\n\t\t\t\t\t<ul
+        class=\"nav navbar-nav navbar-right\">\n\t\t\t\t\t\t<li class=\"dropdown\">\n\t\t\t\t\t\t\t<a
+        href=\"#\" class=\"dropdown-toggle visible-lg visible-sm visible-xs\" data-toggle=\"dropdown\"
+        role=\"button\" aria-haspopup=\"true\" aria-expanded=\"false\">\n\t\t\t\t\t\t\t\t<i
+        class=\"fa fa-user fa-fw\"></i>\n\t\t\t\t\t\t\t\tGuest\n\t\t\t\t\t\t\t\t<span
+        class=\"caret\"></span>\n\t\t\t\t\t\t\t</a>\n\t\t\t\t\t\t\t<a href=\"#\" class=\"dropdown-toggle
+        hidden-lg hidden-sm hidden-xs\" data-toggle=\"dropdown\" role=\"button\" aria-haspopup=\"true\"
+        aria-expanded=\"false\">\n\t\t\t\t\t\t\t\t<i class=\"fa fa-user fa-fw\"></i>\n\t\t\t\t\t\t\t\t<span
+        class=\"caret\"></span>\n\t\t\t\t\t\t\t</a>\n\t\t\t\t\t\t\t<ul class=\"dropdown-menu\">\n\t\t\t\t\t\t\t\t<li>\n\t\t\t\t\t\t\t\t\t<a
+        href=\"/login\">\n\t\t\t\t\t\t\t\t\t\t<i class=\"fa fa-sign-in fa-fw\"></i>\n\t\t\t\t\t\t\t\t\t\tLogin\n\t\t\t\t\t\t\t\t\t</a>\n\t\t\t\t\t\t\t\t</li>\n\t\t\t\t\t\t\t\t<li>\n\t\t\t\t\t\t\t\t\t<a
+        href=\"/register\">\n\t\t\t\t\t\t\t\t\t\t<i class=\"fa fa-pencil fa-fw\"></i>\n\t\t\t\t\t\t\t\t\t\tRegister\n\t\t\t\t\t\t\t\t\t</a>\n\t\t\t\t\t\t\t\t</li>\n\t\t\t\t\t\t\t</ul>\n\t\t\t\t\t\t</li>\n\t\t\t\t\t</ul>\n\n\n\n\t\t\t\t\t<div
+        class=\"search-container visible-xs visible-sm\">\n\t\t\t\t\t\t<form class=\"navbar-form
+        navbar-right form\" action=\"/\" method=\"get\">\n\n\t\t\t\t\t\t\t<input type=\"text\"
+        class=\"form-control\" name=\"q\" placeholder=\"Search...\" value=\"\">\n\t\t\t\t\t\t\t<br>\n\n\t\t\t\t\t\t\t<select
+        class=\"form-control\" title=\"Filter\" data-width=\"120px\" name=\"f\">\n\t\t\t\t\t\t\t\t<option
+        value=\"0\" title=\"No filter\" selected>No filter</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"1\" title=\"No remakes\" >No remakes</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"2\" title=\"Trusted only\" selected>Trusted only</option>\n\t\t\t\t\t\t\t</select>\n\n\t\t\t\t\t\t\t<br>\n\n\t\t\t\t\t\t\t<select
+        class=\"form-control\" title=\"Category\" data-width=\"200px\" name=\"c\">\n\t\t\t\t\t\t\t\t<option
+        value=\"0_0\" title=\"All categories\" selected>\n\t\t\t\t\t\t\t\t\tAll categories\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"1_0\" title=\"Anime\" >\n\t\t\t\t\t\t\t\t\tAnime\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"1_1\" title=\"Anime - AMV\" >\n\t\t\t\t\t\t\t\t\t- Anime Music Video\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"1_2\" title=\"Anime - English\" >\n\t\t\t\t\t\t\t\t\t- English-translated\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"1_3\" title=\"Anime - Non-English\" >\n\t\t\t\t\t\t\t\t\t- Non-English-translated\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"1_4\" title=\"Anime - Raw\" >\n\t\t\t\t\t\t\t\t\t- Raw\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"2_0\" title=\"Audio\" >\n\t\t\t\t\t\t\t\t\tAudio\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"2_1\" title=\"Audio - Lossless\" >\n\t\t\t\t\t\t\t\t\t- Lossless\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"2_2\" title=\"Audio - Lossy\" >\n\t\t\t\t\t\t\t\t\t- Lossy\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"3_0\" title=\"Literature\" >\n\t\t\t\t\t\t\t\t\tLiterature\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"3_1\" title=\"Literature - English\" selected>\n\t\t\t\t\t\t\t\t\t-
+        English-translated\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option value=\"3_2\"
+        title=\"Literature - Non-English\" >\n\t\t\t\t\t\t\t\t\t- Non-English-translated\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"3_3\" title=\"Literature - Raw\" >\n\t\t\t\t\t\t\t\t\t- Raw\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"4_0\" title=\"Live Action\" >\n\t\t\t\t\t\t\t\t\tLive Action\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"4_1\" title=\"Live Action - English\" >\n\t\t\t\t\t\t\t\t\t- English-translated\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"4_2\" title=\"Live Action - Idol/PV\" >\n\t\t\t\t\t\t\t\t\t- Idol/Promotional
+        Video\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option value=\"4_3\" title=\"Live
+        Action - Non-English\" >\n\t\t\t\t\t\t\t\t\t- Non-English-translated\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"4_4\" title=\"Live Action - Raw\" >\n\t\t\t\t\t\t\t\t\t- Raw\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"5_0\" title=\"Pictures\" >\n\t\t\t\t\t\t\t\t\tPictures\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"5_1\" title=\"Pictures - Graphics\" >\n\t\t\t\t\t\t\t\t\t- Graphics\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"5_2\" title=\"Pictures - Photos\" >\n\t\t\t\t\t\t\t\t\t- Photos\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"6_0\" title=\"Software\" >\n\t\t\t\t\t\t\t\t\tSoftware\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"6_1\" title=\"Software - Apps\" >\n\t\t\t\t\t\t\t\t\t- Applications\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"6_2\" title=\"Software - Games\" >\n\t\t\t\t\t\t\t\t\t- Games\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t</select>\n\n\t\t\t\t\t\t\t<br>\n\n\t\t\t\t\t\t\t<button
+        class=\"btn btn-primary form-control\" type=\"submit\">\n\t\t\t\t\t\t\t\t<i
+        class=\"fa fa-search fa-fw\"></i> Search\n\t\t\t\t\t\t\t</button>\n\t\t\t\t\t\t</form>\n\t\t\t\t\t</div><!--/.search-container
+        -->\n\n\t\t\t\t\t<form class=\"navbar-form navbar-right form\" action=\"/\"
+        method=\"get\">\n\t\t\t\t\t\t<div class=\"input-group search-container hidden-xs
+        hidden-sm\">\n\t\t\t\t\t\t\t<div class=\"input-group-btn nav-filter\" id=\"navFilter-criteria\">\n\t\t\t\t\t\t\t\t<select
+        class=\"selectpicker show-tick\" title=\"Filter\" data-width=\"120px\" name=\"f\">\n\t\t\t\t\t\t\t\t\t<option
+        value=\"0\" title=\"No filter\" selected>No filter</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"1\" title=\"No remakes\" >No remakes</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"2\" title=\"Trusted only\" selected>Trusted only</option>\n\t\t\t\t\t\t\t\t</select>\n\t\t\t\t\t\t\t</div>\n\n\t\t\t\t\t\t\t<div
+        class=\"input-group-btn nav-filter\" id=\"navFilter-category\">\n\t\t\t\t\t\t\t\t<!--\n\t\t\t\t\t\t\t\t\tOn
+        narrow viewports, there isn't enough room to fit the full stuff in the selectpicker,
+        so we show a full-width one on wide viewports, but squish it on narrow ones.\n\t\t\t\t\t\t\t\t-->\n\t\t\t\t\t\t\t\t<select
+        class=\"selectpicker show-tick\" title=\"Category\" data-width=\"130px\" name=\"c\">\n\t\t\t\t\t\t\t\t\t<option
+        value=\"0_0\" title=\"All categories\" selected>\n\t\t\t\t\t\t\t\t\t\tAll
+        categories\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option value=\"1_0\"
+        title=\"Anime\" >\n\t\t\t\t\t\t\t\t\t\tAnime\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"1_1\" title=\"Anime - AMV\" >\n\t\t\t\t\t\t\t\t\t\t- Anime Music Video\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"1_2\" title=\"Anime - English\" >\n\t\t\t\t\t\t\t\t\t\t- English-translated\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"1_3\" title=\"Anime - Non-English\" >\n\t\t\t\t\t\t\t\t\t\t- Non-English-translated\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"1_4\" title=\"Anime - Raw\" >\n\t\t\t\t\t\t\t\t\t\t- Raw\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"2_0\" title=\"Audio\" >\n\t\t\t\t\t\t\t\t\t\tAudio\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"2_1\" title=\"Audio - Lossless\" >\n\t\t\t\t\t\t\t\t\t\t- Lossless\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"2_2\" title=\"Audio - Lossy\" >\n\t\t\t\t\t\t\t\t\t\t- Lossy\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"3_0\" title=\"Literature\" >\n\t\t\t\t\t\t\t\t\t\tLiterature\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"3_1\" title=\"Literature - English\" selected>\n\t\t\t\t\t\t\t\t\t\t-
+        English-translated\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"3_2\" title=\"Literature - Non-English\" >\n\t\t\t\t\t\t\t\t\t\t-
+        Non-English-translated\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"3_3\" title=\"Literature - Raw\" >\n\t\t\t\t\t\t\t\t\t\t- Raw\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"4_0\" title=\"Live Action\" >\n\t\t\t\t\t\t\t\t\t\tLive Action\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"4_1\" title=\"Live Action - English\" >\n\t\t\t\t\t\t\t\t\t\t- English-translated\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"4_2\" title=\"Live Action - Idol/PV\" >\n\t\t\t\t\t\t\t\t\t\t- Idol/Promotional
+        Video\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option value=\"4_3\"
+        title=\"Live Action - Non-English\" >\n\t\t\t\t\t\t\t\t\t\t- Non-English-translated\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"4_4\" title=\"Live Action - Raw\" >\n\t\t\t\t\t\t\t\t\t\t- Raw\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"5_0\" title=\"Pictures\" >\n\t\t\t\t\t\t\t\t\t\tPictures\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"5_1\" title=\"Pictures - Graphics\" >\n\t\t\t\t\t\t\t\t\t\t- Graphics\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"5_2\" title=\"Pictures - Photos\" >\n\t\t\t\t\t\t\t\t\t\t- Photos\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"6_0\" title=\"Software\" >\n\t\t\t\t\t\t\t\t\t\tSoftware\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"6_1\" title=\"Software - Apps\" >\n\t\t\t\t\t\t\t\t\t\t- Applications\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"6_2\" title=\"Software - Games\" >\n\t\t\t\t\t\t\t\t\t\t- Games\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t</select>\n\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t<input
+        type=\"text\" class=\"form-control search-bar\" name=\"q\" placeholder=\"Search...\"
+        value=\"\" />\n\t\t\t\t\t\t\t<div class=\"input-group-btn search-btn\">\n\t\t\t\t\t\t\t\t<button
+        class=\"btn btn-primary\" type=\"submit\">\n\t\t\t\t\t\t\t\t\t<i class=\"fa
+        fa-search fa-fw\"></i>\n\t\t\t\t\t\t\t\t</button>\n\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t</div>\n\t\t\t\t\t</form>\n\t\t\t\t</div><!--/.nav-collapse
+        -->\n\t\t\t</div><!--/.container -->\n\t\t</nav>\n\n\t\t<div class=\"container\">\n\n\n\n\n\n<div
+        class=\"table-responsive\">\n\t<table class=\"table table-bordered table-hover
+        table-striped torrent-list\">\n\t\t<thead>\n\t\t\t<tr>\n\t\t\t\t<th class=\"hdr-category
+        text-center\" style=\"width:80px;\">Category</th>\n\t\t\t\t<th class=\"hdr-name\"
+        style=\"width:auto;\">Name</th>\n\t\t\t\t<th class=\"hdr-comments sorting
+        text-center\" title=\"Comments\" style=\"width:50px;\"><a href=\"/?f=2&amp;c=3_1&amp;q=&amp;s=comments&amp;o=desc\"></a><i
+        class=\"fa fa-comments-o\"></i></th>\n\t\t\t\t<th class=\"hdr-link text-center\"
+        style=\"width:70px;\">Link</th>\n\t\t\t\t<th class=\"hdr-size sorting text-center\"
+        style=\"width:100px;\"><a href=\"/?f=2&amp;c=3_1&amp;q=&amp;s=size&amp;o=desc\"></a>Size</th>\n\t\t\t\t<th
+        class=\"hdr-date sorting_desc text-center\" title=\"In UTC\" style=\"width:140px;\"><a
+        href=\"/?f=2&amp;c=3_1&amp;q=&amp;s=id&amp;o=asc\"></a>Date</th>\n\n\t\t\t\t<th
+        class=\"hdr-seeders sorting text-center\" title=\"Seeders\" style=\"width:50px;\"><a
+        href=\"/?f=2&amp;c=3_1&amp;q=&amp;s=seeders&amp;o=desc\"></a><i class=\"fa
+        fa-arrow-up\" aria-hidden=\"true\"></i></th>\n\t\t\t\t<th class=\"hdr-leechers
+        sorting text-center\" title=\"Leechers\" style=\"width:50px;\"><a href=\"/?f=2&amp;c=3_1&amp;q=&amp;s=leechers&amp;o=desc\"></a><i
+        class=\"fa fa-arrow-down\" aria-hidden=\"true\"></i></th>\n\t\t\t\t<th class=\"hdr-downloads
+        sorting text-center\" title=\"Completed downloads\" style=\"width:50px;\"><a
+        href=\"/?f=2&amp;c=3_1&amp;q=&amp;s=downloads&amp;o=desc\"></a><i class=\"fa
+        fa-check\" aria-hidden=\"true\"></i></th>\n\t\t\t</tr>\n\t\t</thead>\n\t\t<tbody>\n\t\t\t<tr
+        class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a href=\"/?c=3_1\" title=\"Literature
+        - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/3_1.png\"
+        alt=\"Literature - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/48552\" title=\"[NanoFate] Matsuri
+        no yoru ni\">[NanoFate] Matsuri no yoru ni</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/48552.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:db808c11c3054f6708e2cd30f004d4ac73b7348b&amp;dn=%5BNanoFate%5D%20Matsuri%20no%20yoru%20ni&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">16.4
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1233331440\">2009-01-30
+        16:04</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_1\" title=\"Literature - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/3_1.png\" alt=\"Literature - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/48507\" title=\"[ems]Yume_de_Aetara_V14_C109.zip\">[ems]Yume_de_Aetara_V14_C109.zip</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/48507.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:fc8aaf1779308fbb5c1ee66d1e7adc52069fc885&amp;dn=%5Bems%5DYume_de_Aetara_V14_C109.zip&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">5.7
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1233304440\">2009-01-30
+        08:34</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_1\" title=\"Literature - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/3_1.png\" alt=\"Literature - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/48494\" title=\"To Love Ru v01c04 Uncensored [Musashi]\">To Love
+        Ru v01c04 Uncensored [Musashi]</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/48494.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:aa7f33cda379e351d32c606bea69c831c99f256c&amp;dn=To%20Love%20Ru%20v01c04%20Uncensored%20%5BMusashi%5D&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">5.0
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1233295980\">2009-01-30
+        06:13</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">1</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_1\" title=\"Literature - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/3_1.png\" alt=\"Literature - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/48300\" title=\"[ems]Yaiba Vol 4 (bunko)\">[ems]Yaiba Vol 4 (bunko)</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/48300.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:6886f9fec422eaf2011c82153cd4344c597aee8d&amp;dn=%5Bems%5DYaiba%20Vol%204%20%28bunko%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">151.5
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1233143940\">2009-01-28
+        11:59</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_1\" title=\"Literature - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/3_1.png\" alt=\"Literature - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/48299\" title=\"[ems]Yaiba_volume04(bunko)_ch_098.zip\">[ems]Yaiba_volume04(bunko)_ch_098.zip</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/48299.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:0ee804f8e55387ff58950d3a2fbcd35cca8fb919&amp;dn=%5Bems%5DYaiba_volume04%28bunko%29_ch_098.zip&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">6.3
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1233143820\">2009-01-28
+        11:57</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_1\" title=\"Literature - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/3_1.png\" alt=\"Literature - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/48100\" title=\"[Ju-Ni]bleach_ch342\">[Ju-Ni]bleach_ch342</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/48100.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:d6d47810a773cb268a3a317600e0e55fc38e0a10&amp;dn=%5BJu-Ni%5Dbleach_ch342&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">6.1
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1233003780\">2009-01-26
+        21:03</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_1\" title=\"Literature - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/3_1.png\" alt=\"Literature - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/48071\" title=\"[D-M]Fist_of_the_North_Star_v05_c03v2\">[D-M]Fist_of_the_North_Star_v05_c03v2</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/48071.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:ab7aed19c969cfde61e85732d678dfa4fdb1d8f1&amp;dn=%5BD-M%5DFist_of_the_North_Star_v05_c03v2&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">4.9
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1232987100\">2009-01-26
+        16:25</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_1\" title=\"Literature - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/3_1.png\" alt=\"Literature - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/48066\" title=\"[D-M]Fist_of_the_North_Star_v05_c03\">[D-M]Fist_of_the_North_Star_v05_c03</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/48066.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:afe49b27dc2539c3dff92010373d06965ae084c2&amp;dn=%5BD-M%5DFist_of_the_North_Star_v05_c03&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">4.9
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1232983680\">2009-01-26
+        15:28</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_1\" title=\"Literature - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/3_1.png\" alt=\"Literature - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/48031\" title=\"[ems]RomeoxJuliet_V02_C07.zip\">[ems]RomeoxJuliet_V02_C07.zip</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/48031.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:98df0561e62981bf230e2b5e402683fe61c41f8e&amp;dn=%5Bems%5DRomeoxJuliet_V02_C07.zip&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">6.7
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1232960400\">2009-01-26
+        09:00</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_1\" title=\"Literature - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/3_1.png\" alt=\"Literature - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/47925\" title=\"[D-M]Fist_of_the_North_Star_v05_c02\">[D-M]Fist_of_the_North_Star_v05_c02</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/47925.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:76ec3cac9de281427c3f7dc9c10abf98e75fe323&amp;dn=%5BD-M%5DFist_of_the_North_Star_v05_c02&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">5.3
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1232884320\">2009-01-25
+        11:52</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_1\" title=\"Literature - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/3_1.png\" alt=\"Literature - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/47915\" title=\"[ems]Yaiba_volume04(bunko)_ch_097.zip\">[ems]Yaiba_volume04(bunko)_ch_097.zip</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/47915.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:1f9df68a6dcb4bd911963ac187399970d20dd93c&amp;dn=%5Bems%5DYaiba_volume04%28bunko%29_ch_097.zip&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">7.0
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1232873580\">2009-01-25
+        08:53</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_1\" title=\"Literature - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/3_1.png\" alt=\"Literature - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/47650\" title=\"Sketchbook v3c31&amp;32\">Sketchbook v3c31&amp;32</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/47650.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:1be9b5afa1d29f1098dbbd7ba6d3cf94c21d109b&amp;dn=Sketchbook%20v3c31%2632&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">2.0
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1232741640\">2009-01-23
+        20:14</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_1\" title=\"Literature - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/3_1.png\" alt=\"Literature - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/47599\" title=\"[D-M]Worst_v19_c73\">[D-M]Worst_v19_c73</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/47599.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:100eb0514cce2ba606146b30bed01dc79896797d&amp;dn=%5BD-M%5DWorst_v19_c73&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">19.8
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1232712360\">2009-01-23
+        12:06</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_1\" title=\"Literature - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/3_1.png\" alt=\"Literature - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/47582\" title=\"Love and Collage v08c77\">Love and Collage v08c77</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/47582.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:6fef7a5f161ea296db5f30ac0fb5f39079328335&amp;dn=Love%20and%20Collage%20v08c77&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">5.0
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1232693940\">2009-01-23
+        06:59</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_1\" title=\"Literature - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/3_1.png\" alt=\"Literature - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/47343\" title=\"[ems]Yume_de_Aetara_V14_C108.zip\">[ems]Yume_de_Aetara_V14_C108.zip</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/47343.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:382e343456973afc749018e6b6cc16255ed5e9d9&amp;dn=%5Bems%5DYume_de_Aetara_V14_C108.zip&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">6.3
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1232530200\">2009-01-21
+        09:30</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_1\" title=\"Literature - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/3_1.png\" alt=\"Literature - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/47238\" title=\"[Ju-Ni]bleach_ch341\">[Ju-Ni]bleach_ch341</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/47238.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:5b92b66d4b889f73c9dfe2e266a0d5590cd5d20d&amp;dn=%5BJu-Ni%5Dbleach_ch341&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">6.8
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1232454300\">2009-01-20
+        12:25</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_1\" title=\"Literature - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/3_1.png\" alt=\"Literature - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/46713\" title=\"[D-M]Worst_v18\">[D-M]Worst_v18</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/46713.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:d099d9d2816287a037a7d0be6d8aba32bddf9cd4&amp;dn=%5BD-M%5DWorst_v18&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">86.5
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1232122620\">2009-01-16
+        16:17</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_1\" title=\"Literature - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/3_1.png\" alt=\"Literature - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/46510\" title=\"Looking is Forbidden [Musashi]\">Looking is Forbidden
+        [Musashi]</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/46510.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:309fad2d19a30115cfa35e4c59c5e21ddf2c4c44&amp;dn=Looking%20is%20Forbidden%20%5BMusashi%5D&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">7.4
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1231976640\">2009-01-14
+        23:44</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_1\" title=\"Literature - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/3_1.png\" alt=\"Literature - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/46442\" title=\"[ems]RomeoxJuliet_V02_C06.zip\">[ems]RomeoxJuliet_V02_C06.zip</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/46442.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:132f223fec1c514ea21d8895f666876b81ef79a3&amp;dn=%5Bems%5DRomeoxJuliet_V02_C06.zip&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">9.4
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1231930920\">2009-01-14
+        11:02</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_1\" title=\"Literature - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/3_1.png\" alt=\"Literature - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/46005\" title=\"Koe De Oshigoto! Chapter 4 [EteryScans &amp;
+        Tonigobe] {English}\">Koe De Oshigoto! Chapter 4 [EteryScans &amp; Tonigobe]
+        {English}</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/46005.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:b03fc1c7ce74b764e88fb8d4b339093eb47a9082&amp;dn=Koe%20De%20Oshigoto%21%20Chapter%204%20%5BEteryScans%20%26%20Tonigobe%5D%20%7BEnglish%7D&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">7.2
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1231599060\">2009-01-10
+        14:51</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">1</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_1\" title=\"Literature - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/3_1.png\" alt=\"Literature - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/45550\" title=\"[ems]Sakura_Tsuushin_V14_C145.zip\">[ems]Sakura_Tsuushin_V14_C145.zip</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/45550.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:b23107a7fae08d948cb6efe59f7b4842bcb61c55&amp;dn=%5Bems%5DSakura_Tsuushin_V14_C145.zip&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">3.5
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1231235040\">2009-01-06
+        09:44</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_1\" title=\"Literature - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/3_1.png\" alt=\"Literature - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/45433\" title=\"MuvLuv Unlimited, Volume 2, Chapter 14 [English]\">MuvLuv
+        Unlimited, Volume 2, Chapter 14 [English]</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/45433.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:d821699d2c9d66ad2d1791903a9a7e76e8ea85b4&amp;dn=MuvLuv%20Unlimited%2C%20Volume%202%2C%20Chapter%2014%20%5BEnglish%5D&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">9.5
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1231138560\">2009-01-05
+        06:56</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">1</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_1\" title=\"Literature - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/3_1.png\" alt=\"Literature - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/45373\" title=\"[Ju-Ni]bleach_ch340\">[Ju-Ni]bleach_ch340</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/45373.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:4e9af298bc1390a5e4e05cd130ed21c49b1defe8&amp;dn=%5BJu-Ni%5Dbleach_ch340&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">6.2
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1231062120\">2009-01-04
+        09:42</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_1\" title=\"Literature - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/3_1.png\" alt=\"Literature - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/45144\" title=\"[D-M]Worst_v17\">[D-M]Worst_v17</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/45144.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:98140f295c2387f00ba9465e437eb28cae622f7f&amp;dn=%5BD-M%5DWorst_v17&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">83.8
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1230804840\">2009-01-01
+        10:14</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_1\" title=\"Literature - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/3_1.png\" alt=\"Literature - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/44687\" title=\"[ems]RomeoxJuliet_V02_C05.zip\">[ems]RomeoxJuliet_V02_C05.zip</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/44687.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:0545f560957beaa47db7b259ac87687ef3c5aff2&amp;dn=%5Bems%5DRomeoxJuliet_V02_C05.zip&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">10.1
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1230453480\">2008-12-28
+        08:38</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_1\" title=\"Literature - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/3_1.png\" alt=\"Literature - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/44642\" title=\"[D-M]Fist_of_the_North_Star_v04_c09-v05_c01\">[D-M]Fist_of_the_North_Star_v04_c09-v05_c01</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/44642.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:f896f9b525a08d7ca7de5e922184dd3473975901&amp;dn=%5BD-M%5DFist_of_the_North_Star_v04_c09-v05_c01&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">12.3
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1230401040\">2008-12-27
+        18:04</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_1\" title=\"Literature - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/3_1.png\" alt=\"Literature - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/44252\" title=\"[D-M]Xmas_Release_Batch\">[D-M]Xmas_Release_Batch</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/44252.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:41b533a48b989592b8b5099f89b9e38fd4040271&amp;dn=%5BD-M%5DXmas_Release_Batch&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">57.9
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1230124620\">2008-12-24
+        13:17</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_1\" title=\"Literature - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/3_1.png\" alt=\"Literature - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/44083\" title=\"[Ju-Ni]bleach_ch339\">[Ju-Ni]bleach_ch339</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/44083.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:c2df0b94bfaf7d0a728b92ee2638e62f56082e41&amp;dn=%5BJu-Ni%5Dbleach_ch339&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">16.6
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1229994360\">2008-12-23
+        01:06</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_1\" title=\"Literature - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/3_1.png\" alt=\"Literature - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/43951\" title=\"[ems]HEN_V08.zip\">[ems]HEN_V08.zip</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/43951.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:9c2779fb09dfa7a3032a94fd67fbd118dcaff382&amp;dn=%5Bems%5DHEN_V08.zip&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">62.7
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1229876100\">2008-12-21
+        16:15</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_1\" title=\"Literature - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/3_1.png\" alt=\"Literature - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/43715\" title=\"[Ju-Ni]bleach_ch338\">[Ju-Ni]bleach_ch338</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/43715.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:2f7800087ebbff7b00585aeb21d1f1366280e6d4&amp;dn=%5BJu-Ni%5Dbleach_ch338&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">6.6
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1229697840\">2008-12-19
+        14:44</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_1\" title=\"Literature - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/3_1.png\" alt=\"Literature - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/42887\" title=\"[D-M]Fist_of_the_North_Star_v04_c07\">[D-M]Fist_of_the_North_Star_v04_c07</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/42887.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:464da7a2b0c78a667436c29a562861c8063b2fe2&amp;dn=%5BD-M%5DFist_of_the_North_Star_v04_c07&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">4.9
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1229156220\">2008-12-13
+        08:17</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_1\" title=\"Literature - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/3_1.png\" alt=\"Literature - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/42520\" title=\"[D-M]Blade_of_the_Immortal_v20_c129\">[D-M]Blade_of_the_Immortal_v20_c129</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/42520.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:8e5974f494952e44b5f459388e551a10c8eb4f77&amp;dn=%5BD-M%5DBlade_of_the_Immortal_v20_c129&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">15.5
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1228828860\">2008-12-09
+        13:21</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_1\" title=\"Literature - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/3_1.png\" alt=\"Literature - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/42519\" title=\"[D-M]Fist_of_the_North_Star_v04_c06\">[D-M]Fist_of_the_North_Star_v04_c06</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/42519.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:a985bfac1d6a41270de49080ad8e611265934f3f&amp;dn=%5BD-M%5DFist_of_the_North_Star_v04_c06&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">5.8
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1228828860\">2008-12-09
+        13:21</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_1\" title=\"Literature - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/3_1.png\" alt=\"Literature - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/42431\" title=\"[Ju-Ni]Bleach 337 HQ\">[Ju-Ni]Bleach 337 HQ</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/42431.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:824ee58732accbc0aa529c15715d131732c95f35&amp;dn=%5BJu-Ni%5DBleach%20337%20HQ&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">6.2
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1228738680\">2008-12-08
+        12:18</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_1\" title=\"Literature - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/3_1.png\" alt=\"Literature - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/42151\" title=\"[D-M]Fist_of_the_North_Star_v04_c05\">[D-M]Fist_of_the_North_Star_v04_c05</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/42151.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:cefde47ff8d476390d427fed79f50eab9fda7435&amp;dn=%5BD-M%5DFist_of_the_North_Star_v04_c05&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">4.7
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1228493100\">2008-12-05
+        16:05</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_1\" title=\"Literature - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/3_1.png\" alt=\"Literature - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/42150\" title=\"[D-M]Blade_of_the_Immortal_v20_c128\">[D-M]Blade_of_the_Immortal_v20_c128</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/42150.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:05281b283b08705fd02f4b6f6593a0fc29617424&amp;dn=%5BD-M%5DBlade_of_the_Immortal_v20_c128&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">12.2
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1228492920\">2008-12-05
+        16:02</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_1\" title=\"Literature - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/3_1.png\" alt=\"Literature - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/41784\" title=\"[D-M_M-S]Crows_v02_c007-008\">[D-M_M-S]Crows_v02_c007-008</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/41784.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:bb6d74dc2b3334efb064435432bb3b92cbc0c0eb&amp;dn=%5BD-M_M-S%5DCrows_v02_c007-008&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">13.2
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1228145580\">2008-12-01
+        15:33</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_1\" title=\"Literature - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/3_1.png\" alt=\"Literature - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/41783\" title=\"[D-M_M-S]Worst_v16_c063\">[D-M_M-S]Worst_v16_c063</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/41783.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:4315b2cb40ac666b256d32fd3cd84d86a3c38e79&amp;dn=%5BD-M_M-S%5DWorst_v16_c063&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">10.2
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1228145580\">2008-12-01
+        15:33</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_1\" title=\"Literature - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/3_1.png\" alt=\"Literature - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/40420\" title=\"[A-Destiny]_Konjiki_No_Gash!!-v21.zip\">[A-Destiny]_Konjiki_No_Gash!!-v21.zip</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/40420.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:2773c2456e23fa6cb68da9e5fa1407aec0e9152c&amp;dn=%5BA-Destiny%5D_Konjiki_No_Gash%21%21-v21.zip&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">62.9
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1227047460\">2008-11-18
+        22:31</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_1\" title=\"Literature - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/3_1.png\" alt=\"Literature - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/39638\" title=\"[anisab-manga] Kissxsis.rar\">[anisab-manga]
+        Kissxsis.rar</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/39638.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:8de42b7360452b26574fff9a6ec683ee102c045a&amp;dn=%5Banisab-manga%5D%20Kissxsis.rar&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">100.9
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1226513100\">2008-11-12
+        18:05</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_1\" title=\"Literature - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/3_1.png\" alt=\"Literature - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/37870\" title=\"[anisab-SnY] English scanlation) [angelbox] STRAWBERRY
+        KISS\uFF08Strawberry Panic)\">[anisab-SnY] English scanlation) [angelbox]
+        STRAWBERRY KISS\uFF08Strawberry Panic)</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/37870.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:799093889f835f0e87cd919afabfbabd71179dcd&amp;dn=%5Banisab-SnY%5D%20English%20scanlation%29%20%5Bangelbox%5D%20STRAWBERRY%20KISS%EF%BC%88Strawberry%20Panic%29&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">16.5
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1225206060\">2008-10-28
+        15:01</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_1\" title=\"Literature - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/3_1.png\" alt=\"Literature - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/36199\" title=\"[D-M]Blade_of_the_Immortal_v19_c126-127\">[D-M]Blade_of_the_Immortal_v19_c126-127</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/36199.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:d5547e435753ca4d8a5f22d465b2233086c9080c&amp;dn=%5BD-M%5DBlade_of_the_Immortal_v19_c126-127&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">26.8
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1224075420\">2008-10-15
+        12:57</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_1\" title=\"Literature - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/3_1.png\" alt=\"Literature - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/32464\" title=\"[D-M]Blade of the Immortal v19 c125.zip\">[D-M]Blade
+        of the Immortal v19 c125.zip</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/32464.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:051cd6aa980669c70762420084d17c389094726e&amp;dn=%5BD-M%5DBlade%20of%20the%20Immortal%20v19%20c125.zip&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">16.4
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1221369600\">2008-09-14
+        05:20</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_1\" title=\"Literature - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/3_1.png\" alt=\"Literature - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/32187\" title=\"[D-M]Fist of the North Star v04 c04\">[D-M]Fist
+        of the North Star v04 c04</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/32187.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:2fab1783a351c36f069c8b08cf7a2fa03570fdb6&amp;dn=%5BD-M%5DFist%20of%20the%20North%20Star%20v04%20c04&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">5.6
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1221159480\">2008-09-11
+        18:58</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_1\" title=\"Literature - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/3_1.png\" alt=\"Literature - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/27730\" title=\"[D-M]Blade of the Immortal v19 c122-124\">[D-M]Blade
+        of the Immortal v19 c122-124</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/27730.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:cdf41c313167a6a164ce4fa1a9b4a25db244ba49&amp;dn=%5BD-M%5DBlade%20of%20the%20Immortal%20v19%20c122-124&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">31.1
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1218126240\">2008-08-07
+        16:24</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_1\" title=\"Literature - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/3_1.png\" alt=\"Literature - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/27573\" title=\"[D-M_M-S]Worst_v16_c062\">[D-M_M-S]Worst_v16_c062</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/27573.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:d859bb250638710c2abea16b2a34f11e76ab162d&amp;dn=%5BD-M_M-S%5DWorst_v16_c062&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">13.2
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1218041460\">2008-08-06
+        16:51</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_1\" title=\"Literature - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/3_1.png\" alt=\"Literature - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/27572\" title=\"[D-M_M-S]Crows_v02_c005-006\">[D-M_M-S]Crows_v02_c005-006</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/27572.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:77b60be4f0d236572089eeb2c825a05003d49b87&amp;dn=%5BD-M_M-S%5DCrows_v02_c005-006&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">26.0
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1218041400\">2008-08-06
+        16:50</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_1\" title=\"Literature - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/3_1.png\" alt=\"Literature - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/27231\" title=\"[D-M_M-S]Worst v16 c061\">[D-M_M-S]Worst v16
+        c061</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/27231.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:80acb77ba8c013fef5edc4e4f479999b7018a1f2&amp;dn=%5BD-M_M-S%5DWorst%20v16%20c061&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">14.5
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1217764740\">2008-08-03
+        11:59</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_1\" title=\"Literature - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/3_1.png\" alt=\"Literature - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/26960\" title=\"[D-M]Blade_of_the_Immortal_v18_c119-v19_c121\">[D-M]Blade_of_the_Immortal_v18_c119-v19_c121</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/26960.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:b23bc43590d448a389e9bfcc38f272c6115de3b7&amp;dn=%5BD-M%5DBlade_of_the_Immortal_v18_c119-v19_c121&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">34.4
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1217513880\">2008-07-31
+        14:18</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_1\" title=\"Literature - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/3_1.png\" alt=\"Literature - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/26565\" title=\"[A-Destiny]_Konjiki_No_Gash!!-v20.zip\">[A-Destiny]_Konjiki_No_Gash!!-v20.zip</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/26565.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:450cdd9f63186ba0fb8eb5ec0b7a162ef07dfb81&amp;dn=%5BA-Destiny%5D_Konjiki_No_Gash%21%21-v20.zip&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">40.6
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1217166300\">2008-07-27
+        13:45</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_1\" title=\"Literature - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/3_1.png\" alt=\"Literature - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/24163\" title=\"[ems]Yume_de_Aetara_V11_C089.zip\">[ems]Yume_de_Aetara_V11_C089.zip</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/24163.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:da7a918c88471cdd35abd0f918b7ccc79822859c&amp;dn=%5Bems%5DYume_de_Aetara_V11_C089.zip&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">7.4
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1214607720\">2008-06-27
+        23:02</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_1\" title=\"Literature - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/3_1.png\" alt=\"Literature - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/24162\" title=\"[ems]HEN_V06_C062.zip\">[ems]HEN_V06_C062.zip</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/24162.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:a58ece7c2f1bc58171273107ccf14eeb0ebcf27b&amp;dn=%5Bems%5DHEN_V06_C062.zip&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">3.9
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1214607660\">2008-06-27
+        23:01</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_1\" title=\"Literature - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/3_1.png\" alt=\"Literature - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/23946\" title=\"[D-M]Fist of the North Star v04 c03\">[D-M]Fist
+        of the North Star v04 c03</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/23946.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:52903f5a69e8d0f52e4a2cb8535cb1f0e6ca292a&amp;dn=%5BD-M%5DFist%20of%20the%20North%20Star%20v04%20c03&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">5.9
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1214415600\">2008-06-25
+        17:40</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_1\" title=\"Literature - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/3_1.png\" alt=\"Literature - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/21083\" title=\"[D-M_M-S]Crows_v01_c003\">[D-M_M-S]Crows_v01_c003</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/21083.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:2d121248b105ef9adb2f7855f833c096c28689b4&amp;dn=%5BD-M_M-S%5DCrows_v01_c003&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">8.6
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1214191440\">2008-06-23
+        03:24</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_1\" title=\"Literature - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/3_1.png\" alt=\"Literature - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/20864\" title=\"[D-M_M-S]Crows v01 c002\">[D-M_M-S]Crows v01
+        c002</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/20864.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:9fa6901207f3451e98b92337e3ffce193dfca00c&amp;dn=%5BD-M_M-S%5DCrows%20v01%20c002&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">8.8
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1214191440\">2008-06-23
+        03:24</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_1\" title=\"Literature - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/3_1.png\" alt=\"Literature - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/19621\" title=\"[D-M]Fist of the North Star v04 c02\">[D-M]Fist
+        of the North Star v04 c02</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/19621.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:5068297c60365f52c42d3f2efce4abe617772f03&amp;dn=%5BD-M%5DFist%20of%20the%20North%20Star%20v04%20c02&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">5.0
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1214191440\">2008-06-23
+        03:24</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_1\" title=\"Literature - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/3_1.png\" alt=\"Literature - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/17953\" title=\"[D-M]Fist of the North Star v04 c01\">[D-M]Fist
+        of the North Star v04 c01</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/17953.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:98ab2c2846431c9303a9afa30ecfbae75821b324&amp;dn=%5BD-M%5DFist%20of%20the%20North%20Star%20v04%20c01&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">5.6
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1214191440\">2008-06-23
+        03:24</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_1\" title=\"Literature - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/3_1.png\" alt=\"Literature - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/15747\" title=\"[D-M]Fist of the North Star v03 c09\">[D-M]Fist
+        of the North Star v03 c09</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/15747.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:ad23be212d1dbdaca8bf7875898a7544f3bfa14b&amp;dn=%5BD-M%5DFist%20of%20the%20North%20Star%20v03%20c09&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">4.6
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1214191440\">2008-06-23
+        03:24</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_1\" title=\"Literature - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/3_1.png\" alt=\"Literature - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/14094\" title=\"[ems]Sakura_Tsuushin_V12_C130-131.zip\">[ems]Sakura_Tsuushin_V12_C130-131.zip</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/14094.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:24b738c41619aace3f869b3fbba9b9ebd25ccf03&amp;dn=%5Bems%5DSakura_Tsuushin_V12_C130-131.zip&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">6.2
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1214191440\">2008-06-23
+        03:24</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_1\" title=\"Literature - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/3_1.png\" alt=\"Literature - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/13304\" title=\"[D-M_M-S]Worst_v13_c052-v15_c060\">[D-M_M-S]Worst_v13_c052-v15_c060</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/13304.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:998624793f611a0a5cf78e639a9f58c8db9e7533&amp;dn=%5BD-M_M-S%5DWorst_v13_c052-v15_c060&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">136.8
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1214191440\">2008-06-23
+        03:24</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_1\" title=\"Literature - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/3_1.png\" alt=\"Literature - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/12412\" title=\"[D-M]Fist of the North Star v03 c08\">[D-M]Fist
+        of the North Star v03 c08</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/12412.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:d6f63040b6b9be8b1befedff1bac85e16ad4fea5&amp;dn=%5BD-M%5DFist%20of%20the%20North%20Star%20v03%20c08&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">5.1
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1214191440\">2008-06-23
+        03:24</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_1\" title=\"Literature - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/3_1.png\" alt=\"Literature - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/10443\" title=\"[D-M]Fist of the North Star v03 c07\">[D-M]Fist
+        of the North Star v03 c07</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/10443.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:b5405ec6d196397d7c538796cf89f9105c90b11a&amp;dn=%5BD-M%5DFist%20of%20the%20North%20Star%20v03%20c07&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">5.7
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1214191440\">2008-06-23
+        03:24</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">1</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_1\" title=\"Literature - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/3_1.png\" alt=\"Literature - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/10231\" title=\"[ems]Sakura_Tsuushin_V12_C124.zip\">[ems]Sakura_Tsuushin_V12_C124.zip</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/10231.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:4e93dc2201a449f39cae9014cbe10a2ccf19db2e&amp;dn=%5Bems%5DSakura_Tsuushin_V12_C124.zip&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">3.2
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1214191440\">2008-06-23
+        03:24</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">1</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_1\" title=\"Literature - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/3_1.png\" alt=\"Literature - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/10107\" title=\"[ems]HEN_V04.zip\">[ems]HEN_V04.zip</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/10107.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:c37bffa895c9baf0b99f3a592a84c32334054ad4&amp;dn=%5Bems%5DHEN_V04.zip&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">60.6
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1214191440\">2008-06-23
+        03:24</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">1</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_1\" title=\"Literature - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/3_1.png\" alt=\"Literature - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/10106\" title=\"[ems]HEN_V04_C048.zip\">[ems]HEN_V04_C048.zip</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/10106.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:8439a54771b69b30c617507afd3d1b9accf773cc&amp;dn=%5Bems%5DHEN_V04_C048.zip&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">5.8
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1214191440\">2008-06-23
+        03:24</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">1</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_1\" title=\"Literature - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/3_1.png\" alt=\"Literature - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/9854\" title=\"[ems]Yume_de_Aetara_V09_C071.zip\">[ems]Yume_de_Aetara_V09_C071.zip</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/9854.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:0b869b22c074b2f1c6a11f994b49baec12ac1ef7&amp;dn=%5Bems%5DYume_de_Aetara_V09_C071.zip&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">6.5
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1214191440\">2008-06-23
+        03:24</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_1\" title=\"Literature - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/3_1.png\" alt=\"Literature - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/9536\" title=\"[ems]HEN_V04_C047.zip\">[ems]HEN_V04_C047.zip</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/9536.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:cc6c8fdb8ea70469b2f5442840b3f354521d4451&amp;dn=%5Bems%5DHEN_V04_C047.zip&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">5.2
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1214191440\">2008-06-23
+        03:24</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_1\" title=\"Literature - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/3_1.png\" alt=\"Literature - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/9283\" title=\"[ems]Sakura_Tsuushin_V12_C123.zip\">[ems]Sakura_Tsuushin_V12_C123.zip</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/9283.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:33fd88b4b6439b8bd2bf21abcf8ed1c52bfb8c51&amp;dn=%5Bems%5DSakura_Tsuushin_V12_C123.zip&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">3.2
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1214191440\">2008-06-23
+        03:24</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_1\" title=\"Literature - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/3_1.png\" alt=\"Literature - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/9116\" title=\"[ems]HEN_V04_C046.zip\">[ems]HEN_V04_C046.zip</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/9116.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:71d4f95898fbd1e7e3afdd4ad9635628bd653be8&amp;dn=%5Bems%5DHEN_V04_C046.zip&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">4.8
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1214191440\">2008-06-23
+        03:24</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_1\" title=\"Literature - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/3_1.png\" alt=\"Literature - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/9066\" title=\"[D-M]Fist of the North Star v03 c06\">[D-M]Fist
+        of the North Star v03 c06</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/9066.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:140e07ec3c0657c6cae6784e7ce977734fc6e1a6&amp;dn=%5BD-M%5DFist%20of%20the%20North%20Star%20v03%20c06&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">5.7
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1214191440\">2008-06-23
+        03:24</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_1\" title=\"Literature - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/3_1.png\" alt=\"Literature - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/8671\" title=\"[ems]Sakura_Tsuushin_V12_C122.zip\">[ems]Sakura_Tsuushin_V12_C122.zip</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/8671.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:375cdadffbc2ff1858af504abf1c450ce2a4e905&amp;dn=%5Bems%5DSakura_Tsuushin_V12_C122.zip&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">4.5
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1214191440\">2008-06-23
+        03:24</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_1\" title=\"Literature - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/3_1.png\" alt=\"Literature - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/8583\" title=\"[ems]HEN_V04_C045.zip\">[ems]HEN_V04_C045.zip</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/8583.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:dfe3a04022f0e244f9cce81e5918183d316b9b9d&amp;dn=%5Bems%5DHEN_V04_C045.zip&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">5.2
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1214191440\">2008-06-23
+        03:24</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_1\" title=\"Literature - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/3_1.png\" alt=\"Literature - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/8171\" title=\"[ems]HEN_V04_C042-044.zip\">[ems]HEN_V04_C042-044.zip</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/8171.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:dafcf08dabce1854cfe3cd028c0e01b5cd8eacfe&amp;dn=%5Bems%5DHEN_V04_C042-044.zip&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">15.3
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1214191440\">2008-06-23
+        03:24</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_1\" title=\"Literature - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/3_1.png\" alt=\"Literature - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/7706\" title=\"[D-M]Fist of the North Star v03 c04\">[D-M]Fist
+        of the North Star v03 c04</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/7706.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:caf77835da4c9d805be13faba3d9f0e40081cea9&amp;dn=%5BD-M%5DFist%20of%20the%20North%20Star%20v03%20c04&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">5.0
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1214191440\">2008-06-23
+        03:24</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_1\" title=\"Literature - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/3_1.png\" alt=\"Literature - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/7284\" title=\"[ems]Yume_de_Aetara_V09_C068-070.zip\">[ems]Yume_de_Aetara_V09_C068-070.zip</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/7284.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:d45c21f7ac7ab73c99c5e7d7b88d4d5fbf045dc6&amp;dn=%5Bems%5DYume_de_Aetara_V09_C068-070.zip&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">17.2
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1214191440\">2008-06-23
+        03:24</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t</tbody>\n\t</table>\n</div>\n\n<div
+        class=\"center\">\n\t<nav>\n  <ul class=\"pagination\">\n    <li><a rel=\"prev\"
+        href=\"/?f=2&amp;c=3_1&amp;q=&amp;p=80\">&laquo;</a></li>\n        <li><a
+        href=\"/?f=2&amp;c=3_1&amp;q=&amp;p=1\">1</a></li>\n        <li><a href=\"/?f=2&amp;c=3_1&amp;q=&amp;p=2\">2</a></li>\n
+        \     <li class=\"disabled\"><a href=\"#\">\u2026</a></li>\n        <li><a
+        href=\"/?f=2&amp;c=3_1&amp;q=&amp;p=75\">75</a></li>\n        <li><a href=\"/?f=2&amp;c=3_1&amp;q=&amp;p=76\">76</a></li>\n
+        \       <li><a href=\"/?f=2&amp;c=3_1&amp;q=&amp;p=77\">77</a></li>\n        <li><a
+        href=\"/?f=2&amp;c=3_1&amp;q=&amp;p=78\">78</a></li>\n        <li><a href=\"/?f=2&amp;c=3_1&amp;q=&amp;p=79\">79</a></li>\n
+        \       <li><a href=\"/?f=2&amp;c=3_1&amp;q=&amp;p=80\">80</a></li>\n        <li
+        class=\"active\"><a href=\"#\">81 <span class=\"sr-only\">(current)</span></a></li>\n
+        \       <li><a href=\"/?f=2&amp;c=3_1&amp;q=&amp;p=82\">82</a></li>\n\n    <li><a
+        rel=\"next\" href=\"/?f=2&amp;c=3_1&amp;q=&amp;p=82\">&raquo;</a></li>\n</ul>\n</nav>\n\n</div>\n\t\t</div>
+        <!-- /container -->\n\n\t\t<footer style=\"text-align: center;\">\n\t\t\t<p>Dark
+        Mode: <a href=\"#\" id=\"themeToggle\">Toggle</a></p>\n\t\t</footer>\n\t</body>\n</html>"
+    headers:
+      Cache-Control:
+      - no-cache, no-store, must-revalidate
+      Connection:
+      - keep-alive
+      Content-Security-Policy:
+      - upgrade-insecure-requests;
+      Content-Type:
+      - text/html; charset=utf-8
+      Keep-Alive:
+      - timeout=60
+      Referrer-Policy:
+      - same-origin
+      Server:
+      - ddos-guard
+      Transfer-Encoding:
+      - chunked
+      X-Proxy-Cache:
+      - MISS
+      X-Robots-Tag:
+      - noarchive
+      content-length:
+      - '102176'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+    method: GET
+    uri: https://nyaa.si/?f=2&c=3_1&q=&p=82
+  response:
+    body:
+      string: "<!DOCTYPE html>\n<html lang=\"en\">\n\t<head>\n\t\t<meta charset=\"utf-8\">\n\t\t<title>Browse
+        :: Nyaa</title>\n\n\t\t<meta name=\"viewport\" content=\"width=480px\">\n\t\t<meta
+        http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n\t\t<link rel=\"shortcut
+        icon\" type=\"image/png\" href=\"/static/favicon.png\">\n\t\t<link rel=\"icon\"
+        type=\"image/png\" href=\"/static/favicon.png\">\n\t\t<link rel=\"mask-icon\"
+        href=\"/static/pinned-tab.svg\" color=\"#3582F7\">\n\t\t<link rel=\"alternate\"
+        type=\"application/rss+xml\" href=\"https://nyaa.si/?page=rss&amp;c=3_1&amp;f=2\"
+        />\n\n\t\t<meta property=\"og:site_name\" content=\"Nyaa\">\n\t\t<meta property=\"og:title\"
+        content=\"Browse :: Nyaa\">\n\t\t<meta property=\"og:image\" content=\"/static/img/avatar/default.png\">\n<meta
+        name=\"description\" content=\"A BitTorrent community focused on Eastern Asian
+        media including anime, manga, music, and more\">\n<meta name=\"keywords\"
+        content=\"torrents, bittorrent, torrent, anime, manga, sukebei, download,
+        nyaa, magnet, magnets\">\n<meta property=\"og:description\" content=\"Nyaa
+        homepage\">\n\n\t\t<!-- Bootstrap core CSS -->\n\t\t<!--\n\t\t\tNote: This
+        has been customized at http://getbootstrap.com/customize/ to\n\t\t\tset the
+        column breakpoint to tablet mode, instead of mobile. This is to\n\t\t\tmake
+        the navbar not look awful on tablets.\n\t\t-->\n\t\t<link href=\"/static/css/bootstrap.min.css?t=1608007388\"
+        rel=\"stylesheet\" id=\"bsThemeLink\">\n\t\t<link href=\"/static/css/bootstrap-xl-mod.css?t=1608007388\"
+        rel=\"stylesheet\">\n\t\t<!--\n\t\t\tThis theme changer script needs to be
+        inline and right under the above stylesheet link to prevent FOUC (Flash Of
+        Unstyled Content)\n\t\t\tDevelopment version is commented out in static/js/main.js
+        at the bottom of the file\n\t\t-->\n\t\t<script>function toggleDarkMode(){\"dark\"===localStorage.getItem(\"theme\")?setThemeLight():setThemeDark()}function
+        setThemeDark(){bsThemeLink.href=\"/static/css/bootstrap-dark.min.css?t=1608007388\",localStorage.setItem(\"theme\",\"dark\"),document.body!==null&&document.body.classList.add('dark')}function
+        setThemeLight(){bsThemeLink.href=\"/static/css/bootstrap.min.css?t=1608007388\",localStorage.setItem(\"theme\",\"light\"),document.body!==null&&document.body.classList.remove('dark')}if(\"undefined\"!=typeof
+        Storage){var bsThemeLink=document.getElementById(\"bsThemeLink\");\"dark\"===localStorage.getItem(\"theme\")&&setThemeDark()}</script>\n\t\t<script>window.markdown_proxy_images=true;</script>\n\t\t<link
+        rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/bootstrap-select/1.12.2/css/bootstrap-select.min.css\"
+        integrity=\"sha256-an4uqLnVJ2flr7w0U74xiF4PJjO2N5Df91R2CUmCLCA=\" crossorigin=\"anonymous\"
+        />\n\t\t<link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css\"
+        integrity=\"sha256-eZrrJcwDc/3uDhsdt61sL2oOBY362qM3lon1gyExkL0=\" crossorigin=\"anonymous\"
+        />\n\n\t\t<!-- Custom styles for this template -->\n\t\t<link href=\"/static/css/main.css?t=1683696976\"
+        rel=\"stylesheet\">\n\n\t\t<!-- Core JavaScript -->\n\t\t<script src=\"https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js\"
+        integrity=\"sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4=\" crossorigin=\"anonymous\"></script>\n\t\t<script
+        src=\"https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.3.7/js/bootstrap.min.js\"
+        integrity=\"sha256-U5ZEeKfGNOja007MMD3YBI0A3OSZOQbeG6z2f2Y0hu8=\" crossorigin=\"anonymous\"></script>\n\t\t<script
+        src=\"https://cdnjs.cloudflare.com/ajax/libs/markdown-it/8.3.1/markdown-it.min.js\"
+        integrity=\"sha256-3WZyZQOe+ql3pLo90lrkRtALrlniGdnf//gRpW0UQks=\" crossorigin=\"anonymous\"></script>\n\t\t<!--
+        Modified to not apply border-radius to selectpickers and stuff so our navbar
+        looks cool -->\n\t\t<script src=\"/static/js/bootstrap-select.min.js?t=1623304983\"></script>\n\t\t<script
+        src=\"/static/js/main.min.js?t=1683696976\"></script>\n\n\t\t<!-- HTML5 shim
+        and Respond.js for IE8 support of HTML5 elements and media queries -->\n\t\t<!--[if
+        lt IE 9]>\n\t\t\t<script src=\"https://oss.maxcdn.com/html5shiv/3.7.3/html5shiv.min.js\"></script>\n\t\t\t<script
+        src=\"https://oss.maxcdn.com/respond/1.4.2/respond.min.js\"></script>\n\t\t<![endif]-->\n\n\t\t<link
+        rel=\"search\" type=\"application/opensearchdescription+xml\" title=\"Nyaa.si\"
+        href=\"/static/search.xml\">\n\t</head>\n\t<body>\n\t\t<!-- Fixed navbar -->\n\t\t<nav
+        class=\"navbar navbar-default navbar-static-top navbar-inverse\">\n\t\t\t<div
+        class=\"container\">\n\t\t\t\t<div class=\"navbar-header\">\n\t\t\t\t\t<button
+        type=\"button\" class=\"navbar-toggle collapsed\" data-toggle=\"collapse\"
+        data-target=\"#navbar\" aria-expanded=\"false\" aria-controls=\"navbar\">\n\t\t\t\t\t<span
+        class=\"sr-only\">Toggle navigation</span>\n\t\t\t\t\t<span class=\"icon-bar\"></span>\n\t\t\t\t\t<span
+        class=\"icon-bar\"></span>\n\t\t\t\t\t<span class=\"icon-bar\"></span>\n\t\t\t\t\t</button>\n\t\t\t\t\t<a
+        class=\"navbar-brand\" href=\"/\">Nyaa</a>\n\t\t\t\t</div><!--/.navbar-header
+        -->\n\t\t\t\t<div id=\"navbar\" class=\"navbar-collapse collapse\">\n\t\t\t\t\t<ul
+        class=\"nav navbar-nav\">\n\t\t\t\t\t\t<li ><a href=\"/upload\">Upload</a></li>\n\t\t\t\t\t\t<li
+        class=\"dropdown\">\n\t\t\t\t\t\t\t<a href=\"#\" class=\"dropdown-toggle\"
+        data-toggle=\"dropdown\" role=\"button\" aria-haspopup=\"true\" aria-expanded=\"false\">\n\t\t\t\t\t\t\t\tInfo\n\t\t\t\t\t\t\t\t<span
+        class=\"caret\"></span>\n\t\t\t\t\t\t\t</a>\n\t\t\t\t\t\t\t<ul class=\"dropdown-menu\">\n\t\t\t\t\t\t\t\t<li
+        ><a href=\"/rules\">Rules</a></li>\n\t\t\t\t\t\t\t\t<li ><a href=\"/help\">Help</a></li>\n\t\t\t\t\t\t\t</ul>\n\t\t\t\t\t\t</li>\n\t\t\t\t\t\t<li><a
+        href=\"/?page=rss&amp;c=3_1&amp;f=2\">RSS</a></li>\n\t\t\t\t\t\t<li><a href=\"https://twitter.com/NyaaV2\">Twitter</a></li>\n\t\t\t\t\t\t<li><a
+        href=\"//sukebei.nyaa.si\">Fap</a></li>\n\t\t\t\t\t</ul>\n\n\t\t\t\t\t<ul
+        class=\"nav navbar-nav navbar-right\">\n\t\t\t\t\t\t<li class=\"dropdown\">\n\t\t\t\t\t\t\t<a
+        href=\"#\" class=\"dropdown-toggle visible-lg visible-sm visible-xs\" data-toggle=\"dropdown\"
+        role=\"button\" aria-haspopup=\"true\" aria-expanded=\"false\">\n\t\t\t\t\t\t\t\t<i
+        class=\"fa fa-user fa-fw\"></i>\n\t\t\t\t\t\t\t\tGuest\n\t\t\t\t\t\t\t\t<span
+        class=\"caret\"></span>\n\t\t\t\t\t\t\t</a>\n\t\t\t\t\t\t\t<a href=\"#\" class=\"dropdown-toggle
+        hidden-lg hidden-sm hidden-xs\" data-toggle=\"dropdown\" role=\"button\" aria-haspopup=\"true\"
+        aria-expanded=\"false\">\n\t\t\t\t\t\t\t\t<i class=\"fa fa-user fa-fw\"></i>\n\t\t\t\t\t\t\t\t<span
+        class=\"caret\"></span>\n\t\t\t\t\t\t\t</a>\n\t\t\t\t\t\t\t<ul class=\"dropdown-menu\">\n\t\t\t\t\t\t\t\t<li>\n\t\t\t\t\t\t\t\t\t<a
+        href=\"/login\">\n\t\t\t\t\t\t\t\t\t\t<i class=\"fa fa-sign-in fa-fw\"></i>\n\t\t\t\t\t\t\t\t\t\tLogin\n\t\t\t\t\t\t\t\t\t</a>\n\t\t\t\t\t\t\t\t</li>\n\t\t\t\t\t\t\t\t<li>\n\t\t\t\t\t\t\t\t\t<a
+        href=\"/register\">\n\t\t\t\t\t\t\t\t\t\t<i class=\"fa fa-pencil fa-fw\"></i>\n\t\t\t\t\t\t\t\t\t\tRegister\n\t\t\t\t\t\t\t\t\t</a>\n\t\t\t\t\t\t\t\t</li>\n\t\t\t\t\t\t\t</ul>\n\t\t\t\t\t\t</li>\n\t\t\t\t\t</ul>\n\n\n\n\t\t\t\t\t<div
+        class=\"search-container visible-xs visible-sm\">\n\t\t\t\t\t\t<form class=\"navbar-form
+        navbar-right form\" action=\"/\" method=\"get\">\n\n\t\t\t\t\t\t\t<input type=\"text\"
+        class=\"form-control\" name=\"q\" placeholder=\"Search...\" value=\"\">\n\t\t\t\t\t\t\t<br>\n\n\t\t\t\t\t\t\t<select
+        class=\"form-control\" title=\"Filter\" data-width=\"120px\" name=\"f\">\n\t\t\t\t\t\t\t\t<option
+        value=\"0\" title=\"No filter\" selected>No filter</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"1\" title=\"No remakes\" >No remakes</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"2\" title=\"Trusted only\" selected>Trusted only</option>\n\t\t\t\t\t\t\t</select>\n\n\t\t\t\t\t\t\t<br>\n\n\t\t\t\t\t\t\t<select
+        class=\"form-control\" title=\"Category\" data-width=\"200px\" name=\"c\">\n\t\t\t\t\t\t\t\t<option
+        value=\"0_0\" title=\"All categories\" selected>\n\t\t\t\t\t\t\t\t\tAll categories\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"1_0\" title=\"Anime\" >\n\t\t\t\t\t\t\t\t\tAnime\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"1_1\" title=\"Anime - AMV\" >\n\t\t\t\t\t\t\t\t\t- Anime Music Video\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"1_2\" title=\"Anime - English\" >\n\t\t\t\t\t\t\t\t\t- English-translated\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"1_3\" title=\"Anime - Non-English\" >\n\t\t\t\t\t\t\t\t\t- Non-English-translated\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"1_4\" title=\"Anime - Raw\" >\n\t\t\t\t\t\t\t\t\t- Raw\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"2_0\" title=\"Audio\" >\n\t\t\t\t\t\t\t\t\tAudio\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"2_1\" title=\"Audio - Lossless\" >\n\t\t\t\t\t\t\t\t\t- Lossless\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"2_2\" title=\"Audio - Lossy\" >\n\t\t\t\t\t\t\t\t\t- Lossy\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"3_0\" title=\"Literature\" >\n\t\t\t\t\t\t\t\t\tLiterature\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"3_1\" title=\"Literature - English\" selected>\n\t\t\t\t\t\t\t\t\t-
+        English-translated\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option value=\"3_2\"
+        title=\"Literature - Non-English\" >\n\t\t\t\t\t\t\t\t\t- Non-English-translated\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"3_3\" title=\"Literature - Raw\" >\n\t\t\t\t\t\t\t\t\t- Raw\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"4_0\" title=\"Live Action\" >\n\t\t\t\t\t\t\t\t\tLive Action\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"4_1\" title=\"Live Action - English\" >\n\t\t\t\t\t\t\t\t\t- English-translated\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"4_2\" title=\"Live Action - Idol/PV\" >\n\t\t\t\t\t\t\t\t\t- Idol/Promotional
+        Video\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option value=\"4_3\" title=\"Live
+        Action - Non-English\" >\n\t\t\t\t\t\t\t\t\t- Non-English-translated\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"4_4\" title=\"Live Action - Raw\" >\n\t\t\t\t\t\t\t\t\t- Raw\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"5_0\" title=\"Pictures\" >\n\t\t\t\t\t\t\t\t\tPictures\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"5_1\" title=\"Pictures - Graphics\" >\n\t\t\t\t\t\t\t\t\t- Graphics\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"5_2\" title=\"Pictures - Photos\" >\n\t\t\t\t\t\t\t\t\t- Photos\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"6_0\" title=\"Software\" >\n\t\t\t\t\t\t\t\t\tSoftware\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"6_1\" title=\"Software - Apps\" >\n\t\t\t\t\t\t\t\t\t- Applications\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"6_2\" title=\"Software - Games\" >\n\t\t\t\t\t\t\t\t\t- Games\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t</select>\n\n\t\t\t\t\t\t\t<br>\n\n\t\t\t\t\t\t\t<button
+        class=\"btn btn-primary form-control\" type=\"submit\">\n\t\t\t\t\t\t\t\t<i
+        class=\"fa fa-search fa-fw\"></i> Search\n\t\t\t\t\t\t\t</button>\n\t\t\t\t\t\t</form>\n\t\t\t\t\t</div><!--/.search-container
+        -->\n\n\t\t\t\t\t<form class=\"navbar-form navbar-right form\" action=\"/\"
+        method=\"get\">\n\t\t\t\t\t\t<div class=\"input-group search-container hidden-xs
+        hidden-sm\">\n\t\t\t\t\t\t\t<div class=\"input-group-btn nav-filter\" id=\"navFilter-criteria\">\n\t\t\t\t\t\t\t\t<select
+        class=\"selectpicker show-tick\" title=\"Filter\" data-width=\"120px\" name=\"f\">\n\t\t\t\t\t\t\t\t\t<option
+        value=\"0\" title=\"No filter\" selected>No filter</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"1\" title=\"No remakes\" >No remakes</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"2\" title=\"Trusted only\" selected>Trusted only</option>\n\t\t\t\t\t\t\t\t</select>\n\t\t\t\t\t\t\t</div>\n\n\t\t\t\t\t\t\t<div
+        class=\"input-group-btn nav-filter\" id=\"navFilter-category\">\n\t\t\t\t\t\t\t\t<!--\n\t\t\t\t\t\t\t\t\tOn
+        narrow viewports, there isn't enough room to fit the full stuff in the selectpicker,
+        so we show a full-width one on wide viewports, but squish it on narrow ones.\n\t\t\t\t\t\t\t\t-->\n\t\t\t\t\t\t\t\t<select
+        class=\"selectpicker show-tick\" title=\"Category\" data-width=\"130px\" name=\"c\">\n\t\t\t\t\t\t\t\t\t<option
+        value=\"0_0\" title=\"All categories\" selected>\n\t\t\t\t\t\t\t\t\t\tAll
+        categories\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option value=\"1_0\"
+        title=\"Anime\" >\n\t\t\t\t\t\t\t\t\t\tAnime\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"1_1\" title=\"Anime - AMV\" >\n\t\t\t\t\t\t\t\t\t\t- Anime Music Video\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"1_2\" title=\"Anime - English\" >\n\t\t\t\t\t\t\t\t\t\t- English-translated\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"1_3\" title=\"Anime - Non-English\" >\n\t\t\t\t\t\t\t\t\t\t- Non-English-translated\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"1_4\" title=\"Anime - Raw\" >\n\t\t\t\t\t\t\t\t\t\t- Raw\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"2_0\" title=\"Audio\" >\n\t\t\t\t\t\t\t\t\t\tAudio\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"2_1\" title=\"Audio - Lossless\" >\n\t\t\t\t\t\t\t\t\t\t- Lossless\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"2_2\" title=\"Audio - Lossy\" >\n\t\t\t\t\t\t\t\t\t\t- Lossy\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"3_0\" title=\"Literature\" >\n\t\t\t\t\t\t\t\t\t\tLiterature\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"3_1\" title=\"Literature - English\" selected>\n\t\t\t\t\t\t\t\t\t\t-
+        English-translated\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"3_2\" title=\"Literature - Non-English\" >\n\t\t\t\t\t\t\t\t\t\t-
+        Non-English-translated\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"3_3\" title=\"Literature - Raw\" >\n\t\t\t\t\t\t\t\t\t\t- Raw\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"4_0\" title=\"Live Action\" >\n\t\t\t\t\t\t\t\t\t\tLive Action\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"4_1\" title=\"Live Action - English\" >\n\t\t\t\t\t\t\t\t\t\t- English-translated\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"4_2\" title=\"Live Action - Idol/PV\" >\n\t\t\t\t\t\t\t\t\t\t- Idol/Promotional
+        Video\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option value=\"4_3\"
+        title=\"Live Action - Non-English\" >\n\t\t\t\t\t\t\t\t\t\t- Non-English-translated\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"4_4\" title=\"Live Action - Raw\" >\n\t\t\t\t\t\t\t\t\t\t- Raw\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"5_0\" title=\"Pictures\" >\n\t\t\t\t\t\t\t\t\t\tPictures\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"5_1\" title=\"Pictures - Graphics\" >\n\t\t\t\t\t\t\t\t\t\t- Graphics\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"5_2\" title=\"Pictures - Photos\" >\n\t\t\t\t\t\t\t\t\t\t- Photos\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"6_0\" title=\"Software\" >\n\t\t\t\t\t\t\t\t\t\tSoftware\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"6_1\" title=\"Software - Apps\" >\n\t\t\t\t\t\t\t\t\t\t- Applications\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"6_2\" title=\"Software - Games\" >\n\t\t\t\t\t\t\t\t\t\t- Games\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t</select>\n\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t<input
+        type=\"text\" class=\"form-control search-bar\" name=\"q\" placeholder=\"Search...\"
+        value=\"\" />\n\t\t\t\t\t\t\t<div class=\"input-group-btn search-btn\">\n\t\t\t\t\t\t\t\t<button
+        class=\"btn btn-primary\" type=\"submit\">\n\t\t\t\t\t\t\t\t\t<i class=\"fa
+        fa-search fa-fw\"></i>\n\t\t\t\t\t\t\t\t</button>\n\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t</div>\n\t\t\t\t\t</form>\n\t\t\t\t</div><!--/.nav-collapse
+        -->\n\t\t\t</div><!--/.container -->\n\t\t</nav>\n\n\t\t<div class=\"container\">\n\n\n\n\n\n<div
+        class=\"table-responsive\">\n\t<table class=\"table table-bordered table-hover
+        table-striped torrent-list\">\n\t\t<thead>\n\t\t\t<tr>\n\t\t\t\t<th class=\"hdr-category
+        text-center\" style=\"width:80px;\">Category</th>\n\t\t\t\t<th class=\"hdr-name\"
+        style=\"width:auto;\">Name</th>\n\t\t\t\t<th class=\"hdr-comments sorting
+        text-center\" title=\"Comments\" style=\"width:50px;\"><a href=\"/?f=2&amp;c=3_1&amp;q=&amp;s=comments&amp;o=desc\"></a><i
+        class=\"fa fa-comments-o\"></i></th>\n\t\t\t\t<th class=\"hdr-link text-center\"
+        style=\"width:70px;\">Link</th>\n\t\t\t\t<th class=\"hdr-size sorting text-center\"
+        style=\"width:100px;\"><a href=\"/?f=2&amp;c=3_1&amp;q=&amp;s=size&amp;o=desc\"></a>Size</th>\n\t\t\t\t<th
+        class=\"hdr-date sorting_desc text-center\" title=\"In UTC\" style=\"width:140px;\"><a
+        href=\"/?f=2&amp;c=3_1&amp;q=&amp;s=id&amp;o=asc\"></a>Date</th>\n\n\t\t\t\t<th
+        class=\"hdr-seeders sorting text-center\" title=\"Seeders\" style=\"width:50px;\"><a
+        href=\"/?f=2&amp;c=3_1&amp;q=&amp;s=seeders&amp;o=desc\"></a><i class=\"fa
+        fa-arrow-up\" aria-hidden=\"true\"></i></th>\n\t\t\t\t<th class=\"hdr-leechers
+        sorting text-center\" title=\"Leechers\" style=\"width:50px;\"><a href=\"/?f=2&amp;c=3_1&amp;q=&amp;s=leechers&amp;o=desc\"></a><i
+        class=\"fa fa-arrow-down\" aria-hidden=\"true\"></i></th>\n\t\t\t\t<th class=\"hdr-downloads
+        sorting text-center\" title=\"Completed downloads\" style=\"width:50px;\"><a
+        href=\"/?f=2&amp;c=3_1&amp;q=&amp;s=downloads&amp;o=desc\"></a><i class=\"fa
+        fa-check\" aria-hidden=\"true\"></i></th>\n\t\t\t</tr>\n\t\t</thead>\n\t\t<tbody>\n\t\t\t<tr
+        class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a href=\"/?c=3_1\" title=\"Literature
+        - English-translated\">\n\t\t\t\t\t\t<img src=\"/static/img/icons/nyaa/3_1.png\"
+        alt=\"Literature - English-translated\" class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        colspan=\"2\">\n\t\t\t\t\t<a href=\"/view/7283\" title=\"[ems]Sakura Tsuushin
+        Vol 11.zip\">[ems]Sakura Tsuushin Vol 11.zip</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/7283.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:3c11a7c57d55e4b218d3877563e4dd47630e29cf&amp;dn=%5Bems%5DSakura%20Tsuushin%20Vol%2011.zip&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">38.4
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1214191440\">2008-06-23
+        03:24</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_1\" title=\"Literature - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/3_1.png\" alt=\"Literature - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/7282\" title=\"[ems]Sakura_Tsuushin_V11_C120-121.zip\">[ems]Sakura_Tsuushin_V11_C120-121.zip</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/7282.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:230d5591d402001977571631c1e661f342011622&amp;dn=%5Bems%5DSakura_Tsuushin_V11_C120-121.zip&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">6.3
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1214191440\">2008-06-23
+        03:24</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_1\" title=\"Literature - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/3_1.png\" alt=\"Literature - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/7281\" title=\"[ems]HEN_V04_C040-041.zip\">[ems]HEN_V04_C040-041.zip</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/7281.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:adde05964e82530caf1fe4eef49b1a3841b65efb&amp;dn=%5Bems%5DHEN_V04_C040-041.zip&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">8.6
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1214191440\">2008-06-23
+        03:24</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_1\" title=\"Literature - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/3_1.png\" alt=\"Literature - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/6520\" title=\"[ems]HEN_V04_C039.zip\">[ems]HEN_V04_C039.zip</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/6520.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:a6fa551359b23b042889916ee1661124b9401cf2&amp;dn=%5Bems%5DHEN_V04_C039.zip&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">5.1
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1214191440\">2008-06-23
+        03:24</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_1\" title=\"Literature - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/3_1.png\" alt=\"Literature - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/6452\" title=\"[D-M]Fist of the North Star v03 c02\">[D-M]Fist
+        of the North Star v03 c02</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/6452.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:0bc283085237d31b6743a417a33f440937642222&amp;dn=%5BD-M%5DFist%20of%20the%20North%20Star%20v03%20c02&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">4.3
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1214191440\">2008-06-23
+        03:24</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_1\" title=\"Literature - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/3_1.png\" alt=\"Literature - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/6407\" title=\"[ems]Sakura_Tsuushin_V11_C119.zip\">[ems]Sakura_Tsuushin_V11_C119.zip</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/6407.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:2ddceed401cf561f70c85c118242b52fde8439db&amp;dn=%5Bems%5DSakura_Tsuushin_V11_C119.zip&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">4.1
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1214191440\">2008-06-23
+        03:24</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_1\" title=\"Literature - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/3_1.png\" alt=\"Literature - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/6258\" title=\"[ems]Yume_de_Aetara_V09_C067.zip\">[ems]Yume_de_Aetara_V09_C067.zip</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/6258.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:9dd64139c1c1a3a3bc1202323dff26978c25792a&amp;dn=%5Bems%5DYume_de_Aetara_V09_C067.zip&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">6.7
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1214191440\">2008-06-23
+        03:24</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_1\" title=\"Literature - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/3_1.png\" alt=\"Literature - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/6242\" title=\"[D-M_M-S]Worst_v11_c041\">[D-M_M-S]Worst_v11_c041</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/6242.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:0c766298bf4bf9303334e0417f11ce9795f4ff7f&amp;dn=%5BD-M_M-S%5DWorst_v11_c041&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">15.6
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1214191440\">2008-06-23
+        03:24</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_1\" title=\"Literature - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/3_1.png\" alt=\"Literature - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/5950\" title=\"[ems]Sakura_Tsuushin_V11_C118.zip\">[ems]Sakura_Tsuushin_V11_C118.zip</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/5950.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:0ea5daa3d1fd4572fc08aac70e28f7e81b69a544&amp;dn=%5Bems%5DSakura_Tsuushin_V11_C118.zip&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">3.2
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1214191440\">2008-06-23
+        03:24</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_1\" title=\"Literature - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/3_1.png\" alt=\"Literature - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/5949\" title=\"[ems]HEN_V04_C038.zip\">[ems]HEN_V04_C038.zip</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/5949.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:78616c7f620362a26cda085906e387fbcf037a2a&amp;dn=%5Bems%5DHEN_V04_C038.zip&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">4.9
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1214191440\">2008-06-23
+        03:24</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_1\" title=\"Literature - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/3_1.png\" alt=\"Literature - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/5510\" title=\"[ems]Yume_de_Aetara_V09_C066.zip\">[ems]Yume_de_Aetara_V09_C066.zip</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/5510.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:50284e8a24a9c857f24299bd2b588130ec85f852&amp;dn=%5Bems%5DYume_de_Aetara_V09_C066.zip&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">8.4
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1214191440\">2008-06-23
+        03:24</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_1\" title=\"Literature - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/3_1.png\" alt=\"Literature - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/4933\" title=\"[ems]HEN_V04_C037.zip\">[ems]HEN_V04_C037.zip</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/4933.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:076469721d114d5f91489aac329a66eacc7a884e&amp;dn=%5Bems%5DHEN_V04_C037.zip&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">5.9
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1214191440\">2008-06-23
+        03:24</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_1\" title=\"Literature - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/3_1.png\" alt=\"Literature - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/4373\" title=\"[ems]HEN_V03.zip\">[ems]HEN_V03.zip</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/4373.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:327c2f31ee8ace890adb772816c5635ae6d115a0&amp;dn=%5Bems%5DHEN_V03.zip&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">55.3
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1214191440\">2008-06-23
+        03:24</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_1\" title=\"Literature - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/3_1.png\" alt=\"Literature - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/4372\" title=\"[ems]HEN_V03_C036.zip\">[ems]HEN_V03_C036.zip</a>\n\t\t\t\t</td>\n\t\t\t\t<td
+        class=\"text-center\">\n\t\t\t\t\t<a href=\"/download/4372.torrent\"><i class=\"fa
+        fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a href=\"magnet:?xt=urn:btih:59cd1134a89b462db87401dce7bac42b5df53837&amp;dn=%5Bems%5DHEN_V03_C036.zip&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">5.8
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1214191440\">2008-06-23
+        03:24</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t\t<tr class=\"success\">\n\t\t\t\t<td>\n\t\t\t\t\t<a
+        href=\"/?c=3_1\" title=\"Literature - English-translated\">\n\t\t\t\t\t\t<img
+        src=\"/static/img/icons/nyaa/3_1.png\" alt=\"Literature - English-translated\"
+        class=\"category-icon\">\n\t\t\t\t\t</a>\n\t\t\t\t</td>\n\t\t\t\t<td colspan=\"2\">\n\t\t\t\t\t<a
+        href=\"/view/2972\" title=\"[D-M]Fist of the North Star v03 c01\">[D-M]Fist
+        of the North Star v03 c01</a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">\n\t\t\t\t\t<a
+        href=\"/download/2972.torrent\"><i class=\"fa fa-fw fa-download\"></i></a>\n\t\t\t\t\t<a
+        href=\"magnet:?xt=urn:btih:d27d4910fa2ed4895e047c1b3e8b5ca0e03332fc&amp;dn=%5BD-M%5DFist%20of%20the%20North%20Star%20v03%20c01&amp;tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&amp;tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce\"><i
+        class=\"fa fa-fw fa-magnet\"></i></a>\n\t\t\t\t</td>\n\t\t\t\t<td class=\"text-center\">6.9
+        MiB</td>\n\t\t\t\t<td class=\"text-center\" data-timestamp=\"1214191440\">2008-06-23
+        03:24</td>\n\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td class=\"text-center\">0</td>\n\t\t\t\t<td
+        class=\"text-center\">0</td>\n\t\t\t</tr>\n\t\t</tbody>\n\t</table>\n</div>\n\n<div
+        class=\"center\">\n\t<nav>\n  <ul class=\"pagination\">\n    <li><a rel=\"prev\"
+        href=\"/?f=2&amp;c=3_1&amp;q=&amp;p=81\">&laquo;</a></li>\n        <li><a
+        href=\"/?f=2&amp;c=3_1&amp;q=&amp;p=1\">1</a></li>\n        <li><a href=\"/?f=2&amp;c=3_1&amp;q=&amp;p=2\">2</a></li>\n
+        \     <li class=\"disabled\"><a href=\"#\">\u2026</a></li>\n        <li><a
+        href=\"/?f=2&amp;c=3_1&amp;q=&amp;p=76\">76</a></li>\n        <li><a href=\"/?f=2&amp;c=3_1&amp;q=&amp;p=77\">77</a></li>\n
+        \       <li><a href=\"/?f=2&amp;c=3_1&amp;q=&amp;p=78\">78</a></li>\n        <li><a
+        href=\"/?f=2&amp;c=3_1&amp;q=&amp;p=79\">79</a></li>\n        <li><a href=\"/?f=2&amp;c=3_1&amp;q=&amp;p=80\">80</a></li>\n
+        \       <li><a href=\"/?f=2&amp;c=3_1&amp;q=&amp;p=81\">81</a></li>\n        <li
+        class=\"active\"><a href=\"#\">82 <span class=\"sr-only\">(current)</span></a></li>\n\n
+        \   <li class=\"disabled\"><a href=\"#\">&raquo;</a></li>\n</ul>\n</nav>\n\n</div>\n\t\t</div>
+        <!-- /container -->\n\n\t\t<footer style=\"text-align: center;\">\n\t\t\t<p>Dark
+        Mode: <a href=\"#\" id=\"themeToggle\">Toggle</a></p>\n\t\t</footer>\n\t</body>\n</html>"
+    headers:
+      Cache-Control:
+      - no-cache, no-store, must-revalidate
+      Connection:
+      - keep-alive
+      Content-Security-Policy:
+      - upgrade-insecure-requests;
+      Content-Type:
+      - text/html; charset=utf-8
+      Keep-Alive:
+      - timeout=60
+      Referrer-Policy:
+      - same-origin
+      Server:
+      - ddos-guard
+      Transfer-Encoding:
+      - chunked
+      X-Proxy-Cache:
+      - MISS
+      X-Robots-Tag:
+      - noarchive
+      content-length:
+      - '32750'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+    method: GET
+    uri: https://nyaa.si/?f=2&c=3_1&q=&p=83
+  response:
+    body:
+      string: "<!DOCTYPE html>\n<html lang=\"en\">\n\t<head>\n\t\t<meta charset=\"utf-8\">\n\t\t<title>404
+        Not Found :: Nyaa</title>\n\n\t\t<meta name=\"viewport\" content=\"width=480px\">\n\t\t<meta
+        http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n\t\t<link rel=\"shortcut
+        icon\" type=\"image/png\" href=\"/static/favicon.png\">\n\t\t<link rel=\"icon\"
+        type=\"image/png\" href=\"/static/favicon.png\">\n\t\t<link rel=\"mask-icon\"
+        href=\"/static/pinned-tab.svg\" color=\"#3582F7\">\n\t\t<link rel=\"alternate\"
+        type=\"application/rss+xml\" href=\"https://nyaa.si/?page=rss\" />\n\n\t\t<meta
+        property=\"og:site_name\" content=\"Nyaa\">\n\t\t<meta property=\"og:title\"
+        content=\"404 Not Found :: Nyaa\">\n\t\t<meta property=\"og:image\" content=\"/static/img/avatar/default.png\">\n<meta
+        property=\"og:description\" content=\"Nothing here.\">\n\n\t\t<!-- Bootstrap
+        core CSS -->\n\t\t<!--\n\t\t\tNote: This has been customized at http://getbootstrap.com/customize/
+        to\n\t\t\tset the column breakpoint to tablet mode, instead of mobile. This
+        is to\n\t\t\tmake the navbar not look awful on tablets.\n\t\t-->\n\t\t<link
+        href=\"/static/css/bootstrap.min.css?t=1608007388\" rel=\"stylesheet\" id=\"bsThemeLink\">\n\t\t<link
+        href=\"/static/css/bootstrap-xl-mod.css?t=1608007388\" rel=\"stylesheet\">\n\t\t<!--\n\t\t\tThis
+        theme changer script needs to be inline and right under the above stylesheet
+        link to prevent FOUC (Flash Of Unstyled Content)\n\t\t\tDevelopment version
+        is commented out in static/js/main.js at the bottom of the file\n\t\t-->\n\t\t<script>function
+        toggleDarkMode(){\"dark\"===localStorage.getItem(\"theme\")?setThemeLight():setThemeDark()}function
+        setThemeDark(){bsThemeLink.href=\"/static/css/bootstrap-dark.min.css?t=1608007388\",localStorage.setItem(\"theme\",\"dark\"),document.body!==null&&document.body.classList.add('dark')}function
+        setThemeLight(){bsThemeLink.href=\"/static/css/bootstrap.min.css?t=1608007388\",localStorage.setItem(\"theme\",\"light\"),document.body!==null&&document.body.classList.remove('dark')}if(\"undefined\"!=typeof
+        Storage){var bsThemeLink=document.getElementById(\"bsThemeLink\");\"dark\"===localStorage.getItem(\"theme\")&&setThemeDark()}</script>\n\t\t<script>window.markdown_proxy_images=true;</script>\n\t\t<link
+        rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/bootstrap-select/1.12.2/css/bootstrap-select.min.css\"
+        integrity=\"sha256-an4uqLnVJ2flr7w0U74xiF4PJjO2N5Df91R2CUmCLCA=\" crossorigin=\"anonymous\"
+        />\n\t\t<link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css\"
+        integrity=\"sha256-eZrrJcwDc/3uDhsdt61sL2oOBY362qM3lon1gyExkL0=\" crossorigin=\"anonymous\"
+        />\n\n\t\t<!-- Custom styles for this template -->\n\t\t<link href=\"/static/css/main.css?t=1683696976\"
+        rel=\"stylesheet\">\n\n\t\t<!-- Core JavaScript -->\n\t\t<script src=\"https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js\"
+        integrity=\"sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4=\" crossorigin=\"anonymous\"></script>\n\t\t<script
+        src=\"https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.3.7/js/bootstrap.min.js\"
+        integrity=\"sha256-U5ZEeKfGNOja007MMD3YBI0A3OSZOQbeG6z2f2Y0hu8=\" crossorigin=\"anonymous\"></script>\n\t\t<script
+        src=\"https://cdnjs.cloudflare.com/ajax/libs/markdown-it/8.3.1/markdown-it.min.js\"
+        integrity=\"sha256-3WZyZQOe+ql3pLo90lrkRtALrlniGdnf//gRpW0UQks=\" crossorigin=\"anonymous\"></script>\n\t\t<!--
+        Modified to not apply border-radius to selectpickers and stuff so our navbar
+        looks cool -->\n\t\t<script src=\"/static/js/bootstrap-select.min.js?t=1623304983\"></script>\n\t\t<script
+        src=\"/static/js/main.min.js?t=1683696976\"></script>\n\n\t\t<!-- HTML5 shim
+        and Respond.js for IE8 support of HTML5 elements and media queries -->\n\t\t<!--[if
+        lt IE 9]>\n\t\t\t<script src=\"https://oss.maxcdn.com/html5shiv/3.7.3/html5shiv.min.js\"></script>\n\t\t\t<script
+        src=\"https://oss.maxcdn.com/respond/1.4.2/respond.min.js\"></script>\n\t\t<![endif]-->\n\n\t\t<link
+        rel=\"search\" type=\"application/opensearchdescription+xml\" title=\"Nyaa.si\"
+        href=\"/static/search.xml\">\n\t</head>\n\t<body>\n\t\t<!-- Fixed navbar -->\n\t\t<nav
+        class=\"navbar navbar-default navbar-static-top navbar-inverse\">\n\t\t\t<div
+        class=\"container\">\n\t\t\t\t<div class=\"navbar-header\">\n\t\t\t\t\t<button
+        type=\"button\" class=\"navbar-toggle collapsed\" data-toggle=\"collapse\"
+        data-target=\"#navbar\" aria-expanded=\"false\" aria-controls=\"navbar\">\n\t\t\t\t\t<span
+        class=\"sr-only\">Toggle navigation</span>\n\t\t\t\t\t<span class=\"icon-bar\"></span>\n\t\t\t\t\t<span
+        class=\"icon-bar\"></span>\n\t\t\t\t\t<span class=\"icon-bar\"></span>\n\t\t\t\t\t</button>\n\t\t\t\t\t<a
+        class=\"navbar-brand\" href=\"/\">Nyaa</a>\n\t\t\t\t</div><!--/.navbar-header
+        -->\n\t\t\t\t<div id=\"navbar\" class=\"navbar-collapse collapse\">\n\t\t\t\t\t<ul
+        class=\"nav navbar-nav\">\n\t\t\t\t\t\t<li ><a href=\"/upload\">Upload</a></li>\n\t\t\t\t\t\t<li
+        class=\"dropdown\">\n\t\t\t\t\t\t\t<a href=\"#\" class=\"dropdown-toggle\"
+        data-toggle=\"dropdown\" role=\"button\" aria-haspopup=\"true\" aria-expanded=\"false\">\n\t\t\t\t\t\t\t\tInfo\n\t\t\t\t\t\t\t\t<span
+        class=\"caret\"></span>\n\t\t\t\t\t\t\t</a>\n\t\t\t\t\t\t\t<ul class=\"dropdown-menu\">\n\t\t\t\t\t\t\t\t<li
+        ><a href=\"/rules\">Rules</a></li>\n\t\t\t\t\t\t\t\t<li ><a href=\"/help\">Help</a></li>\n\t\t\t\t\t\t\t</ul>\n\t\t\t\t\t\t</li>\n\t\t\t\t\t\t<li><a
+        href=\"/?page=rss\">RSS</a></li>\n\t\t\t\t\t\t<li><a href=\"https://twitter.com/NyaaV2\">Twitter</a></li>\n\t\t\t\t\t\t<li><a
+        href=\"//sukebei.nyaa.si\">Fap</a></li>\n\t\t\t\t\t</ul>\n\n\t\t\t\t\t<ul
+        class=\"nav navbar-nav navbar-right\">\n\t\t\t\t\t\t<li class=\"dropdown\">\n\t\t\t\t\t\t\t<a
+        href=\"#\" class=\"dropdown-toggle visible-lg visible-sm visible-xs\" data-toggle=\"dropdown\"
+        role=\"button\" aria-haspopup=\"true\" aria-expanded=\"false\">\n\t\t\t\t\t\t\t\t<i
+        class=\"fa fa-user fa-fw\"></i>\n\t\t\t\t\t\t\t\tGuest\n\t\t\t\t\t\t\t\t<span
+        class=\"caret\"></span>\n\t\t\t\t\t\t\t</a>\n\t\t\t\t\t\t\t<a href=\"#\" class=\"dropdown-toggle
+        hidden-lg hidden-sm hidden-xs\" data-toggle=\"dropdown\" role=\"button\" aria-haspopup=\"true\"
+        aria-expanded=\"false\">\n\t\t\t\t\t\t\t\t<i class=\"fa fa-user fa-fw\"></i>\n\t\t\t\t\t\t\t\t<span
+        class=\"caret\"></span>\n\t\t\t\t\t\t\t</a>\n\t\t\t\t\t\t\t<ul class=\"dropdown-menu\">\n\t\t\t\t\t\t\t\t<li>\n\t\t\t\t\t\t\t\t\t<a
+        href=\"/login\">\n\t\t\t\t\t\t\t\t\t\t<i class=\"fa fa-sign-in fa-fw\"></i>\n\t\t\t\t\t\t\t\t\t\tLogin\n\t\t\t\t\t\t\t\t\t</a>\n\t\t\t\t\t\t\t\t</li>\n\t\t\t\t\t\t\t\t<li>\n\t\t\t\t\t\t\t\t\t<a
+        href=\"/register\">\n\t\t\t\t\t\t\t\t\t\t<i class=\"fa fa-pencil fa-fw\"></i>\n\t\t\t\t\t\t\t\t\t\tRegister\n\t\t\t\t\t\t\t\t\t</a>\n\t\t\t\t\t\t\t\t</li>\n\t\t\t\t\t\t\t</ul>\n\t\t\t\t\t\t</li>\n\t\t\t\t\t</ul>\n\n\n\n\t\t\t\t\t<div
+        class=\"search-container visible-xs visible-sm\">\n\t\t\t\t\t\t<form class=\"navbar-form
+        navbar-right form\" action=\"/\" method=\"get\">\n\n\t\t\t\t\t\t\t<input type=\"text\"
+        class=\"form-control\" name=\"q\" placeholder=\"Search...\" value=\"\">\n\t\t\t\t\t\t\t<br>\n\n\t\t\t\t\t\t\t<select
+        class=\"form-control\" title=\"Filter\" data-width=\"120px\" name=\"f\">\n\t\t\t\t\t\t\t\t<option
+        value=\"0\" title=\"No filter\" selected>No filter</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"1\" title=\"No remakes\" >No remakes</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"2\" title=\"Trusted only\" >Trusted only</option>\n\t\t\t\t\t\t\t</select>\n\n\t\t\t\t\t\t\t<br>\n\n\t\t\t\t\t\t\t<select
+        class=\"form-control\" title=\"Category\" data-width=\"200px\" name=\"c\">\n\t\t\t\t\t\t\t\t<option
+        value=\"0_0\" title=\"All categories\" selected>\n\t\t\t\t\t\t\t\t\tAll categories\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"1_0\" title=\"Anime\" >\n\t\t\t\t\t\t\t\t\tAnime\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"1_1\" title=\"Anime - AMV\" >\n\t\t\t\t\t\t\t\t\t- Anime Music Video\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"1_2\" title=\"Anime - English\" >\n\t\t\t\t\t\t\t\t\t- English-translated\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"1_3\" title=\"Anime - Non-English\" >\n\t\t\t\t\t\t\t\t\t- Non-English-translated\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"1_4\" title=\"Anime - Raw\" >\n\t\t\t\t\t\t\t\t\t- Raw\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"2_0\" title=\"Audio\" >\n\t\t\t\t\t\t\t\t\tAudio\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"2_1\" title=\"Audio - Lossless\" >\n\t\t\t\t\t\t\t\t\t- Lossless\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"2_2\" title=\"Audio - Lossy\" >\n\t\t\t\t\t\t\t\t\t- Lossy\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"3_0\" title=\"Literature\" >\n\t\t\t\t\t\t\t\t\tLiterature\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"3_1\" title=\"Literature - English\" >\n\t\t\t\t\t\t\t\t\t- English-translated\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"3_2\" title=\"Literature - Non-English\" >\n\t\t\t\t\t\t\t\t\t- Non-English-translated\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"3_3\" title=\"Literature - Raw\" >\n\t\t\t\t\t\t\t\t\t- Raw\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"4_0\" title=\"Live Action\" >\n\t\t\t\t\t\t\t\t\tLive Action\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"4_1\" title=\"Live Action - English\" >\n\t\t\t\t\t\t\t\t\t- English-translated\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"4_2\" title=\"Live Action - Idol/PV\" >\n\t\t\t\t\t\t\t\t\t- Idol/Promotional
+        Video\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option value=\"4_3\" title=\"Live
+        Action - Non-English\" >\n\t\t\t\t\t\t\t\t\t- Non-English-translated\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"4_4\" title=\"Live Action - Raw\" >\n\t\t\t\t\t\t\t\t\t- Raw\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"5_0\" title=\"Pictures\" >\n\t\t\t\t\t\t\t\t\tPictures\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"5_1\" title=\"Pictures - Graphics\" >\n\t\t\t\t\t\t\t\t\t- Graphics\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"5_2\" title=\"Pictures - Photos\" >\n\t\t\t\t\t\t\t\t\t- Photos\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"6_0\" title=\"Software\" >\n\t\t\t\t\t\t\t\t\tSoftware\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"6_1\" title=\"Software - Apps\" >\n\t\t\t\t\t\t\t\t\t- Applications\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t<option
+        value=\"6_2\" title=\"Software - Games\" >\n\t\t\t\t\t\t\t\t\t- Games\n\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t</select>\n\n\t\t\t\t\t\t\t<br>\n\n\t\t\t\t\t\t\t<button
+        class=\"btn btn-primary form-control\" type=\"submit\">\n\t\t\t\t\t\t\t\t<i
+        class=\"fa fa-search fa-fw\"></i> Search\n\t\t\t\t\t\t\t</button>\n\t\t\t\t\t\t</form>\n\t\t\t\t\t</div><!--/.search-container
+        -->\n\n\t\t\t\t\t<form class=\"navbar-form navbar-right form\" action=\"/\"
+        method=\"get\">\n\t\t\t\t\t\t<div class=\"input-group search-container hidden-xs
+        hidden-sm\">\n\t\t\t\t\t\t\t<div class=\"input-group-btn nav-filter\" id=\"navFilter-criteria\">\n\t\t\t\t\t\t\t\t<select
+        class=\"selectpicker show-tick\" title=\"Filter\" data-width=\"120px\" name=\"f\">\n\t\t\t\t\t\t\t\t\t<option
+        value=\"0\" title=\"No filter\" selected>No filter</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"1\" title=\"No remakes\" >No remakes</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"2\" title=\"Trusted only\" >Trusted only</option>\n\t\t\t\t\t\t\t\t</select>\n\t\t\t\t\t\t\t</div>\n\n\t\t\t\t\t\t\t<div
+        class=\"input-group-btn nav-filter\" id=\"navFilter-category\">\n\t\t\t\t\t\t\t\t<!--\n\t\t\t\t\t\t\t\t\tOn
+        narrow viewports, there isn't enough room to fit the full stuff in the selectpicker,
+        so we show a full-width one on wide viewports, but squish it on narrow ones.\n\t\t\t\t\t\t\t\t-->\n\t\t\t\t\t\t\t\t<select
+        class=\"selectpicker show-tick\" title=\"Category\" data-width=\"130px\" name=\"c\">\n\t\t\t\t\t\t\t\t\t<option
+        value=\"0_0\" title=\"All categories\" selected>\n\t\t\t\t\t\t\t\t\t\tAll
+        categories\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option value=\"1_0\"
+        title=\"Anime\" >\n\t\t\t\t\t\t\t\t\t\tAnime\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"1_1\" title=\"Anime - AMV\" >\n\t\t\t\t\t\t\t\t\t\t- Anime Music Video\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"1_2\" title=\"Anime - English\" >\n\t\t\t\t\t\t\t\t\t\t- English-translated\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"1_3\" title=\"Anime - Non-English\" >\n\t\t\t\t\t\t\t\t\t\t- Non-English-translated\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"1_4\" title=\"Anime - Raw\" >\n\t\t\t\t\t\t\t\t\t\t- Raw\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"2_0\" title=\"Audio\" >\n\t\t\t\t\t\t\t\t\t\tAudio\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"2_1\" title=\"Audio - Lossless\" >\n\t\t\t\t\t\t\t\t\t\t- Lossless\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"2_2\" title=\"Audio - Lossy\" >\n\t\t\t\t\t\t\t\t\t\t- Lossy\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"3_0\" title=\"Literature\" >\n\t\t\t\t\t\t\t\t\t\tLiterature\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"3_1\" title=\"Literature - English\" >\n\t\t\t\t\t\t\t\t\t\t- English-translated\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"3_2\" title=\"Literature - Non-English\" >\n\t\t\t\t\t\t\t\t\t\t-
+        Non-English-translated\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"3_3\" title=\"Literature - Raw\" >\n\t\t\t\t\t\t\t\t\t\t- Raw\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"4_0\" title=\"Live Action\" >\n\t\t\t\t\t\t\t\t\t\tLive Action\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"4_1\" title=\"Live Action - English\" >\n\t\t\t\t\t\t\t\t\t\t- English-translated\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"4_2\" title=\"Live Action - Idol/PV\" >\n\t\t\t\t\t\t\t\t\t\t- Idol/Promotional
+        Video\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option value=\"4_3\"
+        title=\"Live Action - Non-English\" >\n\t\t\t\t\t\t\t\t\t\t- Non-English-translated\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"4_4\" title=\"Live Action - Raw\" >\n\t\t\t\t\t\t\t\t\t\t- Raw\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"5_0\" title=\"Pictures\" >\n\t\t\t\t\t\t\t\t\t\tPictures\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"5_1\" title=\"Pictures - Graphics\" >\n\t\t\t\t\t\t\t\t\t\t- Graphics\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"5_2\" title=\"Pictures - Photos\" >\n\t\t\t\t\t\t\t\t\t\t- Photos\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"6_0\" title=\"Software\" >\n\t\t\t\t\t\t\t\t\t\tSoftware\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"6_1\" title=\"Software - Apps\" >\n\t\t\t\t\t\t\t\t\t\t- Applications\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t<option
+        value=\"6_2\" title=\"Software - Games\" >\n\t\t\t\t\t\t\t\t\t\t- Games\n\t\t\t\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t</select>\n\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t<input
+        type=\"text\" class=\"form-control search-bar\" name=\"q\" placeholder=\"Search...\"
+        value=\"\" />\n\t\t\t\t\t\t\t<div class=\"input-group-btn search-btn\">\n\t\t\t\t\t\t\t\t<button
+        class=\"btn btn-primary\" type=\"submit\">\n\t\t\t\t\t\t\t\t\t<i class=\"fa
+        fa-search fa-fw\"></i>\n\t\t\t\t\t\t\t\t</button>\n\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t</div>\n\t\t\t\t\t</form>\n\t\t\t\t</div><!--/.nav-collapse
+        -->\n\t\t\t</div><!--/.container -->\n\t\t</nav>\n\n\t\t<div class=\"container\">\n\n<h1>404
+        Not Found</h1>\n<p>The path you requested does not exist on this server.</p>\n\t\t</div>
+        <!-- /container -->\n\n\t\t<footer style=\"text-align: center;\">\n\t\t\t<p>Dark
+        Mode: <a href=\"#\" id=\"themeToggle\">Toggle</a></p>\n\t\t</footer>\n\t</body>\n</html>"
+    headers:
+      Cache-Control:
+      - no-cache, no-store, must-revalidate
+      Connection:
+      - keep-alive
+      Content-Security-Policy:
+      - upgrade-insecure-requests;
+      Content-Type:
+      - text/html; charset=utf-8
+      Keep-Alive:
+      - timeout=60
+      Referrer-Policy:
+      - same-origin
+      Server:
+      - ddos-guard
+      Transfer-Encoding:
+      - chunked
+      X-Robots-Tag:
+      - noarchive
+      content-length:
+      - '13069'
+    status:
+      code: 404
+      message: NOT FOUND
+version: 1

@@ -1,6 +1,6 @@
 import base64
 import pickle
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from itertools import islice
 from urllib.parse import parse_qs, urlsplit
 
@@ -361,7 +361,7 @@ class TestHashSearch:
 
     @pytest.mark.parametrize('client_class', [NyaaSiClient, SukebeiClient])
     @pytest.mark.parametrize('extra', [Reply(403, body='refused'), _listing(777)], ids=['refusal', 'extra-row'])
-    @pytest.mark.parametrize('forward', ['yield-from', 'for-loop'])
+    @pytest.mark.parametrize('forward', ['yield-from', 'for-loop', 'replace'])
     def test_forwarded_hash_hit_stops_pagination(self, local_server, client_class, extra, forward):
         class ForwardingClient(client_class):
             __endpoint__ = local_server.url
@@ -372,7 +372,7 @@ class TestHashSearch:
                     yield from rows
                 else:
                     for row in rows:
-                        yield row
+                        yield replace(row) if forward == 'replace' else row
 
         local_server.script(_REDIRECT, Reply(body=_DETAIL), extra)
         hit, = ForwardingClient().iter_items(_DIGEST)

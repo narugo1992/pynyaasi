@@ -170,8 +170,16 @@ The sites do not serve every result of a search, whatever the client asks for:
 When browsing a specific category without keywords, ``iter_items`` can finish earlier.
 If the navigation marks the requested page as the last one before page 100, the client
 yields the remaining results and stops. For example, ``list(client.iter_items(category='6_1', filter='2'))``
-can finish on the first page. A short page can still have a next link. If the navigation
-is missing or inconsistent, the client keeps paging and any 404 reaches the caller.
+can finish on the first page. A short page can still have a next link.
+
+The requested page number, earlier links and disabled next arrow must agree.
+A ``rel="next"`` link in the document head, a stray page number in the navigation or
+an inconsistent previous link leaves the end uncertain. The client keeps paging in
+these cases and any 404 reaches the caller. The same applies if the navigation is missing.
+
+If you override ``iter_items_by_page``, you can delegate to the base method with the same
+arguments and transform the rows. For example, yielding ``dataclasses.replace(item, title=item.title.strip())``
+preserves the stopping behaviour for category listings and exact hash matches.
 
 The sites also disable the next button at the 100-page limit. There the client still
 requests page 101 to check the reason for the refusal.
