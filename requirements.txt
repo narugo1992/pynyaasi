@@ -3,4 +3,3 @@ requests>=2.20
 pyquery
 lxml
 tzlocal>=5.0.0
-pytz
