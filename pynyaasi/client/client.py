@@ -92,6 +92,48 @@ def _direct_text(elements: pq) -> str:
     return ''.join(text for element in elements for text in element.xpath('text()')).strip()
 
 
+def _is_last_category_page(table: pq, page: int) -> bool:
+    """Recognise a complete category pager with its disabled next arrow on the requested page."""
+    wrapper = table.parent('div.table-responsive')
+    region = wrapper.next('div.center')
+    pager = region.children('nav').children('ul.pagination')
+    if len(pager) != 1 or len(wrapper.parent()('ul.pagination')) != 1:
+        return False
+
+    # Each control owns one link. Another link alongside the list could be a continuation.
+    controls = pager.children('li')
+    links = [control.children('a') for control in controls.items()]
+    if len(links) < 3 or len(links) != len(region('a')):
+        return False
+    if any(len(link) != 1 or 'next' in (link.attr('rel') or '').lower().split() for link in links):
+        return False
+
+    previous, *numbers, current, end = links
+    if previous.text().strip() != '«' or controls.eq(0).has_class('disabled') != (page == 1):
+        return False
+    if len(pager.children('li.active')) != 1 or not current.parent('li.active:not(.disabled)'):
+        return False
+    # A screen-reader-only "(current)" span follows the page number.
+    if current.children(':not(span.sr-only)') or _direct_text(current) != str(page) or current.attr('href') != '#':
+        return False
+    if not end.parent('li.disabled') or end.attr('href') != '#' or end.attr('rel') or end.text().strip() != '»':
+        return False
+
+    # Only earlier pages and gaps may precede the current page. Check the targets too,
+    # since a stale label or disabled arrow must not hide a working next link.
+    earlier = {str(number) for number in range(1, page)}
+    labels = earlier | {'…'}
+    if any(link.text().strip() not in labels for link in numbers):
+        return False
+    for link in links[:-2]:
+        href = link.attr('href') or ''
+        if href != '#':
+            targets = parse_qs(href.partition('?')[2], keep_blank_values=True).get('p', [])
+            if len(targets) != 1 or targets[0] not in earlier:
+                return False
+    return True
+
+
 def _hex_digest(value: str) -> Optional[str]:
     """Normalise either encoding of a 20-byte info hash for comparison."""
     if re.fullmatch('[A-Za-z2-7]{32}', value):
@@ -161,7 +203,7 @@ class ListItem:
 
     # Keep pagination metadata out of dataclass fields, equality and repr. A subclass forwarding
     # rows preserves the item, even when it discards the page generator's return value.
-    _is_hash_hit = False
+    _ends_pagination = False
 
     @property
     def is_batch(self) -> bool:
@@ -373,6 +415,10 @@ class BaseClient:
         :class:`ListItem` if the hit matches those options. Excluded hits and later pages
         with the same verified redirect yield no items.
 
+        This method requests exactly the page you specify. If the page is past the end of
+        a category, the site's HTTP error propagates. Use :meth:`iter_items` to follow a
+        category to its last page automatically.
+
         :param query: The search query, defaults to ``''`` (everything).
         :type query: str, optional
         :param filter: The site's filter, defaults to ``NO_FILTER``.
@@ -448,6 +494,11 @@ class BaseClient:
         rows = body.children('tr')
         if not rows and not any(header.text().strip() == 'Name' for header in headers.items()):
             raise NyaaParseError(self.__endpoint__, 'search', 'Unrecognisable empty table', page=page)
+        # At the browse cap the sites show the same disabled button. Keep checking the
+        # following response for the page-limit message there.
+        all_categories = self.__category_class__.__members__.get('ALL_CATEGORIES')
+        last_page = (query in ('', None) and all_categories is not None and params['c'] != all_categories.value
+                     and isinstance(page, int) and 1 <= page < 100 and _is_last_category_page(main_table, page))
         for row in rows.items():
             is_trusted = bool(row.has_class('success'))
             is_remake = bool(row.has_class('danger'))
@@ -482,12 +533,15 @@ class BaseClient:
                 raise NyaaParseError(self.__endpoint__, 'search', 'Invalid date or count',
                                      page=page, resource_id=id_) from err
 
-            yield ListItem(
+            item = ListItem(
                 id_, category, comments, title, url,
                 torrent_download_url, magnet_url,
                 size_raw, timestamp, seeders, leechers, downloads,
                 is_trusted, is_remake, is_hidden,
             )
+            if last_page:
+                item._ends_pagination = True
+            yield item
 
     def _matches_hash_filters(self, hit: ListItem, category: str, quality: str) -> bool:
         """Apply the search restrictions that the sites bypass when redirecting an info hash."""
@@ -524,7 +578,7 @@ class BaseClient:
             resource.seeders, resource.leechers, resource.downloads,
             resource.is_trusted, resource.is_remake, resource.is_hidden,
         )
-        hit._is_hash_hit = True
+        hit._ends_pagination = True
         return hit
 
     # noinspection PyShadowingBuiltins
@@ -539,6 +593,9 @@ class BaseClient:
         * A verified :ref:`info hash redirect <hash-search>` ends the search. On page one
           the client yields the hit only if it matches the requested category and filter.
           The client reuses the detail response and never requests a second page.
+        * When browsing a specific category without keywords, the site's navigation
+          confirms the last page before the 100-page limit. The client yields the
+          remaining items on that page without requesting another one.
         * The site shows a no-match heading or a valid empty results table.
         * A page adds no new torrents. After the 1000-result limit the site repeats the last
           page with HTTP 200.
@@ -546,7 +603,7 @@ class BaseClient:
           This happens on page 101 when browsing without a query.
 
         Other refusals propagate as :class:`requests.HTTPError`, including a refusal of
-        the starting page and an unrelated 403 after earlier results.
+        the starting page, a 404 on a continuation and an unrelated 403 after earlier results.
 
         The :ref:`search options <search-options>` accept the same enum members, names and string values
         as :meth:`iter_items_by_page`. Complete info hashes may use either case and surrounding
@@ -599,7 +656,7 @@ class BaseClient:
                     break
                 raise
 
-            single_hit = isinstance(first_item, ListItem) and first_item._is_hash_hit
+            last_page = isinstance(first_item, ListItem) and first_item._ends_pagination
             has_new = False
             for item in chain((first_item,), iterator):
                 if item.id not in seen:
@@ -607,7 +664,7 @@ class BaseClient:
                     has_new = True
                     yield item
 
-            if single_hit or not has_new:
+            if last_page or not has_new:
                 break
             page += 1
 
