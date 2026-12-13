@@ -100,8 +100,12 @@ def _is_last_category_page(table: pq, page: int) -> bool:
     if len(pager) != 1 or len(wrapper.parent()('ul.pagination')) != 1:
         return False
 
-    # Each control owns one link. Another link alongside the list could be a continuation.
+    # A page number outside the links would disappear when selecting just the controls.
     controls = pager.children('li')
+    if _direct_text(pager) or pager.children(':not(li)') or _direct_text(controls) or controls.children(':not(a)'):
+        return False
+
+    # Each control owns one link. Another link alongside the list could be a continuation.
     links = [control.children('a') for control in controls.items()]
     if len(links) < 3 or len(links) != len(region('a')):
         return False
