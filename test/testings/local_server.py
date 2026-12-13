@@ -50,8 +50,8 @@ class LocalServer:
                         data = data[1:]
                         time.sleep(reply.body_delay)
                     self.wfile.write(data)
-                except (BrokenPipeError, ConnectionResetError):
-                    # the client gave up waiting (a timeout), nobody reads the answer any more
+                except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
+                    # Windows can report an aborted connection when writing after a client timeout.
                     pass
 
             def log_message(self, format, *args):
