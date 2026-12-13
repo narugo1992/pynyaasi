@@ -100,6 +100,32 @@ extensions = [
     'enum_tools.autoenum',
 ]
 
+# Resolve source links in the defining module. Imported enum aliases can otherwise
+# produce a client-module prefix on the enum page's backlink in parallel builds.
+viewcode_follow_imported_members = False
+
+# Only explicit tutorial directives count. Package examples have their own pytest run.
+doctest_test_doctest_blocks = ''
+
+# Offline builds have no external inventories. Keep every project target checked.
+nitpick_ignore = [
+    ('py:class', 'optional'),  # Parameter marker in a reST type field.
+    ('py:class', 'NotImplemented'),  # Python's comparison sentinel.
+    ('py:class', 'datetime.datetime'),
+    ('py:class', 'enum.Enum'),
+    ('py:func', 'dataclasses.replace'),
+    ('py:func', 'tzlocal.get_localzone'),
+    ('py:mod', 'requests'),
+    ('py:class', 'requests.Session'),
+    ('py:class', 'requests.Timeout'),
+    ('py:class', 'requests.HTTPError'),
+    ('py:exc', 'requests.Timeout'),
+    ('py:exc', 'requests.HTTPError'),
+    ('py:exc', 'requests.ConnectionError'),
+    ('py:exc', 'requests.RequestException'),
+    ('py:meth', 'requests.Response.raise_for_status'),
+]
+
 # Add any paths that contain templates here, relative to this directory.
 templates_path = ['_templates']
 

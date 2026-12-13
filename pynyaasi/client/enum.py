@@ -11,24 +11,23 @@ class SortBy(str, Enum):
     Pass a member as ``sort_by`` to :meth:`~pynyaasi.client.client.BaseClient.iter_items`.
     Leaving it unset lets the site choose its default order.
 
-    :cvar COMMENTS: Number of comments.
-    :cvar SIZE: Displayed resource size.
-    :cvar DATE: Upload order, encoded by the site as ``id``.
-    :cvar SEEDERS: Number of peers seeding.
-    :cvar LEECHERS: Number of peers downloading.
-    :cvar DOWNLOADS: Completed download count.
-
     Example::
 
         >>> from pynyaasi.client import SortBy
         >>> SortBy.DATE.value
         'id'
     """
+    #: Number of comments.
     COMMENTS = 'comments'
+    #: Displayed resource size.
     SIZE = 'size'
+    #: Upload order, encoded by the site as ``id``.
     DATE = 'id'
+    #: Number of peers seeding.
     SEEDERS = 'seeders'
+    #: Number of peers downloading.
     LEECHERS = 'leechers'
+    #: Completed download count.
     DOWNLOADS = 'downloads'
 
 
@@ -39,14 +38,13 @@ class Order(str, Enum):
 
     The client sends the direction only when the caller supplies a sort key.
 
-    :cvar DESC: Highest values first, the default for a supplied key.
-    :cvar ASC: Lowest values first.
-
     Example::
 
         >>> from pynyaasi.client import Order
         >>> Order.ASC.value
         'asc'
     """
+    #: Highest values first, the default for a supplied key.
     DESC = 'desc'
+    #: Lowest values first.
     ASC = 'asc'

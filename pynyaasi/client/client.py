@@ -899,14 +899,14 @@ class BaseClient:
             >>> iter(results) is results
             True
 
-        Use a loop to consume results as each page arrives.
+        To resume at a specific page, pass ``from_page`` and consume the results in order.
 
         .. code-block:: python
 
             from pynyaasi.nyaasi import NyaaSiClient
 
             client = NyaaSiClient()
-            for item in client.iter_items('one piece'):
+            for item in client.iter_items('one piece', from_page=13):
                 print(item.id, item.title)
         """
         seen = set()

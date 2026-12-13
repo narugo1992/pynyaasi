@@ -41,7 +41,7 @@ class SukebeiClient(BaseClient):
         from pynyaasi.sukebei import SukebeiClient, CategoryType
 
         client = SukebeiClient()
-        for row in client.iter_items_by_page(category=CategoryType.ART_MANGA):
+        for row in client.iter_items_by_page('euphoria', category=CategoryType.ART_MANGA):
             print(row.id, row.title)
     """
 

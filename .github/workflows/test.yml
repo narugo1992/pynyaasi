@@ -83,6 +83,14 @@ jobs:
       - name: Run offline API examples
         shell: bash
         run: make doctest
+      - name: Run tutorial examples
+        if: ${{ matrix.os == 'ubuntu-24.04' && matrix.python-version == '3.12' }}
+        shell: bash
+        run: |
+          python -m venv "$RUNNER_TEMP/tutorials"
+          source "$RUNNER_TEMP/tutorials/bin/activate"
+          python -m pip install -r requirements.txt -r requirements-doc.txt
+          make docs_doctest
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@v5
         with:

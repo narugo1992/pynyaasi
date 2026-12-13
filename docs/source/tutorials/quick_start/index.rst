@@ -1,12 +1,13 @@
 Quick Start
 ===================
 
-The examples below only show how the client is used, the documentation build does not talk to the sites.
+The search and detail examples contact the sites when you run them. The size examples
+at the end of this page work offline.
 
 nyaa.si
 -------------------
 
-.. code:: python
+.. code-block:: python
 
     from pynyaasi.client import SortBy
     from pynyaasi.nyaasi import NyaaSiClient, CategoryType
@@ -14,9 +15,7 @@ nyaa.si
     # create nyaa.si client
     client = NyaaSiClient()
 
-    # search resource on nyaa.si
-    # NOTE: page is not necessary here, because `iter_items` grabs the next page
-    #       once the items on the current page are all iterated
+    # The iterator fetches the next page when you finish the current one.
     for item in client.iter_items('fire force'):
         print(item)
 
@@ -58,7 +57,7 @@ sukebei.nyaa.si
 
 ``SukebeiClient`` works in the same way, with its own ``CategoryType``.
 
-.. code:: python
+.. code-block:: python
 
     from pynyaasi.client import SortBy
     from pynyaasi.sukebei import SukebeiClient, CategoryType
@@ -66,7 +65,7 @@ sukebei.nyaa.si
     # create sukebei.nyaa.si client
     client = SukebeiClient()
 
-    # search `euphoria`, art anime (no human porn) only, order by comments
+    # Search the Art - Anime category and sort by comment count.
     for item in client.iter_items('euphoria', category=CategoryType.ART_ANIME, sort_by=SortBy.COMMENTS):
         print(item)
 
@@ -160,12 +159,12 @@ the ID you requested. HTTP errors such as a missing resource still raise ``reque
 Limits of the sites
 --------------------------
 
-The sites do not serve every result of a search, whatever the client asks for:
+The sites do not serve every result of a search. The limits depend on the query.
 
-* a search with a keyword returns at most **1000** results (13 pages of 75 results, plus 25 on page 14);
-  every page after the last one is the last page again;
-* listing without a keyword (the home page, or one category) serves up to **100 pages**, i.e. 7500 results at most;
-  page 101 answers ``403 FORBIDDEN``.
+* A keyword search returns at most **1000** results (13 pages of 75 results, plus 25 on page 14).
+  Later page numbers can return the last page again.
+* Browsing without a keyword serves up to **100 pages** of 75 results.
+  At that limit the site answers the next request with a 403.
 
 When browsing a specific category without keywords, ``iter_items`` can finish earlier.
 If the navigation marks the requested page as the last one before page 100, the client
@@ -184,15 +183,15 @@ preserves the stopping behaviour for category listings and exact hash matches.
 The sites also disable the next button at the 100-page limit. There the client still
 requests page 101 to check the reason for the refusal.
 
-``iter_items`` yields each torrent once. It also stops when a page adds no new results or when
+``iter_items`` yields each torrent ID at most once. It also stops when a page adds no new results or when
 an automatic request receives a 403 with the site's page-limit message. A different 403
 raises ``requests.HTTPError``, even after earlier results. If you explicitly request the
 forbidden page with ``iter_items(from_page=101)`` or ``iter_items_by_page(page=101)``, the
 error also propagates.
 
-A repeated page adds no new torrents,
-so ``list(client.iter_items('one piece'))`` gives the 1000 results the site is willing to give. To see more,
-narrow the search with a category, a filter or a more precise keyword, and run several searches.
+Results can move between pages while you browse. Removing duplicate IDs cannot recover
+a row that moved to an earlier page before you saw it. To narrow a large result set, use
+a category, a filter or a more precise keyword.
 
 Comparing sizes
 -------------------
@@ -206,14 +205,16 @@ a ``14 Bytes`` file compares equal in size to that file, even when the formatter
 ``14.0 Byte`` or ``14.0 B``. A folder containing only zero-byte files compares equal to
 ``SizeProxy('0 Bytes')``.
 
-.. code-block:: python
+.. doctest::
 
-    from pynyaasi.client import SizeProxy
-
-    sizes = [SizeProxy('1 GiB'), SizeProxy('512 MiB'), SizeProxy('1024 MiB')]
-    assert [s.raw for s in sorted(sizes)] == ['512 MiB', '1 GiB', '1024 MiB']
-    assert sizes[0] == sizes[2]
-    assert 0 < sizes[1] < '1 GiB'
+    >>> from pynyaasi.client import SizeProxy
+    >>> sizes = [SizeProxy('1 GiB'), SizeProxy('512 MiB'), SizeProxy('1024 MiB')]
+    >>> [s.raw for s in sorted(sizes)]
+    ['512 MiB', '1 GiB', '1024 MiB']
+    >>> sizes[0] == sizes[2]
+    True
+    >>> 0 < sizes[1] < '1 GiB'
+    True
 
 Use a size string or a numeric byte count as a threshold with ``<``, ``<=``, ``>`` or ``>=``.
 For equality, compare two proxies. For example, ``SizeProxy('1 KiB') == 1024`` and
@@ -227,20 +228,23 @@ Use ``item.size.bytes`` or ``int(item.size)`` on a search result, resource, file
 Both read the current display text without a network request. The ``bytes`` property is read-only.
 Changing ``raw`` updates the next conversion. Invalid size text raises ``ValueError`` when converted.
 
-.. code-block:: python
+.. doctest::
 
-    from pynyaasi.client import Directory, File, SizeProxy
-
-    size = SizeProxy('1.0 GiB')
-    assert size.bytes == int(size) == int(SizeProxy('1024 MiB')) == 1073741824
-    assert size.raw == '1.0 GiB'
-    assert int(SizeProxy('1 Byte')) == 1
-    assert int(SizeProxy('1.2 KiB')) == 1229
-
-    folder = Directory('folder', [File('a', '1024 Bytes'), File('b', '513 Bytes')])
-    assert sum(int(file.size) for file in folder) == 1537
-    assert folder.size.raw == '1.5 KiB'
-    assert folder.size.bytes == 1536
+    >>> from pynyaasi.client import Directory, File, SizeProxy
+    >>> size = SizeProxy('1.0 GiB')
+    >>> size.bytes, int(size), int(SizeProxy('1024 MiB'))
+    (1073741824, 1073741824, 1073741824)
+    >>> size.raw
+    '1.0 GiB'
+    >>> int(SizeProxy('1 Byte')), int(SizeProxy('1.2 KiB'))
+    (1, 1229)
+    >>> folder = Directory('folder', [File('a', '1024 Bytes'), File('b', '513 Bytes')])
+    >>> sum(int(file.size) for file in folder)
+    1537
+    >>> folder.size.raw
+    '1.5 KiB'
+    >>> folder.size.bytes
+    1536
 
 The converter rounds fractional bytes to the nearest integer. The site may already have rounded a file
 size before displaying it, so the result is an estimate of the original length. Folders introduce

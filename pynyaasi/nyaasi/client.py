@@ -41,7 +41,7 @@ class NyaaSiClient(BaseClient):
         from pynyaasi.nyaasi import NyaaSiClient, CategoryType
 
         client = NyaaSiClient()
-        for row in client.iter_items_by_page(category=CategoryType.ANIME_RAW):
+        for row in client.iter_items_by_page('fire force', category=CategoryType.ANIME_RAW):
             print(row.id, row.title)
     """
 

@@ -75,14 +75,11 @@ from pynyaasi.nyaasi import NyaaSiClient, CategoryType
 # create nyaa.si client
 client = NyaaSiClient()
 
-# search resource on nyaa.si
-# NOTE: page is not necessary here, because `iter_items`
-#       will grab the next page once the items on current page are all iterated 
-#       until all the search result item run out
+# The iterator fetches more pages on demand and skips IDs it has already yielded.
 for item in client.iter_items('fire force'):
     print(item)
 
-# The output should be:
+# Sample rows from an earlier search. The results and counters change over time.
 # ListItem(id=1726561, category=<CategoryType.LITERATURE_ENGLISH: '3_1'>, comments=2, title='Enen no Shouboutai / Fire Force (2016-2023) (Digital) (danke-Empire)', url='https://nyaa.si/view/1726561', torrent_download_url='https://nyaa.si/download/1726561.torrent', magnet_url='magnet:?xt=urn:btih:3b60c0ca90427a845b1f3881a74cbda6cb120a46&dn=Enen%20no%20Shouboutai%20%2F%20Fire%20Force%20%282016-2023%29%20%28Digital%29%20%28danke-Empire%29&tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce', size_raw='5.9 GiB', timestamp=1696796810, seeders=33, leechers=3, downloads=505, is_trusted=False, is_remake=False, is_hidden=False)
 # ListItem(id=1724856, category=<CategoryType.LITERATURE_ENGLISH: '3_1'>, comments=1, title='[0v3r] Fire Force v34 (2023) (Digital) (0v3r)', url='https://nyaa.si/view/1724856', torrent_download_url='https://nyaa.si/download/1724856.torrent', magnet_url='magnet:?xt=urn:btih:0e16fc5a42da95284846cca46fb57d4260d1432b&dn=%5B0v3r%5D%20Fire%20Force%20v34%20%282023%29%20%28Digital%29%20%280v3r%29&tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce', size_raw='285.4 MiB', timestamp=1696514955, seeders=8, leechers=0, downloads=494, is_trusted=False, is_remake=False, is_hidden=False)
 # ListItem(id=1706354, category=<CategoryType.ANIME_NON_ENGLISH: '1_3'>, comments=0, title='[Pourquoi] Fire Force Henshū (Fan-Kaï) - Saison 01 - 1080p.MULTI.VFVOSTFR.x264', url='https://nyaa.si/view/1706354', torrent_download_url='https://nyaa.si/download/1706354.torrent', magnet_url='magnet:?xt=urn:btih:1a2f365364a6546988191f20d1bacad4621c34e9&dn=%5BPourquoi%5D%20Fire%20Force%20Hensh%C5%AB%20%28Fan-Ka%C3%AF%29%20-%20Saison%2001%20-%201080p.MULTI.VFVOSTFR.x264&tr=http%3A%2F%2Fnyaa.tracker.wf%3A7777%2Fannounce&tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce', size_raw='12.0 GiB', timestamp=1692523341, seeders=10, leechers=1, downloads=114, is_trusted=False, is_remake=False, is_hidden=False)
@@ -147,8 +144,7 @@ Both list and detail items keep the upload instant in `timestamp` (Unix seconds)
 representation. For the same timestamp, `1676778484`, a host set to `Asia/Shanghai`
 shows `2023-02-19T11:48:04+08:00`.
 
-For more usage, refer
-to [documentation of NyaaSiClient](https://pynyaasi.readthedocs.io/en/latest/api_doc/nyaasi/index.html#pynyaasi.nyaasi.NyaaSiClient).
+See the [NyaaSiClient API](https://pynyaasi.readthedocs.io/en/latest/api_doc/nyaasi/client.html#pynyaasi.nyaasi.client.NyaaSiClient).
 
 ### sukebei.nyaa.si
 
@@ -165,7 +161,7 @@ client = SukebeiClient()
 for item in client.iter_items('euphoria'):
     print(item)
 
-# search `euphoria`, art anime (no human porn) only, order by comments
+# Search the Art - Anime category and sort by comment count.
 for item in client.iter_items('euphoria', category=CategoryType.ART_ANIME, sort_by=SortBy.COMMENTS):
     print(item)
 
@@ -173,8 +169,7 @@ for item in client.iter_items('euphoria', category=CategoryType.ART_ANIME, sort_
 resource = client.get_resource(3973877)
 ```
 
-For more usage, refer
-to [documentation of SukebeiClient](https://pynyaasi.readthedocs.io/en/latest/api_doc/sukebei/index.html#pynyaasi.sukebei.SukebeiClient).
+See the [SukebeiClient API](https://pynyaasi.readthedocs.io/en/latest/api_doc/sukebei/client.html#pynyaasi.sukebei.client.SukebeiClient).
 
 ### Comparing sizes
 
@@ -196,4 +191,3 @@ assert sizes[0].bytes == int(sizes[2]) == 1073741824
 Use `item.size.bytes` or `int(item.size)` for the byte count represented by the displayed size.
 The site rounds sizes, so this count is an estimate. A folder's displayed size can also differ
 from the sum of its files.
-

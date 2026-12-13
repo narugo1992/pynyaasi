@@ -10,14 +10,19 @@ Timeouts
 Every request of a client has a timeout, :data:`pynyaasi.utils.session.DEFAULT_TIMEOUT`: 10 seconds to connect and 30 seconds
 to wait for the answer. A site which does not answer raises :class:`requests.Timeout` instead of blocking forever.
 
-.. code-block:: python
+Pass one number for both limits, a pair for separate limits or ``None`` to disable them.
 
-    from pynyaasi.nyaasi import NyaaSiClient
+.. doctest::
 
-    client = NyaaSiClient()                       # (10, 30)
-    client = NyaaSiClient(timeout=60)             # 60 seconds for both
-    client = NyaaSiClient(timeout=(5, 120))       # 5 to connect, 120 to wait for the answer
-    client = NyaaSiClient(timeout=None)           # wait forever, as requests does by default
+    >>> from pynyaasi.nyaasi import NyaaSiClient
+    >>> NyaaSiClient().timeout
+    (10.0, 30.0)
+    >>> NyaaSiClient(timeout=60).timeout
+    60
+    >>> NyaaSiClient(timeout=(5, 120)).timeout
+    (5, 120)
+    >>> NyaaSiClient(timeout=None).timeout is None
+    True
 
 Retries
 -------
@@ -39,28 +44,30 @@ Not retried:
   pagination (see :ref:`site limits <site-limits>`).
 * a read timeout. A site which does not answer would make the wait four times longer.
 
-The retries are set with :func:`pynyaasi.utils.session.configure_http_backend`, for every client which has no session of its own:
+The retries are set with :func:`pynyaasi.utils.session.configure_http_backend` for
+clients without an explicit session. An existing client picks up the new factory
+the next time you access its session.
 
-.. code-block:: python
+.. doctest::
 
-    from pynyaasi.utils import configure_http_backend, create_session
-
-    # more patient
-    configure_http_backend(lambda: create_session(retries=5, backoff_factor=2.0))
-
-    # no retries at all
-    configure_http_backend(lambda: create_session(retries=0))
-
-    # a proxy, keeping the retries
-    def factory():
-        session = create_session()
-        session.proxies = {'https': 'http://127.0.0.1:3128'}
-        return session
-
-    configure_http_backend(factory)
-
-    # back to the default
-    configure_http_backend()
+    >>> from pynyaasi.nyaasi import NyaaSiClient
+    >>> from pynyaasi.utils import configure_http_backend, create_session
+    >>> client = NyaaSiClient()
+    >>> def factory():
+    ...     session = create_session(retries=5, backoff_factor=2.0)
+    ...     session.proxies = {'https': 'http://127.0.0.1:3128'}
+    ...     return session
+    >>> try:
+    ...     configure_http_backend(factory)
+    ...     print(client.session.proxies['https'])
+    ...     print(client.session.get_adapter('https://').max_retries.total)
+    ...     configure_http_backend(lambda: create_session(retries=0))
+    ...     print(client.session.get_adapter('https://').max_retries.total)
+    ... finally:
+    ...     configure_http_backend()
+    http://127.0.0.1:3128
+    5
+    0
 
 Calling :func:`pynyaasi.utils.session.configure_http_backend` resets the default sessions in all threads.
 Even a worker that already has a client will use the new factory on its next session lookup. A lookup

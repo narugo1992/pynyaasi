@@ -18,7 +18,12 @@ def run_examples(path):
 
 @pytest.mark.unittest
 def test_example_groups_are_independent(tmp_path):
-    path = tmp_path / 'guide.py'
+    # An external example may live below another project's discovery hooks and configuration.
+    (tmp_path / 'conftest.py').write_text('raise RuntimeError("unrelated parent project")\n', encoding='utf-8')
+    scope = tmp_path / 'external examples'
+    scope.mkdir()
+    (scope / 'pytest.ini').write_text('[pytest]\naddopts = --collect-only\n', encoding='utf-8')
+    path = scope / 'guide.py'
     path.write_text('''
 """
 >>> from pathlib import Path
