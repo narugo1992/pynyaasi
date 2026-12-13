@@ -1,11 +1,10 @@
 """
-The HTTP sessions of the clients: a timeout for every request, retries of what may pass a moment later, and one
-session per thread.
+The HTTP sessions of the clients share a configurable factory.
 
-* :data:`DEFAULT_TIMEOUT` - The timeout which the clients give to every request by default
-* :func:`create_session` - A session which retries refusals that may pass (429 and 5xx) and refused connections
-* :func:`configure_http_backend` - Choose the factory of the sessions which the clients use
-* :func:`get_session` - The session of the current thread
+* :data:`DEFAULT_TIMEOUT` sets the connect and read timeouts in seconds.
+* :func:`create_session` configures retries for transient failures.
+* :func:`configure_http_backend` selects a session factory for all threads.
+* :func:`get_session` reuses a session within the current thread.
 """
 import threading
 from typing import Callable, Optional, Tuple
@@ -20,8 +19,7 @@ BACKEND_FACTORY_T = Callable[[], requests.Session]
 #: It is the ``timeout`` of :mod:`requests`, see :class:`pynyaasi.client.client.BaseClient`.
 DEFAULT_TIMEOUT = (10.0, 30.0)
 
-#: The answers which may pass when they are asked again a moment later.
-#: ``403`` is not one of them, it is how the sites end a listing.
+#: HTTP status codes explicitly eligible for retries. The client handles page-limit 403s separately.
 RETRY_STATUSES = frozenset({429, 500, 502, 503, 504})
 
 
@@ -45,18 +43,18 @@ class _CappedRetry(Retry):
 
 def create_session(retries: int = 3, backoff_factor: float = 1.0, max_retry_after: float = 60.0) -> requests.Session:
     """
-    Create a :class:`requests.Session` which retries what may pass a moment later.
+    Create a :class:`requests.Session` that retries transient failures.
 
-    This is the factory of the sessions which the clients use by default, see :func:`configure_http_backend`.
-    A ``GET`` is sent again, up to ``retries`` times, when
+    Both clients use this factory by default. Change it with :func:`configure_http_backend`.
+    The adapter retries ``GET`` and ``HEAD`` up to ``retries`` times when
 
-    * the connection fails (refused, reset, DNS, connect timeout);
-    * the site answers ``429 Too Many Requests`` or a 5xx (:data:`RETRY_STATUSES`).
+    * a new connection fails, for example during DNS resolution or a connect timeout, or
+    * the status appears in :data:`RETRY_STATUSES`.
 
-    Before each retry the session waits for what the ``Retry-After`` header of the answer asks (at most
-    ``max_retry_after`` seconds), else ``backoff_factor * 2 ** (n - 1)`` seconds, no wait before the first retry.
-    When the retries run out, the last answer is returned as it is, so that
-    :meth:`requests.Response.raise_for_status` raises the usual :class:`requests.HTTPError`.
+    The adapter honours ``Retry-After`` up to ``max_retry_after`` seconds. Otherwise
+    the first retry is immediate and subsequent retries use exponential backoff.
+    When status retries run out, the client calls :meth:`requests.Response.raise_for_status`
+    on the last response and propagates :class:`requests.HTTPError`.
 
     A read timeout is **not** retried: a site which does not answer would multiply the wait by the number of retries.
     It is raised as :class:`requests.Timeout`.
@@ -157,6 +155,9 @@ def get_session() -> requests.Session:
     The first call in a thread creates a session. Further calls reuse it until the thread exits or
     :func:`configure_http_backend` resets the backend. A new thread gets its own session even if the
     operating system reuses a thread identifier.
+
+    A custom factory runs only when a session is needed. Exceptions from the
+    factory propagate to the caller and a later lookup can try again.
 
     :return: The session of the current thread.
     :rtype: requests.Session

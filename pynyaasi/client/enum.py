@@ -1,21 +1,28 @@
+"""Choose a sort key and direction for a listing on either site."""
+
 from enum import unique, Enum
 
 
 @unique
 class SortBy(str, Enum):
     """
-    Enumeration representing sorting options for search results.
+    Choose the field the site uses to order a listing.
 
-    The `SortBy` enumeration defines different attributes by which search results can be sorted, such as comments, size, date, seeders, leechers, and downloads.
+    Pass a member as ``sort_by`` to :meth:`~pynyaasi.client.client.BaseClient.iter_items`.
+    Leaving it unset lets the site choose its default order.
 
-    Each option in the enumeration corresponds to a specific sorting attribute for search results.
+    :cvar COMMENTS: Number of comments.
+    :cvar SIZE: Displayed resource size.
+    :cvar DATE: Upload order, encoded by the site as ``id``.
+    :cvar SEEDERS: Number of peers seeding.
+    :cvar LEECHERS: Number of peers downloading.
+    :cvar DOWNLOADS: Completed download count.
 
-    :cvar COMMENTS: Sort by the number of comments.
-    :cvar SIZE: Sort by file size.
-    :cvar DATE: Sort by date.
-    :cvar SEEDERS: Sort by the number of seeders.
-    :cvar LEECHERS: Sort by the number of leechers.
-    :cvar DOWNLOADS: Sort by the number of downloads.
+    Example::
+
+        >>> from pynyaasi.client import SortBy
+        >>> SortBy.DATE.value
+        'id'
     """
     COMMENTS = 'comments'
     SIZE = 'size'
@@ -28,12 +35,18 @@ class SortBy(str, Enum):
 @unique
 class Order(str, Enum):
     """
-    Enumeration representing the order in which search results should be sorted.
+    Choose the direction for an explicit :class:`SortBy` key.
 
-    The `Order` enumeration defines two options for sorting order: descending (DESC) and ascending (ASC). This enumeration is typically used in combination with `SortBy` to specify the sorting order of search results.
+    The client sends the direction only when the caller supplies a sort key.
 
-    :cvar DESC: Sort in descending order.
-    :cvar ASC: Sort in ascending order.
+    :cvar DESC: Highest values first, the default for a supplied key.
+    :cvar ASC: Lowest values first.
+
+    Example::
+
+        >>> from pynyaasi.client import Order
+        >>> Order.ASC.value
+        'asc'
     """
     DESC = 'desc'
     ASC = 'asc'

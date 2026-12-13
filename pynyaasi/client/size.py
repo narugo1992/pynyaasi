@@ -45,11 +45,12 @@ class SizeProxy:
     Two proxies are equal when their displayed sizes represent the same byte
     count. Strings and numbers can be used as ordering thresholds but compare
     unequal to a proxy. Changing :attr:`raw` affects subsequent comparisons,
-    so proxies are unhashable. Use :attr:`bytes` or :func:`int` to obtain the
+    so proxies are unhashable. Use :attr:`bytes` or :class:`int` to obtain the
     integer byte count used for comparisons.
 
     Files use the site's size labels. Folders use the formatted sum of their
-    files, including zero and byte counts below one KiB.
+    files, including zero and byte counts below one KiB. Use the current
+    byte count as an immutable key if the label may change.
 
     :param raw: The displayed file or folder size. Conversion happens on demand.
     :type raw: str
@@ -67,6 +68,7 @@ class SizeProxy:
         False
     """
 
+    #: The current display label, including its unit and precision.
     raw: str
 
     def __repr__(self):
@@ -148,7 +150,7 @@ class SizeProxy:
 
     def __int__(self) -> int:
         """
-        Return :attr:`bytes` for use with :func:`int`.
+        Return :attr:`bytes` for use with :class:`int`.
 
         :return: The byte count represented by the current display text.
         :rtype: int
