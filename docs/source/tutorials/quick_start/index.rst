@@ -30,7 +30,7 @@ nyaa.si
     # see basic information
     print(resource.id)  # 1639366
     print(resource.title)  # [AI-Raws] 炎炎ノ消防隊 / Fire Force S1 BDRip 1080p MKV
-    print(resource.time)  # 2023-02-19T03:48:04+00:00
+    print(resource.time)  # 2023-02-19T03:48:04+00:00 on a host set to UTC
     print(resource.is_trusted)  # False
     print(resource.is_remake)  # False
     print(resource.torrent_download_url)  # https://nyaa.si/download/1639366.torrent
@@ -42,6 +42,16 @@ nyaa.si
     # ├── [AI-Raws] 炎炎の消防隊 #01 (BD HEVC 1920x1080 yuv444p10le FLAC)[00359E87].mkv [file, 1.1 GiB]
     # ├── [AI-Raws] 炎炎の消防隊 #02 (BD HEVC 1920x1080 yuv444p10le FLAC)[DAC5E163].mkv [file, 807.8 MiB]
     # └── ...
+
+Upload times
+-------------------
+
+On both sites, list and detail items store the upload instant in ``timestamp`` as Unix
+seconds. The ``datetime`` property uses the host's local time zone, including the UTC
+offset at the time of the upload. The ``time`` property returns ``datetime.isoformat()``.
+For example, ``1676778484`` appears as ``2023-02-19T03:48:04+00:00`` in UTC and
+``2023-02-19T11:48:04+08:00`` in Asia/Shanghai. Use ``timestamp`` to compare upload
+times across machines or across a daylight saving transition.
 
 sukebei.nyaa.si
 -------------------
