@@ -34,8 +34,9 @@ else 0, 2, 4 seconds. When the retries run out the last answer is returned, and 
 
 Not retried:
 
-* ``403`` and ``404``. They will not change, and ``403`` is how the sites end a listing
-  (see :ref:`site limits <site-limits>`).
+* ``403`` and ``404``. The client raises :class:`requests.HTTPError` for these responses.
+  The one exception is a 403 with the site's page-limit message during automatic
+  pagination (see :ref:`site limits <site-limits>`).
 * a read timeout. A site which does not answer would make the wait four times longer.
 
 The retries are set with :func:`pynyaasi.utils.session.configure_http_backend`, for every client which has no session of its own:

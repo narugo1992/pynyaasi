@@ -83,6 +83,68 @@ wrong enum or an unrelated object with a ``value`` attribute raises ``TypeError`
 raises ``ValueError``. If the site adds a new category, an unknown code in a **response** can also
 raise ``ValueError`` while reading a row, after the request has succeeded.
 
+.. _hash-search:
+
+Searching by info hash
+-----------------------
+
+Both clients accept a 40-digit hexadecimal or 32-character Base32 info hash in either case.
+You can pass a line read from a text file directly. If the whole line is a hash after removing
+surrounding whitespace, the client sends lowercase hexadecimal or uppercase Base32. Spaces
+inside a query are never removed. Ordinary search terms keep their original case and spacing.
+
+On a redirect to a detail page, the client checks the site and resource URL. Both the displayed
+info hash and the magnet link's ``xt`` parameter must identify the requested torrent. The sites
+can redirect before applying your search options, so the client then checks the category
+and filter itself. A parent category includes all of its subcategories. ``TRUSTED_ONLY``
+excludes untrusted hits and ``NO_REMAKES`` excludes remakes.
+
+.. code-block:: python
+
+    from pynyaasi.nyaasi import NyaaSiClient, CategoryType
+
+    digest = '6869cfa3a7c03e41d7004205deca7e6bf62630c6'
+    client = NyaaSiClient()
+    hits = list(client.iter_items(digest + '\n', category=CategoryType.ANIME))
+    excluded = list(client.iter_items(digest, category=CategoryType.AUDIO))
+
+This resource is in the Raw subcategory of Anime. The first search yields one
+:class:`~pynyaasi.client.client.ListItem`. The second yields no items. An excluded result
+still has to pass the identity checks.
+
+The search starts when you read the first item. The client follows the redirect once and does
+not fetch the detail page again or request page two. An explicit later page (``page=2`` or
+``from_page=2``) still makes a request and gives no items if the site repeats the verified hit.
+An unexpected redirect raises :class:`~pynyaasi.client.client.NyaaParseError`. If the site
+serves an ordinary results table, normal pagination applies.
+
+Recognising incomplete results
+------------------------------
+
+The sites can show a ``No results found`` heading or an empty results table with a ``Name``
+column. Both end a search normally. A maintenance page, a heading that conflicts with
+visible results or an unreadable table can also arrive with HTTP status 200. In these
+cases the client raises
+:class:`~pynyaasi.client.client.NyaaParseError`. Catch it around the iteration so that a
+later failure cannot leave you treating a partial search as complete.
+
+.. code-block:: python
+
+    from pynyaasi.client import NyaaParseError
+    from pynyaasi.nyaasi import NyaaSiClient
+
+    try:
+        items = list(NyaaSiClient().iter_items('fire force'))
+    except NyaaParseError as error:
+        print(error.site, error.page, error.reason)
+        raise
+
+The exception includes the site, the operation (``search`` or ``get_resource``), a reason,
+the search page number (``page``) and the resource ID (``resource_id``) when known.
+A redirected search can have both a page number and a resource ID. A direct detail lookup
+has no page number. If a detail request redirects to another site or ID, the error records
+the ID you requested. HTTP errors such as a missing resource still raise ``requests.HTTPError``.
+
 .. _site-limits:
 
 Limits of the sites
@@ -95,7 +157,13 @@ The sites do not serve every result of a search, whatever the client asks for:
 * listing without a keyword (the home page, or one category) serves **100 pages**, i.e. 7500 results at most;
   page 101 answers ``403 FORBIDDEN``.
 
-``iter_items`` knows both limits. It yields every torrent once and simply ends where the site stops serving,
+``iter_items`` yields each torrent once. It stops when a page adds no new results or when
+an automatic request receives a 403 with the site's page-limit message. A different 403
+raises ``requests.HTTPError``, even after earlier results. If you explicitly request the
+forbidden page with ``iter_items(from_page=101)`` or ``iter_items_by_page(page=101)``, the
+error also propagates.
+
+A repeated page adds no new torrents,
 so ``list(client.iter_items('one piece'))`` gives the 1000 results the site is willing to give. To see more,
 narrow the search with a category, a filter or a more precise keyword, and run several searches.
 

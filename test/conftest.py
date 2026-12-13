@@ -1,7 +1,9 @@
 import os
+from urllib.parse import parse_qs, urlsplit
 
 import pytest
 from hbutils.testing import TextAligner
+from pyquery import PyQuery as pq
 
 from pynyaasi.client.directory import Directory, File
 from test.testings.cassette import MODES, resolve_mode, cassette_path, make_vcr
@@ -45,6 +47,28 @@ def _nyaa_cassette(request, monkeypatch, nyaa_record_mode):
     # iter_items may legitimately ask for the same page more than once
     with make_vcr(nyaa_record_mode).use_cassette(path, allow_playback_repeats=True) as cassette:
         yield cassette
+
+
+@pytest.fixture()
+def browse_trace(client):
+    """Capture the actual pages and row IDs before the client removes duplicates across pages."""
+    pages, ids = [], []
+
+    def record(response, **kwargs):
+        page = int(parse_qs(urlsplit(response.url).query)['p'][0])
+        pages.append((page, response.status_code))
+        if response.status_code == 200:
+            links = pq(response.text)('table.torrent-list tbody a[href^="/view/"]:not(.comments)')
+            page_ids = [int(link.attr('href').split('/')[-1]) for link in links.items()]
+            assert len(page_ids) == len(set(page_ids)) == 75
+            ids.extend(page_ids)
+
+    hooks = client.session.hooks['response']
+    hooks.append(record)
+    try:
+        yield pages, ids
+    finally:
+        hooks.remove(record)
 
 
 @pytest.fixture()

@@ -5,6 +5,15 @@ Fields of the Items
 :class:`pynyaasi.client.ResourceItem` is what the page of a single torrent gives. Some of their fields are worth a
 closer look.
 
+Titles and file names
+--------------------------
+
+Both clients preserve repeated spaces inside titles, file names and directory names.
+For example, a heading that starts with ``[EMBER]  Fire Force`` keeps both spaces after
+the closing bracket. Detail pages supply the title for direct lookups and exact hash
+matches. The client decodes HTML entities and strips surrounding layout whitespace.
+File sizes are available separately through ``file.size``.
+
 Download links
 --------------------------
 
