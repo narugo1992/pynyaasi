@@ -28,11 +28,11 @@ def load_from_enum(text, enum_class: Type[Enum]):
     A member must belong to ``enum_class``, even when another enum uses the same string value.
 
     :param text: A member of ``enum_class``, its name or its string value.
-    :type text: Enum or str
+    :type text: enum.Enum or str
     :param enum_class: The enum to search.
-    :type enum_class: Type[Enum]
+    :type enum_class: type[enum.Enum]
     :return: The matching member of ``enum_class``.
-    :rtype: Enum
+    :rtype: enum.Enum
     :raises TypeError: For a member of another enum or any other unsupported type.
     :raises ValueError: If the string matches no member.
 
@@ -65,9 +65,9 @@ def load_text_from_enum(text, enum_class: Type[Enum]):
     can supply their value directly.
 
     :param text: A member of ``enum_class``, its name or its string value.
-    :type text: Enum or str
+    :type text: enum.Enum or str
     :param enum_class: The enum to search.
-    :type enum_class: Type[Enum]
+    :type enum_class: type[enum.Enum]
     :return: The matching member's value.
     :rtype: Any
     :raises TypeError: For a member of another enum or any other unsupported type.

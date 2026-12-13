@@ -63,7 +63,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install --upgrade setuptools wheel
           pip install -r requirements.txt
-          pip install -r requirements-test.txt
+          pip install -r requirements-test.txt -r requirements-tools.txt
       - name: Test the basic environment
         shell: bash
         run: |
@@ -80,6 +80,25 @@ jobs:
         shell: bash
         run: |
           make unittest
+      - name: Run offline API examples
+        shell: bash
+        run: make doctest
+      - name: Run tutorial examples
+        if: ${{ matrix.os == 'ubuntu-24.04' && matrix.python-version == '3.12' }}
+        shell: bash
+        run: |
+          python -m venv "$RUNNER_TEMP/tutorials"
+          source "$RUNNER_TEMP/tutorials/bin/activate"
+          python -m pip install -r requirements.txt -r requirements-doc.txt
+          make docs_doctest
+      - name: Check that tests and examples left the checkout clean
+        shell: bash
+        run: |
+          changes="$(git status --porcelain --untracked-files=all)"
+          if [[ -n "$changes" ]]; then
+            printf '%s\n' "$changes"
+            exit 1
+          fi
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@v5
         with:

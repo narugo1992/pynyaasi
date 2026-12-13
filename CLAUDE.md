@@ -55,32 +55,56 @@ A partial branch (`291->288`) in a file you touched is yours to explain or fix.
 
 ## Docstrings and documentation
 
-Docstrings are reStructuredText (not Google or NumPy style) and are part of the change, not an afterthought.
+Write English reStructuredText for every public module, class, function, method and property, including constructors
+and special methods that readers use. Start with a one-line summary. Explain the purpose, observable behavior and
+edge cases. Use Sphinx roles such as `:class:`, `:func:` and `:meth:` for references and double backticks for inline code.
 
-- Every public module, class, function and method has a one line summary, then the explanation of what and *why*.
-- `:param x:` and `:type x:` for each parameter (`, optional` and the default in the text for optional ones),
-  `:return:` and `:rtype:`, and `:raises ExceptionType:` for each exception a caller can see.
-- Cross-reference with roles (`:class:`, `:func:`, `:meth:`), inline code with double backticks.
-- Add an `Example::` for public API. An example written with `>>>` must really run, never hide a failing one with
-  `+SKIP`. An example which needs the network is written as a plain `.. code-block:: python` instead.
-- Changing behavior means updating its docstring, the page under `docs/source/` that describes it, and the README
-  when it shows the behavior. Stale prose is a defect.
-- Public API changes: run `make rst_auto` and commit the regenerated `docs/source/api_doc/` with the code.
-- Build the docs the way Read the Docs does before pushing a docs change: `make docs` (or the `Docs Build` workflow).
-  It must end with no warnings.
+- Pair `:param name:` with `:type name:` for every argument except `self` and `cls`. Give each default in the
+  description and mark the type `, optional`. Put one complete constructor parameter table on the class or its
+  `__init__`. Pair `:return:` with `:rtype:` for methods and functions that have a return contract. Document each
+  caller-visible exception and its trigger with `:raises ExceptionType:`. For iterators, explain when errors occur.
+- Pair `:ivar name:` and `:vartype name:` for instance fields. Check names, units, origins and possible missing values
+  against the public objects. Describe class configuration, computed properties and constructor-only arguments
+  separately. The structure checks in [test/docs](test/docs/) compare the documentation with source definitions.
+- Give public APIs practical `Example::` blocks with explicit imports and stable output. Simple properties and
+  protocol methods may share a class example. Each group must run in a fresh interpreter. Avoid hidden objects,
+  shared files and environment-dependent results. Keep `+SKIP` and known-failure lists out of the examples.
+- Keep real site calls in plain `.. code-block:: python` blocks and cover them with recordings and live checks.
+  Use explicit `.. doctest::` or paired `.. testcode::` and `.. testoutput::` directives for offline tutorials.
+  Each block or pair is one pytest item. Include its imports and setup so that `--lf` can rerun it on its own.
+  Leave directive options and group names out. Plain code blocks and unmarked prompts are for display only.
+- When behavior changes, update the docstring, tutorial, relevant README examples and generator sources together.
+  For generated enums, run both sync commands and check the output. Commit updated API pages with the code.
+  Resolve every internal reference. Any strict-build exception must name an exact external target or type marker.
 
 ## Commands to run before every commit
 
+Install `requirements.txt`, `requirements-test.txt` and `requirements-tools.txt` for tests. Use `requirements.txt`
+and `requirements-doc.txt` for documentation. [Code Test](.github/workflows/test.yml) runs the package doctests
+on every platform and the tutorials in a separate environment on Ubuntu with Python 3.12. Both checks are required.
+The package uses pytest's doctest plugin. [Sybil](docs/source/conftest.py) collects the tutorial blocks for pytest.
+The full tutorial command also rebuilds the demo and checks the Sphinx doctest report for passes on the quick start,
+item fields and network pages. Empty runs fail. CI rejects tracked changes and new untracked files after the tests.
+
+For focused runs, pass `DOCTEST_ARGS='-k SizeProxy -x'` to `make doctest`. Use
+`make docs_doctest DOCS_DOCTEST_SCOPE=docs/source/tutorials/network` for one directory, or select a single RST file.
+`make docs_doctest DOCS_DOCTEST_ARGS='-k network -x'` filters by name. You can also run
+`pytest docs/source/tutorials/network/index.rst -q` directly. Focused tutorial runs use pytest only.
+Run both unfiltered targets before submitting changes to the examples.
+
 | Command | When |
 | --- | --- |
-| `make unittest` | any change under `pynyaasi/` or `test/` |
-| coverage check above | the same, the touched code must be at 100% |
-| `make rst_auto` | any change to code or the public API, commit what it generates |
-| `make docs` | any change to a docstring or to `docs/` |
-| `make live` | a change in parsing or paging, to see it against the real sites |
+| `make unittest` | Changes under `pynyaasi/`, `test/` or the tools they exercise |
+| Coverage command above | Same changes, with 100% of touched lines and branches covered |
+| `make doctest` | Package, example or checker changes. Use `DOCTEST_SCOPE=pynyaasi/client/size.py` for a focused run before the full check |
+| `make docs_doctest` | Tutorial, demo or documentation builder changes |
+| `make rst_auto` | Code or public API changes. Commit regenerated pages and check for untracked output |
+| `make docs SPHINXOPTS="-n -W --keep-going"` | Docstrings, documentation and README API links. Require a warning-free build |
+| `make live` | Parsing, paging or site-dependent coverage changes. Use `make record` for new or changed site cases |
 
-Say in the pull request which of them ran and what they printed. Say why a command does not apply rather than skipping it
-silently.
+Report the commands and results in the PR. Include test and example counts, independent runs, line and branch
+coverage, generated file changes, documentation warnings and applicable live results. Identify negative controls
+that failed before the fix and explain why any check did not apply.
 
 ## Git, GitHub and CI
 

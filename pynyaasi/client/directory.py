@@ -1,3 +1,9 @@
+"""Browse a resource's file list as a tree of directories and files.
+
+Every node presents a sequence of its immediate children. File sizes come from
+the labels displayed by the site, so totals are estimates.
+"""
+
 import collections.abc
 from operator import itemgetter
 from typing import List
@@ -10,27 +16,42 @@ from .size import SizeProxy, _text_to_bytes
 
 class DirectoryTreeNode(collections.abc.Sequence):
     """
-    Represents a node in a directory tree structure.
+    Inspect a file or directory and iterate over its direct children.
 
-    :param str name: The name of the node.
-    :param bool is_folder: Indicates if the node is a folder.
+    Use :class:`Directory` or :class:`File` to build a tree. Each node is a
+    sequence, so an empty folder and a single file both evaluate to false.
+    Test ``tree is not None`` to distinguish a present root from a missing list.
 
-    :ivar name: The name of the node.
-    :vartype name: str
-    :ivar is_folder: Indicates if the node is a folder.
-    :vartype is_folder: bool
+    :param name: The node's display name, including internal spaces.
+    :type name: str
+    :param is_folder: Whether this node represents a directory.
+    :type is_folder: bool
+
+    Example::
+
+        >>> from pynyaasi.client import Directory, File
+        >>> root = Directory('demo', [File('readme.txt', '1 Byte')])
+        >>> len(root), root[0].name, root[0].size.raw
+        (1, 'readme.txt', '1 Byte')
+        >>> [child.name for child in root]
+        ['readme.txt']
+        >>> root[:] == [root[0]]
+        True
+        >>> root.is_folder, root[0].is_folder, len(root[0])
+        (True, False, 0)
     """
 
     def __init__(self, name: str, is_folder: bool):
+        """Store the name and node kind for the concrete tree implementation."""
         self._name = name
         self._is_folder = is_folder
 
     @property
     def name(self) -> str:
         """
-        Get the name of the node.
+        Read the node name without its size or display icon.
 
-        :return: The name of the node.
+        :return: The name supplied to the constructor.
         :rtype: str
         """
         return self._name
@@ -38,17 +59,36 @@ class DirectoryTreeNode(collections.abc.Sequence):
     @property
     def is_folder(self) -> bool:
         """
-        Check if the node is a folder.
+        Distinguish a directory, including an empty one, from a file.
 
-        :return: True if the node is a folder, False if it's a file.
+        :return: True for a directory and false for a file.
         :rtype: bool
         """
         return self._is_folder
 
     def __getitem__(self, index):
+        """
+        Select an immediate child or slice of children in display order.
+
+        :param index: A zero-based position, negative index or slice.
+        :type index: int or slice
+        :return: One child for an index or a list of children for a slice.
+        :rtype: DirectoryTreeNode or list[DirectoryTreeNode]
+        :raises IndexError: If an integer index is out of range.
+        :raises TypeError: If the index or slice components are invalid.
+        :raises ValueError: If the slice step is zero.
+        :raises NotImplementedError: If the subclass does not supply children.
+        """
         return self._list_children()[index]
 
     def __len__(self):
+        """
+        Count the immediate children, excluding descendants of child directories.
+
+        :return: The number of children, always zero for a file.
+        :rtype: int
+        :raises NotImplementedError: If the subclass does not supply children.
+        """
         return len(self._list_children())
 
     def _size_raw(self) -> str:
@@ -76,10 +116,12 @@ class DirectoryTreeNode(collections.abc.Sequence):
     @property
     def size(self) -> SizeProxy:
         """
-        Get a SizeProxy object representing the size of the node.
+        Read a file's display size or the formatted estimate for a directory.
 
-        :return: A SizeProxy object representing the size of the node.
-        :rtype: SizeProxy
+        :return: A new proxy for the current size label.
+        :rtype: pynyaasi.client.size.SizeProxy
+        :raises ValueError: If a descendant's size cannot be parsed for the total.
+        :raises NotImplementedError: If the subclass does not supply a size.
         """
         return SizeProxy(self._size_raw())
 
@@ -101,15 +143,43 @@ class DirectoryTreeNode(collections.abc.Sequence):
         return self._title(), [child._node_info() for child in self._list_children()]
 
     def __str__(self):
+        """
+        Render the subtree with names, node kinds and display sizes.
+
+        :return: A multiline tree rooted at this node.
+        :rtype: str
+        :raises ValueError: If a descendant's size cannot be parsed for a total.
+        :raises NotImplementedError: If the subclass lacks a size or children.
+        """
         return format_tree(self._node_info(), format_node=itemgetter(0), get_children=itemgetter(1))
 
     def __repr__(self):
+        """
+        Summarise this node without listing its children.
+
+        :return: The class, name, kind and display size.
+        :rtype: str
+        :raises ValueError: If a descendant's size cannot be parsed for the total.
+        :raises NotImplementedError: If the subclass does not supply a size.
+        """
         return f'<{self.__class__.__name__} {self._title()}>'
 
     def _info(self):
         raise NotImplementedError  # pragma: no cover
 
     def __eq__(self, other):
+        """
+        Compare nodes of the same concrete type by their stored values.
+
+        File equality includes the original size text. Directory equality
+        includes the order and contents of the child nodes.
+
+        :param other: The object to compare with this node.
+        :type other: object
+        :return: Whether both nodes have the same kind, name and contents.
+        :rtype: bool
+        :raises NotImplementedError: If the subclass does not define its comparison data.
+        """
         if self is other:
             return True
         elif type(other) == type(self):
@@ -118,23 +188,44 @@ class DirectoryTreeNode(collections.abc.Sequence):
             return False
 
     def __hash__(self):
+        """
+        Hash the same node data that determines equality.
+
+        Keep the original children list unchanged while a directory is a key.
+
+        :return: A hash of the name and the stored file size or child sequence.
+        :rtype: int
+        :raises TypeError: If any component is unhashable.
+        :raises NotImplementedError: If the subclass does not define its comparison data.
+        """
         return hash(self._info())
 
 
 class Directory(DirectoryTreeNode):
     """
-    Represents a directory in a directory tree structure.
+    Group files and subdirectories in the order shown on the site.
 
-    :param str name: The name of the directory.
-    :param List[DirectoryTreeNode] children: A list of child nodes.
+    The directory keeps the supplied list. Changes to that list affect the
+    node's contents, computed size and hash. Its size sums the byte values of
+    already rounded file labels and formats the result with one decimal place.
 
-    :ivar name: The name of the directory.
-    :vartype name: str
-    :ivar children: A list of child nodes.
-    :vartype children: List[DirectoryTreeNode]
+    :param name: The directory's display name.
+    :type name: str
+    :param children: The directory's immediate children, in order.
+    :type children: list[DirectoryTreeNode]
+
+    Example::
+
+        >>> from pynyaasi.client import Directory, File
+        >>> folder = Directory('demo', [File('readme.txt', '1 Byte')])
+        >>> len(folder), folder[0].name, folder[0].size.raw
+        (1, 'readme.txt', '1 Byte')
+        >>> folder.size.bytes
+        1
     """
 
     def __init__(self, name, children: List[DirectoryTreeNode]):
+        """Keep the supplied children in display order for indexing and iteration."""
         DirectoryTreeNode.__init__(self, name, is_folder=True)
         self._children = children
 
@@ -171,18 +262,30 @@ class Directory(DirectoryTreeNode):
 
 class File(DirectoryTreeNode):
     """
-    Represents a file in a directory tree structure.
+    Represent a single file, either at the root or inside a directory.
 
-    :param str name: The name of the file.
-    :param str size_raw: The raw size of the file.
+    Read the original label as ``file.size.raw``. Accessing ``file.size.bytes``
+    parses the label on demand. A file has no children.
 
-    :ivar name: The name of the file.
-    :vartype name: str
-    :ivar size_raw: The raw size of the file.
-    :vartype size_raw: str
+    :param name: The file name without the displayed size.
+    :type name: str
+    :param size_raw: The displayed number and unit, for example ``1.5 KiB``.
+    :type size_raw: str
+
+    Example::
+
+        >>> from pynyaasi.client import File
+        >>> file = File('notes.txt', '1.5 KiB')
+        >>> file.size.raw, int(file.size)
+        ('1.5 KiB', 1536)
+        >>> file is not None, bool(file), file[:]
+        (True, False, [])
+        >>> file == File('notes.txt', '1536 Bytes')
+        False
     """
 
     def __init__(self, name, size_raw: str):
+        """Keep the displayed size text so its precision survives a round trip."""
         DirectoryTreeNode.__init__(self, name, is_folder=False)
         self._size_raw_text = size_raw
 

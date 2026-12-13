@@ -1,3 +1,10 @@
+"""Search either site and read resource details through a shared HTTP client.
+
+:class:`BaseClient` implements lazy listings and individual lookups. Each site supplies
+its own endpoint and enums. A listing yields :class:`ListItem` objects, while a detail
+request returns a :class:`ResourceItem`.
+"""
+
 import base64
 import re
 import warnings
@@ -51,6 +58,17 @@ class NyaaParseError(Exception):
     :param resource_id: The resource ID if known, defaults to ``None``.
     :type resource_id: int, optional
 
+    :ivar site: The requested site's base URL.
+    :vartype site: str
+    :ivar operation: The failing operation, ``search`` or ``get_resource``.
+    :vartype operation: str
+    :ivar reason: The explanation of the parsing failure.
+    :vartype reason: str
+    :ivar page: The search page, or ``None`` for a direct detail lookup.
+    :vartype page: Optional[int]
+    :ivar resource_id: The resource ID if known, otherwise ``None``.
+    :vartype resource_id: Optional[int]
+
     Example::
 
         >>> from pynyaasi.client import NyaaParseError
@@ -79,6 +97,7 @@ class NyaaParseError(Exception):
 
         Example::
 
+            >>> from pynyaasi.client import NyaaParseError
             >>> error = NyaaParseError('https://nyaa.si', 'search', 'Unexpected redirect', page=2)
             >>> str(error)
             'https://nyaa.si search page 2: Unexpected redirect'
@@ -214,21 +233,61 @@ def _deprecated_is_batch(item) -> bool:
 @dataclass
 class ListItem:
     """
-    A torrent as it is shown in a list of the site, i.e. in a search or in a category.
+    Read a resource summary from a listing or an exact hash match.
 
-    :ivar title: The title with its internal whitespace preserved, including on exact hash matches.
+    :meth:`BaseClient.iter_items` yields these records without a separate detail
+    request for each row. A normal row uses one status style. A hash redirect
+    uses detail-page flags, where hidden and trusted can both be true. All
+    fields are constructor arguments, including those that accept ``None``.
+
+    :ivar id: The integer resource ID on this site. IDs are local to the site.
+    :vartype id: int
+    :ivar category: The category enum from the client's site.
+    :vartype category: pynyaasi.nyaasi.enum.CategoryType or pynyaasi.sukebei.enum.CategoryType
+    :ivar comments: The number of comments. An ordinary row with no comment link counts as zero.
+    :vartype comments: int
+    :ivar title: The decoded title, including repeated internal spaces.
     :vartype title: str
-    :ivar torrent_download_url: Url of the ``.torrent`` file, ``None`` for a torrent which has no such file and is
-        only shared by its magnet link.
+    :ivar url: The absolute URL of the detail page.
+    :vartype url: str
+    :ivar torrent_download_url: The absolute ``.torrent`` URL, or ``None`` for a magnet-only resource.
     :vartype torrent_download_url: Optional[str]
-    :ivar is_trusted: Whether the uploader is trusted.
+    :ivar magnet_url: The magnet URI from the listing or verified hash redirect.
+    :vartype magnet_url: str
+    :ivar size_raw: The displayed size and unit. Use :attr:`size` for comparisons and byte conversion.
+    :vartype size_raw: str
+    :ivar timestamp: The upload instant in Unix seconds. :attr:`datetime` converts it to local time.
+    :vartype timestamp: int
+    :ivar seeders: The number of peers seeding at the time of the response.
+    :vartype seeders: int
+    :ivar leechers: The number of peers downloading at the time of the response.
+    :vartype leechers: int
+    :ivar downloads: The completed download count reported by the site.
+    :vartype downloads: int
+    :ivar is_trusted: Whether the page marks the uploader as trusted.
     :vartype is_trusted: bool
-    :ivar is_remake: Whether the torrent is a remake.
+    :ivar is_remake: Whether the page marks this release as a remake.
     :vartype is_remake: bool
-    :ivar is_hidden: Whether the torrent is hidden. The site only shows hidden torrents to their uploader and to
-        the moderators, so an anonymous client does not get ``True`` here.
+    :ivar is_hidden: Whether the page marks this resource as hidden.
     :vartype is_hidden: bool
+
+    Example::
+
+        >>> from pynyaasi.client import ListItem
+        >>> from pynyaasi.nyaasi import CategoryType
+        >>> item = ListItem(
+        ...     id=1, category=CategoryType.ANIME_RAW, comments=0, title='Demo  clip',
+        ...     url='https://nyaa.si/view/1', torrent_download_url=None,
+        ...     magnet_url='magnet:?xt=urn:btih:' + '0' * 40,
+        ...     size_raw='1.5 KiB', timestamp=1676778484, seeders=2, leechers=0,
+        ...     downloads=4, is_trusted=True, is_remake=False, is_hidden=False,
+        ... )
+        >>> item.title, item.size.bytes, item.torrent_download_url is None
+        ('Demo  clip', 1536, True)
+        >>> item.datetime.timestamp() == item.timestamp
+        True
     """
+
     id: int
     category: Any
     comments: int
@@ -243,12 +302,15 @@ class ListItem:
     downloads: int
     is_trusted: bool
     is_remake: bool
+    #: Whether the site marked this resource as hidden.
     is_hidden: bool
 
     @property
     def is_batch(self) -> bool:
         """
-        Deprecated alias of :attr:`is_hidden`, it never meant "batch": nyaa has no such thing.
+        Read the deprecated visibility alias and emit a ``DeprecationWarning``.
+
+        Use :attr:`is_hidden` directly. This flag cannot identify a batch release.
 
         :return: The same value as :attr:`is_hidden`.
         :rtype: bool
@@ -262,6 +324,7 @@ class ListItem:
 
         :return: An aware datetime for the Unix seconds in ``timestamp``.
         :rtype: datetime.datetime
+        :raises TypeError: If a manually constructed item has a non-numeric timestamp.
         :raises ValueError: If the timestamp gives an invalid date.
         :raises OverflowError: If the timestamp is outside the supported range.
         :raises OSError: If the platform cannot convert the timestamp.
@@ -283,6 +346,7 @@ class ListItem:
 
         :return: The result of calling ``isoformat()`` on :attr:`datetime`.
         :rtype: str
+        :raises TypeError: If a manually constructed item has a non-numeric timestamp.
         :raises ValueError: If the timestamp gives an invalid date.
         :raises OverflowError: If the timestamp is outside the supported range.
         :raises OSError: If the platform cannot convert the timestamp.
@@ -300,10 +364,10 @@ class ListItem:
     @property
     def size(self) -> SizeProxy:
         """
-        Get the size of the item as a SizeProxy object.
+        Wrap the displayed size without changing the stored label.
 
-        :return: The size of the item.
-        :rtype: SizeProxy
+        :return: A new proxy for ``size_raw``. Parsing occurs on byte access or comparison.
+        :rtype: pynyaasi.client.size.SizeProxy
         """
         return SizeProxy(self.size_raw)
 
@@ -311,22 +375,75 @@ class ListItem:
 @dataclass
 class ResourceItem:
     """
-    A torrent as it is shown on its own page.
+    Read the metadata and optional file list from a resource's detail page.
 
-    :ivar title: The decoded heading without surrounding indentation. Internal spaces are preserved.
+    :meth:`BaseClient.get_resource` returns this record. The heading marks
+    visibility separately from trusted or remake status. Anonymous readers
+    normally see only visible resources. All fields are constructor arguments,
+    including those that accept ``None``.
+
+    :ivar id: The integer resource ID on this site. IDs are local to the site.
+    :vartype id: int
+    :ivar category: The category enum from the client's site.
+    :vartype category: pynyaasi.nyaasi.enum.CategoryType or pynyaasi.sukebei.enum.CategoryType
+    :ivar title: The heading without surrounding indentation. Internal spaces are preserved.
     :vartype title: str
-    :ivar directory_tree: The file tree, or ``None`` when unavailable. File and directory names keep
-        internal whitespace and exclude icons and size labels.
-    :vartype directory_tree: Optional[DirectoryTreeNode]
-    :ivar torrent_download_url: Url of the ``.torrent`` file, ``None`` for a torrent which has no such file and is
-        only shared by its magnet link.
+    :ivar information: The displayed information text, including site placeholders and empty strings.
+    :vartype information: str
+    :ivar torrent_download_url: The absolute ``.torrent`` URL, or ``None`` for a magnet-only resource.
     :vartype torrent_download_url: Optional[str]
-    :ivar is_hidden: Whether the torrent is hidden, see :attr:`ListItem.is_hidden`.
+    :ivar magnet_url: The magnet URI, or ``None`` when the detail page omits the link.
+    :vartype magnet_url: Optional[str]
+    :ivar size_raw: The displayed size and unit. Use :attr:`size` for comparisons and byte conversion.
+    :vartype size_raw: str
+    :ivar timestamp: The upload instant in Unix seconds. :attr:`datetime` converts it to local time.
+    :vartype timestamp: int
+    :ivar seeders: The number of peers seeding at the time of the response.
+    :vartype seeders: int
+    :ivar leechers: The number of peers downloading at the time of the response.
+    :vartype leechers: int
+    :ivar downloads: The completed download count reported by the site.
+    :vartype downloads: int
+    :ivar is_trusted: Whether the page marks the uploader as trusted.
+    :vartype is_trusted: bool
+    :ivar is_remake: Whether the page marks this release as a remake.
+    :vartype is_remake: bool
+    :ivar is_hidden: Whether the page marks this resource as hidden.
     :vartype is_hidden: bool
-    :ivar description_md: The description of the torrent in Markdown, exactly as the uploader wrote it (``&``, ``<``
-        and ``>`` are not escaped), ``None`` if the page has no description element.
+    :ivar info_hash: The 40 hexadecimal characters identifying the torrent, as displayed.
+    :vartype info_hash: str
+    :ivar submitter: The displayed uploader name or anonymous label.
+    :vartype submitter: str
+    :ivar submitter_url: The absolute uploader profile URL, or ``None`` when the name has no link.
+    :vartype submitter_url: Optional[str]
+    :ivar description_md: The decoded Markdown with whitespace and literal placeholder text preserved.
+        An empty element gives ``''``. A missing element gives ``None``.
     :vartype description_md: Optional[str]
+    :ivar directory_tree: The root file or directory. Both an unavailable list and a list too long to
+        display give ``None``. Names retain internal spaces without icons or size labels.
+    :vartype directory_tree: Optional[pynyaasi.client.directory.DirectoryTreeNode]
+
+    Example::
+
+        >>> from pynyaasi.client import File, ResourceItem
+        >>> from pynyaasi.nyaasi import CategoryType
+        >>> resource = ResourceItem(
+        ...     id=1, category=CategoryType.LITERATURE_ENGLISH, title='Demo',
+        ...     information='', torrent_download_url=None,
+        ...     magnet_url='magnet:?xt=urn:btih:' + '0' * 40, size_raw='1 Byte',
+        ...     timestamp=1676778484, seeders=0, leechers=0, downloads=0,
+        ...     is_trusted=False, is_remake=False, is_hidden=False, info_hash='0' * 40,
+        ...     submitter='Anonymous', submitter_url=None, description_md='A & B',
+        ...     directory_tree=File('readme.txt', '1 Byte'),
+        ... )
+        >>> tree = resource.directory_tree
+        >>> if tree is not None:
+        ...     print(tree.name, tree.size.raw)
+        readme.txt 1 Byte
+        >>> resource.description_md, resource.time == resource.datetime.isoformat()
+        ('A & B', True)
     """
+
     id: int
     category: Any
     title: str
@@ -340,6 +457,7 @@ class ResourceItem:
     downloads: int
     is_trusted: bool
     is_remake: bool
+    #: Whether the site marked this resource as hidden.
     is_hidden: bool
     info_hash: str
     submitter: str
@@ -350,7 +468,9 @@ class ResourceItem:
     @property
     def is_batch(self) -> bool:
         """
-        Deprecated alias of :attr:`is_hidden`, it never meant "batch": nyaa has no such thing.
+        Read the deprecated visibility alias and emit a ``DeprecationWarning``.
+
+        Use :attr:`is_hidden` directly. This flag cannot identify a batch release.
 
         :return: The same value as :attr:`is_hidden`.
         :rtype: bool
@@ -364,6 +484,7 @@ class ResourceItem:
 
         :return: An aware datetime for the Unix seconds in ``timestamp``.
         :rtype: datetime.datetime
+        :raises TypeError: If a manually constructed item has a non-numeric timestamp.
         :raises ValueError: If the timestamp gives an invalid date.
         :raises OverflowError: If the timestamp is outside the supported range.
         :raises OSError: If the platform cannot convert the timestamp.
@@ -385,6 +506,7 @@ class ResourceItem:
 
         :return: The result of calling ``isoformat()`` on :attr:`datetime`.
         :rtype: str
+        :raises TypeError: If a manually constructed item has a non-numeric timestamp.
         :raises ValueError: If the timestamp gives an invalid date.
         :raises OverflowError: If the timestamp is outside the supported range.
         :raises OSError: If the platform cannot convert the timestamp.
@@ -402,29 +524,37 @@ class ResourceItem:
     @property
     def size(self) -> SizeProxy:
         """
-        Get the size of the item as a SizeProxy object.
+        Wrap the displayed size without changing the stored label.
 
-        :return: The size of the item.
-        :rtype: SizeProxy
+        :return: A new proxy for ``size_raw``. Parsing occurs on byte access or comparison.
+        :rtype: pynyaasi.client.size.SizeProxy
         """
         return SizeProxy(self.size_raw)
 
 
 class BaseClient:
     """
-    A base class for clients that interact with websites like nyaa.si.
+    Share search and detail operations between the two site clients.
 
-    Attributes:
-        - __endpoint__: The base URL for the website.
-        - __filter_class__: The class that defines filtering options.
-        - __default_filter__: The default filtering option.
-        - __category_class__: The class that defines item categories.
-        - __default_category__: The default item category.
+    Use :class:`~pynyaasi.nyaasi.client.NyaaSiClient` or
+    :class:`~pynyaasi.sukebei.client.SukebeiClient` for the site-specific
+    endpoint and enums. Construction does not issue a request.
 
-    Methods:
-        - iter_items_by_page: Iterates through items on the website by page.
-        - iter_items: Iterates through items on the website with paging support.
-        - get_resource: Retrieves detailed information about a resource.
+    :cvar __endpoint__: The site's root URL.
+    :cvar __filter_class__: The site's quality filter enum.
+    :cvar __default_filter__: The filter to apply when none is supplied.
+    :cvar __category_class__: The site's category enum.
+    :cvar __default_category__: The category to search by default.
+    :ivar timeout: The Requests timeout passed to each lookup.
+    :vartype timeout: float or tuple[float, float] or None
+
+    Example::
+
+        >>> from pynyaasi.nyaasi import NyaaSiClient
+        >>> from pynyaasi.utils import get_session
+        >>> client = NyaaSiClient(timeout=(5, 20))
+        >>> client.session is get_session(), client.timeout
+        (True, (5, 20))
     """
 
     __endpoint__: Optional[str] = None
@@ -435,16 +565,17 @@ class BaseClient:
 
     def __init__(self, session: Optional[requests.Session] = None, timeout=DEFAULT_TIMEOUT):
         """
-        Initialize the BaseClient.
+        Set the session and per-request timeout for a configured site.
 
-        :param session: The session which sends every request of this client, from every thread, defaults to
-            ``None``: each request then goes through the session of the current thread, see
-            :func:`pynyaasi.utils.session.get_session`, which retries refusals that may pass. A given session is used as it
-            is, it is not made thread-safe or given retries.
+        :param session: A caller-owned session for every request, across all threads.
+            With the default ``None`` the client resolves the current thread's session
+            on demand. The caller controls retries and thread safety for a supplied session.
         :type session: requests.Session, optional
-        :param timeout: The ``timeout`` of every request, as in :mod:`requests`: seconds, or a tuple
-            ``(connect, read)``, or ``None`` to wait forever. Defaults to :data:`pynyaasi.utils.session.DEFAULT_TIMEOUT`.
-        :type timeout: float or Tuple[float, float] or None, optional
+        :param timeout: A timeout in seconds, a ``(connect, read)`` pair, or ``None`` to
+            wait indefinitely. Defaults to :data:`pynyaasi.utils.session.DEFAULT_TIMEOUT`.
+        :type timeout: float or tuple[float, float] or None, optional
+        :raises AssertionError: If the subclass is missing its endpoint, option enums
+            or defaults, including direct construction of this base class.
         """
         assert self.__endpoint__ is not None, f'__endpoint__ of {self.__class__.__name__} class not assigned.'
         assert self.__filter_class__ is not None, \
@@ -462,14 +593,24 @@ class BaseClient:
     @property
     def session(self) -> requests.Session:
         """
-        The session which sends the next request of the current thread.
+        Return the session the client will use for the next request.
 
-        It is the session given to the constructor, or else the session of the current thread
-        (:func:`pynyaasi.utils.session.get_session`), looked up on every request: a client may be shared by threads, and
-        :func:`pynyaasi.utils.session.configure_http_backend` takes effect on existing clients too.
+        Without an explicit session, each access calls
+        :func:`pynyaasi.utils.session.get_session`. Changes made through
+        :func:`pynyaasi.utils.session.configure_http_backend` reach existing
+        clients on their next lookup. Errors from a custom factory propagate.
 
-        :return: The session.
+        :return: The supplied session or the session for the current thread.
         :rtype: requests.Session
+
+        Example::
+
+            >>> from requests import Session
+            >>> from pynyaasi.nyaasi import NyaaSiClient
+            >>> with Session() as session:
+            ...     client = NyaaSiClient(session=session)
+            ...     client.session is session
+            True
         """
         return self._session if self._session is not None else get_session()
 
@@ -486,11 +627,13 @@ class BaseClient:
     def iter_items_by_page(self, query: str = '', filter=..., category=..., sort_by=None, order=Order.DESC,
                            page: int = 1) -> Iterator[ListItem]:
         """
-        Iterate over one page of search results.
+        Yield the rows from one explicit search page in the site's order.
 
         When iteration starts, the client checks the :ref:`search options <search-options>` before
-        sending a request. Each option accepts a member of the expected enum, its name or its string
+        sending a request. Each enum option accepts a member, its name or its string
         value. Import the category and filter from the same module as the client.
+        An explicit ``sort_by`` also enables ``order``. A recognised empty response
+        yields no rows. A malformed row can raise after earlier rows have been yielded.
 
         For a complete hexadecimal or Base32 info hash, the client accepts either case and
         ignores surrounding whitespace. Other queries keep their original spelling and spacing.
@@ -525,6 +668,23 @@ class BaseClient:
         :raises ValueError: If an option string is unknown or the response contains an unknown category.
         :raises NyaaParseError: If the page is unrecognisable or a redirect cannot be verified.
         :raises requests.HTTPError: If the site refuses the page.
+        :raises requests.Timeout: If connecting or waiting for response headers times out.
+        :raises requests.ConnectionError: If the connection fails or a read stalls during the body.
+        :raises requests.RequestException: For other transport failures, such as too many redirects.
+
+        Example::
+
+            >>> from pynyaasi.nyaasi import NyaaSiClient, CategoryType
+            >>> from pynyaasi.sukebei import CategoryType as SukebeiCategory
+            >>> CategoryType.ANIME_RAW.value == SukebeiCategory.ART_MANGA.value
+            True
+            >>> rows = NyaaSiClient().iter_items_by_page(category=SukebeiCategory.ART_MANGA)
+            >>> next(rows)
+            Traceback (most recent call last):
+                ...
+            TypeError: Expected pynyaasi.nyaasi.enum.CategoryType or a string, got pynyaasi.sukebei.enum.CategoryType.
+
+        To fetch a page, use a category belonging to this client.
 
         .. code-block:: python
 
@@ -677,9 +837,13 @@ class BaseClient:
     def iter_items(self, query: str = '', filter=..., category=..., sort_by=None, order=Order.DESC,
                    from_page: int = 1):
         """
-        Iterates through items on the website with paging support.
+        Yield each resource ID at most once while following successive pages.
 
-        Every torrent is yielded once. Iteration stops in the following cases
+        Results preserve the order in which IDs first appear. New uploads can
+        move rows between requests. Deduplication removes repeats but cannot
+        recover missed rows. Stop consuming the iterator to avoid later requests.
+
+        Iteration stops in the following cases
         (see also :ref:`site limits <site-limits>`):
 
         * A verified :ref:`info hash redirect <hash-search>` ends the search. On page one
@@ -698,6 +862,7 @@ class BaseClient:
 
         Other refusals propagate as :class:`requests.HTTPError`, including a refusal of
         the starting page, a 404 on a continuation and an unrelated 403 after earlier results.
+        A later request or parse failure leaves earlier results with the caller.
 
         The :ref:`search options <search-options>` accept the same enum members, names and string values
         as :meth:`iter_items_by_page`. Complete info hashes may use either case and surrounding
@@ -715,22 +880,34 @@ class BaseClient:
         :type order: Order or str, optional
         :param from_page: The page number to start from, defaults to ``1``.
         :type from_page: int, optional
-        :return: An iterator of :class:`ListItem` objects, each torrent once.
+        :return: An iterator of :class:`ListItem` objects in first-seen order.
         :rtype: Iterator[ListItem]
         :raises TypeError: If an option belongs to another enum or has an unsupported type.
         :raises ValueError: If an option string is unknown or the response contains an unknown category.
         :raises NyaaParseError: If a page is unrecognisable or a redirect cannot be verified.
         :raises requests.HTTPError: If the site refuses a request, other than the 403 which ends the iteration
             as described above.
+        :raises requests.Timeout: If connecting or waiting for response headers times out.
+        :raises requests.ConnectionError: If the connection fails or a read stalls during the body.
+        :raises requests.RequestException: For other transport failures, such as too many redirects.
+
+        Example::
+
+            >>> from pynyaasi.nyaasi import NyaaSiClient
+            >>> from pynyaasi.client import Order, SortBy
+            >>> results = NyaaSiClient().iter_items('demo', sort_by=SortBy.DATE, order=Order.ASC)
+            >>> iter(results) is results
+            True
+
+        To resume at a specific page, pass ``from_page`` and consume the results in order.
 
         .. code-block:: python
 
             from pynyaasi.nyaasi import NyaaSiClient
 
             client = NyaaSiClient()
-            # at most 1000 results, the site does not serve more for one search
-            items = list(client.iter_items('one piece'))
-
+            for item in client.iter_items('one piece', from_page=13):
+                print(item.id, item.title)
         """
         seen = set()
         page = from_page
@@ -766,10 +943,11 @@ class BaseClient:
 
     def get_resource(self, id_: int):
         """
-        Retrieve a resource from its detail page.
+        Fetch one detail page immediately and return its resource metadata.
 
-        A missing description or file list is represented by ``None``. A successful response
-        without recognisable resource details raises :class:`NyaaParseError`.
+        Pass the numeric ID from a listing on this site. A missing description or file list
+        is represented by ``None``. A successful response without recognisable resource
+        details raises :class:`NyaaParseError`.
 
         :param id_: The ID of the resource.
         :type id_: int
@@ -778,6 +956,9 @@ class BaseClient:
         :raises requests.HTTPError: If the site refuses the request or the ID is not found.
         :raises NyaaParseError: If the page is unrecognisable or redirects to a different site or ID.
         :raises ValueError: If the page contains an unknown category.
+        :raises requests.Timeout: If connecting or waiting for response headers times out.
+        :raises requests.ConnectionError: If the connection fails or a read stalls during the body.
+        :raises requests.RequestException: For other transport failures, such as too many redirects.
 
         .. code-block:: python
 

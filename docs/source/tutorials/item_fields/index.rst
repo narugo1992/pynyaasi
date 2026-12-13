@@ -1,9 +1,9 @@
 Fields of the Items
 ===================
 
-:class:`pynyaasi.client.ListItem` is what a list of the site (a search, a category) gives, and
-:class:`pynyaasi.client.ResourceItem` is what the page of a single torrent gives. Some of their fields are worth a
-closer look.
+A search or category listing yields :class:`~pynyaasi.client.client.ListItem` objects.
+A detail lookup returns a :class:`~pynyaasi.client.client.ResourceItem` with the
+description, uploader and file list when available.
 
 Titles and file names
 --------------------------
@@ -17,9 +17,9 @@ File sizes are available separately through ``file.size``.
 Download links
 --------------------------
 
-Not every torrent has a ``.torrent`` file, some of them (the old uploads of sukebei.nyaa.si are an example) are only
-shared by their magnet link. ``torrent_download_url`` is ``None`` for them, in both classes, so check it before
-you download:
+Some older uploads on sukebei.nyaa.si have only a magnet link. Check
+``torrent_download_url`` before using it. Both result classes use ``None`` when
+the page has no torrent download link.
 
 .. code-block:: python
 
@@ -28,28 +28,44 @@ you download:
 
     client = SukebeiClient()
     for item in client.iter_items_by_page(sort_by=SortBy.DATE, order=Order.ASC):
-        # the oldest uploads have no .torrent file
         print(item.id, item.torrent_download_url, item.magnet_url)
 
 Description
 --------------------------
 
-``ResourceItem.description_md`` is the description in Markdown, the way the uploader wrote it. It is not HTML:
-``&``, ``<`` and ``>`` are what they look like, and the line breaks are kept.
+``ResourceItem.description_md`` preserves the uploader's Markdown, including
+line breaks and literal characters such as ``&`` and ``<``. A missing description
+element gives ``None``. An empty one gives ``''``. A placeholder on the page
+remains text.
+
+Files and folders
+--------------------------
+
+``ResourceItem.directory_tree`` can be a single file, a directory or ``None``.
+The last case covers both an unavailable list and one too long for the site to display.
+Use ``tree is not None`` to check for a list. A file has no children, so a truth
+test alone would hide a single-file upload.
+
+.. doctest::
+
+    >>> from pynyaasi.client import Directory, File
+    >>> tree = File('readme.txt', '1 Byte')
+    >>> tree is not None, bool(tree), tree.is_folder
+    (True, False, False)
+    >>> folder = Directory('demo', [tree])
+    >>> len(folder), folder[0].name, folder[0].size.raw
+    (1, 'readme.txt', '1 Byte')
 
 Hidden torrents
 --------------------------
 
-``is_hidden`` tells a hidden torrent, which the site only shows to its uploader and to the moderators, so it is
-``False`` for an anonymous client. ``is_trusted``, ``is_remake`` and ``is_hidden`` are mutually exclusive on the site.
-
-The help page of the site (`nyaa.si/help <https://nyaa.si/help>`_) still says that orange entries are "batches of
-completed series" and that grey ones are hidden torrents. The pages of the site do not follow that text: a hidden
-torrent is the one in the list which gets the ``warning`` style, and nothing in the pages tells a batch. So there is
-no field for batches.
+A listing uses one status style per row. The ``warning`` style sets ``is_hidden``.
+On a detail page, a dark grey heading signals that the torrent is hidden.
+The page can also mark it as trusted. A matching hash redirect reads that
+detail page, so check ``is_hidden``, ``is_trusted`` and ``is_remake`` separately.
 
 .. note::
 
-    ``is_hidden`` was called ``is_batch`` once, which is misleading: the site has no batch releases. ``is_batch``
-    is still readable as a deprecated alias of ``is_hidden``, it emits a :class:`DeprecationWarning` and will be
-    removed.
+    Use ``is_hidden`` in place of the deprecated ``is_batch`` alias. Reading
+    the alias emits a :class:`DeprecationWarning`. Neither name tells you whether
+    an upload contains a complete series.
