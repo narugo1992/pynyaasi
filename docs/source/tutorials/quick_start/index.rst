@@ -164,10 +164,27 @@ The sites do not serve every result of a search, whatever the client asks for:
 
 * a search with a keyword returns at most **1000** results (13 pages of 75 results, plus 25 on page 14);
   every page after the last one is the last page again;
-* listing without a keyword (the home page, or one category) serves **100 pages**, i.e. 7500 results at most;
+* listing without a keyword (the home page, or one category) serves up to **100 pages**, i.e. 7500 results at most;
   page 101 answers ``403 FORBIDDEN``.
 
-``iter_items`` yields each torrent once. It stops when a page adds no new results or when
+When browsing a specific category without keywords, ``iter_items`` can finish earlier.
+If the navigation marks the requested page as the last one before page 100, the client
+yields the remaining results and stops. For example, ``list(client.iter_items(category='6_1', filter='2'))``
+can finish on the first page. A short page can still have a next link.
+
+The requested page number, earlier links and disabled next arrow must agree.
+A ``rel="next"`` link in the document head, a stray page number in the navigation or
+an inconsistent previous link leaves the end uncertain. The client keeps paging in
+these cases and any 404 reaches the caller. The same applies if the navigation is missing.
+
+If you override ``iter_items_by_page``, you can delegate to the base method with the same
+arguments and transform the rows. For example, yielding ``dataclasses.replace(item, title=item.title.strip())``
+preserves the stopping behaviour for category listings and exact hash matches.
+
+The sites also disable the next button at the 100-page limit. There the client still
+requests page 101 to check the reason for the refusal.
+
+``iter_items`` yields each torrent once. It also stops when a page adds no new results or when
 an automatic request receives a 403 with the site's page-limit message. A different 403
 raises ``requests.HTTPError``, even after earlier results. If you explicitly request the
 forbidden page with ``iter_items(from_page=101)`` or ``iter_items_by_page(page=101)``, the
