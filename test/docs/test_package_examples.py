@@ -1,0 +1,70 @@
+"""Exercise the same offline doctest entry point used in Code Test."""
+
+import os
+import subprocess
+from pathlib import Path
+
+import pytest
+
+
+def run_examples(path):
+    return subprocess.run(
+        ['make', 'doctest', f'DOCTEST_SCOPE={path.as_posix()}'],
+        cwd=Path(__file__).resolve().parents[2],
+        env={**os.environ, 'PYTHONUTF8': '1'},
+        stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding='utf-8',
+    )
+
+
+@pytest.mark.unittest
+def test_example_groups_are_independent(tmp_path):
+    path = tmp_path / 'guide.py'
+    path.write_text('''
+"""
+>>> from pathlib import Path
+>>> from pynyaasi.utils import configure_http_backend
+>>> configure_http_backend(lambda: None)
+>>> marker = Path('marker')
+>>> marker.touch()
+>>> marker.exists()
+True
+"""
+
+def another_example():
+    """
+    >>> from pathlib import Path
+    >>> from pynyaasi.utils import get_session
+    >>> Path('marker').exists()
+    False
+    >>> get_session() is not None
+    True
+    """
+''', encoding='utf-8')
+    result = run_examples(path)
+    assert result.returncode == 0, result.stdout
+    assert '2 groups, 10 examples' in result.stdout
+    assert '4 passed' in result.stdout
+
+
+@pytest.mark.unittest
+@pytest.mark.parametrize(('source', 'diagnostic'), [
+    ('"""\n>>> 6 * 7\n43\n"""', 'Expected:'),
+    ('"""\n>>> answer\n42\n"""\nanswer = 42', 'NameError'),
+    ('"""\n>>> 1\n1\n>>> 2  # doctest: +SKIP\n3\n"""', 'SKIP'),
+    ('"""\n>>> import socket\n>>> socket.getaddrinfo("127.0.0.1", 80)\n"""', 'Network access'),
+    ('"""\n>>> import socket\n>>> socket.socket().close()\n"""', 'Network access'),
+    ('"""\n>>> import socket\n>>> _ = socket.getnameinfo(("127.0.0.1", 80), socket.NI_NUMERICHOST)\n"""', 'Network access'),
+    ('"""\n>>> import pytest\n>>> pytest.skip("later")\n"""', 'skip'),
+    ('"""\n>>> callable(getfixture)\nTrue\n"""', 'NameError'),
+    ('def test_empty(): pass', 'is not a doctest'),
+    ('"""No examples."""', 'no tests ran'),
+    (None, 'not found'),
+], ids=['output', 'implicit-name', 'partial-skip', 'dns', 'socket', 'reverse', 'runtime-skip',
+        'fixture', 'unit-only', 'empty', 'missing'])
+def test_unusable_examples_fail(tmp_path, source, diagnostic):
+    path = tmp_path / 'test_sample.py'
+    if source is not None:
+        path.write_text(source, encoding='utf-8')
+    result = run_examples(path)
+    assert result.returncode != 0, result.stdout
+    assert diagnostic in result.stdout, result.stdout

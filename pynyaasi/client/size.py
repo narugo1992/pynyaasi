@@ -58,6 +58,7 @@ class SizeProxy:
 
     Example::
 
+        >>> from pynyaasi.client import SizeProxy
         >>> sorted([SizeProxy('2.0 GiB'), SizeProxy('512 MiB')])
         [512 MiB, 2.0 GiB]
         >>> SizeProxy('1.0 GiB') == SizeProxy('1024.0 MiB')
@@ -77,6 +78,7 @@ class SizeProxy:
 
         Example::
 
+            >>> from pynyaasi.client import SizeProxy
             >>> repr(SizeProxy('1.0 GiB'))
             '1.0 GiB'
         """
@@ -106,6 +108,7 @@ class SizeProxy:
 
         Example::
 
+            >>> from pynyaasi.client import SizeProxy
             >>> SizeProxy('1 KiB') == SizeProxy('1024 Bytes')
             True
             >>> SizeProxy('1 KiB') == '1024 Bytes'
@@ -133,6 +136,7 @@ class SizeProxy:
 
         Example::
 
+            >>> from pynyaasi.client import SizeProxy
             >>> size = SizeProxy('1.5 KiB')
             >>> size.bytes
             1536
@@ -152,6 +156,7 @@ class SizeProxy:
 
         Example::
 
+            >>> from pynyaasi.client import SizeProxy
             >>> int(SizeProxy('1.0 GiB'))
             1073741824
         """
@@ -170,6 +175,7 @@ class SizeProxy:
 
         Example::
 
+            >>> from pynyaasi.client import SizeProxy
             >>> SizeProxy('1 GiB') > '512 MiB'
             True
         """
@@ -188,6 +194,7 @@ class SizeProxy:
 
         Example::
 
+            >>> from pynyaasi.client import SizeProxy
             >>> SizeProxy('1 KiB') >= 1024
             True
         """
@@ -206,6 +213,7 @@ class SizeProxy:
 
         Example::
 
+            >>> from pynyaasi.client import SizeProxy
             >>> SizeProxy('1 KiB') < '2 KiB'
             True
         """
@@ -224,6 +232,7 @@ class SizeProxy:
 
         Example::
 
+            >>> from pynyaasi.client import SizeProxy
             >>> SizeProxy('1 GiB') <= SizeProxy('1024 MiB')
             True
         """

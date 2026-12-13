@@ -79,6 +79,7 @@ class NyaaParseError(Exception):
 
         Example::
 
+            >>> from pynyaasi.client import NyaaParseError
             >>> error = NyaaParseError('https://nyaa.si', 'search', 'Unexpected redirect', page=2)
             >>> str(error)
             'https://nyaa.si search page 2: Unexpected redirect'

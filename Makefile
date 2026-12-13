@@ -1,4 +1,4 @@
-.PHONY: docs test unittest record live package clean sync rst_auto
+.PHONY: docs test unittest doctest record live package clean sync rst_auto
 
 PYTHON := $(shell which python)
 
@@ -29,6 +29,13 @@ clean:
 	rm -rf ${DIST_DIR} ${BUILD_DIR} *.egg-info
 
 test: unittest
+
+# Keep module examples and independent copies separate from coverage and site tests.
+DOCTEST_SCOPE ?= $(SRC_DIR)
+doctest:
+	$(PYTHON) -m pytest "$(DOCTEST_SCOPE)" -v -W error --doctest-modules \
+		--doctest-continue-on-failure -p tools.doctest_plugin \
+		-o doctest_optionflags="ELLIPSIS IGNORE_EXCEPTION_DETAIL DONT_ACCEPT_TRUE_FOR_1"
 
 # Replay the recorded traffic of test/cassettes, nothing talks to the network (this is what CI runs).
 unittest:
