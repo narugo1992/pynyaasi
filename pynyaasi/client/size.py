@@ -45,11 +45,12 @@ class SizeProxy:
     Two proxies are equal when their displayed sizes represent the same byte
     count. Strings and numbers can be used as ordering thresholds but compare
     unequal to a proxy. Changing :attr:`raw` affects subsequent comparisons,
-    so proxies are unhashable. Use :attr:`bytes` or :func:`int` to obtain the
+    so proxies are unhashable. Use :attr:`bytes` or :class:`int` to obtain the
     integer byte count used for comparisons.
 
     Files use the site's size labels. Folders use the formatted sum of their
-    files, including zero and byte counts below one KiB.
+    files, including zero and byte counts below one KiB. Use the current
+    byte count as an immutable key if the label may change.
 
     :param raw: The displayed file or folder size. Conversion happens on demand.
     :type raw: str
@@ -58,6 +59,7 @@ class SizeProxy:
 
     Example::
 
+        >>> from pynyaasi.client import SizeProxy
         >>> sorted([SizeProxy('2.0 GiB'), SizeProxy('512 MiB')])
         [512 MiB, 2.0 GiB]
         >>> SizeProxy('1.0 GiB') == SizeProxy('1024.0 MiB')
@@ -66,6 +68,7 @@ class SizeProxy:
         False
     """
 
+    #: The current display label, including its unit and precision.
     raw: str
 
     def __repr__(self):
@@ -77,6 +80,7 @@ class SizeProxy:
 
         Example::
 
+            >>> from pynyaasi.client import SizeProxy
             >>> repr(SizeProxy('1.0 GiB'))
             '1.0 GiB'
         """
@@ -106,6 +110,7 @@ class SizeProxy:
 
         Example::
 
+            >>> from pynyaasi.client import SizeProxy
             >>> SizeProxy('1 KiB') == SizeProxy('1024 Bytes')
             True
             >>> SizeProxy('1 KiB') == '1024 Bytes'
@@ -133,6 +138,7 @@ class SizeProxy:
 
         Example::
 
+            >>> from pynyaasi.client import SizeProxy
             >>> size = SizeProxy('1.5 KiB')
             >>> size.bytes
             1536
@@ -144,7 +150,7 @@ class SizeProxy:
 
     def __int__(self) -> int:
         """
-        Return :attr:`bytes` for use with :func:`int`.
+        Return :attr:`bytes` for use with :class:`int`.
 
         :return: The byte count represented by the current display text.
         :rtype: int
@@ -152,6 +158,7 @@ class SizeProxy:
 
         Example::
 
+            >>> from pynyaasi.client import SizeProxy
             >>> int(SizeProxy('1.0 GiB'))
             1073741824
         """
@@ -170,6 +177,7 @@ class SizeProxy:
 
         Example::
 
+            >>> from pynyaasi.client import SizeProxy
             >>> SizeProxy('1 GiB') > '512 MiB'
             True
         """
@@ -188,6 +196,7 @@ class SizeProxy:
 
         Example::
 
+            >>> from pynyaasi.client import SizeProxy
             >>> SizeProxy('1 KiB') >= 1024
             True
         """
@@ -206,6 +215,7 @@ class SizeProxy:
 
         Example::
 
+            >>> from pynyaasi.client import SizeProxy
             >>> SizeProxy('1 KiB') < '2 KiB'
             True
         """
@@ -224,6 +234,7 @@ class SizeProxy:
 
         Example::
 
+            >>> from pynyaasi.client import SizeProxy
             >>> SizeProxy('1 GiB') <= SizeProxy('1024 MiB')
             True
         """

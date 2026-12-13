@@ -1,9 +1,6 @@
-"""
-Overview:
-    Meta information for pynyaasi package.
-"""
+"""Describe the installed client, its version and its maintainers."""
 
-#: Title of this project (should be `pynyaasi`).
+#: Name used to install the package.
 __TITLE__ = 'pynyaasi'
 
 #: Version of this project.
@@ -15,5 +12,5 @@ __DESCRIPTION__ = 'Python client for nyaa.si and sukebei.nyaa.si.'
 #: Author of this project.
 __AUTHOR__ = 'narugo1992'
 
-#: Email of the authors'.
+#: Contact address for the package.
 __AUTHOR_EMAIL__ = 'narugo1992@deepghs.org'

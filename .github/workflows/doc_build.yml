@@ -76,8 +76,11 @@ jobs:
       - name: Build the html
         working-directory: docs/source
         run: |
+          set -o pipefail
           mkdir -p "$READTHEDOCS_OUTPUT/html"
-          python -m sphinx -T -j auto -b html -d _build/doctrees -D language=en . "$READTHEDOCS_OUTPUT/html" 2>&1 | tee "$RUNNER_TEMP/sphinx.log"
+          python -m sphinx -T -j auto -n -W --keep-going -b html -d _build/doctrees -D language=en . "$READTHEDOCS_OUTPUT/html" 2>&1 | tee "$RUNNER_TEMP/sphinx.log"
+      - name: Check README links, API targets and generated HTML links
+        run: python -m tools.check_docs html "$READTHEDOCS_OUTPUT/html"
       - name: Report the warnings
         if: ${{ always() }}
         run: |

@@ -1,3 +1,5 @@
+"""Connect the shared search and resource APIs to sukebei.nyaa.si."""
+
 from typing import Optional
 
 import requests
@@ -9,26 +11,38 @@ from ..utils import DEFAULT_TIMEOUT
 
 class SukebeiClient(BaseClient):
     """
-    A client class for accessing the sukebei.nyaa.si website.
+    Search sukebei.nyaa.si and read individual resource pages.
 
-    The `SukebeiClient` class is a subclass of `BaseClient` and provides specific functionality for accessing the sukebei.nyaa.si website, which hosts adult content.
+    Use :meth:`~pynyaasi.client.client.BaseClient.iter_items` for a lazy
+    search, :meth:`~pynyaasi.client.client.BaseClient.iter_items_by_page`
+    for one page and :meth:`~pynyaasi.client.client.BaseClient.get_resource`
+    for details. Choose filters and categories from :mod:`pynyaasi.sukebei`.
 
-    :param session: The session of every request, defaults to ``None`` (the session of the current thread,
-        with retries), see :class:`pynyaasi.client.client.BaseClient`.
+    :param session: The session for every request. The default, ``None``,
+        uses the configured session for the current thread. A supplied
+        session keeps its own adapters and retry policy.
     :type session: requests.Session, optional
-    :param timeout: The ``timeout`` of every request, defaults to :data:`pynyaasi.utils.session.DEFAULT_TIMEOUT`.
-    :type timeout: float or Tuple[float, float] or None, optional
+    :param timeout: Seconds, a ``(connect, read)`` pair, or ``None`` to wait
+        indefinitely. Defaults to :data:`~pynyaasi.utils.session.DEFAULT_TIMEOUT`.
+    :type timeout: float or tuple[float, float] or None, optional
 
-    :ivar __endpoint__: The base endpoint URL for the sukebei.nyaa.si website.
-    :vartype __endpoint__: str
-    :ivar __filter_class__: The available filter options for search queries on sukebei.nyaa.si.
-    :vartype __filter_class__: pynyaasi.sukebei.enum.FilterType
-    :ivar __default_filter__: The default filter option for search queries on sukebei.nyaa.si.
-    :vartype __default_filter__: pynyaasi.sukebei.enum.FilterType
-    :ivar __category_class__: The available category options for search queries on sukebei.nyaa.si.
-    :vartype __category_class__: pynyaasi.sukebei.enum.CategoryType
-    :ivar __default_category__: The default category option for search queries on sukebei.nyaa.si.
-    :vartype __default_category__: pynyaasi.sukebei.enum.CategoryType
+    Example::
+
+        >>> from pynyaasi.sukebei import SukebeiClient, CategoryType
+        >>> client = SukebeiClient(timeout=(5, 20))
+        >>> hits = client.iter_items(category=CategoryType.ART_MANGA)
+        >>> iter(hits) is hits
+        True
+
+    Consume the iterator to send a request.
+
+    .. code-block:: python
+
+        from pynyaasi.sukebei import SukebeiClient, CategoryType
+
+        client = SukebeiClient()
+        for row in client.iter_items_by_page('euphoria', category=CategoryType.ART_MANGA):
+            print(row.id, row.title)
     """
 
     __endpoint__ = SUKEBEI_ENDPOINT
@@ -38,13 +52,5 @@ class SukebeiClient(BaseClient):
     __default_category__ = CategoryType.ALL_CATEGORIES
 
     def __init__(self, session: Optional[requests.Session] = None, timeout=DEFAULT_TIMEOUT):
-        """
-        Initialize a new client of sukebei.nyaa.si.
-
-        :param session: The session of every request, defaults to ``None`` (the session of the current thread,
-            with retries), see :class:`pynyaasi.client.client.BaseClient`.
-        :type session: requests.Session, optional
-        :param timeout: The ``timeout`` of every request, defaults to :data:`pynyaasi.utils.session.DEFAULT_TIMEOUT`.
-        :type timeout: float or Tuple[float, float] or None, optional
-        """
+        """Set the HTTP options for sukebei.nyaa.si without opening a connection."""
         BaseClient.__init__(self, session, timeout)
