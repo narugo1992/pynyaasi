@@ -91,6 +91,14 @@ jobs:
           source "$RUNNER_TEMP/tutorials/bin/activate"
           python -m pip install -r requirements.txt -r requirements-doc.txt
           make docs_doctest
+      - name: Check that tests and examples left the checkout clean
+        shell: bash
+        run: |
+          changes="$(git status --porcelain --untracked-files=all)"
+          if [[ -n "$changes" ]]; then
+            printf '%s\n' "$changes"
+            exit 1
+          fi
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@v5
         with:

@@ -37,7 +37,8 @@ doctest:
 	$(PYTHON) -m pytest -c pytest.ini --confcutdir="$(shell dirname "$(DOCTEST_SCOPE)")" \
 		"$(DOCTEST_SCOPE)" -v -W error --doctest-modules \
 		--doctest-continue-on-failure -p tools.doctest_plugin \
-		-o doctest_optionflags="ELLIPSIS IGNORE_EXCEPTION_DETAIL DONT_ACCEPT_TRUE_FOR_1"
+		-o doctest_optionflags="ELLIPSIS IGNORE_EXCEPTION_DETAIL DONT_ACCEPT_TRUE_FOR_1" \
+		$(DOCTEST_ARGS)
 
 # Replay the recorded traffic of test/cassettes, nothing talks to the network (this is what CI runs).
 unittest:
@@ -63,10 +64,14 @@ docs:
 	$(PYTHON) -m tools.check_docs html "${DOC_DIR}/build/html"
 
 docs_doctest:
+	$(PYTHON) -m pytest -c pytest.ini -v -W error "$(or $(DOCS_DOCTEST_SCOPE),$(DOC_DIR)/source)" $(DOCS_DOCTEST_ARGS)
+# Sphinx always builds the entire manual. Keep focused pytest runs focused.
+ifeq ($(strip $(DOCS_DOCTEST_SCOPE) $(DOCS_DOCTEST_ARGS)),)
 	$(MAKE) -B -C "${DOC_DIR}" contents
 	rm -f "${DOC_DIR}/build/doctest/output.txt"
 	NO_CONTENTS_BUILD=true $(PYTHON) -m sphinx -E -W --keep-going -b doctest "${DOC_DIR}/source" "${DOC_DIR}/build/doctest"
 	$(PYTHON) -m tools.check_docs doctest "${DOC_DIR}/build/doctest"
+endif
 
 # Regenerate the enums from the categories and filters that the sites currently offer
 sync:

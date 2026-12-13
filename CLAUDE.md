@@ -71,6 +71,8 @@ edge cases. Use Sphinx roles such as `:class:`, `:func:` and `:meth:` for refere
   shared files and environment-dependent results. Keep `+SKIP` and known-failure lists out of the examples.
 - Keep real site calls in plain `.. code-block:: python` blocks and cover them with recordings and live checks.
   Use explicit `.. doctest::` or paired `.. testcode::` and `.. testoutput::` directives for offline tutorials.
+  Each block or pair is one pytest item. Include its imports and setup so that `--lf` can rerun it on its own.
+  Leave directive options and group names out. Plain code blocks and unmarked prompts are for display only.
 - When behavior changes, update the docstring, tutorial, relevant README examples and generator sources together.
   For generated enums, run both sync commands and check the output. Commit updated API pages with the code.
   Resolve every internal reference. Any strict-build exception must name an exact external target or type marker.
@@ -80,7 +82,15 @@ edge cases. Use Sphinx roles such as `:class:`, `:func:` and `:meth:` for refere
 Install `requirements.txt`, `requirements-test.txt` and `requirements-tools.txt` for tests. Use `requirements.txt`
 and `requirements-doc.txt` for documentation. [Code Test](.github/workflows/test.yml) runs the package doctests
 on every platform and the tutorials in a separate environment on Ubuntu with Python 3.12. Both checks are required.
-Zero examples fail the check. The tutorial report must show passes for the quick start, item fields and network pages.
+The package uses pytest's doctest plugin. [Sybil](docs/source/conftest.py) collects the tutorial blocks for pytest.
+The full tutorial command also rebuilds the demo and checks the Sphinx doctest report for passes on the quick start,
+item fields and network pages. Empty runs fail. CI rejects tracked changes and new untracked files after the tests.
+
+For focused runs, pass `DOCTEST_ARGS='-k SizeProxy -x'` to `make doctest`. Use
+`make docs_doctest DOCS_DOCTEST_SCOPE=docs/source/tutorials/network` for one directory, or select a single RST file.
+`make docs_doctest DOCS_DOCTEST_ARGS='-k network -x'` filters by name. You can also run
+`pytest docs/source/tutorials/network/index.rst -q` directly. Focused tutorial runs use pytest only.
+Run both unfiltered targets before submitting changes to the examples.
 
 | Command | When |
 | --- | --- |
