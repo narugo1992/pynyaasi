@@ -39,9 +39,11 @@ Import `CategoryType` and `FilterType` from the same module as your client. The 
 other site raises `TypeError` before any request. A name such as `'Anime Raw'` or an explicit code
 such as `'1_4'` is looked up on the selected site. An unknown string raises `ValueError`.
 
-You can also search for an exact info hash in hexadecimal or Base32. When the site redirects
-to the matching resource, the client verifies the page and magnet link against the query.
-`iter_items()` yields a single `ListItem` from that response and stops.
+Both clients accept a hexadecimal or Base32 info hash in either case, including a hash copied
+with a trailing newline. Ordinary search terms keep their original spacing. If the site redirects
+straight to a detail page, the client verifies the page and magnet link, then checks the category
+and filter. A matching hit yields one `ListItem`. An excluded hit yields none. Neither case needs
+a second page.
 
 A search with no matches yields no items. If a successful response contains an unexpected
 page or an unverified redirect, both clients raise `pynyaasi.client.NyaaParseError`. This can

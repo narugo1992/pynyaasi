@@ -3,7 +3,7 @@ Tests of names, download links, descriptions and hidden torrents.
 
 The pages are real ones (recorded in the cassettes, or fetched in live mode), changed only where the site would not let
 an anonymous user see the case, i.e. hidden torrents, or where a real example is too rare to pin down, such as
-a description with ``& < >`` or a folder name with repeated spaces.
+a description with ``& < >`` or a file name mixing scripts and escaped characters.
 """
 import re
 import warnings
@@ -38,6 +38,37 @@ def _fetch(url):
 
 @pytest.mark.unittest
 class TestNames:
+    @pytest.mark.parametrize('client_class, resource_id, folder', [
+        pytest.param(NyaaSiClient, 1374, False, id='single-file'),
+        pytest.param(SukebeiClient, 4783764, True, id='folder'),
+    ])
+    def test_names_match_original_text_nodes(self, client_class, resource_id, folder):
+        pages = []
+
+        def record(response, **kwargs):
+            pages.append(response.text)
+
+        with create_session() as session:
+            session.hooks['response'].append(record)
+            resource = client_class(session=session).get_resource(resource_id)
+
+        html, = pages
+        document = pq(html)
+        title = ''.join(document('.panel-heading .panel-title')[0].itertext()).strip()
+        assert '  ' in title
+        assert resource.title == title
+        tree = resource.directory_tree
+        assert tree.is_folder is folder
+        if folder:
+            original = document('.torrent-file-list a.folder > i')[0].tail.strip()
+            assert '  ' in original
+            assert tree.name == original
+            tree = tree[0]
+        filename = document('.torrent-file-list li > i.fa-file')[0].tail.strip()
+        assert '  ' in filename
+        assert tree.name == filename
+        assert tree.size.raw == document('.torrent-file-list .file-size').eq(0).text().strip('()')
+
     def test_detail_title_keeps_internal_spaces(self):
         pages = []
 

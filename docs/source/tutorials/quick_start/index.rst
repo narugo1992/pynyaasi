@@ -88,18 +88,29 @@ raise ``ValueError`` while reading a row, after the request has succeeded.
 Searching by info hash
 -----------------------
 
-Both clients accept an exact 40-digit hexadecimal or 32-character Base32 info hash as a search
-query. When the site redirects the search to a detail page, the client checks the site and
-resource URL. Both the displayed info hash and the magnet link's ``xt`` parameter must
-identify the requested torrent. A verified match yields one
-:class:`~pynyaasi.client.client.ListItem` from that response.
+Both clients accept a 40-digit hexadecimal or 32-character Base32 info hash in either case.
+You can pass a line read from a text file directly. If the whole line is a hash after removing
+surrounding whitespace, the client sends lowercase hexadecimal or uppercase Base32. Spaces
+inside a query are never removed. Ordinary search terms keep their original case and spacing.
+
+On a redirect to a detail page, the client checks the site and resource URL. Both the displayed
+info hash and the magnet link's ``xt`` parameter must identify the requested torrent. The sites
+can redirect before applying your search options, so the client then checks the category
+and filter itself. A parent category includes all of its subcategories. ``TRUSTED_ONLY``
+excludes untrusted hits and ``NO_REMAKES`` excludes remakes.
 
 .. code-block:: python
 
-    from pynyaasi.nyaasi import NyaaSiClient
+    from pynyaasi.nyaasi import NyaaSiClient, CategoryType
 
     digest = '6869cfa3a7c03e41d7004205deca7e6bf62630c6'
-    hits = list(NyaaSiClient().iter_items(digest))
+    client = NyaaSiClient()
+    hits = list(client.iter_items(digest + '\n', category=CategoryType.ANIME))
+    excluded = list(client.iter_items(digest, category=CategoryType.AUDIO))
+
+This resource is in the Raw subcategory of Anime. The first search yields one
+:class:`~pynyaasi.client.client.ListItem`. The second yields no items. An excluded result
+still has to pass the identity checks.
 
 The search starts when you read the first item. The client follows the redirect once and does
 not fetch the detail page again or request page two. An explicit later page (``page=2`` or

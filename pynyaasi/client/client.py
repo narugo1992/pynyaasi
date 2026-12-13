@@ -366,9 +366,12 @@ class BaseClient:
         sending a request. Each option accepts a member of the expected enum, its name or its string
         value. Import the category and filter from the same module as the client.
 
-        If the site redirects an exact info hash to its matching resource, the client verifies
-        the target, the displayed hash and the magnet link. Page one yields one :class:`ListItem`.
-        A later page with the same verified redirect is empty.
+        For a complete hexadecimal or Base32 info hash, the client accepts either case and
+        ignores surrounding whitespace. Other queries keep their original spelling and spacing.
+        On a :ref:`hash redirect <hash-search>`, it verifies the target, displayed hash and
+        magnet link before applying the category and filter. Page one yields a single
+        :class:`ListItem` if the hit matches those options. Excluded hits and later pages
+        with the same verified redirect yield no items.
 
         :param query: The search query, defaults to ``''`` (everything).
         :type query: str, optional
@@ -396,6 +399,14 @@ class BaseClient:
             client = NyaaSiClient()
             items = list(client.iter_items_by_page('fire force', category=CategoryType.ANIME_RAW))
         """
+        # The sites recognise uppercase Base32. Leave keywords and their spacing as supplied.
+        digest = None
+        if isinstance(query, str):
+            candidate = query.strip()
+            digest = _hex_digest(candidate)
+            if digest is not None:
+                query = candidate.upper() if len(candidate) == 32 else digest
+
         params = {
             'f': load_text_from_enum(filter if filter is not ... else self.__default_filter__,
                                      self.__filter_class__),
@@ -413,8 +424,8 @@ class BaseClient:
         resp.raise_for_status()
         document = _document(resp.text)
         if resp.history:
-            hit = self._parse_hash_redirect(resp.request.url, document, query, page)
-            if page == 1:
+            hit = self._parse_hash_redirect(resp.request.url, document, digest, page)
+            if page == 1 and self._matches_hash_filters(hit, params['c'], params['f']):
                 yield hit
             return
 
@@ -478,14 +489,25 @@ class BaseClient:
                 is_trusted, is_remake, is_hidden,
             )
 
-    def _parse_hash_redirect(self, url: str, document: pq, query: str, page: int) -> ListItem:
+    def _matches_hash_filters(self, hit: ListItem, category: str, quality: str) -> bool:
+        """Apply the search restrictions that the sites bypass when redirecting an info hash."""
+        code = hit.category.value
+        parent = code.partition('_')[0] + '_0'
+        if category not in (self.__category_class__.ALL_CATEGORIES.value, parent, code):
+            return False
+        if quality == self.__filter_class__.TRUSTED_ONLY.value:
+            return hit.is_trusted
+        if quality == self.__filter_class__.NO_REMAKES.value:
+            return not hit.is_remake
+        return True
+
+    def _parse_hash_redirect(self, url: str, document: pq, digest: Optional[str], page: int) -> ListItem:
         """Read an exact hash hit from the response that Requests already followed."""
         id_ = self._view_id(url)
         if id_ is None:
             raise NyaaParseError(self.__endpoint__, 'search', 'Unexpected redirect target', page=page)
 
         resource = self._parse_resource(id_, document, url, search_page=page)
-        digest = _hex_digest(query)
         if digest is None or digest != resource.info_hash.lower():
             raise NyaaParseError(self.__endpoint__, 'search', 'Redirect does not match the requested hash',
                                  page=page, resource_id=id_)
@@ -514,7 +536,8 @@ class BaseClient:
         Every torrent is yielded once. Iteration stops in the following cases
         (see also :ref:`site limits <site-limits>`):
 
-        * A verified :ref:`info hash redirect <hash-search>` supplies the only hit on page one.
+        * A verified :ref:`info hash redirect <hash-search>` ends the search. On page one
+          the client yields the hit only if it matches the requested category and filter.
           The client reuses the detail response and never requests a second page.
         * The site shows a no-match heading or a valid empty results table.
         * A page adds no new torrents. After the 1000-result limit the site repeats the last
@@ -526,7 +549,8 @@ class BaseClient:
         the starting page and an unrelated 403 after earlier results.
 
         The :ref:`search options <search-options>` accept the same enum members, names and string values
-        as :meth:`iter_items_by_page`. Validation runs when iteration starts, before the first request.
+        as :meth:`iter_items_by_page`. Complete info hashes may use either case and surrounding
+        whitespace. Validation runs when iteration starts, before the first request.
 
         :param query: The search query, defaults to ``''`` (everything).
         :type query: str, optional

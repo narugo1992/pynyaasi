@@ -2,7 +2,7 @@ import base64
 import pickle
 from dataclasses import asdict
 from itertools import islice
-from urllib.parse import urlsplit
+from urllib.parse import parse_qs, urlsplit
 
 import pytest
 import requests
@@ -15,6 +15,8 @@ from test.testings.checks import check_list_item
 from test.testings.local_server import Reply
 
 _DIGEST = '6869cfa3a7c03e41d7004205deca7e6bf62630c6'
+_BASE32 = base64.b32encode(bytes.fromhex(_DIGEST)).decode('ascii')
+_SUKEBEI_DIGEST = '30f5d735857b5e38c0bc05cf93c02e5da95a7504'
 _REDIRECT = Reply(302, headers={'Location': '/view/42'})
 _DETAIL = f"""<html><body><div class="container">
 <div class="panel panel-success">
@@ -288,6 +290,75 @@ class TestIncompletePage:
 
 @pytest.mark.unittest
 class TestHashSearch:
+    @pytest.mark.parametrize('query, expected', [
+        (_DIGEST.upper() + '\n', _DIGEST),
+        (' \t' + _DIGEST + '\r\n', _DIGEST),
+        (_BASE32.lower(), _BASE32),
+        ('\u3000' + _BASE32.swapcase() + '\n', _BASE32),
+    ])
+    def test_copied_hash_is_normalised_before_search(self, local_server, query, expected):
+        local_server.script(_REDIRECT, Reply(body=_DETAIL))
+        hits = _local_client(local_server).iter_items(query)
+        assert local_server.requests == []
+        hit, = hits
+        assert hit.id == 42
+        search, detail = local_server.requests
+        assert parse_qs(urlsplit(search).query)['q'] == [expected]
+        assert detail == '/view/42'
+
+    @pytest.mark.parametrize('query', [
+        None, '  fire  force\t', 'a' * 31 + '0', _DIGEST + 'x', '  ' + _DIGEST[:20] + ' ' + _DIGEST[20:],
+    ])
+    def test_ordinary_query_is_sent_verbatim(self, local_server, query):
+        local_server.script(_listing(42))
+        item, = _local_client(local_server).iter_items_by_page(query)
+        assert item.id == 42
+        search, = local_server.requests
+        assert parse_qs(urlsplit(search).query).get('q', [None]) == [query]
+
+    @pytest.mark.parametrize('client_class', [NyaaSiClient, SukebeiClient])
+    @pytest.mark.parametrize('style, category, quality, accepted', [
+        ('success', '1_4', 'trusted_only', True),
+        ('success', '1_0', '2', True),
+        ('success', '1_1', '0', False),
+        ('success', '2_0', '0', False),
+        ('default', '0_0', '2', False),
+        ('danger', '1_4', 'no_remakes', False),
+        ('default', '1_0', '1', True),
+        ('danger', '0_0', '0', True),
+    ])
+    def test_verified_hit_respects_search_options(self, local_server, client_class, style, category, quality, accepted):
+        detail = _DETAIL.replace('panel-success', 'panel-' + style)
+        local_server.script(_REDIRECT, Reply(body=detail), _listing(777))
+        client = _local_client(local_server, client_class)
+        hits = list(client.iter_items(_DIGEST, category=category, filter=quality))
+        assert [item.id for item in hits] == ([42] if accepted else [])
+        assert len(local_server.requests) == 2
+
+    def test_excluded_hit_still_requires_valid_identity(self, local_server):
+        detail = _DETAIL.replace('urn:btih:' + _DIGEST, 'urn:btih:' + '0' * 40)
+        local_server.script(_REDIRECT, Reply(body=detail))
+        with pytest.raises(NyaaParseError) as caught:
+            list(_local_client(local_server).iter_items_by_page(_DIGEST, category='2_0'))
+        assert (caught.value.page, caught.value.resource_id) == (1, 42)
+
+    @pytest.mark.parametrize('client_class, query, expected_id', [
+        pytest.param(NyaaSiClient, _DIGEST + '\n', 1639366, id='nyaa'),
+        pytest.param(SukebeiClient, base64.b32encode(bytes.fromhex(_SUKEBEI_DIGEST)).decode('ascii').lower(),
+                     3973877, id='sukebei'),
+    ])
+    def test_pasted_hash_matches_in_parent_category(self, client_class, query, expected_id):
+        hit, = client_class().iter_items(query, category='1_0')
+        assert hit.id == expected_id
+
+    @pytest.mark.parametrize('client_class, query, category', [
+        pytest.param(NyaaSiClient, _DIGEST, '3_1', id='nyaa'),
+        pytest.param(SukebeiClient, _SUKEBEI_DIGEST, '1_3', id='sukebei'),
+    ])
+    def test_hash_redirect_outside_requested_category(self, client_class, query, category):
+        hits = client_class().iter_items_by_page(query, category=category, filter='trusted_only', sort_by='comments')
+        assert list(hits) == []
+
     @pytest.mark.parametrize('client_class', [NyaaSiClient, SukebeiClient])
     @pytest.mark.parametrize('extra', [Reply(403, body='refused'), _listing(777)], ids=['refusal', 'extra-row'])
     @pytest.mark.parametrize('forward', ['yield-from', 'for-loop'])
@@ -314,7 +385,7 @@ class TestHashSearch:
         pytest.param(NyaaSiClient, NYAASI_ENDPOINT, _DIGEST,
                      1639366, NyaaCategory.ANIME_RAW, '[AI-Raws] 炎炎ノ消防隊 / Fire Force S1 BDRip 1080p MKV',
                      1676778484, '20.6 GiB', id='nyaa'),
-        pytest.param(SukebeiClient, SUKEBEI_ENDPOINT, '30f5d735857b5e38c0bc05cf93c02e5da95a7504',
+        pytest.param(SukebeiClient, SUKEBEI_ENDPOINT, _SUKEBEI_DIGEST,
                      3973877, SukebeiCategory.ART_ANIME, "Tina mercenaire de l'espace - French [DVDFRA] -LTPD",
                      1696677898, '2.3 GiB', id='sukebei'),
     ])
@@ -421,6 +492,7 @@ class TestHashSearch:
         assert (caught.value.page, caught.value.resource_id) == (1, 42)
 
     @pytest.mark.parametrize('link', [
+        pytest.param('magnet:?xt=urn:btih:' + _DIGEST + '%0A', id='trailing-whitespace'),
         pytest.param('magnet:?xt=urn:btih:' + '0' * 40, id='different-digest'),
         pytest.param('magnet:?dn=urn:btih:' + _DIGEST, id='display-name-only'),
         pytest.param('magnet:?xt=urn:btmh:' + _DIGEST, id='unrelated-topic'),
