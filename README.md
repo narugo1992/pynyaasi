@@ -23,14 +23,17 @@ Python client for [nyaa.si](https://nyaa.si) and [sukebei.nyaa.si](https://sukeb
 
 ## Installation
 
-You can simply install it with `pip` command line from the official PyPI site.
+Install from PyPI with Python 3.8 or later.
 
 ```shell
-pip install pynyaasi
+python -m pip install pynyaasi
 ```
 
-For more information about installation, you can refer
-to [Installation](https://pynyaasi.readthedocs.io/en/latest/tutorials/installation/index.html).
+If you pin dependencies, the default session needs urllib3 1.26.0 or later on
+Python 3.8–3.11 and 1.26.5 or later on Python 3.12+. For urllib3 2.x, use a
+compatible version of Requests starting with 2.30.
+See [Installation](https://pynyaasi.readthedocs.io/en/latest/tutorials/installation/index.html)
+for a check that creates both clients' sessions without contacting either site.
 
 ## Quick Start
 

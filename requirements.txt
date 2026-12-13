@@ -1,5 +1,7 @@
 hbutils>=0.9.1
 requests>=2.20
+urllib3>=1.26.0; python_version < "3.12"
+urllib3>=1.26.5; python_version >= "3.12"
 pyquery
 lxml
 tzlocal>=5.0.0
