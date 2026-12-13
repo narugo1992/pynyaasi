@@ -9,8 +9,7 @@ import pytest
 
 
 PACKAGE = Path(__file__).resolve().parents[2] / 'pynyaasi'
-MODULES = [*PACKAGE.glob('*.py'), *PACKAGE.glob('config/*.py'), *PACKAGE.glob('utils/*.py'),
-           *PACKAGE.glob('client/*.py')]
+MODULES = sorted(PACKAGE.rglob('*.py'))
 FUNCTIONS = (ast.FunctionDef, ast.AsyncFunctionDef)
 
 
@@ -79,7 +78,7 @@ def check_class(node, location):
 
 
 @pytest.mark.unittest
-@pytest.mark.parametrize('path', sorted(MODULES), ids=lambda path: path.relative_to(PACKAGE).as_posix())
+@pytest.mark.parametrize('path', MODULES, ids=lambda path: path.relative_to(PACKAGE).as_posix())
 def test_public_docstrings(path):
     module = ast.parse(path.read_text(encoding='utf-8'), filename=str(path))
     check_doc(module, str(path))
