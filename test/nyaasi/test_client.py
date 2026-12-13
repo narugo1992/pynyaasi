@@ -8,7 +8,7 @@ from pyquery import PyQuery as pq
 from pynyaasi.client import SortBy, Order
 from pynyaasi.nyaasi import CategoryType, FilterType, NYAASI_ENDPOINT
 from pynyaasi.utils import get_session
-from test.testings.checks import check_list, check_resource, check_sorted, check_category
+from test.testings.checks import check_list, check_resource, check_sorted, check_category, check_size_order
 
 # a search with few results: a small page, but still enough rows to see the order
 _QUERY = 'fire force'
@@ -154,6 +154,7 @@ Source________________________________________________Encode
         check_list(items, NYAASI_ENDPOINT, CategoryType)
         # the site sorts by upload date, newest first, by default
         check_sorted(items, SortBy.DATE, Order.DESC)
+        check_size_order(items)
 
     def test_iter_items_two_pages(self, client):
         items = list(islice(client.iter_items(_QUERY), 100))
