@@ -29,7 +29,8 @@ hash hit, the client can match a new child such as ``1_999`` to its parent ``1_0
 using the original code.
 The :ref:`search options <search-options>` you pass to the client still require known values.
 
-To stop on the first unfamiliar category, filter just this warning. Pass your
+To stop on the first unfamiliar category or unavailable count, filter
+:class:`~pynyaasi.client.client.NyaaFormatWarning`. Pass your
 search iterator to ``read_strictly`` below. Iteration must take place inside the
 filter scope because creating an iterator does not fetch a page.
 This offline example simulates a change on the second row.
@@ -52,6 +53,43 @@ This offline example simulates a change on the second row.
     ... except NyaaFormatWarning as change:
     ...     print(change.field, change.page, change.resource_id)
     category 1 42
+
+.. _unavailable-counts:
+
+Unavailable counts
+-------------------
+
+Starting with 0.3.0, ``seeders``, ``leechers`` and ``downloads`` on both result
+types and ``comments`` on ``ListItem`` have type ``Optional[int]``. This applies
+to regular searches, direct detail lookups and verified :ref:`hash hits <hash-search>`.
+
+* A reported zero stays ``0``. An ordinary listing row without a comment link
+  also means zero comments.
+* A ``-`` or ``Coming soon`` placeholder means the value is unavailable.
+  The same applies when the site removes a statistic's header and cells together
+  or omits its label and value on a detail page. Each affected field becomes
+  ``None`` and emits :class:`~pynyaasi.client.client.NyaaFormatWarning`.
+  Inspect ``warning.field`` to identify the counter. Other counts keep their values.
+* A missing cell under a present header, a conflicting column label or an
+  invalid number such as ``?`` raises :class:`~pynyaasi.client.client.NyaaParseError`.
+  Earlier rows may already have been yielded.
+
+When sorting or averaging, test for ``None`` explicitly. A truth test would
+discard zeroes and inflate the average. JSON preserves the distinction.
+
+.. doctest::
+
+    >>> import json
+    >>> counts = [4, None, 0, 2]
+    >>> available = [n for n in counts if n is not None]
+    >>> sorted(available)
+    [0, 2, 4]
+    >>> sum(available), len(available)
+    (6, 3)
+    >>> sum(available) / len(available) if available else None
+    2.0
+    >>> json.dumps(counts)
+    '[4, null, 0, 2]'
 
 Titles and file names
 --------------------------

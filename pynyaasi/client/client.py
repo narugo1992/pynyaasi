@@ -12,7 +12,7 @@ from contextvars import ContextVar
 from dataclasses import dataclass
 from enum import Enum
 from itertools import chain
-from typing import Iterator, Optional, Tuple, Type, Union, cast
+from typing import Dict, Iterator, Optional, Tuple, Type, Union, cast
 from urllib.parse import SplitResult, parse_qs, urljoin, urlsplit
 
 import requests
@@ -119,8 +119,9 @@ class NyaaFormatWarning(UserWarning):
     """
     A change in the response affected one field of an otherwise usable result.
 
-    The client warns when a resource has a valid category code absent from the site's
-    enum. Use `warnings.simplefilter <https://docs.python.org/3/library/warnings.html#warnings.simplefilter>`_
+    The client warns for each unavailable counter and for a valid category code
+    absent from the site's enum. The affected field is ``None``.
+    Use `warnings.simplefilter <https://docs.python.org/3/library/warnings.html#warnings.simplefilter>`_
     while consuming the iterator to stop on such a change. An unreadable response
     still raises :class:`NyaaParseError`.
 
@@ -192,6 +193,89 @@ def _document(text: str) -> pq:
 def _direct_text(elements: pq) -> str:
     """Read decoded text without folding spaces or including text from child elements."""
     return ''.join(text for element in elements for text in element.xpath('text()')).strip()
+
+
+_STATISTICS = ('seeders', 'leechers', 'downloads')
+_COUNTERS = (*_STATISTICS, 'comments')
+_COUNTER_ICONS = {
+    'fa-comments-o': 'comments', 'fa-arrow-up': 'seeders', 'fa-arrow-down': 'leechers', 'fa-check': 'downloads',
+}
+_RESOURCE_FIELDS = {'date': 'timestamp', 'completed': 'downloads', 'file_size': 'size_raw'}
+
+
+def _decimal(text: str) -> int:
+    """Dates and available counters use unsigned decimal digits."""
+    if not re.fullmatch('[0-9]+', text):
+        raise ValueError('Expected decimal digits')
+    return int(text)
+
+
+def _count(cell: pq, *, heading: bool = False) -> Optional[int]:
+    """Read one counter without concatenating adjacent numbers across tags."""
+    if len(cell) != 1:
+        raise ValueError('Expected one counter')
+    for element in cell[0].iter('*'):
+        if (element.tag in {'script', 'style', 'template', 'noscript'} or 'hidden' in element.attrib
+                or 'hidden' in element.get('class', '').split()
+                or re.search(r'(display\s*:\s*none|visibility\s*:\s*hidden)', element.get('style', ''), re.I)):
+            raise ValueError('Hidden counter content')
+    text = ' '.join(part.strip() for part in cell[0].itertext() if part.strip())
+    if heading:
+        match = re.fullmatch(r'Comments\s*-\s*(.+)', text)
+        if not match:
+            raise ValueError('Missing comment count')
+        text = match[1]
+    return None if text in ('-', 'Coming soon') else _decimal(text)
+
+
+def _listing_columns(table: pq, site: str, page: int) -> Tuple[str, ...]:
+    """Resolve the logical header to physical cells once for a nonempty listing."""
+    head = table.children('thead')
+    row = head.children('tr')
+    if len(head) != 1 or len(row) != 1 or len(head.children()) != 1 or _direct_text(row):
+        raise NyaaParseError(site, 'search', 'Invalid results header', page=page)
+
+    names = []
+    for cell in row.children():
+        classes = [c[4:] for c in cell.get('class', '').split() if c.startswith('hdr-')]
+        if (cell.tag != 'th' or cell.get('colspan', '1') != '1' or cell.get('rowspan', '1') != '1'
+                or len(classes) != 1 or not classes[0] or classes[0] in names):
+            raise NyaaParseError(site, 'search', 'Ambiguous results column', page=page)
+        name, = classes
+        # The header class, labels, known counter icons and sorting links must agree.
+        labels = cell.xpath('.//@title | .//@aria-label')
+        labels.append(''.join(cell.itertext()))
+        for icon in cell.xpath('.//i/@class'):
+            labels.extend(_COUNTER_ICONS[c] for c in icon.split() if c in _COUNTER_ICONS)
+        for label in labels:
+            label = label.strip().lower()
+            if label == 'completed downloads':
+                label = 'downloads'
+            if label and (label in _COUNTERS or name in _COUNTERS) and label != name:
+                raise NyaaParseError(site, 'search', 'Conflicting column label', page=page)
+        sorts = [key for href in cell.xpath('.//a/@href')
+                 for key in parse_qs(href.partition('#')[0].partition('?')[2], keep_blank_values=True).get('s', [])]
+        if sorts and sorts != ['id' if name == 'date' else name]:
+            raise NyaaParseError(site, 'search', 'Conflicting results header', page=page)
+        names.append(name)
+
+    required = {'category', 'name', 'comments', 'link', 'size', 'date'}
+    if not required.issubset(names) or names.index('comments') != names.index('name') + 1:
+        raise NyaaParseError(site, 'search', 'Incomplete results header', page=page)
+    # A comment link, when present, sits inside the two-column title cell.
+    names.remove('comments')
+    return tuple(names)
+
+
+def _listing_cells(row: pq, columns: Tuple[str, ...], site: str, page: int) -> Dict[str, pq]:
+    """Match a complete row to the header before reading any of its values."""
+    cells = row.children()
+    if (len(cells) != len(columns) or _direct_text(row)
+            or any(cell.tag != 'td' or cell.get('rowspan', '1') != '1'
+                   or cell.get('colspan', '1') != ('2' if name == 'name' else '1')
+                   for name, cell in zip(columns, cells))):
+        raise NyaaParseError(site, 'search', 'Result row does not match header', page=page)
+    return dict(zip(columns, cells.items()))
 
 
 def _origin(url: SplitResult) -> Tuple[str, Optional[str], Optional[int]]:
@@ -311,8 +395,9 @@ class ListItem:
     :ivar category_raw: The original category code on every search result, including hash hits.
         Defaults to ``None`` when omitted during manual construction.
     :vartype category_raw: Optional[str]
-    :ivar comments: The number of comments. An ordinary row with no comment link counts as zero.
-    :vartype comments: int
+    :ivar comments: The number of comments, or ``None`` for an explicit placeholder.
+        An ordinary row with no comment link counts as zero.
+    :vartype comments: Optional[int]
     :ivar title: The decoded title, including repeated internal spaces.
     :vartype title: str
     :ivar url: The absolute URL of the detail page.
@@ -325,12 +410,12 @@ class ListItem:
     :vartype size_raw: str
     :ivar timestamp: The upload instant in Unix seconds. :attr:`datetime` converts it to local time.
     :vartype timestamp: int
-    :ivar seeders: The number of peers seeding at the time of the response.
-    :vartype seeders: int
-    :ivar leechers: The number of peers downloading at the time of the response.
-    :vartype leechers: int
-    :ivar downloads: The completed download count reported by the site.
-    :vartype downloads: int
+    :ivar seeders: The number of peers seeding, or ``None`` when unavailable.
+    :vartype seeders: Optional[int]
+    :ivar leechers: The number of peers downloading, or ``None`` when unavailable.
+    :vartype leechers: Optional[int]
+    :ivar downloads: The completed download count, or ``None`` when unavailable.
+    :vartype downloads: Optional[int]
     :ivar is_trusted: Whether the page marks the uploader as trusted.
     :vartype is_trusted: bool
     :ivar is_remake: Whether the page marks this release as a remake.
@@ -359,16 +444,16 @@ class ListItem:
 
     id: int
     category: Optional[Enum]
-    comments: int
+    comments: Optional[int]
     title: str
     url: str
     torrent_download_url: Optional[str]
     magnet_url: str
     size_raw: str
     timestamp: int
-    seeders: int
-    leechers: int
-    downloads: int
+    seeders: Optional[int]
+    leechers: Optional[int]
+    downloads: Optional[int]
     is_trusted: bool
     is_remake: bool
     #: Whether the site marked this resource as hidden.
@@ -459,12 +544,12 @@ class ResourceItem:
     :vartype size_raw: str
     :ivar timestamp: The upload instant in Unix seconds. :attr:`datetime` converts it to local time.
     :vartype timestamp: int
-    :ivar seeders: The number of peers seeding at the time of the response.
-    :vartype seeders: int
-    :ivar leechers: The number of peers downloading at the time of the response.
-    :vartype leechers: int
-    :ivar downloads: The completed download count reported by the site.
-    :vartype downloads: int
+    :ivar seeders: The number of peers seeding, or ``None`` when unavailable.
+    :vartype seeders: Optional[int]
+    :ivar leechers: The number of peers downloading, or ``None`` when unavailable.
+    :vartype leechers: Optional[int]
+    :ivar downloads: The completed download count, or ``None`` when unavailable.
+    :vartype downloads: Optional[int]
     :ivar is_trusted: Whether the page marks the uploader as trusted.
     :vartype is_trusted: bool
     :ivar is_remake: Whether the page marks this release as a remake.
@@ -515,9 +600,9 @@ class ResourceItem:
     magnet_url: Optional[str]
     size_raw: str
     timestamp: int
-    seeders: int
-    leechers: int
-    downloads: int
+    seeders: Optional[int]
+    leechers: Optional[int]
+    downloads: Optional[int]
     is_trusted: bool
     is_remake: bool
     #: Whether the site marked this resource as hidden.
@@ -711,12 +796,17 @@ class BaseClient:
                                  page=page, resource_id=resource_id)
         return next((member for member in self.__category_class__ if member.value == code), None), code
 
-    def _warn_unknown_category(self, item: Union[ListItem, ResourceItem], page: Optional[int]) -> None:
+    def _warn_missing_fields(self, item: Union[ListItem, ResourceItem], page: Optional[int]) -> None:
         """Warn once the complete result is usable, after hash verification and filtering."""
+        operation = 'get_resource' if page is None else 'search'
         if item.category is None:
-            operation = 'get_resource' if page is None else 'search'
             warnings.warn(NyaaFormatWarning(self.__endpoint__, operation, 'category', 'Unknown category code',
                                             page=page, resource_id=item.id), stacklevel=3)
+        fields = _COUNTERS if isinstance(item, ListItem) else _STATISTICS
+        for field in fields:
+            if getattr(item, field) is None:
+                warnings.warn(NyaaFormatWarning(self.__endpoint__, operation, field, 'Unavailable count',
+                                                page=page, resource_id=item.id), stacklevel=3)
 
     # noinspection PyShadowingBuiltins
     def iter_items_by_page(self, query: str = '', filter=..., category=..., sort_by=None, order=Order.DESC,
@@ -733,6 +823,11 @@ class BaseClient:
         An unfamiliar category code emits :class:`NyaaFormatWarning` when you read
         the row. The row keeps ``category_raw`` and has ``category=None``.
         A missing or ambiguous category raises :class:`NyaaParseError`.
+
+        The client matches cells to the table header. A disabled statistic or
+        a recognised placeholder gives ``None`` and emits :class:`NyaaFormatWarning`
+        for the affected field. Zero remains ``0``. An ambiguous layout or malformed
+        number raises :class:`NyaaParseError`. See :ref:`unavailable-counts`.
 
         For a complete hexadecimal or Base32 info hash, the client accepts either case and
         ignores surrounding whitespace. Other queries keep their original spelling and spacing.
@@ -765,7 +860,7 @@ class BaseClient:
         :rtype: Iterator[ListItem]
         :raises TypeError: If an option belongs to another enum or has an unsupported type.
         :raises ValueError: If an option string is unknown.
-        :raises NyaaFormatWarning: If the caller promotes the category warning to an error.
+        :raises NyaaFormatWarning: If the caller promotes a category or counter warning to an error.
         :raises NyaaParseError: If the page is unrecognisable or a redirect cannot be verified.
         :raises requests.HTTPError: If the site refuses the page.
         :raises requests.Timeout: If connecting or waiting for response headers times out.
@@ -828,7 +923,7 @@ class BaseClient:
             if page == 1 and self._matches_hash_filters(hit, params['c'], params['f']):
                 if request is not None:
                     request.last = True
-                self._warn_unknown_category(hit, page)
+                self._warn_missing_fields(hit, page)
                 yield hit
             return
 
@@ -849,8 +944,11 @@ class BaseClient:
             raise NyaaParseError(self.__endpoint__, 'search', 'Unexpected content in results table', page=page)
 
         rows = body.children('tr')
-        if not rows and not any(header.text().strip() == 'Name' for header in headers.items()):
-            raise NyaaParseError(self.__endpoint__, 'search', 'Unrecognisable empty table', page=page)
+        if not rows:
+            if not any(header.text().strip() == 'Name' for header in headers.items()):
+                raise NyaaParseError(self.__endpoint__, 'search', 'Unrecognisable empty table', page=page)
+            return
+        columns = _listing_columns(main_table, self.__endpoint__, page)
         # At the browse cap the sites show the same disabled button. Keep checking the
         # following response for the page-limit message there.
         all_categories = self.__category_class__.__members__.get('ALL_CATEGORIES')
@@ -858,35 +956,47 @@ class BaseClient:
                 and params['c'] != all_categories.value and isinstance(page, int) and 1 <= page < 100):
             request.last = _is_last_category_page(document, page)
         for row in rows.items():
+            cells = _listing_cells(row, columns, self.__endpoint__, page)
             is_trusted = bool(row.has_class('success'))
             is_remake = bool(row.has_class('danger'))
             is_hidden = bool(row.has_class('warning'))
-            ta = row('td:nth-child(2) a:nth-last-child(1)')
+            name = cells['name']
+            ta = name.children('a:not(.comments)').eq(-1)
+            comment_link = name.children('a.comments')
             title = ta.attr('title')
-            url = urljoin(resp.request.url, ta.attr('href'))
-            id_ = self._view_id(url)
-            if not title or id_ is None:
+            try:
+                url = urljoin(resp.request.url, ta.attr('href'))
+                id_ = self._view_id(url)
+            except ValueError as err:
+                # urljoin and urlsplit reject malformed addresses in a title link.
+                raise NyaaParseError(self.__endpoint__, 'search', 'Invalid title link', page=page) from err
+            if not title or id_ is None or '#' in url:
                 raise NyaaParseError(self.__endpoint__, 'search', 'Incomplete result row', page=page)
-            category, category_raw = self._read_category(row('td:nth-child(1) a'), id_, page)
+            if len(name.children()) != 1 + len(comment_link) or _direct_text(name):
+                raise NyaaParseError(self.__endpoint__, 'search', 'Ambiguous title or comment link',
+                                     page=page, resource_id=id_)
+            category, category_raw = self._read_category(cells['category']('a'), id_, page)
 
             # torrents without a .torrent file have no download link, urljoin(base, None) would return the base url
-            torrent_href = row('td:nth-child(3) i.fa-download').parent('a').attr('href')
+            torrent_href = cells['link']('i.fa-download').parent('a').attr('href')
             torrent_download_url = urljoin(resp.request.url, torrent_href) if torrent_href else None
-            magnet_url = row('td:nth-child(3) i.fa-magnet').parent('a').attr('href')
+            magnet_url = cells['link']('i.fa-magnet').parent('a').attr('href')
 
-            size_raw = row('td:nth-child(4)').text().strip()
+            size_raw = cells['size'].text().strip()
             if not size_raw or not magnet_url:
                 raise NyaaParseError(self.__endpoint__, 'search', 'Missing size or magnet link',
                                      page=page, resource_id=id_)
-            comment_link = row('td:nth-child(2) a.comments')
             try:
-                comments = int(comment_link.text()) if comment_link else 0
-                timestamp = int(row('td:nth-child(5)').attr('data-timestamp') or '')
-                seeders = int(row('td:nth-child(6)').text())
-                leechers = int(row('td:nth-child(7)').text())
-                downloads = int(row('td:nth-child(8)').text())
+                if comment_link and urljoin(resp.request.url, comment_link.attr('href')) != url + '#comments':
+                    raise NyaaParseError(self.__endpoint__, 'search', 'Mismatched comment link',
+                                         page=page, resource_id=id_)
+                comments = _count(comment_link) if comment_link else 0
+                timestamp = _decimal(cells['date'].attr('data-timestamp') or '')
+                seeders, leechers, downloads = (
+                    _count(cells[key]) if key in cells else None for key in _STATISTICS
+                )
             except ValueError as err:
-                # int() rejects a missing or non-numeric date or counter.
+                # urljoin rejects malformed addresses. _decimal and _count reject invalid numbers.
                 raise NyaaParseError(self.__endpoint__, 'search', 'Invalid date or count',
                                      page=page, resource_id=id_) from err
 
@@ -896,7 +1006,7 @@ class BaseClient:
                 size_raw, timestamp, seeders, leechers, downloads,
                 is_trusted, is_remake, is_hidden, category_raw=category_raw,
             )
-            self._warn_unknown_category(item, page)
+            self._warn_missing_fields(item, page)
             yield item
 
     def _matches_hash_filters(self, hit: ListItem, category: str, quality: str) -> bool:
@@ -926,11 +1036,14 @@ class BaseClient:
             raise NyaaParseError(self.__endpoint__, 'search', 'Missing or inconsistent magnet link',
                                  page=page, resource_id=id_)
 
-        comments = re.fullmatch(r'Comments\s*-\s*([0-9]+)', document('#comments .panel-title').text().strip())
-        if not comments:
-            raise NyaaParseError(self.__endpoint__, 'search', 'Missing comment count', page=page, resource_id=id_)
+        try:
+            comments = _count(document('#comments .panel-title'), heading=True)
+        except ValueError as err:
+            # _count rejects a missing or malformed comment heading.
+            raise NyaaParseError(self.__endpoint__, 'search', 'Invalid comment count',
+                                 page=page, resource_id=id_) from err
         return ListItem(
-            id_, resource.category, int(comments[1]), resource.title, urljoin(url, f'/view/{id_}'),
+            id_, resource.category, comments, resource.title, urljoin(url, f'/view/{id_}'),
             resource.torrent_download_url, resource.magnet_url, resource.size_raw, resource.timestamp,
             resource.seeders, resource.leechers, resource.downloads,
             resource.is_trusted, resource.is_remake, resource.is_hidden, category_raw=resource.category_raw,
@@ -947,6 +1060,7 @@ class BaseClient:
         recover missed rows. Stop consuming the iterator to avoid later requests.
         As in :meth:`iter_items_by_page`, an unfamiliar category code emits
         :class:`NyaaFormatWarning` and leaves ``category_raw`` available.
+        Each unavailable counter also emits this warning and has the value ``None``.
         Keep warning filters active while reading the iterator.
 
         Iteration stops in the following cases
@@ -990,7 +1104,7 @@ class BaseClient:
         :rtype: Iterator[ListItem]
         :raises TypeError: If an option belongs to another enum or has an unsupported type.
         :raises ValueError: If an option string is unknown.
-        :raises NyaaFormatWarning: If the caller promotes the category warning to an error.
+        :raises NyaaFormatWarning: If the caller promotes a category or counter warning to an error.
         :raises NyaaParseError: If a page is unrecognisable or a redirect cannot be verified.
         :raises requests.HTTPError: If the site refuses a request, other than the 403 which ends the iteration
             as described above.
@@ -1056,7 +1170,9 @@ class BaseClient:
         is represented by ``None``. A successful response without recognisable resource
         details raises :class:`NyaaParseError`. An unfamiliar category code emits
         :class:`NyaaFormatWarning` and returns the resource with ``category=None``
-        and the original code in ``category_raw``.
+        and the original code in ``category_raw``. Each omitted or explicitly
+        unavailable statistic also emits this warning. Its value is ``None``.
+        A missing value beside a present label raises :class:`NyaaParseError`.
 
         :param id_: The ID of the resource.
         :type id_: int
@@ -1064,7 +1180,7 @@ class BaseClient:
         :rtype: ResourceItem
         :raises requests.HTTPError: If the site refuses the request or the ID is not found.
         :raises NyaaParseError: If the page is unrecognisable or redirects to a different site or ID.
-        :raises NyaaFormatWarning: If the caller promotes the category warning to an error.
+        :raises NyaaFormatWarning: If the caller promotes a category or counter warning to an error.
         :raises requests.Timeout: If connecting or waiting for response headers times out.
         :raises requests.ConnectionError: If the connection fails or a read stalls during the body.
         :raises requests.RequestException: For other transport failures, such as too many redirects.
@@ -1080,7 +1196,7 @@ class BaseClient:
         if resp.history and self._view_id(resp.request.url) != id_:
             raise NyaaParseError(self.__endpoint__, 'get_resource', 'Unexpected redirect target', resource_id=id_)
         resource = self._parse_resource(id_, _document(resp.text), resp.request.url)
-        self._warn_unknown_category(resource, None)
+        self._warn_missing_fields(resource, None)
         return resource
 
     def _parse_resource(self, id_: int, page: pq, url: str, *, search_page: Optional[int] = None) -> ResourceItem:
@@ -1114,26 +1230,31 @@ class BaseClient:
 
         # header arguments
         arguments = {}
-        for row in first_block('.panel-body .row').items():
-            labels = list(row('.col-md-1').items())
-            contents = list(row('.col-md-5').items())
-            if len(labels) != len(contents):
+        details = first_block('.panel-body')
+        if _direct_text(details) or details.children(':not(.row)'):
+            raise error('Unexpected content outside resource rows')
+        for row in details.children('.row').items():
+            labels = list(row.children('.col-md-1').items())
+            contents = list(row.children('.col-md-5').items())
+            if (len(labels) != len(contents) or len(row.children()) != len(labels) + len(contents)
+                    or _direct_text(row) or any(label.next() != value for label, value in zip(labels, contents))):
                 raise error('Unpaired resource labels and values')
 
             for label, content in zip(labels, contents):
                 label_text = re.sub(r'[\W_]+', '_', label.text().lower()).strip('_')
-                content_text = content.text().strip()
+                key = _RESOURCE_FIELDS.get(label_text, label_text)
+                if key in arguments:
+                    raise error('Duplicate resource field')
                 if label_text == 'category':
-                    if label_text in arguments:
-                        raise error('Duplicate resource category')
-                    arguments[label_text] = self._read_category(content('a'), id_, search_page, detail_url=url)
+                    arguments[key] = self._read_category(content('a'), id_, search_page, detail_url=url)
                 elif label_text in {'date', 'seeders', 'leechers', 'completed'}:
-                    key = {'date': 'timestamp', 'completed': 'downloads'}.get(label_text, label_text)
-                    value = content.attr('data-timestamp') if label_text == 'date' else content_text
                     try:
-                        arguments[key] = int(value or '')
+                        if label_text == 'date':
+                            arguments[key] = _decimal(content.attr('data-timestamp') or '')
+                        else:
+                            arguments[key] = _count(content)
                     except ValueError as err:
-                        # int() rejects a missing or non-numeric date or counter.
+                        # _decimal and _count reject empty and malformed numbers.
                         raise error('Invalid date or count') from err
                 elif label_text == 'submitter':
                     if list(content('a').items()):
@@ -1142,12 +1263,15 @@ class BaseClient:
                     else:
                         arguments['submitter'] = content.text().strip()
                         arguments['submitter_url'] = None
-                elif label_text == 'file_size':
-                    arguments['size_raw'] = content_text
+                elif label_text in {'file_size', 'information', 'info_hash'}:
+                    arguments[key] = content.text().strip()
                 else:
-                    arguments[label_text] = content_text
+                    # An unfamiliar label must never write directly to a typed result field.
+                    raise error('Unrecognisable resource label')
 
-        fields = {'category', 'timestamp', 'submitter', 'submitter_url', 'seeders', 'leechers', 'downloads',
+        for key in _STATISTICS:
+            arguments.setdefault(key, None)
+        fields = {'category', 'timestamp', 'submitter', 'submitter_url', *_STATISTICS,
                   'size_raw', 'information', 'info_hash'}
         if (arguments.keys() != fields or not arguments['size_raw']
                 or not re.fullmatch('[a-fA-F0-9]{40}', arguments['info_hash'])):

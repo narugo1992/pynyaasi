@@ -13,6 +13,8 @@ from pynyaasi.sukebei import SukebeiClient
 from pynyaasi.utils import create_session
 from test.testings.local_server import Reply
 
+pytestmark = pytest.mark.filterwarnings('error::pynyaasi.client.NyaaFormatWarning')
+
 # Each tuple names a category, filter and the last page at recording time.
 # Include one-page listings, a one-row tail and a natural end just before the browse limit.
 _NYAA_ENDINGS = [
@@ -36,6 +38,25 @@ def _page(response):
 def _ids(document):
     links = document('table.torrent-list tbody a[href^="/view/"]:not(.comments)')
     return [int(link.attr('href').split('/')[-1]) for link in links.items()]
+
+
+def _statistics(document):
+    """Use the site's tooltips and sort links as an independent check of the current layout."""
+    table = document('table.torrent-list')
+    headers = list(table('thead tr th'))
+    positions = []
+    for title, key in [('Seeders', 'seeders'), ('Leechers', 'leechers'), ('Completed downloads', 'downloads')]:
+        cell, = table(f'thead th[title="{title}"]')
+        href, = cell.xpath('./a/@href')
+        assert parse_qs(urlsplit(href).query)['s'] == [key]
+        positions.append(headers.index(cell))
+
+    counts = []
+    for row in table('tbody tr'):
+        cells = [cell for cell in row.xpath('./td') for _ in range(int(cell.get('colspan', '1')))]
+        assert len(cells) == len(headers)
+        counts.append(tuple(int(''.join(cells[i].itertext())) for i in positions))
+    return counts
 
 
 @contextmanager
@@ -68,15 +89,19 @@ def _check_walk(client_class, start, last, **options):
             listings = responses
 
         # Check against the actual responses so that changing counters and ordering are harmless.
-        ids = []
+        expected = {}
         for response in listings:
             assert response.status_code == 200
             document = pq(response.text)
             page_ids = _ids(document)
             assert page_ids
-            ids.extend(page_ids)
+            counts = _statistics(document)
+            assert len(counts) == len(page_ids)
+            for resource_id, values in zip(page_ids, counts):
+                expected.setdefault(resource_id, values)
             assert bool(document('nav a[rel="next"]')) == (response is not listings[-1])
-        assert [item.id for item in items] == list(dict.fromkeys(ids))
+        assert [item.id for item in items] == list(expected)
+        assert [(item.seeders, item.leechers, item.downloads) for item in items] == list(expected.values())
 
         # Only an explicit request should reach the site's missing page. Record the 404 too.
         if last < 100:
