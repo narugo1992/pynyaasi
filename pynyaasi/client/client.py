@@ -294,20 +294,6 @@ def _magnet_matches(link: Optional[str], digest: str) -> bool:
     return hashes == {digest}
 
 
-def _deprecated_is_batch(item) -> bool:
-    """
-    Warn that ``is_batch`` is deprecated, and give the value of ``is_hidden``.
-
-    :param item: The item whose ``is_batch`` was read, a :class:`ListItem` or a :class:`ResourceItem`.
-    :type item: ListItem or ResourceItem
-    :return: ``item.is_hidden``.
-    :rtype: bool
-    """
-    warnings.warn('is_batch is deprecated and will be removed, it never meant "batch release" but "hidden torrent", '
-                  'use is_hidden instead.', DeprecationWarning, stacklevel=3)
-    return item.is_hidden
-
-
 @dataclass
 class ListItem:
     """
@@ -349,7 +335,7 @@ class ListItem:
     :vartype is_trusted: bool
     :ivar is_remake: Whether the page marks this release as a remake.
     :vartype is_remake: bool
-    :ivar is_hidden: Whether the page marks this resource as hidden.
+    :ivar is_hidden: Whether the page marks the resource as hidden. This flag cannot identify a complete series.
     :vartype is_hidden: bool
 
     Example::
@@ -367,6 +353,8 @@ class ListItem:
         ('Demo  clip', 1536, True)
         >>> item.datetime.timestamp() == item.timestamp
         True
+        >>> item.is_hidden, item.is_trusted
+        (False, True)
     """
 
     id: int
@@ -386,18 +374,6 @@ class ListItem:
     #: Whether the site marked this resource as hidden.
     is_hidden: bool
     category_raw: Optional[str] = None
-
-    @property
-    def is_batch(self) -> bool:
-        """
-        Read the deprecated visibility alias and emit a ``DeprecationWarning``.
-
-        Use :attr:`is_hidden` directly. This flag cannot identify a batch release.
-
-        :return: The same value as :attr:`is_hidden`.
-        :rtype: bool
-        """
-        return _deprecated_is_batch(self)
 
     @property
     def datetime(self):
@@ -493,7 +469,7 @@ class ResourceItem:
     :vartype is_trusted: bool
     :ivar is_remake: Whether the page marks this release as a remake.
     :vartype is_remake: bool
-    :ivar is_hidden: Whether the page marks this resource as hidden.
+    :ivar is_hidden: Whether the heading marks the resource as hidden, independently of the uploader's status.
     :vartype is_hidden: bool
     :ivar info_hash: The 40 hexadecimal characters identifying the torrent, as displayed.
     :vartype info_hash: str
@@ -517,7 +493,7 @@ class ResourceItem:
         ...     information='', torrent_download_url=None,
         ...     magnet_url='magnet:?xt=urn:btih:' + '0' * 40, size_raw='1 Byte',
         ...     timestamp=1676778484, seeders=0, leechers=0, downloads=0,
-        ...     is_trusted=False, is_remake=False, is_hidden=False, info_hash='0' * 40,
+        ...     is_trusted=True, is_remake=False, is_hidden=True, info_hash='0' * 40,
         ...     submitter='Anonymous', submitter_url=None, description_md='A & B',
         ...     directory_tree=File('readme.txt', '1 Byte'),
         ... )
@@ -527,6 +503,8 @@ class ResourceItem:
         readme.txt 1 Byte
         >>> resource.description_md, resource.time == resource.datetime.isoformat()
         ('A & B', True)
+        >>> resource.is_hidden, resource.is_trusted
+        (True, True)
     """
 
     id: int
@@ -550,18 +528,6 @@ class ResourceItem:
     description_md: Optional[str]
     directory_tree: Optional[DirectoryTreeNode]
     category_raw: Optional[str] = None
-
-    @property
-    def is_batch(self) -> bool:
-        """
-        Read the deprecated visibility alias and emit a ``DeprecationWarning``.
-
-        Use :attr:`is_hidden` directly. This flag cannot identify a batch release.
-
-        :return: The same value as :attr:`is_hidden`.
-        :rtype: bool
-        """
-        return _deprecated_is_batch(self)
 
     @property
     def datetime(self):

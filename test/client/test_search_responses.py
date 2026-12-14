@@ -287,6 +287,47 @@ class TestIncompletePage:
 
 
 @pytest.mark.unittest
+@pytest.mark.parametrize('client_class', [NyaaSiClient, SukebeiClient])
+class TestDisplayedStatus:
+    @pytest.mark.parametrize('style, hidden, trusted, remake', [
+        pytest.param('default', False, False, False, id='ordinary'),
+        pytest.param('warning', True, False, False, id='hidden'),
+        pytest.param('success', False, True, False, id='trusted'),
+        pytest.param('danger', False, False, True, id='remake'),
+    ])
+    def test_listing_row_style(self, local_server, client_class, style, hidden, trusted, remake):
+        body = _listing(42).body.replace('<tr><td>', f'<tr class="{style}"><td>')
+        local_server.script(Reply(body=body))
+        item, = _local_client(local_server, client_class).iter_items_by_page()
+        assert item.is_hidden is hidden
+        assert item.is_trusted is trusted
+        assert item.is_remake is remake
+
+    @pytest.mark.parametrize('hidden', [False, True], ids=['visible', 'hidden'])
+    @pytest.mark.parametrize('style, trusted, remake', [
+        pytest.param('default', False, False, id='ordinary'),
+        pytest.param('success', True, False, id='trusted'),
+        pytest.param('danger', False, True, id='remake'),
+    ])
+    def test_detail_and_hash_hit_share_flags(self, local_server, client_class, style, trusted, remake, hidden):
+        body = _DETAIL.replace('panel-success', 'panel-' + style)
+        if hidden:
+            body = body.replace('class="panel-heading"', 'class="panel-heading" style="background-color: darkgray;"')
+        client = _local_client(local_server, client_class)
+        local_server.script(Reply(body=body))
+        resource = client.get_resource(42)
+        assert local_server.requests == ['/view/42']
+
+        local_server.script(_REDIRECT, Reply(body=body))
+        hit, = client.iter_items(_DIGEST)
+        assert [urlsplit(path).path for path in local_server.requests] == ['/', '/view/42']
+        for item in (resource, hit):
+            assert item.is_hidden is hidden
+            assert item.is_trusted is trusted
+            assert item.is_remake is remake
+
+
+@pytest.mark.unittest
 class TestHashSearch:
     @pytest.mark.parametrize('query, expected', [
         (_DIGEST.upper() + '\n', _DIGEST),
