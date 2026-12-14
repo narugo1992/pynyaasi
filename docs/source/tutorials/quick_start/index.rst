@@ -89,8 +89,10 @@ searches all categories without a filter and uses the site's ordering. Both clie
 
 The first attempt to read an item checks the options before sending a request. A member of the
 wrong enum or an unrelated object with a ``value`` attribute raises ``TypeError``. An unknown string
-raises ``ValueError``. If the site adds a new category, an unknown code in a **response** can also
-raise ``ValueError`` while reading a row, after the request has succeeded.
+raises ``ValueError``. If the site returns a new category, you can still read the row and
+the rest of the page. The client preserves the code in ``category_raw``, sets ``category`` to
+``None`` and emits :class:`~pynyaasi.client.client.NyaaFormatWarning`.
+See :ref:`category-codes` for migration and strict validation.
 
 .. _hash-search:
 

@@ -7,22 +7,22 @@ request returns a :class:`ResourceItem`.
 
 import base64
 import re
+import warnings
 from contextvars import ContextVar
 from dataclasses import dataclass
 from enum import Enum
 from itertools import chain
-from typing import Optional, Type, Any, Iterator
-from urllib.parse import parse_qs, urljoin
+from typing import Iterator, Optional, Tuple, Type, Union, cast
+from urllib.parse import SplitResult, parse_qs, urljoin, urlsplit
 
 import requests
-from hbutils.system import urlsplit
 from lxml.etree import ParserError
 from pyquery import PyQuery as pq
 
 from .directory import DirectoryTreeNode, Directory, File
 from .enum import SortBy, Order
 from .size import SizeProxy
-from ..utils import load_text_from_enum, get_session, unix_timestamp_to_datetime, load_from_enum, DEFAULT_TIMEOUT
+from ..utils import load_text_from_enum, get_session, unix_timestamp_to_datetime, DEFAULT_TIMEOUT
 
 _PAGE_LIMIT = "You've exceeded the maximum number of pages. Please make your search query less broad."
 
@@ -37,6 +37,16 @@ class _PageRequest:
 
 # Only active while iter_items asks for the first row. Nested walks get their own request.
 _page_request = ContextVar('pynyaasi_page_request', default=None)
+
+
+def _page_context(site: str, operation: str, page: Optional[int], resource_id: Optional[int]) -> str:
+    """Identify a response without including a search term or any page content."""
+    context = [site, operation]
+    if page is not None:
+        context.append(f'page {page}')
+    if resource_id is not None:
+        context.append(f'resource {resource_id}')
+    return ' '.join(context)
 
 
 class NyaaParseError(Exception):
@@ -101,12 +111,73 @@ class NyaaParseError(Exception):
             >>> str(error)
             'https://nyaa.si search page 2: Unexpected redirect'
         """
-        context = [self.site, self.operation]
-        if self.page is not None:
-            context.append(f'page {self.page}')
-        if self.resource_id is not None:
-            context.append(f'resource {self.resource_id}')
-        return f'{" ".join(context)}: {self.reason}'
+        context = _page_context(self.site, self.operation, self.page, self.resource_id)
+        return f'{context}: {self.reason}'
+
+
+class NyaaFormatWarning(UserWarning):
+    """
+    A change in the response affected one field of an otherwise usable result.
+
+    The client warns when a resource has a valid category code absent from the site's
+    enum. Use `warnings.simplefilter <https://docs.python.org/3/library/warnings.html#warnings.simplefilter>`_
+    while consuming the iterator to stop on such a change. An unreadable response
+    still raises :class:`NyaaParseError`.
+
+    :param site: The client's base URL.
+    :type site: str
+    :param operation: The operation, ``search`` or ``get_resource``.
+    :type operation: str
+    :param field: The affected result attribute.
+    :type field: str
+    :param reason: Why the client could not populate that attribute.
+    :type reason: str
+    :param page: The search page number, defaults to ``None`` for a detail lookup.
+    :type page: int, optional
+    :param resource_id: The resource ID if known, defaults to ``None``.
+    :type resource_id: int, optional
+
+    :ivar site: The requested site's base URL.
+    :vartype site: str
+    :ivar operation: The operation that read the response.
+    :vartype operation: str
+    :ivar field: The affected attribute, such as ``category``.
+    :vartype field: str
+    :ivar reason: The cause of the missing value.
+    :vartype reason: str
+    :ivar page: The search page or ``None`` for a detail lookup.
+    :vartype page: Optional[int]
+    :ivar resource_id: The resource ID or ``None`` when unavailable.
+    :vartype resource_id: Optional[int]
+
+    Example::
+
+        >>> from pynyaasi.client import NyaaFormatWarning
+        >>> change = NyaaFormatWarning('https://nyaa.si', 'search', 'category', 'Unknown category code', page=2)
+        >>> change.field, change.page
+        ('category', 2)
+    """
+
+    def __init__(self, site: str, operation: str, field: str, reason: str, *, page: Optional[int] = None,
+                 resource_id: Optional[int] = None):
+        """Retain the field and response identifiers when the warning is raised as an exception."""
+        super().__init__(site, operation, field, reason)
+        self.site = site
+        self.operation = operation
+        self.field = field
+        self.reason = reason
+        self.page = page
+        self.resource_id = resource_id
+
+    def __str__(self) -> str:
+        """
+        Describe the affected field without including search terms or page contents.
+
+        :return: The operation, available identifiers, field and reason.
+        :rtype: str
+        """
+        context = _page_context(self.site, self.operation, self.page, self.resource_id)
+        return f'{context} {self.field}: {self.reason}'
 
 
 def _document(text: str) -> pq:
@@ -121,6 +192,14 @@ def _document(text: str) -> pq:
 def _direct_text(elements: pq) -> str:
     """Read decoded text without folding spaces or including text from child elements."""
     return ''.join(text for element in elements for text in element.xpath('text()')).strip()
+
+
+def _origin(url: SplitResult) -> Tuple[str, Optional[str], Optional[int]]:
+    """Identify a search destination by its scheme, host and effective port."""
+    port = url.port
+    if port is None:
+        port = {'http': 80, 'https': 443}.get(url.scheme)
+    return url.scheme, url.hostname, port
 
 
 def _points_to_page(link: pq, number: int) -> bool:
@@ -227,8 +306,11 @@ class ListItem:
 
     :ivar id: The integer resource ID on this site. IDs are local to the site.
     :vartype id: int
-    :ivar category: The category enum from the client's site.
-    :vartype category: pynyaasi.nyaasi.enum.CategoryType or pynyaasi.sukebei.enum.CategoryType
+    :ivar category: The site's enum member, or ``None`` for an unfamiliar category code.
+    :vartype category: pynyaasi.nyaasi.enum.CategoryType or pynyaasi.sukebei.enum.CategoryType or None
+    :ivar category_raw: The original category code on every search result, including hash hits.
+        Defaults to ``None`` when omitted during manual construction.
+    :vartype category_raw: Optional[str]
     :ivar comments: The number of comments. An ordinary row with no comment link counts as zero.
     :vartype comments: int
     :ivar title: The decoded title, including repeated internal spaces.
@@ -276,7 +358,7 @@ class ListItem:
     """
 
     id: int
-    category: Any
+    category: Optional[Enum]
     comments: int
     title: str
     url: str
@@ -291,6 +373,7 @@ class ListItem:
     is_remake: bool
     #: Whether the site marked this resource as hidden.
     is_hidden: bool
+    category_raw: Optional[str] = None
 
     @property
     def datetime(self):
@@ -359,8 +442,11 @@ class ResourceItem:
 
     :ivar id: The integer resource ID on this site. IDs are local to the site.
     :vartype id: int
-    :ivar category: The category enum from the client's site.
-    :vartype category: pynyaasi.nyaasi.enum.CategoryType or pynyaasi.sukebei.enum.CategoryType
+    :ivar category: The site's enum member, or ``None`` for an unfamiliar category code.
+    :vartype category: pynyaasi.nyaasi.enum.CategoryType or pynyaasi.sukebei.enum.CategoryType or None
+    :ivar category_raw: The original category code on every detail result.
+        Defaults to ``None`` when omitted during manual construction.
+    :vartype category_raw: Optional[str]
     :ivar title: The heading without surrounding indentation. Internal spaces are preserved.
     :vartype title: str
     :ivar information: The displayed information text, including site placeholders and empty strings.
@@ -422,7 +508,7 @@ class ResourceItem:
     """
 
     id: int
-    category: Any
+    category: Optional[Enum]
     title: str
     information: str
     torrent_download_url: Optional[str]
@@ -441,6 +527,7 @@ class ResourceItem:
     submitter_url: Optional[str]
     description_md: Optional[str]
     directory_tree: Optional[DirectoryTreeNode]
+    category_raw: Optional[str] = None
 
     @property
     def datetime(self):
@@ -584,9 +671,52 @@ class BaseClient:
         target = urlsplit(url)
         site = urlsplit(self.__endpoint__)
         view = re.fullmatch(r'/view/([1-9][0-9]*)', target.path)
-        if (target.scheme, target.host) != (site.scheme, site.host) or not view:
+        if (target.scheme, target.netloc) != (site.scheme, site.netloc) or not view:
             return None
         return int(view[1])
+
+    def _category_code(self, link: pq, page_url: str) -> str:
+        """Read one explicit category parameter on a link back to the site's search page."""
+        href = (link.attr('href') or '').partition('#')[0]
+        path, _, query = href.partition('?')
+        if path != '/':
+            # A query-only link on a detail page still points to /view/<id>.
+            try:
+                reference = urlsplit(path)
+                if (reference.scheme or path.startswith('//')) and not reference.netloc:
+                    return ''
+                target = urlsplit(urljoin(page_url, path))
+                if (target.path not in ('', '/') or target.username is not None
+                        or _origin(target) != _origin(urlsplit(self.__endpoint__))):
+                    return ''
+            except ValueError:
+                # urlsplit rejects invalid addresses and SplitResult.port rejects invalid ports.
+                return ''
+        codes = parse_qs(query, keep_blank_values=True).get('c', [])
+        return codes[0] if len(codes) == 1 else ''
+
+    def _read_category(self, links: pq, resource_id: int, page: Optional[int], *,
+                       detail_url: Optional[str] = None) -> Tuple[Optional[Enum], str]:
+        """Resolve a resource's concrete code by value in this site's enum."""
+        # The first link on a detail page can be a parent navigation shortcut.
+        # Only the concrete child identifies the resource, including for hash filters.
+        base = detail_url or self.__endpoint__
+        if (detail_url is not None and len(links) == 2
+                and re.fullmatch('[1-9][0-9]*_0', self._category_code(links.eq(0), base))):
+            links = links.eq(1)
+        code = self._category_code(links, base) if len(links) == 1 else ''
+        if not re.fullmatch('[1-9][0-9]*_[1-9][0-9]*', code):
+            operation = 'get_resource' if page is None else 'search'
+            raise NyaaParseError(self.__endpoint__, operation, 'Missing, invalid or ambiguous category',
+                                 page=page, resource_id=resource_id)
+        return next((member for member in self.__category_class__ if member.value == code), None), code
+
+    def _warn_unknown_category(self, item: Union[ListItem, ResourceItem], page: Optional[int]) -> None:
+        """Warn once the complete result is usable, after hash verification and filtering."""
+        if item.category is None:
+            operation = 'get_resource' if page is None else 'search'
+            warnings.warn(NyaaFormatWarning(self.__endpoint__, operation, 'category', 'Unknown category code',
+                                            page=page, resource_id=item.id), stacklevel=3)
 
     # noinspection PyShadowingBuiltins
     def iter_items_by_page(self, query: str = '', filter=..., category=..., sort_by=None, order=Order.DESC,
@@ -599,6 +729,10 @@ class BaseClient:
         value. Import the category and filter from the same module as the client.
         An explicit ``sort_by`` also enables ``order``. A recognised empty response
         yields no rows. A malformed row can raise after earlier rows have been yielded.
+
+        An unfamiliar category code emits :class:`NyaaFormatWarning` when you read
+        the row. The row keeps ``category_raw`` and has ``category=None``.
+        A missing or ambiguous category raises :class:`NyaaParseError`.
 
         For a complete hexadecimal or Base32 info hash, the client accepts either case and
         ignores surrounding whitespace. Other queries keep their original spelling and spacing.
@@ -630,7 +764,8 @@ class BaseClient:
         :return: An iterator of :class:`ListItem` objects.
         :rtype: Iterator[ListItem]
         :raises TypeError: If an option belongs to another enum or has an unsupported type.
-        :raises ValueError: If an option string is unknown or the response contains an unknown category.
+        :raises ValueError: If an option string is unknown.
+        :raises NyaaFormatWarning: If the caller promotes the category warning to an error.
         :raises NyaaParseError: If the page is unrecognisable or a redirect cannot be verified.
         :raises requests.HTTPError: If the site refuses the page.
         :raises requests.Timeout: If connecting or waiting for response headers times out.
@@ -693,6 +828,7 @@ class BaseClient:
             if page == 1 and self._matches_hash_filters(hit, params['c'], params['f']):
                 if request is not None:
                     request.last = True
+                self._warn_unknown_category(hit, page)
                 yield hit
             return
 
@@ -725,14 +861,13 @@ class BaseClient:
             is_trusted = bool(row.has_class('success'))
             is_remake = bool(row.has_class('danger'))
             is_hidden = bool(row.has_class('warning'))
-            category_raw = urlsplit(row('td:nth-child(1) a').attr('href') or '').query_dict.get('c')
             ta = row('td:nth-child(2) a:nth-last-child(1)')
             title = ta.attr('title')
             url = urljoin(resp.request.url, ta.attr('href'))
             id_ = self._view_id(url)
-            if not category_raw or not title or id_ is None:
+            if not title or id_ is None:
                 raise NyaaParseError(self.__endpoint__, 'search', 'Incomplete result row', page=page)
-            category = load_from_enum(category_raw, self.__category_class__)
+            category, category_raw = self._read_category(row('td:nth-child(1) a'), id_, page)
 
             # torrents without a .torrent file have no download link, urljoin(base, None) would return the base url
             torrent_href = row('td:nth-child(3) i.fa-download').parent('a').attr('href')
@@ -755,16 +890,19 @@ class BaseClient:
                 raise NyaaParseError(self.__endpoint__, 'search', 'Invalid date or count',
                                      page=page, resource_id=id_) from err
 
-            yield ListItem(
+            item = ListItem(
                 id_, category, comments, title, url,
                 torrent_download_url, magnet_url,
                 size_raw, timestamp, seeders, leechers, downloads,
-                is_trusted, is_remake, is_hidden,
+                is_trusted, is_remake, is_hidden, category_raw=category_raw,
             )
+            self._warn_unknown_category(item, page)
+            yield item
 
     def _matches_hash_filters(self, hit: ListItem, category: str, quality: str) -> bool:
         """Apply the search restrictions that the sites bypass when redirecting an info hash."""
-        code = hit.category.value
+        # The parser always supplies a code, even if this version has no enum member for it.
+        code = cast(str, hit.category_raw)
         parent = code.partition('_')[0] + '_0'
         if category not in (self.__category_class__.ALL_CATEGORIES.value, parent, code):
             return False
@@ -795,18 +933,21 @@ class BaseClient:
             id_, resource.category, int(comments[1]), resource.title, urljoin(url, f'/view/{id_}'),
             resource.torrent_download_url, resource.magnet_url, resource.size_raw, resource.timestamp,
             resource.seeders, resource.leechers, resource.downloads,
-            resource.is_trusted, resource.is_remake, resource.is_hidden,
+            resource.is_trusted, resource.is_remake, resource.is_hidden, category_raw=resource.category_raw,
         )
 
     # noinspection PyShadowingBuiltins
     def iter_items(self, query: str = '', filter=..., category=..., sort_by=None, order=Order.DESC,
-                   from_page: int = 1):
+                   from_page: int = 1) -> Iterator[ListItem]:
         """
         Yield each resource ID at most once while following successive pages.
 
         Results preserve the order in which IDs first appear. New uploads can
         move rows between requests. Deduplication removes repeats but cannot
         recover missed rows. Stop consuming the iterator to avoid later requests.
+        As in :meth:`iter_items_by_page`, an unfamiliar category code emits
+        :class:`NyaaFormatWarning` and leaves ``category_raw`` available.
+        Keep warning filters active while reading the iterator.
 
         Iteration stops in the following cases
         (see also :ref:`site limits <site-limits>`):
@@ -848,7 +989,8 @@ class BaseClient:
         :return: An iterator of :class:`ListItem` objects in first-seen order.
         :rtype: Iterator[ListItem]
         :raises TypeError: If an option belongs to another enum or has an unsupported type.
-        :raises ValueError: If an option string is unknown or the response contains an unknown category.
+        :raises ValueError: If an option string is unknown.
+        :raises NyaaFormatWarning: If the caller promotes the category warning to an error.
         :raises NyaaParseError: If a page is unrecognisable or a redirect cannot be verified.
         :raises requests.HTTPError: If the site refuses a request, other than the 403 which ends the iteration
             as described above.
@@ -906,13 +1048,15 @@ class BaseClient:
                 break
             page += 1
 
-    def get_resource(self, id_: int):
+    def get_resource(self, id_: int) -> ResourceItem:
         """
         Fetch one detail page immediately and return its resource metadata.
 
         Pass the numeric ID from a listing on this site. A missing description or file list
         is represented by ``None``. A successful response without recognisable resource
-        details raises :class:`NyaaParseError`.
+        details raises :class:`NyaaParseError`. An unfamiliar category code emits
+        :class:`NyaaFormatWarning` and returns the resource with ``category=None``
+        and the original code in ``category_raw``.
 
         :param id_: The ID of the resource.
         :type id_: int
@@ -920,7 +1064,7 @@ class BaseClient:
         :rtype: ResourceItem
         :raises requests.HTTPError: If the site refuses the request or the ID is not found.
         :raises NyaaParseError: If the page is unrecognisable or redirects to a different site or ID.
-        :raises ValueError: If the page contains an unknown category.
+        :raises NyaaFormatWarning: If the caller promotes the category warning to an error.
         :raises requests.Timeout: If connecting or waiting for response headers times out.
         :raises requests.ConnectionError: If the connection fails or a read stalls during the body.
         :raises requests.RequestException: For other transport failures, such as too many redirects.
@@ -935,7 +1079,9 @@ class BaseClient:
         resp.raise_for_status()
         if resp.history and self._view_id(resp.request.url) != id_:
             raise NyaaParseError(self.__endpoint__, 'get_resource', 'Unexpected redirect target', resource_id=id_)
-        return self._parse_resource(id_, _document(resp.text), resp.request.url)
+        resource = self._parse_resource(id_, _document(resp.text), resp.request.url)
+        self._warn_unknown_category(resource, None)
+        return resource
 
     def _parse_resource(self, id_: int, page: pq, url: str, *, search_page: Optional[int] = None) -> ResourceItem:
         """Read the detail page shared by a direct lookup and a redirected search."""
@@ -978,10 +1124,9 @@ class BaseClient:
                 label_text = re.sub(r'[\W_]+', '_', label.text().lower()).strip('_')
                 content_text = content.text().strip()
                 if label_text == 'category':
-                    category_raw = urlsplit(content('a:nth-last-child(1)').attr('href') or '').query_dict.get('c')
-                    if not category_raw:
-                        raise error('Missing resource category')
-                    arguments[label_text] = load_from_enum(category_raw, self.__category_class__)
+                    if label_text in arguments:
+                        raise error('Duplicate resource category')
+                    arguments[label_text] = self._read_category(content('a'), id_, search_page, detail_url=url)
                 elif label_text in {'date', 'seeders', 'leechers', 'completed'}:
                     key = {'date': 'timestamp', 'completed': 'downloads'}.get(label_text, label_text)
                     value = content.attr('data-timestamp') if label_text == 'date' else content_text
@@ -1039,8 +1184,10 @@ class BaseClient:
             file_node = _recursive_extraction(list_header)
         else:
             file_node = None
+        category, category_raw = arguments.pop('category')
         return ResourceItem(
             id=id_, title=title,
+            category=category, category_raw=category_raw,
             torrent_download_url=torrent_download_url,
             magnet_url=magnet_url,
             is_trusted=is_trusted,

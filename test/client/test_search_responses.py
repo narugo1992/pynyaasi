@@ -1,5 +1,6 @@
 import base64
 import pickle
+import warnings
 from dataclasses import asdict, replace
 from itertools import islice
 from urllib.parse import parse_qs, urlsplit
@@ -7,7 +8,7 @@ from urllib.parse import parse_qs, urlsplit
 import pytest
 import requests
 
-from pynyaasi.client import ListItem, NyaaParseError
+from pynyaasi.client import ListItem, NyaaFormatWarning, NyaaParseError, ResourceItem
 from pynyaasi.nyaasi import CategoryType as NyaaCategory, NyaaSiClient, NYAASI_ENDPOINT
 from pynyaasi.sukebei import CategoryType as SukebeiCategory, SukebeiClient, SUKEBEI_ENDPOINT
 from pynyaasi.utils import create_session
@@ -277,15 +278,12 @@ class TestIncompletePage:
             _local_client(local_server).get_resource(42)
         assert caught.value.resource_id == 42
 
-    def test_unknown_category_still_raises_value_error(self, local_server):
-        listing = _listing(42).body.replace('?c=1_4', '?c=9_9')
-        detail = _DETAIL.replace('?c=1_4', '?c=9_9')
-        local_server.script(Reply(body=listing), Reply(body=detail))
-        client = _local_client(local_server)
-        with pytest.raises(ValueError, match='9_9'):
-            list(client.iter_items_by_page())
-        with pytest.raises(ValueError, match='9_9'):
-            client.get_resource(42)
+    @pytest.mark.parametrize('client_class', [NyaaSiClient, SukebeiClient])
+    def test_new_category_cannot_be_requested(self, local_server, client_class):
+        client = _local_client(local_server, client_class)
+        with pytest.raises(ValueError, match='7_1'):
+            list(client.iter_items(category='7_1'))
+        assert not local_server.requests
 
 
 @pytest.mark.unittest
@@ -554,3 +552,162 @@ class TestHashSearch:
         local_server.script(_REDIRECT, Reply(body=detail))
         item, = _local_client(local_server).iter_items(_DIGEST)
         assert item.magnet_url == link
+
+
+@pytest.mark.unittest
+@pytest.mark.parametrize('client_class', [NyaaSiClient, SukebeiClient])
+class TestChangedCategories:
+    def test_other_sites_code_and_repeated_changes(self, local_server, client_class):
+        # Only Sukebei has 1_5, only Nyaa has 6_2. Never resolve these through the other site's enum.
+        code = '1_5' if client_class is NyaaSiClient else '6_2'
+        row = _listing(42).body.replace('1_4', code)
+        other = _listing(43).body.replace('1_4', '7_1')
+        body = row.split('</tbody>')[0] + other.split('<tbody>')[1]
+        local_server.script(Reply(body=body))
+        with warnings.catch_warnings(record=True) as seen:
+            warnings.simplefilter('always')
+            first, second = _local_client(local_server, client_class).iter_items_by_page()
+        assert first.category is second.category is None
+        assert (first.category_raw, second.category_raw) == (code, '7_1')
+        assert [event.message.resource_id for event in seen] == [42, 43]
+
+    def test_unknown_child_on_a_later_page(self, local_server, client_class):
+        client = _local_client(local_server, client_class)
+        second = _listing(43).body.replace('1_4', '1_999')
+        end = Reply(body='<div class="container"><h3>No results found</h3></div>')
+        local_server.script(_listing(42), Reply(body=second), _listing(44), end)
+        with warnings.catch_warnings(record=True) as seen:
+            warnings.simplefilter('always')
+            items = list(client.iter_items())
+        assert [item.id for item in items] == [42, 43, 44]
+        assert items[1].category is None and items[1].category_raw == '1_999'
+        warning, = seen
+        assert warning.category is NyaaFormatWarning
+        assert (warning.message.page, warning.message.resource_id) == (2, 43)
+        assert [parse_qs(urlsplit(p).query)['p'][0] for p in local_server.requests] == ['1', '2', '3', '4']
+
+    @pytest.mark.parametrize('category, quality, style, accepted', [
+        ('0_0', '0', 'default', True),
+        ('1_0', 'trusted_only', 'success', True),
+        ('1_0', 'trusted_only', 'default', False),
+        ('1_0', 'no_remakes', 'danger', False),
+        ('1_4', '0', 'default', False),
+        ('2_0', '0', 'default', False),
+    ])
+    def test_verified_hash_uses_raw_child(self, local_server, client_class, category, quality, style, accepted):
+        body = _DETAIL.replace('1_4', '1_999').replace('panel-success', 'panel-' + style)
+        local_server.script(_REDIRECT, Reply(body=body), _listing(777))
+        client = _local_client(local_server, client_class)
+        with warnings.catch_warnings(record=True) as seen:
+            warnings.simplefilter('always')
+            hits = list(client.iter_items(_DIGEST, category=category, filter=quality))
+        assert len(local_server.requests) == 2
+        if accepted:
+            hit, = hits
+            assert (hit.id, hit.category, hit.category_raw) == (42, None, '1_999')
+            warning, = seen
+            assert warning.category is NyaaFormatWarning
+            assert (warning.message.operation, warning.message.page, warning.message.resource_id) == ('search', 1, 42)
+            assert _DIGEST not in str(warning.message)
+        else:
+            assert hits == [] and not seen
+
+    def test_category_links_to_this_site(self, local_server, client_class):
+        client = _local_client(local_server, client_class)
+        for root in ('', '/', './', local_server.url, local_server.url.partition(':')[2] + '/'):
+            link = root + '?f=0&amp;c=1%5F4#top'
+            local_server.script(Reply(body=_listing(42).body.replace('/?c=1_4', link)))
+            item, = client.iter_items_by_page()
+            assert item.category_raw == item.category.value == '1_4'
+
+    @pytest.mark.parametrize('code', ['1_4', '7_1'])
+    def test_query_only_link_on_detail_stays_on_the_detail_page(self, local_server, client_class, code):
+        body = _DETAIL.replace('/?c=1_4', '?c=' + code)
+        local_server.script(Reply(body=body), _REDIRECT, Reply(body=body))
+        client = _local_client(local_server, client_class)
+        with warnings.catch_warnings():
+            warnings.simplefilter('error')
+            with pytest.raises(NyaaParseError) as direct:
+                client.get_resource(42)
+            with pytest.raises(NyaaParseError) as search:
+                list(client.iter_items(_DIGEST))
+        assert (direct.value.resource_id, direct.value.page) == (42, None)
+        assert (search.value.resource_id, search.value.page) == (42, 1)
+
+    def test_relative_links_resolve_from_the_final_detail_url(self, local_server, client_class):
+        body = _DETAIL.replace('<a href="/?c=1_4">', '<a href="../?c=1_0">Parent</a> - <a href="../?c=1_4">')
+        local_server.script(Reply(body=body), _REDIRECT, Reply(body=body))
+        client = _local_client(local_server, client_class)
+        resource = client.get_resource(42)
+        hit, = client.iter_items(_DIGEST)
+        assert resource.category_raw == hit.category_raw == '1_4'
+        assert hit.category is resource.category
+        assert [urlsplit(r).path for r in local_server.requests] == ['/view/42', '/', '/view/42']
+
+    def test_parent_navigation_also_needs_to_point_to_search(self, local_server, client_class):
+        body = _DETAIL.replace('<a href="/?c=1_4">', '<a href="?c=1_0">Parent</a> - <a href="/?c=1_4">')
+        local_server.script(Reply(body=body))
+        with pytest.raises(NyaaParseError):
+            _local_client(local_server, client_class).get_resource(42)
+
+    @pytest.mark.parametrize('link', [
+        '/?c=', '/?c=not-a-code', '/?c=1', '/?c=1_2_3', '/?c=-1_4', '/?c=1_４', '/?c=1_4%0A',
+        '/?c=1_0', '/?c=0_0', '/?c=1_4&amp;c=2_2', '/?c=7_1&amp;c=', '/#?c=1_4',
+        pytest.param('/?c=1_4">Raw</a><a href="/?c=2_2', id='two-children'),
+        pytest.param('https://other.invalid/?c=1_4', id='other-site'),
+        pytest.param('http:/?c=1_4', id='missing-host'),
+        pytest.param('/view/43?c=7_1', id='not-a-category-link'),
+        pytest.param('https://[bad/?c=1_4', id='malformed-address'),
+    ])
+    def test_missing_or_conflicting_identity(self, local_server, client_class, link):
+        listing = _listing(42).body.replace('/?c=1_4', link)
+        detail = _DETAIL.replace('/?c=1_4', link)
+        local_server.script(Reply(body=listing), Reply(body=detail), _REDIRECT, Reply(body=detail))
+        client = _local_client(local_server, client_class)
+        with warnings.catch_warnings():
+            warnings.simplefilter('error')
+            with pytest.raises(NyaaParseError) as caught:
+                list(client.iter_items_by_page(page=3))
+            assert (caught.value.page, caught.value.resource_id) == (3, 42)
+            with pytest.raises(NyaaParseError) as caught:
+                client.get_resource(42)
+            assert (caught.value.operation, caught.value.resource_id) == ('get_resource', 42)
+            with pytest.raises(NyaaParseError) as caught:
+                list(client.iter_items(_DIGEST))
+            assert (caught.value.operation, caught.value.page, caught.value.resource_id) == ('search', 1, 42)
+
+    def test_duplicate_category_field(self, local_server, client_class):
+        duplicate = '<div class="col-md-1">Category:</div><div class="col-md-5"><a href="/?c=2_2">Other</a></div>'
+        body = _DETAIL.replace('<div class="row">', '<div class="row">' + duplicate)
+        local_server.script(Reply(body=body))
+        with pytest.raises(NyaaParseError):
+            _local_client(local_server, client_class).get_resource(42)
+
+    def test_bad_identity_takes_priority_over_recovery(self, local_server, client_class):
+        body = _DETAIL.replace('1_4', '7_1').replace('urn:btih:' + _DIGEST, 'urn:btih:' + '0' * 40)
+        local_server.script(_REDIRECT, Reply(body=body))
+        with warnings.catch_warnings():
+            warnings.simplefilter('error')
+            with pytest.raises(NyaaParseError, match='magnet'):
+                list(_local_client(local_server, client_class).iter_items(_DIGEST))
+
+
+@pytest.mark.unittest
+def test_original_result_constructors(local_server):
+    local_server.script(_listing(42), Reply(body=_DETAIL))
+    client = _local_client(local_server)
+    listed, = client.iter_items_by_page()
+    resource = client.get_resource(42)
+    magnet = f'magnet:?xt=urn:btih:{_DIGEST}'
+    legacy_row = ListItem(42, NyaaCategory.ANIME_RAW, 0, 'A title', local_server.url + '/view/42',
+                          None, magnet, '10 MiB', 1676778484, 4, 2, 12, False, False, False)
+    legacy_detail = ResourceItem(42, NyaaCategory.ANIME_RAW, 'A title', 'None', None, magnet, '10 MiB',
+                                 1676778484, 4, 2, 12, True, False, False, _DIGEST, 'Anonymous', None,
+                                 'Description', None)
+    for item, legacy in [(listed, legacy_row), (resource, legacy_detail)]:
+        fields = asdict(item)
+        assert fields.pop('category_raw') == '1_4'
+        assert legacy.category is NyaaCategory.ANIME_RAW
+        assert legacy.category_raw is None
+        assert type(item)(**fields) == legacy
+        assert replace(legacy, category_raw='1_4') == item

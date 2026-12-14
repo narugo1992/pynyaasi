@@ -41,6 +41,7 @@ def _check_upload_time(item):
 def check_list_item(item, endpoint: str, category_class):
     assert isinstance(item.id, int) and item.id > 0, item
     assert isinstance(item.category, category_class), item.category
+    assert item.category_raw == item.category.value
     assert item.url == f'{endpoint}/view/{item.id}'
     # torrents without a .torrent file (magnet only) have no download link
     assert item.torrent_download_url in (None, f'{endpoint}/download/{item.id}.torrent'), item.torrent_download_url
@@ -77,6 +78,7 @@ def _file_total(node):
 
 def check_resource(resource, endpoint: str, category_class):
     assert isinstance(resource.category, category_class), resource.category
+    assert resource.category_raw == resource.category.value
     assert resource.title
     assert resource.magnet_url.startswith('magnet:?xt=urn:btih:')
     assert re.fullmatch(r'[0-9a-f]{40}', resource.info_hash), resource.info_hash
