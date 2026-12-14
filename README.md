@@ -35,6 +35,11 @@ compatible version of Requests starting with 2.30.
 See [Installation](https://pynyaasi.readthedocs.io/en/latest/tutorials/installation/index.html)
 for a check that creates both clients' sessions without contacting either site.
 
+**Before upgrading to 0.3.0**, change visibility checks from `item.is_batch` to
+`item.is_hidden`. This works on 0.2.1. Version 0.3.0 removes the old name from
+`ListItem` and `ResourceItem`. The flag cannot identify a complete series.
+See the [migration guide](https://pynyaasi.readthedocs.io/en/latest/tutorials/item_fields/index.html#visibility-migration).
+
 ## Quick Start
 
 Import `CategoryType` and `FilterType` from the same module as your client. The code `'1_4'` means

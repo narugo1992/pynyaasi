@@ -7,6 +7,7 @@ a description with ``& < >`` or a file name mixing scripts and escaped character
 """
 import re
 import warnings
+from dataclasses import replace
 from types import SimpleNamespace
 from urllib.parse import parse_qs, urlsplit
 
@@ -195,13 +196,20 @@ class TestHidden:
         assert count == 1
         assert NyaaSiClient(session=_FakeSession(html)).get_resource(1639366).is_hidden is True
 
-    def test_is_batch_is_deprecated(self):
+    def test_visibility_replaces_batch_alias(self):
         client = SukebeiClient()
-        item = next(iter(client.iter_items_by_page()))
+        item = next(client.iter_items_by_page())
         resource = client.get_resource(item.id)
-        for obj in (item, resource):
-            with pytest.warns(DeprecationWarning, match='is_hidden'):
-                assert obj.is_batch is obj.is_hidden
+        for visible in (item, resource):
+            hidden = replace(visible, is_hidden=True)
+            with warnings.catch_warnings():
+                warnings.simplefilter('error')
+                assert visible.is_hidden is False
+                assert hidden.is_hidden is True
+            for sample in (visible, hidden):
+                with pytest.raises(AttributeError):
+                    _ = sample.is_batch
+            assert not hasattr(type(visible), 'is_batch')
 
     def test_is_hidden_does_not_warn(self):
         item = next(iter(SukebeiClient().iter_items_by_page()))
