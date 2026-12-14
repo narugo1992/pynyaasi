@@ -12,7 +12,7 @@ from contextvars import ContextVar
 from dataclasses import dataclass, fields
 from enum import Enum
 from itertools import chain
-from typing import Dict, Iterator, Optional, Tuple, Type, Union, cast
+from typing import Dict, Iterator, Literal, Optional, Tuple, Type, Union, cast
 from urllib.parse import SplitResult, parse_qs, urljoin, urlsplit
 
 import requests
@@ -207,7 +207,12 @@ _RESOURCE_FIELDS = {
     'seeders': 'seeders', 'leechers': 'leechers', 'completed': 'downloads',
     'file_size': 'size_raw', 'info_hash': 'info_hash',
 }
-_FILE_HEADINGS = ('File list', 'File list is not available for this torrent.', 'Too many files to display.')
+_FileListReason = Literal['unavailable', 'too_many_files']
+_FILE_MESSAGES: Dict[str, _FileListReason] = {
+    'File list is not available for this torrent.': 'unavailable',
+    'Too many files to display.': 'too_many_files',
+}
+_FILE_HEADINGS = ('File list', *_FILE_MESSAGES)
 
 
 def _resource_label(label: pq) -> str:
@@ -230,6 +235,71 @@ def _resource_panels(page: pq):
     return metadata, panels.children('#torrent-description'), files
 
 
+def _has_hidden_content(node) -> bool:
+    """Reject invisible text that would change a field read with text_content or itertext."""
+    for element in node.iter('*'):
+        if (element.tag in {'script', 'style', 'template', 'noscript'} or 'hidden' in element.attrib
+                or 'hidden' in element.get('class', '').split()
+                or re.search(r'(display\s*:\s*none|visibility\s*:\s*hidden)', element.get('style', ''), re.I)):
+            return True
+    return False
+
+
+def _check_size(text: str) -> None:
+    """Check that the label includes a unit and is usable before returning the resource."""
+    match = re.fullmatch(r'([0-9]+(?:\.[0-9]+)?)\s+([a-zA-Z]+)', text)
+    # The size converter rounds a fractional byte. A displayed byte count must be exact.
+    if not match or (match[2].lower() in {'byte', 'bytes', 'b'} and match[1].partition('.')[2].strip('0')):
+        raise ValueError('Malformed size label')
+    int(SizeProxy(text))
+
+
+def _file_entry(node) -> DirectoryTreeNode:
+    """Validate all children in one pass, so a changed entry cannot disappear from a folder."""
+    if (node.tag != 'li' or len(node) != 2 or (node.text or '').strip() or (node.tail or '').strip()
+            or (node[1].tail or '').strip()):
+        raise ValueError('Malformed file list entry')
+    marker, value = node
+    classes = marker.get('class', '').split()
+    if marker.tag == 'a' and 'folder' in classes:
+        name = ''.join(marker.xpath('text()')).strip()
+        if (not name or value.tag != 'ul' or (value.text or '').strip() or (marker.tail or '').strip()
+                or any(child.tag != 'i' or len(child) or (child.text or '').strip() for child in marker)):
+            raise ValueError('Malformed folder')
+        return Directory(name, [_file_entry(child) for child in value])
+
+    name = (marker.tail or '').strip()
+    size = (value.text or '').strip()
+    if (marker.tag != 'i' or 'fa-file' not in classes or len(marker) or (marker.text or '').strip() or not name
+            or value.tag != 'span' or 'file-size' not in value.get('class', '').split() or len(value)
+            or _has_hidden_content(value) or not size.startswith('(') or not size.endswith(')')):
+        raise ValueError('Malformed file')
+    raw = size[1:-1].strip()
+    _check_size(raw)
+    return File(name, raw)
+
+
+def _file_list(panel: pq) -> Tuple[Optional[DirectoryTreeNode], Optional[_FileListReason]]:
+    """Only explicit site messages explain an absent list. A present list has one root."""
+    heading = panel.children('.panel-heading')
+    title = heading.children('.panel-title')
+    if (len(heading) != 1 or len(title) != 1 or _direct_text(panel)
+            or len(heading.children()) != 1 or _direct_text(heading) or _has_hidden_content(heading[0])):
+        raise ValueError('Missing or ambiguous file heading')
+    text = title.text().strip()
+    if text in _FILE_MESSAGES:
+        if len(panel.children()) != 1:
+            raise ValueError('Conflicting file list and absence message')
+        return None, _FILE_MESSAGES[text]
+
+    body = panel.children('.panel-body.torrent-file-list')
+    roots = body.children('ul')
+    if (text != 'File list' or len(panel.children()) != 2 or len(body) != 1 or _direct_text(body)
+            or len(body.children()) != 1 or len(roots) != 1 or _direct_text(roots) or len(roots[0]) != 1):
+        raise ValueError('Missing or ambiguous file list')
+    return _file_entry(roots[0][0]), None
+
+
 def _decimal(text: str) -> int:
     """Dates and available counters use unsigned decimal digits."""
     if not re.fullmatch('[0-9]+', text):
@@ -241,11 +311,8 @@ def _count(cell: pq, *, heading: bool = False) -> Optional[int]:
     """Read one counter without concatenating adjacent numbers across tags."""
     if len(cell) != 1:
         raise ValueError('Expected one counter')
-    for element in cell[0].iter('*'):
-        if (element.tag in {'script', 'style', 'template', 'noscript'} or 'hidden' in element.attrib
-                or 'hidden' in element.get('class', '').split()
-                or re.search(r'(display\s*:\s*none|visibility\s*:\s*hidden)', element.get('style', ''), re.I)):
-            raise ValueError('Hidden counter content')
+    if _has_hidden_content(cell[0]):
+        raise ValueError('Hidden counter content')
     text = ' '.join(part.strip() for part in cell[0].itertext() if part.strip())
     if heading:
         match = re.fullmatch(r'Comments\s*-\s*(.+)', text)
@@ -407,18 +474,32 @@ def _magnet_matches(link: str, digest: Optional[str]) -> bool:
     return hashes == {digest}
 
 
-def _matches_download(href: str, url: str, path: str) -> bool:
-    """Resolve the link on the verified response URL and require the same origin and exact path."""
+def _link_path(href: str, url: str) -> Tuple[str, bool]:
+    """Resolve the route before deciding its role. Only plain same-origin paths identify resources."""
     try:
         reference = urlsplit(href)
-        if (reference.scheme or href.startswith('//')) and not reference.netloc:
-            return False
         target = urlsplit(urljoin(url, href))
-        return (target.username is None and _origin(target) == _origin(urlsplit(url))
-                and target.path == path and not target.query and not target.fragment)
-    except ValueError:
+        has_authority = bool(reference.netloc) or not (reference.scheme or href.startswith('//'))
+        local = (has_authority and target.username is None and _origin(target) == _origin(urlsplit(url))
+                 and not target.query and not target.fragment)
+    except ValueError as err:
         # urlsplit rejects malformed hosts and SplitResult.port rejects invalid ports.
-        return False
+        raise ValueError('Malformed resource link') from err
+    return target.path, local
+
+
+def _submitter(content: pq, url: str) -> Tuple[str, Optional[str]]:
+    """Read an unlinked name or the text and destination of one profile link."""
+    name = content.text().strip()
+    links = content('a')
+    if not name or len(links) > 1 or (links and name != links.text().strip()):
+        raise ValueError('Missing or ambiguous submitter')
+    if not links:
+        return name, None
+    path, local = _link_path((links.attr('href') or '').strip(), url)
+    if not local or not re.fullmatch(r'/user/[^/]+', path):
+        raise ValueError('Invalid submitter link')
+    return name, urljoin(url, path)
 
 
 def _resource_links(links: pq, url: str, resource_id: int,
@@ -434,8 +515,11 @@ def _resource_links(links: pq, url: str, resource_id: int,
                     or (magnet is not None and magnet != href)):
                 raise ValueError('Invalid or conflicting magnet links')
             magnet = href
-        elif link('.fa-download') or re.search(r'(?:^|/)download/|\.torrent$', href.partition('?')[0]):
-            if not _matches_download(href, url, path):
+        else:
+            target, local = _link_path(href, url)
+            if not target.startswith('/download/') and not link('.fa-download'):
+                continue
+            if not local or target != path:
                 raise ValueError('Invalid torrent download link')
             download = urljoin(url, path)
     return download, magnet
@@ -624,16 +708,20 @@ class ResourceItem:
     :vartype is_hidden: bool
     :ivar info_hash: The 40 hexadecimal characters identifying the torrent, as displayed.
     :vartype info_hash: str
-    :ivar submitter: The displayed uploader name or anonymous label.
+    :ivar submitter: The displayed uploader name or anonymous label, which must be nonempty.
     :vartype submitter: str
-    :ivar submitter_url: The absolute uploader profile URL, or ``None`` when the name has no link.
+    :ivar submitter_url: The absolute profile URL on this site, or ``None`` for an unlinked name.
     :vartype submitter_url: Optional[str]
     :ivar description_md: The decoded Markdown with whitespace and literal placeholder text preserved.
         An empty element gives ``''``. A missing element gives ``None``.
     :vartype description_md: Optional[str]
-    :ivar directory_tree: The root file or directory. Both an unavailable list and a list too long to
-        display give ``None``. Names retain internal spaces without icons or size labels.
+    :ivar directory_tree: The root file or directory, or ``None`` if the site explicitly
+        withholds the list. Use ``is not None`` to keep single files and empty folders.
     :vartype directory_tree: Optional[pynyaasi.client.directory.DirectoryTreeNode]
+    :ivar file_list_unavailable_reason: The site's reason for omitting the list, either
+        ``'unavailable'`` or ``'too_many_files'``. A present tree has no reason. This
+        trailing argument defaults to ``None`` for callers constructing a resource.
+    :vartype file_list_unavailable_reason: Optional[str]
 
     Example::
 
@@ -652,6 +740,8 @@ class ResourceItem:
         >>> if tree is not None:
         ...     print(tree.name, tree.size.raw)
         readme.txt 1 Byte
+        >>> resource.file_list_unavailable_reason is None
+        True
         >>> resource.description_md, resource.time == resource.datetime.isoformat()
         ('A & B', True)
         >>> resource.is_hidden, resource.is_trusted
@@ -679,6 +769,7 @@ class ResourceItem:
     description_md: Optional[str]
     directory_tree: Optional[DirectoryTreeNode]
     category_raw: Optional[str] = None
+    file_list_unavailable_reason: Optional[_FileListReason] = None
 
     @property
     def datetime(self):
@@ -1253,9 +1344,10 @@ class BaseClient:
         and a magnet link must agree with the displayed hash. An unrelated footer link
         is ignored. These checks never request a linked file.
 
-        A missing description or file list
-        is represented by ``None``. A successful response without recognisable resource
-        details raises :class:`NyaaParseError`. An unfamiliar category code emits
+        A missing description gives ``description_md=None``. An explicit site message
+        gives ``directory_tree=None`` with a ``file_list_unavailable_reason``. An
+        unrecognisable page, damaged tree or malformed size raises :class:`NyaaParseError`.
+        An unfamiliar category code emits
         :class:`NyaaFormatWarning` and returns the resource with ``category=None``
         and the original code in ``category_raw``. Each omitted or explicitly
         unavailable statistic also emits this warning. Its value is ``None``.
@@ -1338,6 +1430,8 @@ class BaseClient:
                     continue
                 if key in arguments:
                     raise error('Duplicate resource field')
+                if label_text in {'submitter', 'info_hash', 'file_size'} and _has_hidden_content(content[0]):
+                    raise error('Hidden resource field')
                 if label_text == 'category':
                     arguments[key] = self._read_category(content('a'), id_, search_page, detail_url=url)
                 elif label_text in {'date', 'seeders', 'leechers', 'completed'}:
@@ -1350,12 +1444,11 @@ class BaseClient:
                         # _decimal and _count reject empty and malformed numbers.
                         raise error('Invalid date or count') from err
                 elif label_text == 'submitter':
-                    if list(content('a').items()):
-                        arguments['submitter'] = content('a').text().strip()
-                        arguments['submitter_url'] = urljoin(url, content('a').attr('href'))
-                    else:
-                        arguments['submitter'] = content.text().strip()
-                        arguments['submitter_url'] = None
+                    try:
+                        arguments[key], arguments['submitter_url'] = _submitter(content, url)
+                    except ValueError as err:
+                        # _submitter rejects conflicting names and invalid profile links.
+                        raise error(str(err)) from err
                 else:
                     arguments[key] = content.text().strip()
 
@@ -1383,30 +1476,13 @@ class BaseClient:
         # content which lxml decoded.
         description_md = ''.join(description_el[0].itertext()) if len(description_el) else None
 
-        # folder tree
-        file_panel, = files
-        list_header = file_panel('.panel-body > ul > li')
+        try:
+            _check_size(arguments['size_raw'])
+            file_node, reason = _file_list(files[0])
+        except (ValueError, OverflowError) as err:
+            # _file_list rejects broken markup. SizeProxy can reject or overflow on a bad size.
+            raise error('Invalid resource size or file list') from err
 
-        def _recursive_extraction(element):
-            if list(element.children('a.folder')):
-                _folder_name = _direct_text(element.children('a.folder'))
-                items = element.children('ul').children('li')
-                return Directory(_folder_name, [_recursive_extraction(item) for item in items.items()])
-
-            elif list(element.children('i.fa-file')):
-                _file_raw_size = element('.file-size').text().strip().strip('(').strip(')').strip()
-                _file_name = _direct_text(element)
-                if not _file_name or not _file_raw_size:
-                    raise error('Missing file name or size')
-                return File(_file_name, _file_raw_size)
-
-            else:
-                raise error('Unknown entry in file list')
-
-        if list_header:
-            file_node = _recursive_extraction(list_header)
-        else:
-            file_node = None
         category, category_raw = arguments.pop('category')
         return ResourceItem(
             id=id_, title=title,
@@ -1418,5 +1494,6 @@ class BaseClient:
             is_remake=is_remake,
             description_md=description_md,
             directory_tree=file_node,
+            file_list_unavailable_reason=reason,
             **arguments
         ), changes

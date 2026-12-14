@@ -135,6 +135,8 @@ print(resource.submitter)  # Anonymous
 tree = resource.directory_tree
 if tree is not None:
     print(tree)
+else:
+    print(resource.file_list_unavailable_reason)
 # [AI-Raws][Fire Force] [folder, 20.6 GiB]
 # ├── [AI-Raws] 炎炎の消防隊 #01 (BD HEVC 1920x1080 yuv444p10le FLAC)[00359E87].mkv [file, 1.1 GiB]
 # ├── [AI-Raws] 炎炎の消防隊 #02 (BD HEVC 1920x1080 yuv444p10le FLAC)[DAC5E163].mkv [file, 807.8 MiB]
@@ -168,7 +170,9 @@ if tree is not None:
 ```
 
 Use `tree is not None` to check whether the site supplied a file list. Both a single file
-and an empty folder evaluate to false. See [Files and folders](https://pynyaasi.readthedocs.io/en/latest/tutorials/item_fields/index.html#files-and-folders)
+and an empty folder evaluate to false. In 0.3.0 an omitted list has a
+`file_list_unavailable_reason` of `'unavailable'` or `'too_many_files'`. A damaged
+list raises `NyaaParseError`. See [Files and folders](https://pynyaasi.readthedocs.io/en/latest/tutorials/item_fields/index.html#files-and-folders)
 for an example that handles both.
 
 Both list and detail items keep the upload instant in `timestamp` (Unix seconds).

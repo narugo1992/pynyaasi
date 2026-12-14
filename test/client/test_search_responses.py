@@ -708,10 +708,16 @@ def test_original_result_constructors(local_server):
     legacy_detail = ResourceItem(42, NyaaCategory.ANIME_RAW, 'A title', 'None', None, magnet, '10 MiB',
                                  1676778484, 4, 2, 12, True, False, False, _DIGEST, 'Anonymous', None,
                                  'Description', None)
+    assert legacy_detail.file_list_unavailable_reason is None
+    assert resource.file_list_unavailable_reason == 'unavailable'
     for item, legacy in [(listed, legacy_row), (resource, legacy_detail)]:
         fields = asdict(item)
         assert fields.pop('category_raw') == '1_4'
         assert legacy.category is NyaaCategory.ANIME_RAW
         assert legacy.category_raw is None
+        if isinstance(item, ResourceItem):
+            assert fields.pop('file_list_unavailable_reason') == 'unavailable'
+            assert replace(legacy, category_raw='1_4', file_list_unavailable_reason='unavailable') == item
+        else:
+            assert replace(legacy, category_raw='1_4') == item
         assert type(item)(**fields) == legacy
-        assert replace(legacy, category_raw='1_4') == item

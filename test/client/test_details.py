@@ -3,7 +3,7 @@ import json
 import warnings
 from copy import deepcopy
 from dataclasses import replace
-from typing import Optional, get_type_hints
+from typing import Literal, Optional, get_type_hints
 from urllib.parse import parse_qs, urlsplit
 
 import pytest
@@ -32,7 +32,8 @@ class _Detail:
         self.path = urlsplit(tape.requests[1].uri).path
         self.id = int(self.path.split('/')[-1])
         self.document = html.fromstring(tape.responses[1]['body']['string'].decode('utf-8'))
-        self.metadata, self.description, self.files, self.comments = self.document.cssselect('body > .container > .panel')
+        panels = self.document.cssselect('body > .container > .panel')
+        self.metadata, self.description, self.files, self.comments = panels
 
     def reply(self):
         return Reply(body=html.tostring(self.document, encoding='unicode'))
@@ -166,6 +167,18 @@ class TestDetailLinks:
         footer.remove(footer[0])
         assert detail.get() == replace(resource, torrent_download_url=None)
         assert detail.search() == [replace(hit, torrent_download_url=None)]
+
+    @pytest.mark.parametrize('href', [
+        '/help/download/faq', '/help#how/download/files', '/help?download=/download/999.torrent',
+        '/manual/example.torrent', 'https://example.invalid/help/download/notes',
+    ])
+    def test_unrelated_routes(self, detail, href):
+        original = detail.get()
+        expected = detail.search()
+        footer, = detail.metadata.cssselect('.panel-footer')
+        footer.append(html.fromstring(f'<a href="{href}">Help with downloads</a>'))
+        assert detail.get() == original
+        assert detail.search() == expected
 
     def test_roles_come_from_links(self, detail):
         resource = detail.get()
@@ -365,6 +378,38 @@ class TestResourceFields:
             value.drop_tree()
         detail.reject()
 
+    @pytest.mark.parametrize('markup', [
+        '', '<a>Bob</a>', '<a href="">Bob</a>', '<a href="/user/Bob"></a>',
+        '<a href="http://[/">Bob</a>', '<a href="/user/Bob">Bob</a><a href="/user/Alice">Alice</a>',
+        '<a href="/user/Bob">Bob</a> Alice', '<a href="/view/123">Bob</a>',
+        '<a href="//example.invalid/user/Bob">Bob</a>',
+    ], ids=['empty', 'no-href', 'empty-href', 'no-text', 'bad-host', 'two-links', 'extra-text', 'resource', 'foreign'])
+    def test_ambiguous_submitter(self, detail, markup):
+        value, = detail.metadata.xpath('.//div[text()="Submitter:"]/following-sibling::div[1]')
+        value[:] = []
+        value.text = ''
+        value.extend(html.fragments_fromstring(markup))
+        detail.reject()
+
+    @pytest.mark.parametrize('label', ['Submitter', 'File size', 'Info hash'])
+    def test_hidden_required_value(self, detail, label):
+        value, = detail.metadata.xpath(f'.//div[text()="{label}:"]/following-sibling::div[1]')
+        original = value.text_content().strip()
+        value[:] = [html.fromstring('<template></template>')]
+        value.text = ''
+        value[0].text = original
+        detail.reject()
+
+    @pytest.mark.parametrize('target', ['/user/Bob', '../user/Bob', '{site}/user/Bob'])
+    def test_submitter_profile(self, detail, target):
+        value, = detail.metadata.xpath('.//div[text()="Submitter:"]/following-sibling::div[1]')
+        value[:] = [html.fromstring(f'<a href="{target.format(site=detail.server.url)}">Bob</a>')]
+        value.text = ''
+        resource = detail.get()
+        assert resource.submitter == 'Bob'
+        assert resource.submitter_url == detail.server.url + '/user/Bob'
+        assert detail.search()[0].id == resource.id
+
     def test_omitted_information(self, detail):
         resource = detail.get()
         hit, = detail.search()
@@ -462,3 +507,170 @@ class TestResourceFields:
             hit, = detail.search()
             assert hit.category is None and hit.category_raw == '7_1'
         _check_changes(detail, records, 1, ['category', 'views'])
+
+
+_UNAVAILABLE = 'File list is not available for this torrent.'
+_TOO_MANY = 'Too many files to display.'
+
+
+@pytest.mark.unittest
+class TestFileListStates:
+    @pytest.mark.parametrize('heading, reason', [(_UNAVAILABLE, 'unavailable'), (_TOO_MANY, 'too_many_files')])
+    def test_site_messages(self, detail, heading, reason):
+        # The too-many case is a template-based simulation, not a capture from either site.
+        original = detail.get()
+        assert original.directory_tree is not None and original.file_list_unavailable_reason is None
+        assert get_type_hints(ResourceItem)['file_list_unavailable_reason'] == Optional[
+            Literal['unavailable', 'too_many_files']
+        ]
+        hit, = detail.search()
+        title, = detail.files.cssselect('.panel-title')
+        title.text = heading
+        detail.files.remove(detail.files[1])
+        detail.files.addprevious(html.fromstring(_NOTICE))
+        with warnings.catch_warnings():
+            warnings.simplefilter('error', NyaaFormatWarning)
+            assert detail.get() == replace(original, directory_tree=None, file_list_unavailable_reason=reason)
+            assert detail.search() == [hit]
+
+    @pytest.mark.parametrize('change', ['missing-body', 'missing-list', 'unknown-heading', 'mixed', 'second-list',
+                                        'second-root', 'no-root', 'two-titles', 'stray-text', 'unknown-entry',
+                                        'missing-heading', 'absence-with-text', 'hidden-message',
+                                        'duplicate-body', 'orphan'])
+    def test_contradictory_or_damaged_file_list(self, detail, change):
+        panel = detail.files
+        heading, body = panel
+        title = heading[0]
+        children = body[0]
+        if change == 'missing-body':
+            panel.remove(body)
+        elif change == 'missing-list':
+            body.remove(children)
+        elif change == 'unknown-heading':
+            title.text = 'Maintenance'
+        elif change == 'mixed':
+            title.text = _UNAVAILABLE
+        elif change == 'second-list':
+            body.append(deepcopy(children))
+        elif change == 'second-root':
+            children.append(deepcopy(children[0]))
+        elif change == 'no-root':
+            children[:] = []
+        elif change == 'two-titles':
+            heading.append(deepcopy(title))
+        elif change == 'stray-text':
+            children[0].tail = 'another file'
+        elif change == 'unknown-entry':
+            children.append(html.fromstring('<div>Maintenance</div>'))
+        elif change == 'missing-heading':
+            panel.remove(heading)
+        elif change == 'absence-with-text':
+            title.text = _TOO_MANY
+            panel.remove(body)
+            heading.tail = 'Maintenance'
+        elif change == 'hidden-message':
+            title.text = ''
+            title.append(html.fromstring(f'<template>{_UNAVAILABLE}</template>'))
+            panel.remove(body)
+        elif change == 'duplicate-body':
+            panel.append(deepcopy(body))
+        else:
+            body.append(deepcopy(children[0]))
+        detail.reject()
+
+    @pytest.mark.parametrize('change', [
+        'blank-folder', 'orphan-folder', 'ambiguous-folder', 'missing-child', 'extra-child',
+        'unknown-child', 'nested-list-text', 'duplicate-size', 'nested-size', 'duplicate-icon',
+        'directory-and-file', 'name-in-tag', 'empty-name', 'trailing-text', 'junk-after-size',
+        'folder-icon-text', 'file-icon-text', 'invisible-size', 'hidden-size',
+    ])
+    def test_broken_entry(self, detail, change):
+        root, = detail.files.cssselect('.torrent-file-list > ul > li')
+        folder, children = root
+        file = children[0]
+        icon, size = file
+        if change == 'blank-folder':
+            folder[0].tail = ' '
+        elif change == 'orphan-folder':
+            root.remove(children)
+        elif change == 'ambiguous-folder':
+            root.append(deepcopy(folder))
+        elif change == 'missing-child':
+            children.append(html.fromstring('<li>unknown</li>'))
+        elif change == 'extra-child':
+            children.append(html.fromstring('<div>unknown</div>'))
+        elif change == 'unknown-child':
+            children.append(html.fromstring('<li><a class="folder">empty</a></li>'))
+        elif change == 'nested-list-text':
+            children.text = 'something else'
+        elif change == 'duplicate-size':
+            file.append(deepcopy(size))
+        elif change == 'nested-size':
+            size[:] = [html.fromstring('<script>42</script>')]
+        elif change == 'duplicate-icon':
+            file.insert(0, deepcopy(icon))
+        elif change == 'directory-and-file':
+            root.append(deepcopy(icon))
+        elif change == 'name-in-tag':
+            icon.tail = ''
+            file.insert(1, html.fromstring('<template>name</template>'))
+        elif change == 'empty-name':
+            icon.tail = ''
+        elif change == 'folder-icon-text':
+            folder[0].text = 'unread part of name'
+        elif change == 'file-icon-text':
+            icon.text = 'unread part of name'
+        elif change == 'invisible-size':
+            size.tag = 'script'
+        elif change == 'hidden-size':
+            size.set('style', 'display: none')
+        elif change == 'trailing-text':
+            size.tail = 'another name'
+        else:
+            size.text = '(1 MiB) (9 GiB)'
+        detail.reject()
+
+    @pytest.mark.parametrize('text', [
+        '(?)', '(-1 Bytes)', '(2.5 Bytes)', '(2.5 Byte)', '(1.5 B)', '(17)', '(1 GiB', '((2 KiB))', '(1 unit)',
+    ])
+    def test_invalid_size_fails_at_lookup(self, detail, text):
+        detail.files.cssselect('.file-size')[0].text = text
+        detail.reject()
+
+    @pytest.mark.parametrize('bad_size', ['?', '100', '3.2 Bytes', '-1 MiB'])
+    def test_invalid_total_size(self, detail, bad_size):
+        value, = detail.metadata.xpath('.//div[text()="File size:"]/following-sibling::div[1]')
+        value.text = bad_size
+        detail.reject()
+
+    def test_nested_empty_folder_and_small_file(self, detail):
+        root, = detail.files.cssselect('.torrent-file-list > ul > li')
+        name, children = root
+        name[0].tail = 'A  folder'
+        children[:] = html.fragments_fromstring(
+            '<li><a class="folder"><i class="fa fa-folder"></i> Empty</a><ul></ul></li>'
+            '<li><i class="fa fa-file"></i>c &amp; d<span class="file-size">(1 Byte)</span></li>')
+        resource = detail.get()
+        assert resource.file_list_unavailable_reason is None
+        assert resource.directory_tree == Directory('A  folder', [Directory('Empty', []), File('c & d', '1 Byte')])
+        assert resource.directory_tree.size.bytes == 1
+
+
+@pytest.mark.unittest
+class TestRecordedFileLists:
+    def test_unavailable(self):
+        resource = NyaaSiClient().get_resource(888404)
+        assert resource.id == 888404
+        assert resource.directory_tree is None
+        assert resource.file_list_unavailable_reason == 'unavailable'
+        assert resource.torrent_download_url is None
+        assert resource.info_hash in resource.magnet_url
+
+    def test_single_file(self):
+        resource = SukebeiClient().get_resource(4786002)
+        assert resource.id == 4786002
+        assert resource.file_list_unavailable_reason is None
+        leaf = resource.directory_tree
+        assert isinstance(leaf, File)
+        assert leaf.name and len(leaf) == 0
+        assert leaf.size.raw == resource.size_raw

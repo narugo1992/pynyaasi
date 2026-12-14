@@ -103,13 +103,20 @@ the closing bracket. Detail pages supply the title for direct lookups and exact 
 matches. The client decodes HTML entities and strips surrounding layout whitespace.
 File sizes are available separately through ``file.size``.
 
-Download links
---------------------------
+.. _download-links:
+
+Submitters and download links
+-----------------------------
+
+A submitter can be plain text, such as an anonymous label, or a link to a
+profile on the same site. In the first case ``submitter_url`` is ``None``.
+An empty name, competing profiles or a broken profile link raises
+:class:`~pynyaasi.client.client.NyaaParseError`.
 
 Both clients verify that a download points to the same site and the requested
 resource's ``/download/<id>.torrent`` path. The client resolves relative links on
 the response page without fetching the target. An unrelated help button has no
-effect, even if it follows both download buttons. Conflicting resource IDs,
+effect, even when its path contains ``/help/download/``. Conflicting resource IDs,
 foreign download targets and magnets that disagree with the detail page's
 info hash raise :class:`~pynyaasi.client.client.NyaaParseError`.
 
@@ -127,6 +134,7 @@ no magnet link. A verified hash search requires a matching magnet.
     for item in client.iter_items_by_page(sort_by=SortBy.DATE, order=Order.ASC):
         print(item.id, item.torrent_download_url, item.magnet_url)
 
+.. _description:
 .. _detail-text:
 
 Detail fields and text
@@ -185,7 +193,32 @@ Files and folders
 --------------------------
 
 ``ResourceItem.directory_tree`` can be a single file, a directory or ``None``.
-The last case covers both an unavailable list and one too long for the site to display.
+Starting with 0.3.0, check ``file_list_unavailable_reason`` when a lookup has no
+tree. The site can explicitly report ``'unavailable'`` or ``'too_many_files'``.
+A present root has no absence reason. Callers constructing a resource can omit
+this last argument, which defaults to ``None``.
+
+A normal heading with no file list, contradictory messages or damaged entries
+raise :class:`~pynyaasi.client.client.NyaaParseError` during the lookup. File
+counts alone cannot establish that the site withheld a list.
+
+.. code-block:: python
+
+    from pynyaasi.client import NyaaParseError
+    from pynyaasi.nyaasi import NyaaSiClient
+
+    try:
+        resource = NyaaSiClient().get_resource(888404)
+    except NyaaParseError as error:
+        print(error.resource_id, error.reason)
+    else:
+        if resource.directory_tree is not None:
+            print(resource.directory_tree.name)
+        elif resource.file_list_unavailable_reason == 'too_many_files':
+            print('The site limits the number of files it can display.')
+        elif resource.file_list_unavailable_reason == 'unavailable':
+            print('The site has no file list for this resource.')
+
 Use ``tree is not None`` to check for a list. A truth test counts immediate
 children, so it skips both a single file and an empty folder.
 
