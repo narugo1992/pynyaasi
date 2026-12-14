@@ -129,8 +129,8 @@ Files and folders
 
 ``ResourceItem.directory_tree`` can be a single file, a directory or ``None``.
 The last case covers both an unavailable list and one too long for the site to display.
-Use ``tree is not None`` to check for a list. A file has no children, so a truth
-test alone would hide a single-file upload.
+Use ``tree is not None`` to check for a list. A truth test counts immediate
+children, so it skips both a single file and an empty folder.
 
 .. doctest::
 
@@ -141,6 +141,35 @@ test alone would hide a single-file upload.
     >>> folder = Directory('demo', [tree])
     >>> len(folder), folder[0].name, folder[0].size.raw
     (1, 'readme.txt', '1 Byte')
+
+To collect all the files, check for a missing list first, then use
+``is_folder`` to decide whether to descend into the node. This keeps a
+single root file and distinguishes an empty list from a missing one.
+
+.. doctest::
+
+    >>> from pynyaasi.client import Directory, File
+    >>> def displayed_files(tree):
+    ...     if tree is None:
+    ...         return None
+    ...     if not tree.is_folder:
+    ...         return [tree]
+    ...     return [file for child in tree for file in displayed_files(child)]
+    >>> leaf = File('empty.txt', '0 Bytes')
+    >>> displayed_files(leaf) == [leaf]
+    True
+    >>> displayed_files(Directory('empty', []))
+    []
+    >>> displayed_files(None) is None
+    True
+    >>> root = Directory('root', [Directory('sub', [leaf]), File('notes.txt', '1 Byte')])
+    >>> [file.name for file in displayed_files(root)]
+    ['empty.txt', 'notes.txt']
+
+When you build a :class:`~pynyaasi.client.directory.Directory` yourself, it
+copies the list of children and keeps the same child objects. You can reuse
+the list without changing a directory that is already a dictionary key.
+To include later edits, construct a new directory from the updated list.
 
 Hidden torrents
 --------------------------

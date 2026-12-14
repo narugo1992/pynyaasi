@@ -255,7 +255,24 @@ Changing ``raw`` updates the next conversion. Invalid size text raises ``ValueEr
     >>> folder.size.bytes
     1536
 
-The converter rounds fractional bytes to the nearest integer. The site may already have rounded a file
-size before displaying it, so the result is an estimate of the original length. Folders introduce
-another rounding step when formatting the total. To avoid that step, walk the children and add the
-displayed file sizes. Exact lengths require the original file metadata.
+The converter rounds fractional bytes to the nearest integer. The site can round the resource total
+and the individual file sizes separately. A folder adds up the displayed sizes of all its files,
+then rounds the total for display. Nesting files in subfolders leaves that total unchanged.
+
+To skip the folder's final rounding step, walk the tree and add only the file sizes.
+For a resource, first check that ``resource.directory_tree is not None``.
+
+.. doctest::
+
+    >>> from pynyaasi.client import Directory, File
+    >>> def file_bytes(node):
+    ...     if node.is_folder:
+    ...         return sum(file_bytes(child) for child in node)
+    ...     return node.size.bytes
+    >>> sub = Directory('sub', [File('x', '1 KiB'), File('y', '513 Bytes')])
+    >>> root = Directory('root', [sub, File('z', '51 Bytes')])
+    >>> file_bytes(root), root.size.raw, root.size.bytes
+    (1588, '1.6 KiB', 1638)
+
+Here the file labels add up to 1,588 bytes. The folder displays ``1.6 KiB``, which converts to 1,638 bytes.
+Exact lengths require the original file metadata.

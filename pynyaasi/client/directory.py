@@ -191,7 +191,7 @@ class DirectoryTreeNode(collections.abc.Sequence):
         """
         Hash the same node data that determines equality.
 
-        Keep the original children list unchanged while a directory is a key.
+        A directory hashes its children in the order captured at construction.
 
         :return: A hash of the name and the stored file size or child sequence.
         :rtype: int
@@ -205,9 +205,13 @@ class Directory(DirectoryTreeNode):
     """
     Group files and subdirectories in the order shown on the site.
 
-    The directory keeps the supplied list. Changes to that list affect the
-    node's contents, computed size and hash. Its size sums the byte values of
-    already rounded file labels and formats the result with one decimal place.
+    The directory copies the list and shares the child nodes. Editing the
+    original list later leaves the directory's contents, size and hash unchanged.
+
+    The size estimate sums the byte values of all descendant file labels
+    before formatting the total. Moving files into subdirectories leaves
+    this estimate unchanged. ``folder.size.bytes`` converts the formatted
+    total back to bytes, so it can differ from the sum of the file sizes.
 
     :param name: The directory's display name.
     :type name: str
@@ -217,7 +221,12 @@ class Directory(DirectoryTreeNode):
     Example::
 
         >>> from pynyaasi.client import Directory, File
-        >>> folder = Directory('demo', [File('readme.txt', '1 Byte')])
+        >>> files = [File('readme.txt', '1 Byte')]
+        >>> folder = Directory('demo', files)
+        >>> cache = {folder: 'saved'}
+        >>> files.clear()
+        >>> cache[folder]
+        'saved'
         >>> len(folder), folder[0].name, folder[0].size.raw
         (1, 'readme.txt', '1 Byte')
         >>> folder.size.bytes
@@ -225,9 +234,9 @@ class Directory(DirectoryTreeNode):
     """
 
     def __init__(self, name, children: List[DirectoryTreeNode]):
-        """Keep the supplied children in display order for indexing and iteration."""
+        """Take a shallow copy of the children in display order."""
         DirectoryTreeNode.__init__(self, name, is_folder=True)
-        self._children = children
+        self._children = list(children)
 
     def _size_raw(self) -> str:
         """

@@ -123,8 +123,10 @@ print(resource.leechers)  # 1 (may be different when you run yourself)
 print(resource.downloads)  # 226 (may be different when you run yourself)
 print(resource.submitter)  # Anonymous
 
-# directory tree is also here
-print(resource.directory_tree)
+# A single file is a valid root with no children.
+tree = resource.directory_tree
+if tree is not None:
+    print(tree)
 # [AI-Raws][Fire Force] [folder, 20.6 GiB]
 # ├── [AI-Raws] 炎炎の消防隊 #01 (BD HEVC 1920x1080 yuv444p10le FLAC)[00359E87].mkv [file, 1.1 GiB]
 # ├── [AI-Raws] 炎炎の消防隊 #02 (BD HEVC 1920x1080 yuv444p10le FLAC)[DAC5E163].mkv [file, 807.8 MiB]
@@ -156,6 +158,10 @@ print(resource.directory_tree)
 # └── [AI-Raws] 炎炎の消防隊 ノンクレジットOP2 (BD HEVC 1920x1080 yuv444p10le FLAC)[B452057F].mkv [file, 78.5 MiB]
 
 ```
+
+Use `tree is not None` to check whether the site supplied a file list. Both a single file
+and an empty folder evaluate to false. See [Files and folders](https://pynyaasi.readthedocs.io/en/latest/tutorials/item_fields/index.html#files-and-folders)
+for an example that handles both.
 
 Both list and detail items keep the upload instant in `timestamp` (Unix seconds).
 `datetime` is timezone-aware and uses the host's local time zone. `time` is its ISO 8601
