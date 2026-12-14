@@ -38,6 +38,12 @@ def _check_upload_time(item):
     assert datetime.fromisoformat(text).timestamp() == item.timestamp
 
 
+def _check_counts(*values):
+    """The unmodified recordings and weekly controls should still supply measurements."""
+    for value in values:
+        assert isinstance(value, int) and value >= 0, values
+
+
 def check_list_item(item, endpoint: str, category_class):
     assert isinstance(item.id, int) and item.id > 0, item
     assert isinstance(item.category, category_class), item.category
@@ -50,7 +56,7 @@ def check_list_item(item, endpoint: str, category_class):
     _check_upload_time(item)
     assert item.size >= '0 Bytes'
     assert item.size.bytes == int(item.size) >= 0
-    assert item.comments >= 0 and item.seeders >= 0 and item.leechers >= 0 and item.downloads >= 0
+    _check_counts(item.comments, item.seeders, item.leechers, item.downloads)
     assert isinstance(item.is_trusted, bool) and isinstance(item.is_remake, bool) and isinstance(item.is_hidden, bool)
 
 
@@ -87,7 +93,7 @@ def check_resource(resource, endpoint: str, category_class):
         assert resource.torrent_download_url == f'{endpoint}/download/{resource.id}.torrent'
     _check_upload_time(resource)
     assert resource.submitter
-    assert resource.seeders >= 0 and resource.leechers >= 0 and resource.downloads >= 0
+    _check_counts(resource.seeders, resource.leechers, resource.downloads)
     assert resource.size >= '0 Bytes'
     assert resource.size.bytes == int(resource.size) >= 0
 
@@ -100,6 +106,7 @@ def check_resource(resource, endpoint: str, category_class):
 
 def check_sorted(items: List, sort_by: SortBy, order: Order):
     values = [_SORT_KEY[sort_by](item) for item in items]
+    assert None not in values, (sort_by, values)
     descending = order == Order.DESC
     if sort_by == SortBy.SIZE:
         # sizes are shown rounded to 0.1 of their unit

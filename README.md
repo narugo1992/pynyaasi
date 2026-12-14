@@ -51,7 +51,14 @@ Starting with 0.3.0, both list and detail results include the site's code in `ca
 If the site adds a category, the client returns the item with `category=None`, emits
 `pynyaasi.client.NyaaFormatWarning` and continues. Use `item.category_raw` wherever you
 previously stored `item.category.value`. See [Category codes and warnings](https://pynyaasi.readthedocs.io/en/latest/tutorials/item_fields/index.html#category-codes)
-to turn just this warning into an exception while reading results.
+to turn format warnings into exceptions while reading results.
+
+In 0.3.0, `seeders`, `leechers` and `downloads` on both result types and `comments` on
+`ListItem` can be `None`. A disabled statistic or a recognised placeholder emits
+`NyaaFormatWarning` for that field. An ordinary row without a comment link still
+has `comments == 0`. Use `if item.seeders is not None` to keep real zeroes.
+See [Unavailable counts](https://pynyaasi.readthedocs.io/en/latest/tutorials/item_fields/index.html#unavailable-counts)
+for sorting, totals and JSON.
 
 Both clients accept a hexadecimal or Base32 info hash in either case, including a hash copied
 with a trailing newline. Ordinary search terms keep their original spacing. If the site redirects

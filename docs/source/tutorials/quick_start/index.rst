@@ -94,6 +94,13 @@ the rest of the page. The client preserves the code in ``category_raw``, sets ``
 ``None`` and emits :class:`~pynyaasi.client.client.NyaaFormatWarning`.
 See :ref:`category-codes` for migration and strict validation.
 
+The client reads statistics by their table headers, so a labelled extra column
+or a change in column order can leave the results unchanged. Ambiguous rows
+raise :class:`~pynyaasi.client.client.NyaaParseError`. If a count is unavailable,
+its value is ``None`` and the client emits a format warning. Use
+``item.seeders is not None`` to include rows with zero seeders.
+See :ref:`unavailable-counts` for examples.
+
 .. _hash-search:
 
 Searching by info hash

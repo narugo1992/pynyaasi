@@ -12,6 +12,7 @@ from pynyaasi.client import NyaaParseError
 from pynyaasi.nyaasi import NyaaSiClient
 from pynyaasi.sukebei import SukebeiClient
 from pynyaasi.utils import create_session
+from test.testings.listing import LISTING_HEADER
 from test.testings.local_server import Reply
 
 
@@ -110,11 +111,11 @@ def _navigation(page, forward=_END, previous=None):
 
 def _page(ids, navigation):
     rows = ''.join(f"""
-        <tr><td><a href="/?c=1_4">Raw</a></td><td><a href="/view/{i}" title="Item">Item</a></td>
+        <tr><td><a href="/?c=1_4">Raw</a></td><td colspan="2"><a href="/view/{i}" title="Item">Item</a></td>
         <td><a href="magnet:?xt=urn:btih:{'a' * 40}"><i class="fa-magnet"></i></a></td>
         <td>10 MiB</td><td data-timestamp="1676778484"></td><td>4</td><td>2</td><td>1</td></tr>""" for i in ids)
     return Reply(body=f"""<div class="container"><div class="table-responsive">
-        <table class="torrent-list"><thead><tr><th>Name</th></tr></thead><tbody>{rows}</tbody></table>
+        <table class="torrent-list">{LISTING_HEADER}<tbody>{rows}</tbody></table>
         </div>{navigation}</div>""")
 
 

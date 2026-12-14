@@ -13,6 +13,7 @@ from pynyaasi.nyaasi import CategoryType as NyaaCategory, NyaaSiClient, NYAASI_E
 from pynyaasi.sukebei import CategoryType as SukebeiCategory, SukebeiClient, SUKEBEI_ENDPOINT
 from pynyaasi.utils import create_session
 from test.testings.checks import check_list_item
+from test.testings.listing import LISTING_HEADER
 from test.testings.local_server import Reply
 
 _DIGEST = '6869cfa3a7c03e41d7004205deca7e6bf62630c6'
@@ -43,8 +44,8 @@ _DETAIL = f"""<html><body><div class="container">
 
 def _listing(item_id):
     return Reply(body=f"""<html><body><div class="container">
-    <table class="torrent-list"><thead><tr><th>Category</th><th>Name</th></tr></thead><tbody>
-    <tr><td><a href="/?c=1_4">Raw</a></td><td><a href="/view/{item_id}" title="A title">A title</a></td>
+    <table class="torrent-list">{LISTING_HEADER}<tbody>
+    <tr><td><a href="/?c=1_4">Raw</a></td><td colspan="2"><a href="/view/{item_id}" title="A title">A title</a></td>
     <td><a href="magnet:?xt=urn:btih:{_DIGEST}"><i class="fa-magnet"></i></a></td>
     <td>10 MiB</td><td data-timestamp="1676778484"></td><td>4</td><td>2</td><td>12</td></tr>
     </tbody></table></div></body></html>""")
