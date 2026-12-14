@@ -121,8 +121,12 @@ class TestSukebeiClient:
             """
         )
 
-        assert resource.directory_tree != dir_1
-        assert resource.directory_tree == dir_2
+        tree = resource.directory_tree
+        assert isinstance(tree, Directory)
+        assert tree and len(tree) == 1
+        assert isinstance(tree[0], File)
+        assert tree != dir_1
+        assert tree == dir_2
         check_resource(resource, SUKEBEI_ENDPOINT, CategoryType)
 
     def test_get_resource_not_found(self, client):

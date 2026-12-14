@@ -14,7 +14,7 @@ from urllib.parse import parse_qs, urlsplit
 import pytest
 from pyquery import PyQuery as pq
 
-from pynyaasi.client import SortBy, Order
+from pynyaasi.client import File, SortBy, Order
 from pynyaasi.nyaasi import NyaaSiClient, NYAASI_ENDPOINT
 from pynyaasi.sukebei import SukebeiClient
 from pynyaasi.utils import create_session, get_session
@@ -87,6 +87,11 @@ class TestNames:
         assert raw_title.startswith('[EMBER]  Fire Force')
         assert resource.title == raw_title
         assert parse_qs(urlsplit(resource.magnet_url).query)['dn'] == [raw_title]
+        tree = resource.directory_tree
+        assert isinstance(tree, File)
+        assert not tree
+        assert tree.name == '[EMBER] Enen no Shouboutai S3 - 19.mkv'
+        assert tree.size.raw == '353.7 MiB'
         # A live search can move this torrent off the page.
         for item in matches:
             if item.id == resource.id:
