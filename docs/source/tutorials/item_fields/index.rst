@@ -64,8 +64,43 @@ On a detail page, a dark grey heading signals that the torrent is hidden.
 The page can also mark it as trusted. A matching hash redirect reads that
 detail page, so check ``is_hidden``, ``is_trusted`` and ``is_remake`` separately.
 
-.. note::
+.. _visibility-migration:
 
-    Version 0.3.0 removes the deprecated ``is_batch`` alias. Use ``is_hidden``
-    to check visibility. Neither name tells you whether an upload contains
-    a complete series.
+Upgrading to 0.3.0
+--------------------------
+
+Version 0.3.0 removes the read-only ``is_batch`` alias from both
+:class:`~pynyaasi.client.client.ListItem` and :class:`~pynyaasi.client.client.ResourceItem`.
+The last version with the alias is 0.2.1. Reading it there emits a
+:class:`DeprecationWarning`. In 0.3.0 the same read raises :class:`AttributeError`.
+
+For visibility checks, make this change before upgrading. The new line works
+on both versions.
+
+.. code-block:: diff
+
+    - hidden = item.is_batch
+    + hidden = item.is_hidden
+
+Check field names stored in strings too. After the upgrade,
+``getattr(item, 'is_batch', False)`` silently returns ``False`` even for a hidden
+resource. Use ``is_hidden`` when constructing or updating records. Assigning
+to ``item.is_batch`` can create an unrelated attribute on that instance.
+
+The old name never identified a complete series. Check the title and file
+list separately if you need to know what an upload contains. For example,
+a public upload can have “Batch” in its title.
+
+.. doctest::
+
+    >>> from pynyaasi.client import ListItem
+    >>> from pynyaasi.nyaasi import CategoryType
+    >>> item = ListItem(
+    ...     id=1, category=CategoryType.ANIME_RAW, comments=0, title='Series (Batch)',
+    ...     url='https://nyaa.si/view/1', torrent_download_url=None,
+    ...     magnet_url='magnet:?xt=urn:btih:' + '0' * 40, size_raw='5 GiB',
+    ...     timestamp=1676778484, seeders=2, leechers=0, downloads=4,
+    ...     is_trusted=False, is_remake=False, is_hidden=False,
+    ... )
+    >>> item.is_hidden
+    False
