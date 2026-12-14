@@ -573,17 +573,48 @@ class TestChangedCategories:
 
     def test_category_links_to_this_site(self, local_server, client_class):
         client = _local_client(local_server, client_class)
-        for root in ('', '/', local_server.url, local_server.url.partition(':')[2] + '/'):
+        for root in ('', '/', './', local_server.url, local_server.url.partition(':')[2] + '/'):
             link = root + '?f=0&amp;c=1%5F4#top'
             local_server.script(Reply(body=_listing(42).body.replace('/?c=1_4', link)))
             item, = client.iter_items_by_page()
             assert item.category_raw == item.category.value == '1_4'
+
+    @pytest.mark.parametrize('code', ['1_4', '7_1'])
+    def test_query_only_link_on_detail_stays_on_the_detail_page(self, local_server, client_class, code):
+        body = _DETAIL.replace('/?c=1_4', '?c=' + code)
+        local_server.script(Reply(body=body), _REDIRECT, Reply(body=body))
+        client = _local_client(local_server, client_class)
+        with warnings.catch_warnings():
+            warnings.simplefilter('error')
+            with pytest.raises(NyaaParseError) as direct:
+                client.get_resource(42)
+            with pytest.raises(NyaaParseError) as search:
+                list(client.iter_items(_DIGEST))
+        assert (direct.value.resource_id, direct.value.page) == (42, None)
+        assert (search.value.resource_id, search.value.page) == (42, 1)
+
+    def test_relative_links_resolve_from_the_final_detail_url(self, local_server, client_class):
+        body = _DETAIL.replace('<a href="/?c=1_4">', '<a href="../?c=1_0">Parent</a> - <a href="../?c=1_4">')
+        local_server.script(Reply(body=body), _REDIRECT, Reply(body=body))
+        client = _local_client(local_server, client_class)
+        resource = client.get_resource(42)
+        hit, = client.iter_items(_DIGEST)
+        assert resource.category_raw == hit.category_raw == '1_4'
+        assert hit.category is resource.category
+        assert [urlsplit(r).path for r in local_server.requests] == ['/view/42', '/', '/view/42']
+
+    def test_parent_navigation_also_needs_to_point_to_search(self, local_server, client_class):
+        body = _DETAIL.replace('<a href="/?c=1_4">', '<a href="?c=1_0">Parent</a> - <a href="/?c=1_4">')
+        local_server.script(Reply(body=body))
+        with pytest.raises(NyaaParseError):
+            _local_client(local_server, client_class).get_resource(42)
 
     @pytest.mark.parametrize('link', [
         '/?c=', '/?c=not-a-code', '/?c=1', '/?c=1_2_3', '/?c=-1_4', '/?c=1_４', '/?c=1_4%0A',
         '/?c=1_0', '/?c=0_0', '/?c=1_4&amp;c=2_2', '/?c=7_1&amp;c=', '/#?c=1_4',
         pytest.param('/?c=1_4">Raw</a><a href="/?c=2_2', id='two-children'),
         pytest.param('https://other.invalid/?c=1_4', id='other-site'),
+        pytest.param('http:/?c=1_4', id='missing-host'),
         pytest.param('/view/43?c=7_1', id='not-a-category-link'),
         pytest.param('https://[bad/?c=1_4', id='malformed-address'),
     ])

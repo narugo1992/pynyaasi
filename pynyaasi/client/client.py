@@ -13,10 +13,9 @@ from dataclasses import dataclass
 from enum import Enum
 from itertools import chain
 from typing import Iterator, Optional, Tuple, Type, Union, cast
-from urllib.parse import parse_qs, urljoin
+from urllib.parse import SplitResult, parse_qs, urljoin, urlsplit
 
 import requests
-from hbutils.system import urlsplit
 from lxml.etree import ParserError
 from pyquery import PyQuery as pq
 
@@ -193,6 +192,14 @@ def _document(text: str) -> pq:
 def _direct_text(elements: pq) -> str:
     """Read decoded text without folding spaces or including text from child elements."""
     return ''.join(text for element in elements for text in element.xpath('text()')).strip()
+
+
+def _origin(url: SplitResult) -> Tuple[str, Optional[str], Optional[int]]:
+    """Identify a search destination by its scheme, host and effective port."""
+    port = url.port
+    if port is None:
+        port = {'http': 80, 'https': 443}.get(url.scheme)
+    return url.scheme, url.hostname, port
 
 
 def _points_to_page(link: pq, number: int) -> bool:
@@ -698,30 +705,40 @@ class BaseClient:
         target = urlsplit(url)
         site = urlsplit(self.__endpoint__)
         view = re.fullmatch(r'/view/([1-9][0-9]*)', target.path)
-        if (target.scheme, target.host) != (site.scheme, site.host) or not view:
+        if (target.scheme, target.netloc) != (site.scheme, site.netloc) or not view:
             return None
         return int(view[1])
 
-    def _category_code(self, link: pq) -> str:
-        """Read one category parameter on the site's search endpoint."""
+    def _category_code(self, link: pq, page_url: str) -> str:
+        """Read one explicit category parameter on a link back to the site's search page."""
         href = (link.attr('href') or '').partition('#')[0]
-        target, _, query = href.partition('?')
-        # Accept query-only, root-relative, absolute and scheme-relative search links.
-        site = self.__endpoint__.lower().rstrip('/')
-        host = site.partition(':')[2]
-        if target.lower() not in ('', '/', site, site + '/', host, host + '/'):
-            return ''
+        path, _, query = href.partition('?')
+        if path != '/':
+            # A query-only link on a detail page still points to /view/<id>.
+            try:
+                reference = urlsplit(path)
+                if (reference.scheme or path.startswith('//')) and not reference.netloc:
+                    return ''
+                target = urlsplit(urljoin(page_url, path))
+                if (target.path not in ('', '/') or target.username is not None
+                        or _origin(target) != _origin(urlsplit(self.__endpoint__))):
+                    return ''
+            except ValueError:
+                # urlsplit rejects invalid addresses and SplitResult.port rejects invalid ports.
+                return ''
         codes = parse_qs(query, keep_blank_values=True).get('c', [])
         return codes[0] if len(codes) == 1 else ''
 
     def _read_category(self, links: pq, resource_id: int, page: Optional[int], *,
-                       detail: bool) -> Tuple[Optional[Enum], str]:
+                       detail_url: Optional[str] = None) -> Tuple[Optional[Enum], str]:
         """Resolve a resource's concrete code by value in this site's enum."""
         # The first link on a detail page can be a parent navigation shortcut.
         # Only the concrete child identifies the resource, including for hash filters.
-        if detail and len(links) == 2 and re.fullmatch('[1-9][0-9]*_0', self._category_code(links.eq(0))):
+        base = detail_url or self.__endpoint__
+        if (detail_url is not None and len(links) == 2
+                and re.fullmatch('[1-9][0-9]*_0', self._category_code(links.eq(0), base))):
             links = links.eq(1)
-        code = self._category_code(links) if len(links) == 1 else ''
+        code = self._category_code(links, base) if len(links) == 1 else ''
         if not re.fullmatch('[1-9][0-9]*_[1-9][0-9]*', code):
             operation = 'get_resource' if page is None else 'search'
             raise NyaaParseError(self.__endpoint__, operation, 'Missing, invalid or ambiguous category',
@@ -884,7 +901,7 @@ class BaseClient:
             id_ = self._view_id(url)
             if not title or id_ is None:
                 raise NyaaParseError(self.__endpoint__, 'search', 'Incomplete result row', page=page)
-            category, category_raw = self._read_category(row('td:nth-child(1) a'), id_, page, detail=False)
+            category, category_raw = self._read_category(row('td:nth-child(1) a'), id_, page)
 
             # torrents without a .torrent file have no download link, urljoin(base, None) would return the base url
             torrent_href = row('td:nth-child(3) i.fa-download').parent('a').attr('href')
@@ -1143,7 +1160,7 @@ class BaseClient:
                 if label_text == 'category':
                     if label_text in arguments:
                         raise error('Duplicate resource category')
-                    arguments[label_text] = self._read_category(content('a'), id_, search_page, detail=True)
+                    arguments[label_text] = self._read_category(content('a'), id_, search_page, detail_url=url)
                 elif label_text in {'date', 'seeders', 'leechers', 'completed'}:
                     key = {'date': 'timestamp', 'completed': 'downloads'}.get(label_text, label_text)
                     value = content.attr('data-timestamp') if label_text == 'date' else content_text

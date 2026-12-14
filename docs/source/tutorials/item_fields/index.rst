@@ -22,9 +22,11 @@ instead. Check ``item.category is not None`` before reading its name. If you con
 items yourself, the new trailing field defaults to ``None`` when omitted.
 
 A missing, malformed or ambiguous category still raises :class:`~pynyaasi.client.client.NyaaParseError`.
-The client checks the concrete subcategory link on a detail page. A parent navigation
-link alone cannot identify a resource. For a verified hash hit, the client can
-match a new child such as ``1_999`` to its parent ``1_0`` using the original code.
+The category link must point back to the site's search page. A query-only link
+on a detail page points back to that resource, even if it carries a category
+code. A parent navigation link alone cannot identify a resource. For a verified
+hash hit, the client can match a new child such as ``1_999`` to its parent ``1_0``
+using the original code.
 The :ref:`search options <search-options>` you pass to the client still require known values.
 
 To stop on the first unfamiliar category, filter just this warning. Pass your

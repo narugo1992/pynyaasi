@@ -10,7 +10,7 @@ from vcr.cassette import Cassette
 from pynyaasi.client import NyaaFormatWarning, NyaaParseError
 from pynyaasi.nyaasi import NyaaSiClient
 from pynyaasi.sukebei import SukebeiClient
-from test.testings.cassette import cassette_path
+from test.testings.cassette import cassette_path, make_vcr
 from test.testings.local_server import Reply
 
 
@@ -99,3 +99,27 @@ class TestRecordedCategories:
         local_server.script(Reply(body=html.tostring(document, encoding='unicode')))
         with pytest.raises(NyaaParseError):
             client.get_resource(resource_id)
+
+    # Replay the original HTTPS request without inheriting a proxy, including in live runs.
+    @pytest.mark.parametrize('nyaa_record_mode', ['none'])
+    @pytest.mark.parametrize('target, accepted', [
+        ('https://{host}:443/', True), ('//{host}:443/', True), ('//{host}:444/', False),
+        ('//{host}:invalid/', False), ('//other@{host}/', False),
+    ])
+    def test_detail_category_origin(self, client_class, recording, resource_id, target, accepted):
+        # Use the recorded HTTPS origin to distinguish an explicit default port from another site.
+        path = cassette_path(f'{recording}::test_get_resource_1')
+        with make_vcr('none').use_cassette(path) as tape:
+            body = tape.responses[0]['body']
+            document = html.fromstring(body['string'].decode('utf-8'))
+            _, link = document.xpath('//div[text()="Category:"]/following-sibling::div[1]/a')
+            root = target.format(host=tape.requests[0].host)
+            link.set('href', root + link.get('href')[1:])
+            body['string'] = html.tostring(document, encoding='utf-8')
+            if accepted:
+                item = client_class().get_resource(resource_id)
+                assert item.category_raw == item.category.value
+            else:
+                with pytest.raises(NyaaParseError):
+                    client_class().get_resource(resource_id)
+            assert tape.play_count == 1
