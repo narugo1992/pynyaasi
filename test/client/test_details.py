@@ -8,11 +8,12 @@ import pytest
 from lxml import html
 from vcr.cassette import Cassette
 
-from pynyaasi.client import Directory, File, NyaaFormatWarning, NyaaParseError
+from pynyaasi.client import Directory, File, NyaaFormatWarning, NyaaParseError, Order, SortBy
 from pynyaasi.nyaasi import NyaaSiClient
 from pynyaasi.sukebei import SukebeiClient
 from pynyaasi.utils import create_session
-from test.testings.cassette import cassette_path
+from test.testings.cassette import cassette_path, make_vcr
+from test.testings.listing import LISTING_HEADER
 from test.testings.local_server import Reply
 
 
@@ -147,3 +148,148 @@ class TestDetailPanels:
         duplicate.text = 'Contradiction'
         element.addnext(duplicate)
         detail.reject()
+
+
+@pytest.mark.unittest
+class TestDetailLinks:
+    def test_help_does_not_replace_download(self, detail):
+        resource = detail.get()
+        hit, = detail.search()
+        expected = f'{detail.server.url}/download/{detail.id}.torrent'
+        assert hit.torrent_download_url == resource.torrent_download_url == expected
+        footer, = detail.metadata.cssselect('.panel-footer')
+        footer.append(html.fromstring('<a href="/help">Help</a>'))
+        assert detail.get() == resource
+        assert detail.search() == [hit]
+        footer.remove(footer[0])
+        assert detail.get() == replace(resource, torrent_download_url=None)
+        assert detail.search() == [replace(hit, torrent_download_url=None)]
+
+    def test_roles_come_from_links(self, detail):
+        resource = detail.get()
+        hit, = detail.search()
+        footer, = detail.metadata.cssselect('.panel-footer')
+        download, magnet = footer
+        footer.insert(0, magnet)
+        for node in (download, magnet):
+            node[0].tail = '取得'
+        for href in (resource.torrent_download_url, resource.torrent_download_url.split(':', 1)[1],
+                     f'../download/{detail.id}.torrent'):
+            download.set('href', href)
+            assert detail.get() == resource
+            assert detail.search() == [hit]
+        # An icon alone and repeated links to exactly the same target are harmless.
+        magnet[0].tail = download[0].tail = ''
+        footer.append(deepcopy(download))
+        footer.append(deepcopy(magnet))
+        assert detail.get() == resource
+        assert detail.search() == [hit]
+
+    def test_missing_magnet_only_prevents_hash_projection(self, detail):
+        original = detail.get()
+        magnet, = detail.metadata.cssselect('.panel-footer a[href^="magnet:"]')
+        magnet.drop_tree()
+        assert detail.get() == replace(original, magnet_url=None)
+        with pytest.raises(NyaaParseError) as caught:
+            detail.search()
+        assert (caught.value.resource_id, caught.value.page) == (detail.id, 1)
+
+    @pytest.mark.parametrize('href', [
+        '/download/99.torrent', 'https://example.invalid/download/{id}.torrent',
+        '//example.invalid/download/{id}.torrent', 'http://user@{host}/download/{id}.torrent',
+        'http://127.0.0.1:bad/download/{id}.torrent', 'http://[/download/{id}.torrent',
+        '///download/{id}.torrent', 'http:///download/{id}.torrent', '/view/{id}', 'download/{id}.torrent',
+        '/download/{id}.torrent.bak', '/download/{id}.torrent?other=1', '',
+    ])
+    def test_wrong_download_target(self, detail, href):
+        download, = detail.metadata.cssselect('.panel-footer a[href^="/download/"]')
+        download.set('href', href.format(id=detail.id, host=urlsplit(detail.server.url).netloc))
+        detail.reject()
+
+    @pytest.mark.parametrize('position', [0, 2])
+    def test_competing_downloads(self, detail, position):
+        footer, = detail.metadata.cssselect('.panel-footer')
+        footer.insert(position, html.fromstring('<a href="/download/999.torrent">Other</a>'))
+        detail.reject()
+
+    @pytest.mark.parametrize('change', ['other-hash', 'other-scheme', 'duplicate', 'two-footers'])
+    def test_conflicting_identity(self, detail, change):
+        footer, = detail.metadata.cssselect('.panel-footer')
+        magnet = footer[1]
+        if change == 'two-footers':
+            footer.addnext(deepcopy(footer))
+        elif change == 'other-scheme':
+            magnet.set('href', '/help')
+        else:
+            if change == 'duplicate':
+                footer.insert(0, deepcopy(magnet))
+            magnet.set('href', 'magnet:?xt=urn:btih:' + '0' * 40)
+        detail.reject()
+
+    @pytest.mark.parametrize('nyaa_record_mode', ['none'])
+    @pytest.mark.parametrize('client_class, recording, rid', [
+        (NyaaSiClient, 'nyaasi/test_client.py::TestNyaasiClient', 1174590),
+        (SukebeiClient, 'sukebei/test_client.py::TestSukebeiClient', 3981804),
+    ])
+    def test_https_download_origin(self, client_class, recording, rid):
+        # Only original HTTPS requests distinguish default ports from explicit non-default ones.
+        path = cassette_path(f'test/{recording}::test_get_resource_1')
+        for target in ('https://{host}:443', '//{host}:443', '//{host}:444', 'http://{host}'):
+            with make_vcr('none').use_cassette(path) as tape:
+                body = tape.responses[0]['body']
+                doc = html.fromstring(body['string'].decode('utf-8'))
+                link, = doc.cssselect('.panel-footer a[href^="/download/"]')
+                host = tape.requests[0].host
+                link.set('href', target.format(host=host) + link.get('href'))
+                body['string'] = html.tostring(doc, encoding='utf-8')
+                if target.endswith(':443'):
+                    resource = client_class().get_resource(rid)
+                    assert resource.torrent_download_url == f'https://{host}/download/{rid}.torrent'
+                else:
+                    with pytest.raises(NyaaParseError):
+                        client_class().get_resource(rid)
+                assert tape.play_count == 1
+
+    @pytest.mark.parametrize('nyaa_record_mode', ['none'])
+    def test_help_on_recorded_magnet_only_page(self):
+        name = 'test/client/test_parse_fields.py::TestMagnetOnlyTorrent::test_list_matches_resource'
+        with make_vcr('none').use_cassette(cassette_path(name)) as tape:
+            body = tape.responses[1]['body']
+            doc = html.fromstring(body['string'].decode('utf-8'))
+            footer, = doc.cssselect('.panel-footer')
+            footer.append(html.fromstring('<a href="/help">Help</a>'))
+            body['string'] = html.tostring(doc, encoding='utf-8')
+            client = SukebeiClient()
+            item = next(client.iter_items_by_page(sort_by=SortBy.DATE, order=Order.ASC))
+            resource = client.get_resource(item.id)
+            assert resource.torrent_download_url == item.torrent_download_url is None
+            assert resource.magnet_url == item.magnet_url
+            assert tape.play_count == 2
+
+    def test_listing_and_detail_agree_on_download_identity(self, detail):
+        resource = detail.get()
+        hit, = detail.search()
+        links, = detail.metadata.cssselect('.panel-footer')
+        # Keep the icons and hrefs, but use the list layout and a different button order.
+        listing = html.fromstring(f"""<table class="torrent-list">{LISTING_HEADER}<tbody>
+        <tr><td><a href="/?c={resource.category_raw}">Category</a></td>
+        <td colspan="2"><a href="{detail.path}" title="Title">Title</a></td><td></td>
+        <td>1 MiB</td><td data-timestamp="1676778484"></td><td>1</td><td>0</td><td>0</td></tr>
+        </tbody></table>""")
+        cell, = listing.xpath('//tbody/tr/td[3]')
+        cell.extend(reversed(list(links)))
+        cell.append(html.fromstring('<a href="/help">Help</a>'))
+
+        def first():
+            detail.server.script(Reply(body=html.tostring(listing, encoding='unicode')), Reply(403))
+            return next(detail.client.iter_items_by_page())
+
+        row = first()
+        assert resource.torrent_download_url == row.torrent_download_url == hit.torrent_download_url
+        assert resource.magnet_url == row.magnet_url == hit.magnet_url
+        assert len(detail.server.requests) == 1
+        cell[1].set('href', '/download/99.torrent')
+        with pytest.raises(NyaaParseError) as caught:
+            first()
+        assert (caught.value.page, caught.value.resource_id) == (1, detail.id)
+        assert len(detail.server.requests) == 1

@@ -65,7 +65,9 @@ with a trailing newline. Ordinary search terms keep their original spacing. If t
 straight to a detail page, the client verifies the page and magnet link, then checks the category
 and filter. A matching hit yields one `ListItem`. An excluded hit yields none. Neither case needs
 a second page. Both detail lookups and hash hits ignore unrelated notice panels and
-report conflicting resource panels as `NyaaParseError`.
+report conflicting resource panels as `NyaaParseError`. Download links must point to the
+same site and resource ID. Check `torrent_download_url is not None` before using a URL
+because some resources have only a magnet link.
 
 A search with no matches yields no items. If a successful response contains an unexpected
 page or an unverified redirect, both clients raise `pynyaasi.client.NyaaParseError`. This can

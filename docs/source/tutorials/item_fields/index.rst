@@ -106,9 +106,17 @@ File sizes are available separately through ``file.size``.
 Download links
 --------------------------
 
-Some older uploads on sukebei.nyaa.si have only a magnet link. Check
-``torrent_download_url`` before using it. Both result classes use ``None`` when
-the page has no torrent download link.
+Both clients verify that a download points to the same site and the requested
+resource's ``/download/<id>.torrent`` path. The client resolves relative links on
+the response page without fetching the target. An unrelated help button has no
+effect, even if it follows both download buttons. Conflicting resource IDs,
+foreign download targets and magnets that disagree with the detail page's
+info hash raise :class:`~pynyaasi.client.client.NyaaParseError`.
+
+Some older uploads have only a magnet link. Check ``torrent_download_url``
+before using it. Both result classes use ``None`` when the page has no torrent
+download link. A direct lookup can also return ``magnet_url=None`` if there is
+no magnet link. A verified hash search requires a matching magnet.
 
 .. code-block:: python
 

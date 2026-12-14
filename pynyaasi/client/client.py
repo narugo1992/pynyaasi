@@ -389,14 +389,50 @@ def _hex_digest(value: str) -> Optional[str]:
     return None
 
 
-def _magnet_matches(link: Optional[str], digest: str) -> bool:
+def _magnet_matches(link: str, digest: Optional[str]) -> bool:
     """Require a matching BitTorrent info hash in the magnet's exact topics."""
-    if not link or not link.lower().startswith('magnet:?'):
+    if not link.lower().startswith('magnet:?'):
         return False
+    if digest is None:  # Ordinary rows have no independent info hash.
+        return True
     topics = parse_qs(urlsplit(link).query).get('xt', [])
     prefix = 'urn:btih:'
     hashes = {_hex_digest(topic[len(prefix):]) for topic in topics if topic.lower().startswith(prefix)}
     return hashes == {digest}
+
+
+def _matches_download(href: str, url: str, path: str) -> bool:
+    """Resolve the link on the verified response URL and require the same origin and exact path."""
+    try:
+        reference = urlsplit(href)
+        if (reference.scheme or href.startswith('//')) and not reference.netloc:
+            return False
+        target = urlsplit(urljoin(url, href))
+        return (target.username is None and _origin(target) == _origin(urlsplit(url))
+                and target.path == path and not target.query and not target.fragment)
+    except ValueError:
+        # urlsplit rejects malformed hosts and SplitResult.port rejects invalid ports.
+        return False
+
+
+def _resource_links(links: pq, url: str, resource_id: int,
+                    digest: Optional[str] = None) -> Tuple[Optional[str], Optional[str]]:
+    """Read only links belonging to this resource. Neither captions nor order identify a link."""
+    path = f'/download/{resource_id}.torrent'
+    download = magnet = None
+    for link in links.items():
+        href = (link.attr('href') or '').strip()
+        # A listing uses icons to identify its columns. A detail footer can also contain plain links.
+        if link('.fa-magnet') or (digest is not None and href.lower().startswith('magnet:')):
+            if (link('.fa-download') or not _magnet_matches(href, digest)
+                    or (magnet is not None and magnet != href)):
+                raise ValueError('Invalid or conflicting magnet links')
+            magnet = href
+        elif link('.fa-download') or re.search(r'(?:^|/)download/|\.torrent$', href.partition('?')[0]):
+            if not _matches_download(href, url, path):
+                raise ValueError('Invalid torrent download link')
+            download = urljoin(url, path)
+    return download, magnet
 
 
 @dataclass
@@ -423,7 +459,8 @@ class ListItem:
     :vartype title: str
     :ivar url: The absolute URL of the detail page.
     :vartype url: str
-    :ivar torrent_download_url: The absolute ``.torrent`` URL, or ``None`` for a magnet-only resource.
+    :ivar torrent_download_url: The absolute ``.torrent`` URL on this site for this ID,
+        or ``None`` for a magnet-only resource.
     :vartype torrent_download_url: Optional[str]
     :ivar magnet_url: The magnet URI from the listing or verified hash redirect.
     :vartype magnet_url: str
@@ -557,9 +594,10 @@ class ResourceItem:
     :vartype title: str
     :ivar information: The displayed information text, including site placeholders and empty strings.
     :vartype information: str
-    :ivar torrent_download_url: The absolute ``.torrent`` URL, or ``None`` for a magnet-only resource.
+    :ivar torrent_download_url: The absolute ``.torrent`` URL on this site for this ID,
+        or ``None`` for a magnet-only resource.
     :vartype torrent_download_url: Optional[str]
-    :ivar magnet_url: The magnet URI, or ``None`` when the detail page omits the link.
+    :ivar magnet_url: The magnet URI matching ``info_hash``, or ``None`` if the detail page omits it.
     :vartype magnet_url: Optional[str]
     :ivar size_raw: The displayed size and unit. Use :attr:`size` for comparisons and byte conversion.
     :vartype size_raw: str
@@ -849,6 +887,8 @@ class BaseClient:
         a recognised placeholder gives ``None`` and emits :class:`NyaaFormatWarning`
         for the affected field. Zero remains ``0``. An ambiguous layout or malformed
         number raises :class:`NyaaParseError`. See :ref:`unavailable-counts`.
+        A download link must point to the displayed resource on this site. A row
+        with just a magnet link keeps ``torrent_download_url=None``.
 
         For a complete hexadecimal or Base32 info hash, the client accepts either case and
         ignores surrounding whitespace. Other queries keep their original spelling and spacing.
@@ -882,7 +922,7 @@ class BaseClient:
         :raises TypeError: If an option belongs to another enum or has an unsupported type.
         :raises ValueError: If an option string is unknown.
         :raises NyaaFormatWarning: If the caller promotes a category or counter warning to an error.
-        :raises NyaaParseError: If the page is unrecognisable or a redirect cannot be verified.
+        :raises NyaaParseError: If the page is unrecognisable or a link or redirect cannot be verified.
         :raises requests.HTTPError: If the site refuses the page.
         :raises requests.Timeout: If connecting or waiting for response headers times out.
         :raises requests.ConnectionError: If the connection fails or a read stalls during the body.
@@ -998,10 +1038,12 @@ class BaseClient:
                                      page=page, resource_id=id_)
             category, category_raw = self._read_category(cells['category']('a'), id_, page)
 
-            # torrents without a .torrent file have no download link, urljoin(base, None) would return the base url
-            torrent_href = cells['link']('i.fa-download').parent('a').attr('href')
-            torrent_download_url = urljoin(resp.request.url, torrent_href) if torrent_href else None
-            magnet_url = cells['link']('i.fa-magnet').parent('a').attr('href')
+            try:
+                torrent_download_url, magnet_url = _resource_links(cells['link']('a'), resp.request.url, id_)
+            except ValueError as err:
+                # _resource_links rejects malformed addresses and conflicting link identities.
+                raise NyaaParseError(self.__endpoint__, 'search', str(err),
+                                     page=page, resource_id=id_) from err
 
             size_raw = cells['size'].text().strip()
             if not size_raw or not magnet_url:
@@ -1053,7 +1095,7 @@ class BaseClient:
         if digest is None or digest != resource.info_hash.lower():
             raise NyaaParseError(self.__endpoint__, 'search', 'Redirect does not match the requested hash',
                                  page=page, resource_id=id_)
-        if not _magnet_matches(resource.magnet_url, digest):
+        if resource.magnet_url is None:
             raise NyaaParseError(self.__endpoint__, 'search', 'Missing or inconsistent magnet link',
                                  page=page, resource_id=id_)
 
@@ -1126,7 +1168,7 @@ class BaseClient:
         :raises TypeError: If an option belongs to another enum or has an unsupported type.
         :raises ValueError: If an option string is unknown.
         :raises NyaaFormatWarning: If the caller promotes a category or counter warning to an error.
-        :raises NyaaParseError: If a page is unrecognisable or a redirect cannot be verified.
+        :raises NyaaParseError: If the page is unrecognisable or a link or redirect cannot be verified.
         :raises requests.HTTPError: If the site refuses a request, other than the 403 which ends the iteration
             as described above.
         :raises requests.Timeout: If connecting or waiting for response headers times out.
@@ -1189,7 +1231,11 @@ class BaseClient:
 
         Pass the numeric ID from a listing on this site. The client identifies metadata,
         description and file panels by their contents, so a notice may precede or
-        separate them. Competing panels raise :class:`NyaaParseError`. A missing description or file list
+        separate them. Download links are checked against the resource ID and site,
+        and a magnet link must agree with the displayed hash. An unrelated footer link
+        is ignored. These checks never request a linked file.
+
+        A missing description or file list
         is represented by ``None``. A successful response without recognisable resource
         details raises :class:`NyaaParseError`. An unfamiliar category code emits
         :class:`NyaaFormatWarning` and returns the resource with ``category=None``
@@ -1202,7 +1248,8 @@ class BaseClient:
         :return: A :class:`ResourceItem` with resource details.
         :rtype: ResourceItem
         :raises requests.HTTPError: If the site refuses the request or the ID is not found.
-        :raises NyaaParseError: If the page is unrecognisable or redirects to a different site or ID.
+        :raises NyaaParseError: For an unreadable or ambiguous page, conflicting links or
+            a redirect to another resource.
         :raises NyaaFormatWarning: If the caller promotes a category or counter warning to an error.
         :raises requests.Timeout: If connecting or waiting for response headers times out.
         :raises requests.ConnectionError: If the connection fails or a read stalls during the body.
@@ -1245,15 +1292,6 @@ class BaseClient:
         is_remake = panel.has_class('panel-danger')
         # A hidden torrent only gets a dark gray heading.
         is_hidden = 'darkgray' in (heading.attr('style') or '').replace(' ', '').lower()
-
-        torrent_download_url = None
-        magnet_url = None
-        for aitem in panel.children('.panel-footer').children('a').items():
-            # the footer has these two links and nothing else
-            if 'magnet' in aitem.text().strip().lower():
-                magnet_url = aitem.attr('href')
-            else:
-                torrent_download_url = urljoin(url, aitem.attr('href'))
 
         # header arguments
         arguments = {}
@@ -1302,6 +1340,15 @@ class BaseClient:
         if (arguments.keys() != fields or not arguments['size_raw']
                 or not re.fullmatch('[a-fA-F0-9]{40}', arguments['info_hash'])):
             raise error('Incomplete or unrecognisable resource details')
+
+        footer = panel.children('.panel-footer')
+        if len(footer) > 1:
+            raise error('Ambiguous resource footer')
+        try:
+            torrent_download_url, magnet_url = _resource_links(footer('a'), url, id_, arguments['info_hash'].lower())
+        except ValueError as err:
+            # _resource_links checks the magnet against the page hash before projecting a search hit.
+            raise error(str(err)) from err
 
         # description
         # The site escapes the markdown source and the browser renders the text content of the div. Serializing the
