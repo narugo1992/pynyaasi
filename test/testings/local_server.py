@@ -17,6 +17,9 @@ class Reply:
     body: str = EMPTY_PAGE
     headers: Dict[str, str] = field(default_factory=dict)
     delay: float = 0.0
+    # Sent with the headers, then the rest of the body waits this long: a site
+    # which starts answering and then stalls, so a read timeout fires mid-body.
+    body_delay: float = 0.0
 
 
 class LocalServer:
@@ -42,7 +45,14 @@ class LocalServer:
                     self.send_header('Content-Type', 'text/html; charset=utf-8')
                     self.send_header('Content-Length', str(len(data)))
                     self.end_headers()
-                    self.wfile.write(data)
+                    if reply.body_delay:
+                        half = len(data) // 2
+                        self.wfile.write(data[:half])
+                        self.wfile.flush()
+                        time.sleep(reply.body_delay)
+                        self.wfile.write(data[half:])
+                    else:
+                        self.wfile.write(data)
                 except (BrokenPipeError, ConnectionResetError):
                     # the client gave up waiting (a timeout), nobody reads the answer any more
                     pass

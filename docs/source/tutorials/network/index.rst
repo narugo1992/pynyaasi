@@ -10,6 +10,11 @@ Timeouts
 Every request of a client has a timeout, :data:`pynyaasi.utils.session.DEFAULT_TIMEOUT`: 10 seconds to connect and 30 seconds
 to wait for the answer. A site which does not answer raises :class:`requests.Timeout` instead of blocking forever.
 
+A read timeout also fires after the site has sent its headers, while the body is still arriving: the wait for each
+new piece of the body is bounded by the same number. Both cases raise :class:`requests.Timeout`, and the one in the
+body is the :class:`requests.ReadTimeout` subclass, so ``except requests.Timeout`` catches it while
+``except requests.ConnectTimeout`` does not. A read timeout is never retried (see below), however far the body got.
+
 Pass one number for both limits, a pair for separate limits or ``None`` to disable them.
 
 .. doctest::
