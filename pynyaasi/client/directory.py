@@ -207,8 +207,11 @@ class Directory(DirectoryTreeNode):
 
     The directory copies the list and shares the child nodes. Editing the
     original list later leaves the directory's contents, size and hash unchanged.
-    Its size sums the byte values of already rounded file labels and formats
-    the result with one decimal place.
+
+    The size estimate sums the byte values of all descendant file labels
+    before formatting the total. Moving files into subdirectories leaves
+    this estimate unchanged. ``folder.size.bytes`` converts the formatted
+    total back to bytes, so it can differ from the sum of the file sizes.
 
     :param name: The directory's display name.
     :type name: str

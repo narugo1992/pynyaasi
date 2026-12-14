@@ -70,6 +70,28 @@ class TestClientDirectory:
         assert folder.size.raw == '1.5 KiB'
         assert folder.size.bytes == int(folder.size) == 1536
 
+    def test_folder_estimate_is_independent_of_nesting(self):
+        x, y, z = File('x', '1 KiB'), File('y', '513 Bytes'), File('z', '51 Bytes')
+        sub = Directory('sub', [x, y, Directory('empty', [])])
+        nested = Directory('root', [sub, z])
+        flat = Directory('root', [x, y, z])
+
+        # One byte lost by rounding the subfolder would change the parent to 1.5 KiB.
+        assert sub.size.bytes == 1536
+        assert sum(child.size.bytes for child in nested) == 1587
+        assert sum(file.size.bytes for file in flat) == 1588
+        assert nested.size.raw == flat.size.raw == '1.6 KiB'
+        assert nested.size.bytes == flat.size.bytes == 1638
+
+    @pytest.mark.parametrize('mib', [1100, 1170])
+    def test_rounded_labels_cannot_recover_original_lengths(self, mib):
+        label = f'{mib / 1024:.1f} GiB'
+        assert label == '1.1 GiB'
+        folder = Directory('group', [File(str(i), label) for i in range(24)])
+        assert folder.size.raw == '26.4 GiB'
+        assert folder.size.bytes == 28_346_784_154
+        assert folder.size.bytes != 24 * mib * 1024 ** 2
+
     def test_simple(self, simple_dir, complex_dir, text_aligner):
         assert simple_dir == simple_dir
         assert simple_dir == copy.deepcopy(simple_dir)
