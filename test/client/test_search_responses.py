@@ -37,7 +37,9 @@ _DETAIL = f"""<html><body><div class="container">
   <div class="panel-footer"><a href="magnet:?xt=urn:btih:{_DIGEST}">Magnet</a></div>
 </div>
 <div class="panel"><div id="torrent-description">Description</div></div>
-<div class="panel"><h3 class="panel-title">File list is not available for this torrent.</h3></div>
+<div class="panel"><div class="panel-heading">
+  <h3 class="panel-title">File list is not available for this torrent.</h3>
+</div></div>
 <div class="panel" id="comments"><h3 class="panel-title">Comments - 7</h3></div>
 </div></body></html>"""
 
@@ -272,8 +274,9 @@ class TestIncompletePage:
         pytest.param('<i class="fa-file"></i><span class="file-size">(1 GiB)</span>', id='missing-file-name'),
     ])
     def test_incomplete_file(self, local_server, entry):
-        body = _DETAIL.replace('File list is not available for this torrent.</h3>',
-                               f'File list</h3><div class="panel-body"><ul><li>{entry}</li></ul></div>')
+        body = _DETAIL.replace('File list is not available for this torrent.</h3>\n</div>',
+                               f'File list</h3></div><div class="panel-body torrent-file-list">'
+                               f'<ul><li>{entry}</li></ul></div>')
         local_server.script(Reply(body=body))
         with pytest.raises(NyaaParseError) as caught:
             _local_client(local_server).get_resource(42)

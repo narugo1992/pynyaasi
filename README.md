@@ -64,7 +64,8 @@ Both clients accept a hexadecimal or Base32 info hash in either case, including 
 with a trailing newline. Ordinary search terms keep their original spacing. If the site redirects
 straight to a detail page, the client verifies the page and magnet link, then checks the category
 and filter. A matching hit yields one `ListItem`. An excluded hit yields none. Neither case needs
-a second page.
+a second page. Both detail lookups and hash hits ignore unrelated notice panels and
+report conflicting resource panels as `NyaaParseError`.
 
 A search with no matches yields no items. If a successful response contains an unexpected
 page or an unverified redirect, both clients raise `pynyaasi.client.NyaaParseError`. This can

@@ -3,7 +3,10 @@ Fields of the Items
 
 A search or category listing yields :class:`~pynyaasi.client.client.ListItem` objects.
 A detail lookup returns a :class:`~pynyaasi.client.client.ResourceItem` with the
-description, uploader and file list when available.
+description, uploader and file list when available. Both direct lookups and exact hash
+searches identify the resource by its metadata and read the description and files
+from their own panels. Notices and comments may move around the page. Competing
+resource panels raise :class:`~pynyaasi.client.client.NyaaParseError`.
 
 .. _category-codes:
 

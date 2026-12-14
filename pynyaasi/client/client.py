@@ -201,6 +201,27 @@ _COUNTER_ICONS = {
     'fa-comments-o': 'comments', 'fa-arrow-up': 'seeders', 'fa-arrow-down': 'leechers', 'fa-check': 'downloads',
 }
 _RESOURCE_FIELDS = {'date': 'timestamp', 'completed': 'downloads', 'file_size': 'size_raw'}
+_FILE_HEADINGS = ('File list', 'File list is not available for this torrent.', 'Too many files to display.')
+
+
+def _resource_label(label: pq) -> str:
+    """Use the same field spelling when locating and reading metadata."""
+    return re.sub(r'[\W_]+', '_', label.text().lower()).strip('_')
+
+
+def _resource_panels(page: pq):
+    """Find independent sections. A notice may have its own heading, rows, links or lists."""
+    metadata, files = [], []
+    panels = page('body > .container > .panel:not(#comments)')
+    for panel in panels.items():
+        body = panel.children('.panel-body')
+        labels = body.children('.row').children('.col-md-1')
+        if {'category', 'info_hash'} <= {_resource_label(label) for label in labels.items()}:
+            metadata.append(panel)
+        elif (body.has_class('torrent-file-list')
+              or panel.children('.panel-heading').children('.panel-title').text().strip() in _FILE_HEADINGS):
+            files.append(panel)
+    return metadata, panels.children('#torrent-description'), files
 
 
 def _decimal(text: str) -> int:
@@ -1166,7 +1187,9 @@ class BaseClient:
         """
         Fetch one detail page immediately and return its resource metadata.
 
-        Pass the numeric ID from a listing on this site. A missing description or file list
+        Pass the numeric ID from a listing on this site. The client identifies metadata,
+        description and file panels by their contents, so a notice may precede or
+        separate them. Competing panels raise :class:`NyaaParseError`. A missing description or file list
         is represented by ``None``. A successful response without recognisable resource
         details raises :class:`NyaaParseError`. An unfamiliar category code emits
         :class:`NyaaFormatWarning` and returns the resource with ``category=None``
@@ -1205,23 +1228,27 @@ class BaseClient:
             operation = 'search' if search_page is not None else 'get_resource'
             return NyaaParseError(self.__endpoint__, operation, reason, page=search_page, resource_id=id_)
 
-        panels = list(page('body > .container > .panel').items())
-        if len(panels) < 3:
-            raise error('Missing resource panels')
+        metadata, description_el, files = _resource_panels(page)
+        if len(metadata) != 1 or len(files) != 1 or len(description_el) > 1:
+            raise error('Missing or ambiguous resource panels')
 
-        # basic information
-        first_block = panels[0]
-        is_trusted = first_block.has_class('panel-success')
-        is_remake = first_block.has_class('panel-danger')
-        # the panel has no warning style, a hidden torrent only gets a dark gray heading
-        is_hidden = 'darkgray' in (first_block('.panel-heading').attr('style') or '').replace(' ', '').lower()
-        title = _direct_text(first_block('.panel-heading .panel-title'))
+        panel, = metadata
+        heading = panel.children('.panel-heading')
+        titles = heading.children('.panel-title')
+        details = panel.children('.panel-body')
+        if len(heading) != 1 or len(titles) != 1 or len(details) != 1:
+            raise error('Missing or ambiguous resource heading or body')
+        title = _direct_text(titles)
         if not title:
             raise error('Missing resource title')
+        is_trusted = panel.has_class('panel-success')
+        is_remake = panel.has_class('panel-danger')
+        # A hidden torrent only gets a dark gray heading.
+        is_hidden = 'darkgray' in (heading.attr('style') or '').replace(' ', '').lower()
 
         torrent_download_url = None
         magnet_url = None
-        for aitem in first_block('.panel-footer > a').items():
+        for aitem in panel.children('.panel-footer').children('a').items():
             # the footer has these two links and nothing else
             if 'magnet' in aitem.text().strip().lower():
                 magnet_url = aitem.attr('href')
@@ -1230,7 +1257,6 @@ class BaseClient:
 
         # header arguments
         arguments = {}
-        details = first_block('.panel-body')
         if _direct_text(details) or details.children(':not(.row)'):
             raise error('Unexpected content outside resource rows')
         for row in details.children('.row').items():
@@ -1241,7 +1267,7 @@ class BaseClient:
                 raise error('Unpaired resource labels and values')
 
             for label, content in zip(labels, contents):
-                label_text = re.sub(r'[\W_]+', '_', label.text().lower()).strip('_')
+                label_text = _resource_label(label)
                 key = _RESOURCE_FIELDS.get(label_text, label_text)
                 if key in arguments:
                     raise error('Duplicate resource field')
@@ -1281,12 +1307,11 @@ class BaseClient:
         # The site escapes the markdown source and the browser renders the text content of the div. Serializing the
         # inner html would escape & < > again, and PyQuery.text() would squash the line breaks, so take the text
         # content which lxml decoded.
-        description_el = page('#torrent-description')
         description_md = ''.join(description_el[0].itertext()) if len(description_el) else None
 
         # folder tree
-        third_block = panels[2]
-        list_header = third_block('.panel-body > ul > li')
+        file_panel, = files
+        list_header = file_panel('.panel-body > ul > li')
 
         def _recursive_extraction(element):
             if list(element.children('a.folder')):
