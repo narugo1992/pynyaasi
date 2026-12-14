@@ -5,6 +5,52 @@ A search or category listing yields :class:`~pynyaasi.client.client.ListItem` ob
 A detail lookup returns a :class:`~pynyaasi.client.client.ResourceItem` with the
 description, uploader and file list when available.
 
+.. _category-codes:
+
+Category codes and warnings
+---------------------------
+
+Both result types carry the site's category code in ``category_raw``. For a known
+category, ``item.category`` is the site's enum member and ``item.category.value`` equals
+``item.category_raw``. Store the site alongside the code because the same code can have
+different meanings on the two sites.
+
+Starting with 0.3.0, a new code such as ``7_1`` leaves ``category`` set to ``None`` and
+emits :class:`~pynyaasi.client.client.NyaaFormatWarning`. The search can continue.
+If you previously used ``item.category.value`` to store the code, use ``item.category_raw``
+instead. Check ``item.category is not None`` before reading its name. If you construct
+items yourself, the new trailing field defaults to ``None`` when omitted.
+
+A missing, malformed or ambiguous category still raises :class:`~pynyaasi.client.client.NyaaParseError`.
+The client checks the concrete subcategory link on a detail page. A parent navigation
+link alone cannot identify a resource. For a verified hash hit, the client can
+match a new child such as ``1_999`` to its parent ``1_0`` using the original code.
+The :ref:`search options <search-options>` you pass to the client still require known values.
+
+To stop on the first unfamiliar category, filter just this warning. Pass your
+search iterator to ``read_strictly`` below. Iteration must take place inside the
+filter scope because creating an iterator does not fetch a page.
+This offline example simulates a change on the second row.
+
+.. doctest::
+
+    >>> import warnings
+    >>> from pynyaasi.client import NyaaFormatWarning
+    >>> def read_strictly(rows):
+    ...     with warnings.catch_warnings():
+    ...         warnings.simplefilter('error', NyaaFormatWarning)
+    ...         return list(rows)
+    >>> def sample_codes():
+    ...     yield '1_4'
+    ...     warnings.warn(NyaaFormatWarning('https://nyaa.si', 'search', 'category',
+    ...                                     'Unknown category code', page=1, resource_id=42))
+    ...     yield '7_1'
+    >>> try:
+    ...     read_strictly(sample_codes())
+    ... except NyaaFormatWarning as change:
+    ...     print(change.field, change.page, change.resource_id)
+    category 1 42
+
 Titles and file names
 --------------------------
 
