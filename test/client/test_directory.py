@@ -63,6 +63,18 @@ class TestClientDirectory:
         with pytest.raises(ValueError):
             folder[::0]
 
+    @pytest.mark.parametrize('node', [
+        pytest.param(File('empty.txt', '0 Bytes'), id='file'),
+        pytest.param(Directory('empty', []), id='empty-folder'),
+    ])
+    def test_childless_nodes_preserve_sequence_semantics(self, node):
+        assert not node
+        assert len(node) == 0
+        assert node.size.bytes == 0
+        assert node[:] == node[::-1] == []
+        with pytest.raises(IndexError):
+            node[-1]
+
     def test_displayed_folder_size_can_round_the_sum(self):
         folder = Directory('folder', [File('a', '1024 Bytes'), File('b', '513 Bytes')])
         assert [file.size.bytes for file in folder] == [1024, 513]

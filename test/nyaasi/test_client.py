@@ -5,7 +5,7 @@ import pytest
 import requests
 from pyquery import PyQuery as pq
 
-from pynyaasi.client import SortBy, Order
+from pynyaasi.client import Directory, SortBy, Order
 from pynyaasi.nyaasi import CategoryType, FilterType, NYAASI_ENDPOINT
 from pynyaasi.utils import get_session
 from test.testings.checks import check_list, check_resource, check_sorted, check_category, check_size_order
@@ -119,8 +119,11 @@ Source________________________________________________Encode
             """
         )
 
-        assert resource.directory_tree != complex_dir
-        assert resource.directory_tree == simple_dir
+        tree = resource.directory_tree
+        assert isinstance(tree, Directory)
+        assert tree and len(tree) == 28
+        assert tree != complex_dir
+        assert tree == simple_dir
         check_resource(resource, NYAASI_ENDPOINT, CategoryType)
 
     def test_get_resource_without_directory_tree(self, client):
