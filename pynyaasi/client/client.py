@@ -11,6 +11,7 @@ import warnings
 from contextvars import ContextVar
 from dataclasses import dataclass, fields
 from enum import Enum
+from ipaddress import ip_address
 from itertools import chain
 from typing import Dict, Iterator, Literal, Optional, Tuple, Type, Union, cast
 from urllib.parse import SplitResult, parse_qs, urljoin, urlsplit
@@ -235,14 +236,22 @@ def _resource_panels(page: pq):
     return metadata, panels.children('#torrent-description'), files
 
 
+def _is_hidden(element) -> bool:
+    """Check visibility on the element itself, allowing folders to collapse their child list."""
+    style = element.get('style', '')
+    return (element.tag in {'script', 'style', 'template', 'noscript'} or 'hidden' in element.attrib
+            or 'hidden' in element.get('class', '').split()
+            or bool(style and re.search(r'(display\s*:\s*none|visibility\s*:\s*hidden)', style, re.I)))
+
+
 def _has_hidden_content(node) -> bool:
     """Reject invisible text that would change a field read with text_content or itertext."""
-    for element in node.iter('*'):
-        if (element.tag in {'script', 'style', 'template', 'noscript'} or 'hidden' in element.attrib
-                or 'hidden' in element.get('class', '').split()
-                or re.search(r'(display\s*:\s*none|visibility\s*:\s*hidden)', element.get('style', ''), re.I)):
-            return True
-    return False
+    return any(_is_hidden(element) for element in node.iter('*'))
+
+
+def _field_text(node) -> str:
+    """Keep separate runs of digits from joining into a different number or digest."""
+    return ' '.join(part.strip() for part in node.itertext() if part.strip())
 
 
 def _check_size(text: str) -> None:
@@ -254,25 +263,42 @@ def _check_size(text: str) -> None:
     int(SizeProxy(text))
 
 
+def _file_entries(listing) -> Iterator[DirectoryTreeNode]:
+    """Read every entry in order, allowing comments but no stray text between them."""
+    if (listing.text or '').strip():
+        raise ValueError('Unexpected text before file list entries')
+    for node in listing:
+        if (node.tail or '').strip():
+            raise ValueError('Unexpected text after file list entry')
+        if isinstance(node.tag, str):
+            yield _file_entry(node)
+
+
 def _file_entry(node) -> DirectoryTreeNode:
-    """Validate all children in one pass, so a changed entry cannot disappear from a folder."""
-    if (node.tag != 'li' or len(node) != 2 or (node.text or '').strip() or (node.tail or '').strip()
+    """Verify the name and structure of a file or folder before adding it to its parent."""
+    if (node.tag != 'li' or _is_hidden(node) or len(node) != 2 or (node.text or '').strip()
             or (node[1].tail or '').strip()):
         raise ValueError('Malformed file list entry')
     marker, value = node
     classes = marker.get('class', '').split()
     if marker.tag == 'a' and 'folder' in classes:
-        name = ''.join(marker.xpath('text()')).strip()
-        if (not name or value.tag != 'ul' or (value.text or '').strip() or (marker.tail or '').strip()
-                or any(child.tag != 'i' or len(child) or (child.text or '').strip() for child in marker)):
+        name = (marker.text or '').strip()
+        if len(marker):
+            icon = marker[0]
+            if (name or len(marker) != 1 or icon.tag != 'i' or len(icon)
+                    or (icon.text or '').strip() or 'fa-file' in icon.get('class', '').split()):
+                raise ValueError('Ambiguous folder name or icon')
+            name = (icon.tail or '').strip()
+        if not name or _is_hidden(marker) or value.tag != 'ul' or (marker.tail or '').strip():
             raise ValueError('Malformed folder')
-        return Directory(name, [_file_entry(child) for child in value])
+        return Directory(name, list(_file_entries(value)))
 
     name = (marker.tail or '').strip()
     size = (value.text or '').strip()
     if (marker.tag != 'i' or 'fa-file' not in classes or len(marker) or (marker.text or '').strip() or not name
+            or 'fa-folder' in classes or 'fa-folder-open' in classes
             or value.tag != 'span' or 'file-size' not in value.get('class', '').split() or len(value)
-            or _has_hidden_content(value) or not size.startswith('(') or not size.endswith(')')):
+            or _is_hidden(value) or not size.startswith('(') or not size.endswith(')')):
         raise ValueError('Malformed file')
     raw = size[1:-1].strip()
     _check_size(raw)
@@ -295,9 +321,10 @@ def _file_list(panel: pq) -> Tuple[Optional[DirectoryTreeNode], Optional[_FileLi
     body = panel.children('.panel-body.torrent-file-list')
     roots = body.children('ul')
     if (text != 'File list' or len(panel.children()) != 2 or len(body) != 1 or _direct_text(body)
-            or len(body.children()) != 1 or len(roots) != 1 or _direct_text(roots) or len(roots[0]) != 1):
+            or len(body.children()) != 1 or len(roots) != 1):
         raise ValueError('Missing or ambiguous file list')
-    return _file_entry(roots[0][0]), None
+    root, = _file_entries(roots[0])  # An empty list or competing roots raise ValueError.
+    return root, None
 
 
 def _decimal(text: str) -> int:
@@ -313,7 +340,7 @@ def _count(cell: pq, *, heading: bool = False) -> Optional[int]:
         raise ValueError('Expected one counter')
     if _has_hidden_content(cell[0]):
         raise ValueError('Hidden counter content')
-    text = ' '.join(part.strip() for part in cell[0].itertext() if part.strip())
+    text = _field_text(cell[0])
     if heading:
         match = re.fullmatch(r'Comments\s*-\s*(.+)', text)
         if not match:
@@ -488,12 +515,33 @@ def _link_path(href: str, url: str) -> Tuple[str, bool]:
     return target.path, local
 
 
+def _address_annotation(text: str) -> bool:
+    """Validate the optional address without forwarding its value in an exception."""
+    try:
+        ip_address(text)
+    except ValueError:
+        # ip_address rejects arbitrary text, including another user name.
+        return False
+    return True
+
+
 def _submitter(content: pq, url: str) -> Tuple[str, Optional[str]]:
     """Read an unlinked name or the text and destination of one profile link."""
-    name = content.text().strip()
+    label = content.text().strip()
     links = content('a')
-    if not name or len(links) > 1 or (links and name != links.text().strip()):
+    name = links.text().strip() if links else label
+    if not name or len(links) > 1:
         raise ValueError('Missing or ambiguous submitter')
+
+    # An owner can see Anonymous (name). The site can append an address even
+    # without a profile. Neither the result nor an error should include it.
+    if not links and re.match(r'Anonymous\s*\(', label):
+        name = 'Anonymous'
+    forms = (name, f'Anonymous ({name})') if links else (name,)
+    if label not in forms:
+        prefix, _, note = label.rpartition('(')
+        if prefix.rstrip() not in forms or not note.endswith(')') or not _address_annotation(note[:-1].strip()):
+            raise ValueError('Ambiguous submitter label')
     if not links:
         return name, None
     path, local = _link_path((links.attr('href') or '').strip(), url)
@@ -708,7 +756,8 @@ class ResourceItem:
     :vartype is_hidden: bool
     :ivar info_hash: The 40 hexadecimal characters identifying the torrent, as displayed.
     :vartype info_hash: str
-    :ivar submitter: The displayed uploader name or anonymous label, which must be nonempty.
+    :ivar submitter: The nonempty uploader name or anonymous label. A linked profile
+        supplies its own name. The client omits address annotations from both forms.
     :vartype submitter: str
     :ivar submitter_url: The absolute profile URL on this site, or ``None`` for an unlinked name.
     :vartype submitter_url: Optional[str]
@@ -1399,8 +1448,10 @@ class BaseClient:
         if len(heading) != 1 or len(titles) != 1 or len(details) != 1:
             raise error('Missing or ambiguous resource heading or body')
         title = _direct_text(titles)
-        if not title:
-            raise error('Missing resource title')
+        # The template can put a textless edit button before the name.
+        if (not title or _direct_text(heading) or _has_hidden_content(titles[0])
+                or any(child.text().strip() for child in titles.children().items())):
+            raise error('Missing or ambiguous resource title')
         is_trusted = panel.has_class('panel-success')
         is_remake = panel.has_class('panel-danger')
         # A hidden torrent only gets a dark gray heading.
@@ -1420,6 +1471,8 @@ class BaseClient:
                 raise error('Unpaired resource labels and values')
 
             for label, content in zip(labels, contents):
+                if _has_hidden_content(label[0]):
+                    raise error('Hidden resource label')
                 label_text = _resource_label(label)
                 key = _RESOURCE_FIELDS.get(label_text)
                 if key is None:
@@ -1449,6 +1502,8 @@ class BaseClient:
                     except ValueError as err:
                         # _submitter rejects conflicting names and invalid profile links.
                         raise error(str(err)) from err
+                elif label_text in {'info_hash', 'file_size'}:
+                    arguments[key] = _field_text(content[0])
                 else:
                     arguments[key] = content.text().strip()
 

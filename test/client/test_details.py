@@ -2,7 +2,7 @@
 import json
 import warnings
 from copy import deepcopy
-from dataclasses import replace
+from dataclasses import asdict, replace
 from typing import Literal, Optional, get_type_hints
 from urllib.parse import parse_qs, urlsplit
 
@@ -16,7 +16,7 @@ from pynyaasi.sukebei import SukebeiClient
 from pynyaasi.utils import create_session
 from test.testings.cassette import cassette_path, make_vcr
 from test.testings.listing import LISTING_HEADER
-from test.testings.local_server import Reply
+from test.testings.local_server import LocalServer, Reply
 
 
 class _Detail:
@@ -50,7 +50,7 @@ class _Detail:
         assert [urlsplit(path).path for path in self.server.requests] == ['/', self.path]
         return hits
 
-    def reject(self):
+    def reject(self, *omitted):
         with warnings.catch_warnings():
             warnings.simplefilter('error', NyaaFormatWarning)
             with pytest.raises(NyaaParseError) as direct:
@@ -61,19 +61,31 @@ class _Detail:
             assert len(self.server.requests) == 2
         for exc, operation, page in [(direct.value, 'get_resource', None), (search.value, 'search', 1)]:
             assert (exc.site, exc.operation, exc.page, exc.resource_id) == (self.server.url, operation, page, self.id)
-            assert self.query not in str(exc)
+            for text in (self.query, *omitted):
+                assert text not in str(exc)
+
+
+@pytest.fixture(scope='module')
+def detail_server():
+    """Reuse only the loopback listener. Each script replaces the replies and clears the request log."""
+    server = LocalServer()
+    server.start()
+    try:
+        yield server
+    finally:
+        server.stop()
 
 
 @pytest.fixture(params=[(NyaaSiClient, 'nyaa'), (SukebeiClient, 'sukebei')], ids=['nyaa', 'sukebei'])
-def detail(request, local_server):
+def detail(request, detail_server):
     client_class, site = request.param
 
     class Client(client_class):
-        __endpoint__ = local_server.url
+        __endpoint__ = detail_server.url
 
     with create_session(retries=0) as session:
         session.trust_env = False
-        yield _Detail(Client(session=session), local_server, site)
+        yield _Detail(Client(session=session), detail_server, site)
 
 
 _NOTICE = """<div class="panel panel-danger">
@@ -128,6 +140,28 @@ class TestDetailPanels:
         detail.comments.addnext(html.fromstring(_NOTICE))
         expected = replace(original, description_md=None)
         assert detail.get() == expected
+
+    def test_title_with_edit_button(self, detail):
+        # The template adds a pencil link before the title when the viewer can edit it.
+        resource = detail.get()
+        hit, = detail.search()
+        title, = detail.metadata.cssselect('.panel-title')
+        button = html.fromstring('<a href="/edit" title="Edit torrent"><i class="fa fa-fw fa-pencil"></i></a>')
+        title.text, button.tail = '', title.text
+        title.append(button)
+        assert detail.get() == resource
+        assert detail.search() == [hit]
+
+    @pytest.mark.parametrize('change', ['extra-text', 'partial-title', 'hidden'])
+    def test_unusable_title(self, detail, change):
+        title, = detail.metadata.cssselect('.panel-title')
+        if change == 'extra-text':
+            title.tail = 'another title'
+        elif change == 'partial-title':
+            title.append(html.fromstring('<span>part of title</span>'))
+        else:
+            title.set('hidden', '')
+        detail.reject()
 
     @pytest.mark.parametrize('field', ['metadata', 'description', 'files'])
     def test_competing_panels(self, detail, field):
@@ -320,6 +354,13 @@ def _information(detail):
     return label, label.getnext()
 
 
+def _set_submitter(detail, markup):
+    value, = detail.metadata.xpath('.//div[text()="Submitter:"]/following-sibling::div[1]')
+    wrapper = html.fragment_fromstring(markup, create_parent=True)
+    value.text = wrapper.text
+    value[:] = list(wrapper)
+
+
 def _check_changes(detail, records, page, fields):
     assert sorted(w.message.field for w in records) == sorted(fields)
     for record in records:
@@ -382,14 +423,57 @@ class TestResourceFields:
         '', '<a>Bob</a>', '<a href="">Bob</a>', '<a href="/user/Bob"></a>',
         '<a href="http://[/">Bob</a>', '<a href="/user/Bob">Bob</a><a href="/user/Alice">Alice</a>',
         '<a href="/user/Bob">Bob</a> Alice', '<a href="/view/123">Bob</a>',
-        '<a href="//example.invalid/user/Bob">Bob</a>',
-    ], ids=['empty', 'no-href', 'empty-href', 'no-text', 'bad-host', 'two-links', 'extra-text', 'resource', 'foreign'])
+        '<a href="//example.invalid/user/Bob">Bob</a>', '<a href="/user/Bob">Bob</a> (Alice)',
+    ], ids=['empty', 'no-href', 'empty-href', 'no-text', 'bad-host', 'two-links', 'extra-text', 'resource',
+            'foreign', 'conflicting-name'])
     def test_ambiguous_submitter(self, detail, markup):
-        value, = detail.metadata.xpath('.//div[text()="Submitter:"]/following-sibling::div[1]')
-        value[:] = []
-        value.text = ''
-        value.extend(html.fragments_fromstring(markup))
+        _set_submitter(detail, markup)
         detail.reject()
+
+    @pytest.mark.parametrize('markup', [
+        'Anonymous (<a href="/user/Bob">Bob</a>)',
+        '<a href="/user/Bob">Bob</a> (192.0.2.1)',
+        'Anonymous (<a href="/user/Bob">Bob</a>) (2001:db8::1)',
+    ], ids=['owner', 'annotated', 'annotated-owner'])
+    def test_annotated_profile(self, detail, markup):
+        # Simulate the privileged template without credentials or personal data.
+        resource = detail.get()
+        hit, = detail.search()
+        _set_submitter(detail, markup)
+        assert detail.get() == replace(resource, submitter='Bob', submitter_url=detail.server.url + '/user/Bob')
+        assert detail.search() == [hit]
+
+    def test_hidden_label(self, detail):
+        label, _ = _information(detail)
+        label.set('class', 'col-md-1 hidden')
+        detail.reject()
+
+    @pytest.mark.parametrize('name', ['Anonymous', 'Unlinked name', 'Name (alias)'])
+    def test_unlinked_submitter(self, detail, name):
+        resource = detail.get()
+        hit, = detail.search()
+        _set_submitter(detail, name)
+        assert detail.get() == replace(resource, submitter=name, submitter_url=None)
+        assert detail.search() == [hit]
+
+    @pytest.mark.parametrize('separator', [' ', '', '&nbsp;', '&#8239;', '<br>', '<!-- layout -->'],
+                             ids=['space', 'adjacent', 'nbsp', 'narrow-space', 'break', 'comment'])
+    @pytest.mark.parametrize('address', ['192.0.2.7', '2001:db8::7'], ids=['ipv4', 'ipv6'])
+    def test_address_separator(self, detail, separator, address):
+        resource = detail.get()
+        hit, = detail.search()
+        _set_submitter(detail, f'Anonymous{separator}({address})')
+        item = detail.get()
+        assert item == replace(resource, submitter='Anonymous', submitter_url=None)
+        assert address not in repr(item)
+        assert asdict(item)['submitter'] == 'Anonymous'
+        assert detail.search() == [hit]
+
+    @pytest.mark.parametrize('text', ['Anonymous (192.0.2.7 extra)', 'Anonymous&nbsp;(192.0.2.7'],
+                             ids=['extra-text', 'missing-bracket'])
+    def test_malformed_annotation_is_not_reported(self, detail, text):
+        _set_submitter(detail, text)
+        detail.reject('192.0.2.7')
 
     @pytest.mark.parametrize('label', ['Submitter', 'File size', 'Info hash'])
     def test_hidden_required_value(self, detail, label):
@@ -400,11 +484,17 @@ class TestResourceFields:
         value[0].text = original
         detail.reject()
 
+    @pytest.mark.parametrize('label', ['File size', 'Info hash'])
+    def test_split_identity_or_size(self, detail, label):
+        value, = detail.metadata.xpath(f'.//div[text()="{label}:"]/following-sibling::div[1]')
+        text = '23 MiB' if label == 'File size' else value.text_content().strip()
+        value.text = text[0]
+        value[:] = [html.fromstring(f'<span>{text[1:]}</span>')]
+        detail.reject()
+
     @pytest.mark.parametrize('target', ['/user/Bob', '../user/Bob', '{site}/user/Bob'])
     def test_submitter_profile(self, detail, target):
-        value, = detail.metadata.xpath('.//div[text()="Submitter:"]/following-sibling::div[1]')
-        value[:] = [html.fromstring(f'<a href="{target.format(site=detail.server.url)}">Bob</a>')]
-        value.text = ''
+        _set_submitter(detail, f'<a href="{target.format(site=detail.server.url)}">Bob</a>')
         resource = detail.get()
         assert resource.submitter == 'Bob'
         assert resource.submitter_url == detail.server.url + '/user/Bob'
@@ -582,7 +672,8 @@ class TestFileListStates:
         'blank-folder', 'orphan-folder', 'ambiguous-folder', 'missing-child', 'extra-child',
         'unknown-child', 'nested-list-text', 'duplicate-size', 'nested-size', 'duplicate-icon',
         'directory-and-file', 'name-in-tag', 'empty-name', 'trailing-text', 'junk-after-size',
-        'folder-icon-text', 'file-icon-text', 'invisible-size', 'hidden-size',
+        'folder-icon-text', 'file-icon-text', 'invisible-size', 'hidden-size', 'duplicate-folder-icon',
+        'conflicting-icons', 'file-icon-on-folder', 'hidden-entry', 'hidden-folder', 'split-folder', 'text-after-comment',
     ])
     def test_broken_entry(self, detail, change):
         root, = detail.files.cssselect('.torrent-file-list > ul > li')
@@ -624,6 +715,25 @@ class TestFileListStates:
             size.tag = 'script'
         elif change == 'hidden-size':
             size.set('style', 'display: none')
+        elif change == 'duplicate-folder-icon':
+            folder.append(deepcopy(folder[0]))
+        elif change == 'conflicting-icons':
+            icon.set('class', 'fa fa-folder fa-file')
+        elif change == 'file-icon-on-folder':
+            folder[0].set('class', 'fa fa-file')
+        elif change == 'hidden-entry':
+            extra = deepcopy(file)
+            extra[0].tail = 'extra'
+            extra.set('style', 'display: none')
+            children.append(extra)
+        elif change == 'hidden-folder':
+            folder.set('hidden', '')
+        elif change == 'split-folder':
+            folder.text = 'prefix'
+        elif change == 'text-after-comment':
+            comment = html.HtmlComment('layout')
+            comment.tail = 'missing entry'
+            children.insert(0, comment)
         elif change == 'trailing-text':
             size.tail = 'another name'
         else:
@@ -642,6 +752,24 @@ class TestFileListStates:
         value, = detail.metadata.xpath('.//div[text()="File size:"]/following-sibling::div[1]')
         value.text = bad_size
         detail.reject()
+
+    @pytest.mark.parametrize('position', ['collapsed', 'inside', 'outside', 'plain-name'])
+    def test_collapsed_folder_and_comments(self, detail, position):
+        original = detail.get()
+        hit, = detail.search()
+        entries, = detail.files.cssselect('.torrent-file-list > ul')
+        children = entries[0][1]
+        children.set('style', 'display: none')
+        if position == 'inside':
+            children.insert(0, html.HtmlComment('layout'))
+        elif position == 'outside':
+            entries.append(html.HtmlComment('layout'))
+        elif position == 'plain-name':
+            name = entries[0][0]
+            name.text = name[0].tail
+            name[:] = []
+        assert detail.get() == original
+        assert detail.search() == [hit]
 
     def test_nested_empty_folder_and_small_file(self, detail):
         root, = detail.files.cssselect('.torrent-file-list > ul > li')

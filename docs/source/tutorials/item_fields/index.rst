@@ -110,7 +110,10 @@ Submitters and download links
 
 A submitter can be plain text, such as an anonymous label, or a link to a
 profile on the same site. In the first case ``submitter_url`` is ``None``.
-An empty name, competing profiles or a broken profile link raises
+When a signed-in viewer sees an annotated profile, ``submitter`` contains the
+linked name alone. The client leaves out address annotations, including
+those following an unlinked ``Anonymous`` label. An empty name, competing
+profiles or a broken link raises
 :class:`~pynyaasi.client.client.NyaaParseError`.
 
 Both clients verify that a download points to the same site and the requested
@@ -200,7 +203,9 @@ this last argument, which defaults to ``None``.
 
 A normal heading with no file list, contradictory messages or damaged entries
 raise :class:`~pynyaasi.client.client.NyaaParseError` during the lookup. File
-counts alone cannot establish that the site withheld a list.
+counts alone cannot establish that the site withheld a list. Collapsing a
+folder leaves its children in the tree. A hidden entry or a file name split
+across competing markers makes the list ambiguous.
 
 .. code-block:: python
 
