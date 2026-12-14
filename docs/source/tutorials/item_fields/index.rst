@@ -5,6 +5,42 @@ A search or category listing yields :class:`~pynyaasi.client.client.ListItem` ob
 A detail lookup returns a :class:`~pynyaasi.client.client.ResourceItem` with the
 description, uploader and file list when available.
 
+.. _utc-upload-times:
+
+Upload times in UTC
+-------------------
+
+Use ``item.datetime`` for local display and ``item.time`` for the same value as an
+ISO 8601 string. To store a consistent datetime across hosts, read
+:attr:`~pynyaasi.client.client.ListItem.datetime_utc` or
+:attr:`~pynyaasi.client.client.ResourceItem.datetime_utc`. Both read-only properties
+convert the Unix seconds in ``timestamp`` directly to UTC.
+
+When daylight saving time ends, a local clock can show the same time twice.
+For example, New York saw 01:30 twice on November 3, 2024. Subtract the UTC
+values to measure the hour between those uploads.
+
+.. doctest::
+
+    >>> from dataclasses import replace
+    >>> from pynyaasi.client import ListItem
+    >>> from pynyaasi.nyaasi import CategoryType
+    >>> item = ListItem(
+    ...     id=1, category=CategoryType.ANIME_RAW, comments=0, title='Example',
+    ...     url='https://nyaa.si/view/1', torrent_download_url=None,
+    ...     magnet_url='magnet:?xt=urn:btih:' + '0' * 40, size_raw='1 MiB',
+    ...     timestamp=1676778484, seeders=1, leechers=0, downloads=0,
+    ...     is_trusted=False, is_remake=False, is_hidden=False,
+    ... )
+    >>> item.datetime_utc.isoformat()
+    '2023-02-19T03:48:04+00:00'
+    >>> first = replace(item, timestamp=1730611800)
+    >>> second = replace(item, timestamp=1730615400)
+    >>> first.datetime_utc.isoformat(), second.datetime_utc.isoformat()
+    ('2024-11-03T05:30:00+00:00', '2024-11-03T06:30:00+00:00')
+    >>> (second.datetime_utc - first.datetime_utc).total_seconds()
+    3600.0
+
 .. _category-codes:
 
 Category codes and warnings

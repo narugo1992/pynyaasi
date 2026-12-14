@@ -8,7 +8,7 @@ leechers, downloads, comments) and the order of equal values, is therefore check
 import re
 import time
 import warnings
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import List
 
 from pynyaasi.client import SortBy, Order
@@ -31,9 +31,13 @@ def _check_upload_time(item):
     with warnings.catch_warnings():
         warnings.simplefilter('error', DeprecationWarning)
         value = item.datetime
+        utc = item.datetime_utc
         text = item.time
     assert value.utcoffset() is not None
     assert value.timestamp() == item.timestamp
+    assert utc.tzinfo is timezone.utc
+    assert utc.timestamp() == item.timestamp
+    assert utc == value.astimezone(timezone.utc)
     assert text == value.isoformat()
     assert datetime.fromisoformat(text).timestamp() == item.timestamp
 

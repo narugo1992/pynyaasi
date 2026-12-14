@@ -30,6 +30,7 @@ nyaa.si
     print(resource.id)  # 1639366
     print(resource.title)  # [AI-Raws] 炎炎ノ消防隊 / Fire Force S1 BDRip 1080p MKV
     print(resource.time)  # 2023-02-19T03:48:04+00:00 on a host set to UTC
+    print(resource.datetime_utc.isoformat())  # 2023-02-19T03:48:04+00:00 on every host
     print(resource.is_trusted)  # False
     print(resource.is_remake)  # False
     print(resource.torrent_download_url)  # https://nyaa.si/download/1639366.torrent
@@ -49,8 +50,10 @@ On both sites, list and detail items store the upload instant in ``timestamp`` a
 seconds. The ``datetime`` property uses the host's local time zone, including the UTC
 offset at the time of the upload. The ``time`` property returns ``datetime.isoformat()``.
 For example, ``1676778484`` appears as ``2023-02-19T03:48:04+00:00`` in UTC and
-``2023-02-19T11:48:04+08:00`` in Asia/Shanghai. Use ``timestamp`` to compare upload
-times across machines or across a daylight saving transition.
+``2023-02-19T11:48:04+08:00`` in Asia/Shanghai.
+
+Starting with 0.3.0, read ``datetime_utc`` for a timezone-aware UTC datetime on any host.
+Use it or ``timestamp`` to :ref:`compare uploads across a clock change <utc-upload-times>`.
 
 sukebei.nyaa.si
 -------------------
