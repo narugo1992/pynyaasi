@@ -1,5 +1,4 @@
 import threading
-import time
 
 import pytest
 import requests
@@ -58,17 +57,34 @@ class TestClientNetwork:
             client.get_resource(1)
         assert [timeout for _, _, timeout in log] == [7, 7]
 
-    def test_a_stalled_site_times_out(self, local_server):
-        session = create_session()
-        session.trust_env = False
-        client = _local_client(local_server.url)(session=session, timeout=0.3)
-        local_server.script(Reply(delay=3))
-        start = time.monotonic()
-        with pytest.raises(requests.Timeout):
-            client.get_resource(1)
-        # a read timeout is not retried, it would multiply the wait
-        assert time.monotonic() - start < 2
+    # Even for ignored hosts VCR reads the body before Requests sees the headers.
+    @pytest.mark.parametrize('nyaa_record_mode', ['live'], ids=['loopback'])
+    @pytest.mark.parametrize('client_class', [NyaaSiClient, SukebeiClient])
+    @pytest.mark.parametrize('lookup', [
+        pytest.param(lambda client: list(client.iter_items_by_page()), id='listing'),
+        pytest.param(lambda client: client.get_resource(1), id='detail'),
+    ])
+    @pytest.mark.parametrize('reply, error, statuses', [
+        pytest.param(Reply(delay=3), requests.ReadTimeout, [], id='waiting-for-headers'),
+        pytest.param(Reply(body_delay=3), requests.ConnectionError, [200], id='reading-body'),
+    ])
+    def test_read_timeout_is_not_retried(self, local_server, client_class, lookup, reply, error, statuses):
+        local_server.script(reply)
+        received = []
+        with create_session() as session:
+            session.trust_env = False
+            # Keep the real retry adapter, but only allow this server's URLs.
+            adapter = session.get_adapter(local_server.url)
+            session.adapters.clear()
+            session.mount(local_server.url + '/', adapter)
+            session.hooks['response'].append(lambda response, **kwargs: received.append(response.status_code))
+            client = _local_client(local_server.url, client_class)(session=session, timeout=(5, 0.3))
+            with pytest.raises((requests.Timeout, requests.ConnectionError)) as caught:
+                lookup(client)
         assert len(local_server.requests) == 1
+        assert received == statuses
+        # ConnectTimeout inherits from both exceptions but would indicate a different failure.
+        assert type(caught.value) is error
 
     def test_one_session_per_thread(self, local_server, log):
         client = _local_client(local_server.url)()

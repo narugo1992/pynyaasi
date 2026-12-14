@@ -15,8 +15,8 @@ from urllib3.util.retry import Retry
 
 BACKEND_FACTORY_T = Callable[[], requests.Session]
 
-#: The timeout of every request of the clients by default, in seconds: 10 to connect, 30 to wait for the answer.
-#: It is the ``timeout`` of :mod:`requests`, see :class:`pynyaasi.client.client.BaseClient`.
+#: The default ``(connect, read)`` timeouts in seconds for :class:`pynyaasi.client.client.BaseClient`.
+#: The read timeout limits each wait for data, so the entire response can take longer.
 DEFAULT_TIMEOUT = (10.0, 30.0)
 
 #: HTTP status codes explicitly eligible for retries. The client handles page-limit 403s separately.
@@ -56,8 +56,11 @@ def create_session(retries: int = 3, backoff_factor: float = 1.0, max_retry_afte
     When status retries run out, the client calls :meth:`requests.Response.raise_for_status`
     on the last response and propagates :class:`requests.HTTPError`.
 
-    A read timeout is **not** retried: a site which does not answer would multiply the wait by the number of retries.
-    It is raised as :class:`requests.Timeout`.
+    A read timeout does not trigger a retry. If the wait for response headers
+    times out, Requests raises ``requests.ReadTimeout``, a subclass of :exc:`requests.Timeout`.
+    A timeout while reading the body of a successful response raises
+    :exc:`requests.ConnectionError`, which can also indicate other connection failures.
+    See :ref:`how to handle both exceptions <client-read-timeouts>`.
 
     :param retries: How many times a request is sent again, defaults to ``3``. ``0`` disables the retries.
     :type retries: int, optional

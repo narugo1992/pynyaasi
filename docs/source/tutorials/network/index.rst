@@ -4,11 +4,14 @@ Timeouts, retries and threads
 The sites are slow now and then, they refuse a client which asks too fast, and a connection may stall. ``pynyaasi``
 deals with this by default, and every part of it can be changed.
 
+.. _client-read-timeouts:
+
 Timeouts
 --------
 
-Every request of a client has a timeout, :data:`pynyaasi.utils.session.DEFAULT_TIMEOUT`: 10 seconds to connect and 30 seconds
-to wait for the answer. A site which does not answer raises :class:`requests.Timeout` instead of blocking forever.
+Both clients use :data:`pynyaasi.utils.session.DEFAULT_TIMEOUT` unless you supply
+a timeout. The default allows 10 seconds to connect and 30 seconds between reads.
+A response can take longer overall if the server keeps sending data.
 
 Pass one number for both limits, a pair for separate limits or ``None`` to disable them.
 
@@ -24,13 +27,38 @@ Pass one number for both limits, a pair for separate limits or ``None`` to disab
     >>> NyaaSiClient(timeout=None).timeout is None
     True
 
+With the default session, the same rules apply to listings and detail pages.
+
+* A timeout waiting for response headers raises ``requests.ReadTimeout``,
+  a subclass of :exc:`requests.Timeout`.
+* After Requests receives the HTTP 200 headers, a timeout waiting for the first
+  or a later byte of the body raises :exc:`requests.ConnectionError`. Catching
+  only ``requests.Timeout`` misses this case.
+
+Catch both exceptions if you want to report a failed lookup. A connection error can
+also mean that the server closed the connection. For a listing, consume the iterator
+inside the ``try`` block so the handler covers the request.
+
+.. code-block:: python
+
+    import requests
+    from pynyaasi.nyaasi import NyaaSiClient
+
+    client = NyaaSiClient(timeout=(5, 10))
+    try:
+        rows = list(client.iter_items_by_page('fire force'))
+    except (requests.Timeout, requests.ConnectionError) as error:
+        print(f"Could not fetch the page ({type(error).__name__})")
+    else:
+        print(f"Found {len(rows)} items on this page")
+
 Retries
 -------
 
 The sessions which the clients use by default come from :func:`pynyaasi.utils.session.create_session`. A request is sent again,
 up to 3 times, when
 
-* the connection fails (refused, reset, DNS, connect timeout);
+* the client cannot establish a connection, or
 * the site answers ``429 Too Many Requests``, ``500``, ``502``, ``503`` or ``504``.
 
 Before each retry the session waits for what the ``Retry-After`` header of the answer asks, 60 seconds at most, or
@@ -42,7 +70,7 @@ Not retried:
 * ``403`` and ``404``. The client raises :class:`requests.HTTPError` for these responses.
   The one exception is a 403 with the site's page-limit message during automatic
   pagination (see :ref:`site limits <site-limits>`).
-* a read timeout. A site which does not answer would make the wait four times longer.
+* a read timeout, whether waiting for headers or reading the body.
 
 The retries are set with :func:`pynyaasi.utils.session.configure_http_backend` for
 clients without an explicit session. An existing client picks up the new factory
