@@ -104,6 +104,11 @@ test alone would hide a single-file upload.
     >>> len(folder), folder[0].name, folder[0].size.raw
     (1, 'readme.txt', '1 Byte')
 
+When you build a :class:`~pynyaasi.client.directory.Directory` yourself, it
+copies the list of children and keeps the same child objects. You can reuse
+the list without changing a directory that is already a dictionary key.
+To include later edits, construct a new directory from the updated list.
+
 Hidden torrents
 --------------------------
 

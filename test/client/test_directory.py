@@ -7,6 +7,62 @@ from pynyaasi.client.directory import Directory, File
 
 @pytest.mark.unittest
 class TestClientDirectory:
+    @pytest.mark.parametrize('edit', ['append', 'replace', 'reverse', 'clear'])
+    def test_directory_keeps_original_children(self, edit):
+        children = [File('a', '1 Byte'), File('b', '2 Bytes')]
+        folder = Directory('sub', children)
+        equal = Directory('sub', [File('a', '1 Byte'), File('b', '2 Bytes')])
+        parent = Directory('root', [folder])
+        pairs = [(folder, equal), (parent, Directory('root', [equal]))]
+        original_hashes = {node: hash(node) for node, _ in pairs}
+        members = set(original_hashes)
+
+        if edit == 'append':
+            children.append(File('c', '3 Bytes'))
+        elif edit == 'replace':
+            children[0] = File('z', '7 Bytes')
+        elif edit == 'reverse':
+            children.reverse()
+        else:
+            children.clear()
+
+        assert [child.name for child in folder] == ['a', 'b']
+        assert len(folder) == 2
+        assert len(parent) == 1
+        for node, peer in pairs:
+            assert node == peer
+            assert hash(node) == hash(peer)
+            assert original_hashes[node] == original_hashes[peer] == hash(node)
+            assert node in members and peer in members
+            assert node.size.bytes == 3
+            assert str(node) == str(peer)
+            assert repr(node) == repr(peer)
+
+    def test_empty_directory_stays_empty_when_input_grows(self):
+        children = []
+        folder = Directory('empty', children)
+        children.append(File('a', '1 Byte'))
+        assert len(folder) == 0
+        assert folder.size.bytes == 0
+
+    def test_directory_slices_are_independent(self):
+        a, b, c = File('a', '1 Byte'), File('b', '2 Bytes'), File('c', '3 Bytes')
+        folder = Directory('root', [a, b, c])
+        assert folder[-1] is c
+        assert folder[::-1] == [c, b, a]
+        assert folder[::2] == [a, c]
+        assert folder[3:] == []
+        first, second = folder[:], folder[:]
+        assert isinstance(first, list)
+        first.clear()
+        assert second == list(folder) == [a, b, c]
+        with pytest.raises(IndexError):
+            folder[-4]
+        with pytest.raises(TypeError):
+            folder['a']
+        with pytest.raises(ValueError):
+            folder[::0]
+
     def test_displayed_folder_size_can_round_the_sum(self):
         folder = Directory('folder', [File('a', '1024 Bytes'), File('b', '513 Bytes')])
         assert [file.size.bytes for file in folder] == [1024, 513]
