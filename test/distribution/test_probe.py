@@ -48,3 +48,48 @@ def test_probe_rejects_broken_imports(tmp_path, initialization, expected):
     )
     assert result.returncode != 0, result.stdout
     assert expected in result.stderr, result.stderr
+
+
+@pytest.mark.unittest
+@pytest.mark.parametrize('failure', ['shadowed metadata', 'threaded lookup', 'caught lookup'])
+def test_probe_rejects_hidden_failures(tmp_path, failure):
+    from pynyaasi.config.meta import __VERSION__
+    from tools.verify_distributions import create_environment
+
+    python = create_environment(tmp_path / 'consumer')
+    site = Path(subprocess.check_output(
+        [str(python), '-I', '-c', 'import sysconfig; print(sysconfig.get_path("purelib"))'], text=True,
+    ).strip())
+    root = Path(__file__).resolve().parents[2]
+    package = site / 'pynyaasi'
+    shutil.copytree(root / 'pynyaasi', package, ignore=shutil.ignore_patterns('__pycache__'))
+    info = site / f'pynyaasi-{__VERSION__}.dist-info'
+    info.mkdir()
+    (info / 'METADATA').write_text(
+        f'Name: pynyaasi\nVersion: {__VERSION__}\nRequires-Python: >=3.8\n', encoding='utf-8',
+    )
+    shadow = tmp_path / 'external'
+    expected = 'socket.getaddrinfo'
+    lookup = 'socket.getaddrinfo("127.0.0.1", 80, flags=socket.AI_NUMERICHOST)'
+    if failure == 'shadowed metadata':
+        shutil.copytree(info, shadow / info.name)
+        expected = 'metadata came from'
+    elif failure == 'threaded lookup':
+        (package / '__init__.py').write_text(
+            f'import socket, threading\nt = threading.Thread(target=lambda: {lookup})\nt.start()\nt.join()\n',
+            encoding='utf-8',
+        )
+    else:
+        (package / '__init__.py').write_text(
+            f'import socket\ntry:\n    {lookup}\nexcept SystemExit:\n    pass\n', encoding='utf-8',
+        )
+    # Keep the real test dependencies behind the consumer and the metadata-only directory.
+    result = subprocess.run(
+        [str(python), '-I', '-c',
+         'import runpy, sys; sys.path.insert(0, sys.argv[1]); sys.path.extend(sys.argv[3:]); '
+         'runpy.run_path(sys.argv[2], run_name="__main__")',
+         str(shadow), str(root / 'tools' / 'installed_probe.py'), *sys.path],
+        cwd=tmp_path, capture_output=True, text=True,
+    )
+    assert result.returncode != 0, result.stdout
+    assert expected in result.stderr, result.stderr

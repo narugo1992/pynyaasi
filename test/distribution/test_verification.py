@@ -2,6 +2,7 @@
 
 import hashlib
 import subprocess
+import sys
 from zipfile import ZipFile
 
 import pytest
@@ -35,6 +36,18 @@ def test_missing_archive(tmp_path, archives):
 
 
 @pytest.mark.unittest
+def test_report_both_unreadable_archives(tmp_path, archives):
+    pytest.importorskip('pip', minversion='23.0')
+    wheel, sdist = archives
+    result = subprocess.run(
+        [sys.executable, '-I', str(dist.ROOT / 'tools/verify_distributions.py'), '--dist-dir', str(tmp_path)],
+        cwd=tmp_path, capture_output=True, text=True,
+    )
+    assert result.returncode != 0
+    assert f'Failed distribution checks: {wheel.name}, {sdist.name}' in result.stderr, result.stderr
+
+
+@pytest.mark.unittest
 @pytest.mark.parametrize('filename', ['pynyaasi-99.0.tar.gz', 'another-1.0.tar.gz'])
 def test_wrong_distribution(tmp_path, archives, filename):
     archives[1].rename(tmp_path / filename)
@@ -51,11 +64,13 @@ def test_installation_report_identifies_the_local_archive(archives):
                           {'metadata': {'name': 'pynyaasi'}, 'download_info': info}]}
     dist.verify_download(wheel, report)
     sdist.write_bytes(wheel.read_bytes())
-    with pytest.raises(ValueError, match='archive'):
+    with pytest.raises(ValueError, match='archive') as wrong_path:
         dist.verify_download(sdist, report)
+    assert wheel.as_uri() in str(wrong_path.value)
     wheel.write_bytes(b'second build')
-    with pytest.raises(ValueError, match='archive'):
+    with pytest.raises(ValueError, match='archive') as wrong_digest:
         dist.verify_download(wheel, report)
+    assert info['archive_info']['hashes']['sha256'] in str(wrong_digest.value)
 
 
 @pytest.mark.unittest

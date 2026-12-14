@@ -12,6 +12,7 @@ import re
 import runpy
 import subprocess
 import sys
+import traceback
 import venv
 from collections import Counter
 from pathlib import Path
@@ -80,7 +81,7 @@ def verify_download(archive: Path, report: Mapping[str, Any]) -> None:
                if entry['metadata']['name'] == 'pynyaasi']
     digest = 'sha256=' + hashlib.sha256(archive.read_bytes()).hexdigest()
     if sources != [(archive.as_uri(), digest)]:
-        raise ValueError(f'pip did not install the expected archive {archive} ({digest})')
+        raise ValueError(f'Expected archive {archive} ({digest}), pip reported {sources}')
 
 
 def verify_sources(source: Path, origins: Mapping[str, str]) -> None:
@@ -266,27 +267,39 @@ def _check_rejections(archives, directory, floor, pin):
         print(f'{archive.name}: rejected urllib3=={pin} (requires >={floor})', flush=True)
 
 
+def _check_install(archive, pins, requirements):
+    print(f'Python {sys.version.split()[0]}: {archive.name} with {pins or "default dependencies"}', flush=True)
+    with TemporaryDirectory() as work:
+        python = install_artifact(archive, Path(work) / 'env', pins)
+        outside = Path(work) / 'consumer'
+        outside.mkdir()
+        probe = ROOT / 'tools' / 'installed_probe.py'
+        report = json.loads(subprocess.check_output([str(python), '-I', str(probe)], cwd=outside))
+        verify_metadata(report, VERSION, requirements, pins)
+        verify_sources(ROOT / 'pynyaasi', report['origins'])
+        print(f'{archive.name}: {report["version"]}, {len(report["origins"])} modules, '
+              f'requests {report["requests"]}, urllib3 {report["urllib3"]}, '
+              f'{report["sessions"]}', flush=True)
+
+
 def _main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--dist-dir', type=Path, default=Path('dist'))
     archives = artifacts(parser.parse_args().dist_dir)
     requirements = (ROOT / 'requirements.txt').read_text(encoding='utf-8').splitlines()
-    probe = ROOT / 'tools' / 'installed_probe.py'
     floor, rejected = urllib3_bounds(sys.version_info[:2])
 
+    failed = []
     for archive in archives:
-        for pins in ((), (REQUESTS_PIN, f'urllib3=={floor}')):
-            print(f'Python {sys.version.split()[0]}: {archive.name} with {pins or "default dependencies"}', flush=True)
-            with TemporaryDirectory() as work:
-                python = install_artifact(archive, Path(work) / 'env', pins)
-                outside = Path(work) / 'consumer'
-                outside.mkdir()
-                report = json.loads(subprocess.check_output([str(python), '-I', str(probe)], cwd=outside))
-                verify_metadata(report, VERSION, requirements, pins)
-                verify_sources(ROOT / 'pynyaasi', report['origins'])
-                print(f'{archive.name}: {report["version"]}, {len(report["origins"])} modules, '
-                      f'requests {report["requests"]}, urllib3 {report["urllib3"]}, '
-                      f'{report["sessions"]}', flush=True)
+        try:
+            _check_install(archive, (), requirements)
+            _check_install(archive, (REQUESTS_PIN, f'urllib3=={floor}'), requirements)
+        except (subprocess.CalledProcessError, ValueError):
+            # Keep the pip, probe or validation error and still check the other format.
+            traceback.print_exc()
+            failed.append(archive.name)
+    if failed:
+        raise SystemExit(f'Failed distribution checks: {", ".join(failed)}')
 
     with TemporaryDirectory() as work:
         for pin in rejected:

@@ -48,7 +48,7 @@ def inspect_install() -> Dict[str, Any]:
     :rtype: dict
     :raises ImportError: A client or runtime dependency is missing.
     :raises TypeError: A default backend failed to provide a Requests session.
-    :raises ValueError: An imported module came from outside this environment.
+    :raises ValueError: A module or its distribution metadata came from another installation.
 
     Example for a clean installation::
 
@@ -73,6 +73,10 @@ def inspect_install() -> Dict[str, Any]:
     verify_origins(paths, [Path(sys.prefix)])
     verify_origins(paths, [Path(sysconfig.get_path(key)) for key in ('purelib', 'platlib')])
     dist = metadata.distribution('pynyaasi')
+    # An earlier sys.path entry can provide only .dist-info and no code.
+    location = dist.locate_file('pynyaasi/__init__.py').resolve()
+    if location != paths['pynyaasi'].resolve():
+        raise ValueError(f'pynyaasi metadata came from {location.parent.parent}, imported {paths["pynyaasi"]}')
     return {
         'name': dist.metadata['Name'], 'version': dist.version, 'module_version': __VERSION__,
         'requires_python': dist.metadata['Requires-Python'], 'requires_dist': dist.requires,
@@ -82,14 +86,22 @@ def inspect_install() -> Dict[str, Any]:
     }
 
 
+_blocked = []
+
+
 def _offline(event, args):
     if event in {'socket.connect', 'socket.sendto', 'socket.sendmsg', 'socket.getaddrinfo',
                  'socket.getnameinfo', 'socket.gethostbyname', 'socket.gethostbyaddr'}:
-        # Stop this one-shot process even if a library would swallow a network error.
-        raise SystemExit(f'Unexpected network access during client initialization: {event}')
+        # SystemExit in a worker thread stops only that thread. Preserve the
+        # attempt for the main thread even if initialization returns normally.
+        _blocked.append(f'Unexpected network access during client initialization: {event}')
+        raise SystemExit(_blocked[-1])
 
 
 if __name__ == '__main__':
     _offline.__cantrace__ = True
     sys.addaudithook(_offline)
-    print(json.dumps(inspect_install()))
+    report = inspect_install()
+    if _blocked:
+        raise SystemExit(_blocked[0])
+    print(json.dumps(report))
