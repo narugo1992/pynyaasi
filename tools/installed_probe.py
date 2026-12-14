@@ -76,6 +76,7 @@ def inspect_install() -> Dict[str, Any]:
     return {
         'name': dist.metadata['Name'], 'version': dist.version, 'module_version': __VERSION__,
         'requires_python': dist.metadata['Requires-Python'], 'requires_dist': dist.requires,
+        'extras': dist.metadata.get_all('Provides-Extra', []),
         'requests': metadata.version('requests'), 'urllib3': metadata.version('urllib3'),
         'sessions': sessions, 'origins': {name: str(path.resolve()) for name, path in paths.items()},
     }

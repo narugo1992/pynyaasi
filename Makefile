@@ -1,4 +1,4 @@
-.PHONY: docs test unittest doctest docs_doctest record live package clean sync rst_auto
+.PHONY: docs test unittest doctest docs_doctest record live package check_dist clean sync rst_auto
 
 PYTHON := $(shell which python)
 
@@ -24,7 +24,12 @@ PYTHON_NONM_FILES := $(shell find ${PYTHON_CODE_DIR} -name "__init__.py" 2>/dev/
 RST_NONM_FILES    := $(foreach file,${PYTHON_NONM_FILES},$(patsubst %/__init__.py,%/index.rst,$(patsubst ${PYTHON_CODE_DIR}/%,${RST_DOC_DIR}/%,$(patsubst ${PYTHON_CODE_DIR}/__init__.py,${RST_DOC_DIR}/index.rst,${file}))))
 
 package:
-	$(PYTHON) -m build --sdist --wheel --outdir ${DIST_DIR}
+	"$(PYTHON)" -m build --sdist --wheel --outdir "$(DIST_DIR)"
+
+# Check exactly the downloaded or locally built pair without rebuilding it.
+check_dist:
+	"$(PYTHON)" -I tools/verify_distributions.py --dist-dir "$(DIST_DIR)"
+
 clean:
 	rm -rf ${DIST_DIR} ${BUILD_DIR} *.egg-info
 

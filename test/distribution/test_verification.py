@@ -59,6 +59,56 @@ def test_installation_report_identifies_the_local_archive(archives):
 
 
 @pytest.mark.unittest
+def test_legacy_pip_digest_is_verified(archives):
+    wheel, _ = archives
+    sha = hashlib.sha256(b'').hexdigest()
+    archive_info = {'hash': 'sha256=' + sha}
+    info = {'url': wheel.as_uri(), 'archive_info': archive_info}
+    report = {'install': [{'metadata': {'name': 'pynyaasi'}, 'download_info': info}]}
+    dist.verify_download(wheel, report)
+    archive_info['hash'] = 'md5=' + sha
+    with pytest.raises(ValueError, match='archive'):
+        dist.verify_download(wheel, report)
+    archive_info.update(hash='sha256=' + sha, hashes={'sha256': '0' * 64})
+    with pytest.raises(ValueError, match='archive'):
+        dist.verify_download(wheel, report)
+
+
+@pytest.mark.unittest
+def test_same_version_still_needs_the_current_sources(tmp_path):
+    source = tmp_path / 'checkout' / 'pynyaasi'
+    installed = tmp_path / 'site-packages' / 'pynyaasi'
+    for root in (source, installed):
+        (root / 'client').mkdir(parents=True)
+        (root / '__init__.py').touch()
+        (root / 'client' / 'size.py').write_text('value = 1', encoding='utf-8')
+    origins = {'pynyaasi': str(installed / '__init__.py')}
+    dist.verify_sources(source, origins)
+
+    # Even modules not loaded during session creation belong to the same build.
+    module = installed / 'client' / 'size.py'
+    module.write_text('value = 2', encoding='utf-8')
+    with pytest.raises(ValueError, match='size.py'):
+        dist.verify_sources(source, origins)
+    module.unlink()
+    with pytest.raises(ValueError, match='size.py'):
+        dist.verify_sources(source, origins)
+    (source / 'client' / 'size.py').unlink()
+    module.touch()
+    with pytest.raises(ValueError, match='size.py'):
+        dist.verify_sources(source, origins)
+
+
+@pytest.mark.unittest
+def test_reject_mixed_package_paths(tmp_path):
+    (tmp_path / '__init__.py').touch()
+    origins = {'pynyaasi': str(tmp_path / '__init__.py'),
+               'pynyaasi.utils.session': str(tmp_path / 'other' / 'session.py')}
+    with pytest.raises(ValueError, match='pynyaasi.utils.session'):
+        dist.verify_sources(tmp_path, origins)
+
+
+@pytest.mark.unittest
 def test_empty_consumer_can_start(tmp_path):
     # The current Python may itself be a venv using a relocatable interpreter.
     target = tmp_path / 'empty consumer'
@@ -107,6 +157,7 @@ def metadata_case():
     report = {
         'name': 'pynyaasi', 'version': '1.2.3', 'module_version': '1.2.3', 'requires_python': '>=3.8',
         'requires_dist': requirements[::-1] + ['pytest>=8; extra == "test"'],
+        'extras': ['test'],
         'requests': '2.31.0', 'urllib3': '1.26.5',
     }
     return report, requirements
@@ -121,6 +172,24 @@ def test_direct_dependency(metadata_case):
         dist.verify_metadata(missing, '1.2.3', expected)
     with pytest.raises(ValueError, match='lxml'):
         dist.verify_metadata(missing, '1.2.3', [s for s in expected if s != 'lxml'])
+
+
+@pytest.mark.unittest
+def test_changed_marker_on_another_platform(metadata_case):
+    report, expected = metadata_case
+    report['requires_dist'] = ['lxml; sys_platform != "win32"' if s == 'lxml' else s for s in expected]
+    with pytest.raises(ValueError, match='lxml'):
+        dist.verify_metadata(report, '1.2.3', expected)
+
+
+@pytest.mark.unittest
+def test_inactive_pin_is_not_an_optional_extra(metadata_case):
+    report, expected = metadata_case
+    report['requires_dist'].append('requests==2.31.0; extra == "test"')
+    dist.verify_metadata(report, '1.2.3', expected)
+    report['requires_dist'].append('requests==2.31.0; sys_platform == "win32"')
+    with pytest.raises(ValueError, match='requests'):
+        dist.verify_metadata(report, '1.2.3', expected)
 
 
 @pytest.mark.unittest

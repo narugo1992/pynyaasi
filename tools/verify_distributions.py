@@ -18,6 +18,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from typing import Any, Mapping, Sequence, Tuple
 
+from packaging.markers import Marker
 from packaging.requirements import Requirement
 from packaging.specifiers import SpecifierSet
 from packaging.utils import canonicalize_name, parse_sdist_filename, parse_wheel_filename
@@ -68,22 +69,47 @@ def verify_download(archive: Path, report: Mapping[str, Any]) -> None:
     :rtype: None
     :raises ValueError: The installed project has a different origin or digest.
     """
-    sources = [entry['download_info'] for entry in report['install'] if entry['metadata']['name'] == 'pynyaasi']
-    digest = hashlib.sha256(archive.read_bytes()).hexdigest()
-    if [(s['url'], s['archive_info']['hashes']['sha256']) for s in sources] != [(archive.as_uri(), digest)]:
+    def identity(info):
+        # pip 23.0 reports only the singular algorithm=digest field.
+        data = info['archive_info']
+        if 'hashes' in data:
+            return info['url'], 'sha256=' + data['hashes'].get('sha256', '')
+        return info['url'], data.get('hash')
+
+    sources = [identity(entry['download_info']) for entry in report['install']
+               if entry['metadata']['name'] == 'pynyaasi']
+    digest = 'sha256=' + hashlib.sha256(archive.read_bytes()).hexdigest()
+    if sources != [(archive.as_uri(), digest)]:
         raise ValueError(f'pip did not install the expected archive {archive} ({digest})')
 
 
-def _active(lines):
-    # Evaluate markers before comparing. Extras and bounds for other Pythons
-    # must not be mistaken for requirements on the current runtime.
-    active = Counter()
-    for line in lines:
-        req = Requirement(line)
-        if req.marker is None or req.marker.evaluate({'extra': ''}):
-            req.marker = None
-            active[req] += 1
-    return active
+def verify_sources(source: Path, origins: Mapping[str, str]) -> None:
+    """
+    Compare the installed Python files with this checkout, including unused modules.
+
+    Multiple revisions can share a version while a release is in development.
+
+    :param source: The package directory in the checkout.
+    :type source: pathlib.Path
+    :param origins: Resolved paths reported by the isolated consumer.
+    :type origins: Mapping[str, str]
+    :return: Nothing on success.
+    :rtype: None
+    :raises ValueError: A module loaded from the wrong path or the file inventories differ.
+    """
+    installed = Path(origins['pynyaasi']).parent
+    for name, origin in origins.items():
+        module = installed.joinpath(*name.split('.')[1:])
+        if Path(origin) not in {module.with_suffix('.py'), module / '__init__.py'}:
+            raise ValueError(f'Unexpected import path for {name}: {origin}')
+
+    def inventory(root):
+        return {p.relative_to(root): hashlib.sha256(p.read_bytes()).digest() for p in root.rglob('*.py')}
+
+    expected, actual = inventory(source), inventory(installed)
+    changed = sorted(str(p) for p in expected.keys() | actual.keys() if expected.get(p) != actual.get(p))
+    if changed:
+        raise ValueError(f'Installed Python files differ from this checkout: {changed}')
 
 
 def verify_metadata(report: Mapping[str, Any], version: str, requirements: Sequence[str],
@@ -107,10 +133,15 @@ def verify_metadata(report: Mapping[str, Any], version: str, requirements: Seque
     if identity[:3] != ('pynyaasi', version, version) or SpecifierSet(identity[3] or '') != SpecifierSet('>=3.8'):
         raise ValueError(f'Unexpected package metadata {identity}, expected pynyaasi {version} for Python >=3.8')
 
-    actual, expected = _active(report['requires_dist']), _active(requirements)
+    # setup.py places the optional groups behind a single extra marker.
+    # Compare all other declarations, including those inactive on this runner.
+    extras = {Marker(f'extra == "{name}"') for name in report['extras']}
+    actual = Counter(req for req in map(Requirement, report['requires_dist']) if req.marker not in extras)
+    expected = Counter(Requirement(line) for line in requirements if line.strip())
     # In particular, pyquery can install lxml transitively even if its declaration disappears.
     direct = Counter(['hbutils', 'requests', 'urllib3', 'pyquery', 'lxml', 'tzlocal'])
-    names = Counter(canonicalize_name(req.name) for req in actual.elements())
+    names = Counter(canonicalize_name(req.name) for req in actual.elements()
+                    if req.marker is None or req.marker.evaluate({'extra': ''}))
     if names != direct or actual != expected:
         raise ValueError(f'Expected one each of {list(direct)} with {expected}, found {actual}')
     for pin in pins:
@@ -240,7 +271,7 @@ def _main():
     parser.add_argument('--dist-dir', type=Path, default=Path('dist'))
     archives = artifacts(parser.parse_args().dist_dir)
     requirements = (ROOT / 'requirements.txt').read_text(encoding='utf-8').splitlines()
-    probe = Path(__file__).with_name('installed_probe.py')
+    probe = ROOT / 'tools' / 'installed_probe.py'
     floor, rejected = urllib3_bounds(sys.version_info[:2])
 
     for archive in archives:
@@ -252,6 +283,7 @@ def _main():
                 outside.mkdir()
                 report = json.loads(subprocess.check_output([str(python), '-I', str(probe)], cwd=outside))
                 verify_metadata(report, VERSION, requirements, pins)
+                verify_sources(ROOT / 'pynyaasi', report['origins'])
                 print(f'{archive.name}: {report["version"]}, {len(report["origins"])} modules, '
                       f'requests {report["requests"]}, urllib3 {report["urllib3"]}, '
                       f'{report["sessions"]}', flush=True)
