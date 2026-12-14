@@ -1,0 +1,265 @@
+"""Verify a single release build from the perspective of a downstream user.
+
+The controller reads the source version and requirements without importing the
+checkout. Only the isolated probe runs inside each new installation.
+"""
+
+import argparse
+import hashlib
+import json
+import os
+import re
+import runpy
+import subprocess
+import sys
+import venv
+from collections import Counter
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from typing import Any, Mapping, Sequence, Tuple
+
+from packaging.requirements import Requirement
+from packaging.specifiers import SpecifierSet
+from packaging.utils import canonicalize_name, parse_sdist_filename, parse_wheel_filename
+from packaging.version import Version
+
+
+ROOT = Path(__file__).resolve().parents[1]
+VERSION = runpy.run_path(str(ROOT / 'pynyaasi/config/meta.py'))['__VERSION__']
+PIP = [sys.executable, '-I', '-m', 'pip', '--isolated', '--disable-pip-version-check', '--no-input']
+REQUESTS_PIN = 'requests==2.31.0'
+
+
+def artifacts(directory: Path) -> Tuple[Path, Path]:
+    """
+    Locate the unique wheel and source archive for this revision.
+
+    :param directory: Directory containing the output of the build.
+    :type directory: pathlib.Path
+    :return: Absolute wheel and sdist paths, in that order.
+    :rtype: tuple[pathlib.Path, pathlib.Path]
+    :raises ValueError: A format is missing, ambiguous or for the wrong release.
+
+    Example after building both packages::
+
+        >>> wheel, source = artifacts(Path('dist'))
+    """
+    def select(kind, pattern, parse):
+        matches = list(directory.resolve().glob(pattern))
+        if len(matches) != 1:
+            raise ValueError(f'Expected one {kind} in {directory}, found {matches}')
+        archive = matches[0]
+        if parse(archive.name)[:2] != ('pynyaasi', Version(VERSION)):
+            raise ValueError(f'Expected pynyaasi {VERSION}, found {archive.name}')
+        return archive
+
+    return select('wheel', '*.whl', parse_wheel_filename), select('sdist', '*.tar.gz', parse_sdist_filename)
+
+
+def verify_download(archive: Path, report: Mapping[str, Any]) -> None:
+    """
+    Confirm pip used the specified archive, even for a rebuild with the same name.
+
+    :param archive: Local archive passed to pip.
+    :type archive: pathlib.Path
+    :param report: Parsed pip installation report.
+    :type report: dict
+    :return: Nothing on success.
+    :rtype: None
+    :raises ValueError: The installed project has a different origin or digest.
+    """
+    sources = [entry['download_info'] for entry in report['install'] if entry['metadata']['name'] == 'pynyaasi']
+    digest = hashlib.sha256(archive.read_bytes()).hexdigest()
+    if [(s['url'], s['archive_info']['hashes']['sha256']) for s in sources] != [(archive.as_uri(), digest)]:
+        raise ValueError(f'pip did not install the expected archive {archive} ({digest})')
+
+
+def _active(lines):
+    # Evaluate markers before comparing. Extras and bounds for other Pythons
+    # must not be mistaken for requirements on the current runtime.
+    active = Counter()
+    for line in lines:
+        req = Requirement(line)
+        if req.marker is None or req.marker.evaluate({'extra': ''}):
+            req.marker = None
+            active[req] += 1
+    return active
+
+
+def verify_metadata(report: Mapping[str, Any], version: str, requirements: Sequence[str],
+                    pins: Sequence[str] = ()) -> None:
+    """
+    Check installed metadata against the source and the intended dependency set.
+
+    :param report: Output of the isolated consumer.
+    :type report: dict
+    :param version: Version expected from the build revision.
+    :type version: str
+    :param requirements: Direct runtime requirements with environment markers.
+    :type requirements: Sequence[str]
+    :param pins: Exact Requests and urllib3 constraints, empty for a normal install.
+    :type pins: Sequence[str], optional
+    :return: Nothing on success.
+    :rtype: None
+    :raises ValueError: The identity, runtime requirements or installed versions differ.
+    """
+    identity = (report['name'], report['version'], report['module_version'], report['requires_python'])
+    if identity[:3] != ('pynyaasi', version, version) or SpecifierSet(identity[3] or '') != SpecifierSet('>=3.8'):
+        raise ValueError(f'Unexpected package metadata {identity}, expected pynyaasi {version} for Python >=3.8')
+
+    actual, expected = _active(report['requires_dist']), _active(requirements)
+    # In particular, pyquery can install lxml transitively even if its declaration disappears.
+    direct = Counter(['hbutils', 'requests', 'urllib3', 'pyquery', 'lxml', 'tzlocal'])
+    names = Counter(canonicalize_name(req.name) for req in actual.elements())
+    if names != direct or actual != expected:
+        raise ValueError(f'Expected one each of {list(direct)} with {expected}, found {actual}')
+    for pin in pins:
+        req = Requirement(pin)
+        if report[req.name] not in req.specifier:
+            raise ValueError(f'Expected {pin}, installed {report[req.name]}')
+
+
+def urllib3_bounds(python: Tuple[int, int]) -> Tuple[str, Tuple[str, ...]]:
+    """
+    Select accepted and rejected urllib3 versions independently of the package.
+
+    :param python: Python major and minor version.
+    :type python: tuple[int, int]
+    :return: Minimum and controls that must fail dependency resolution.
+    :rtype: tuple[str, tuple[str, ...]]
+
+    Example::
+
+        >>> urllib3_bounds((3, 12))
+        ('1.26.5', ('1.26.0', '1.26.4'))
+    """
+    if python < (3, 12):
+        return '1.26.0', ('1.25.11',)
+    return '1.26.5', ('1.26.0', '1.26.4')
+
+
+def is_project_conflict(code: int, output: str, pin: str, floor: str) -> bool:
+    """
+    Attribute a rejected pin to the project's effective urllib3 constraint.
+
+    :param code: Exit status of pip.
+    :type code: int
+    :param output: Combined resolver output.
+    :type output: str
+    :param pin: Incompatible urllib3 version requested.
+    :type pin: str
+    :param floor: Expected minimum for this Python.
+    :type floor: str
+    :return: Whether pip reported the intended conflict.
+    :rtype: bool
+    """
+    return (code == 1 and 'ResolutionImpossible' in output
+            and re.search(rf'(?im)^\s*The user requested urllib3=={re.escape(pin)}\s*$', output) is not None
+            and re.search(rf'(?im)^\s*pynyaasi \S+ depends on urllib3>={re.escape(floor)}(?=[;\s]|$)', output)
+            is not None)
+
+
+class _Consumer(venv.EnvBuilder):
+    def post_setup(self, context):
+        self.python = Path(context.env_exe)
+
+
+def create_environment(target: Path) -> Path:
+    """
+    Create a consumer with no preinstalled packages, including pip itself.
+
+    :param target: New virtual environment directory.
+    :type target: pathlib.Path
+    :return: Path of its Python executable.
+    :rtype: pathlib.Path
+    :raises FileExistsError: The target already exists.
+    """
+    target.mkdir()
+    # Match python -m venv. Copied relocatable interpreters can lose their
+    # shared library or standard library when run from the new directory.
+    env = _Consumer(symlinks=os.name != 'nt')
+    env.create(str(target))
+    return env.python
+
+
+def install_artifact(archive: Path, target: Path, pins: Sequence[str] = ()) -> Path:
+    """
+    Install one local archive into a new environment owned by the caller.
+
+    Run the controller's pip against the empty environment. Its build and
+    verification tools cannot supply undeclared dependencies to the client.
+
+    :param archive: Local wheel or source archive.
+    :type archive: pathlib.Path
+    :param target: New virtual environment directory.
+    :type target: pathlib.Path
+    :param pins: Additional exact requirements, empty by default.
+    :type pins: Sequence[str], optional
+    :return: The new interpreter for downstream checks.
+    :rtype: pathlib.Path
+    :raises FileExistsError: The target already exists.
+    :raises subprocess.CalledProcessError: Installation or dependency checking failed.
+    :raises ValueError: The installation report identifies another archive.
+
+    .. code-block:: python
+
+        with TemporaryDirectory() as work:
+            python = install_artifact(wheel, Path(work) / 'env')
+    """
+    archive, target = archive.resolve(), target.absolute()
+    python = create_environment(target)
+    pip = [*PIP, '--python', str(python)]
+    report = target / 'install.json'
+    # pip --python re-executes the target without -I. A checkout on
+    # PYTHONPATH can otherwise satisfy the install via its .egg-info.
+    env = os.environ.copy()
+    env.pop('PYTHONPATH', None)
+    env.pop('PYTHONHOME', None)
+    subprocess.run([*pip, 'install', '--no-cache-dir', '--report', str(report), str(archive), *pins],
+                   cwd=target, env=env, check=True)
+    verify_download(archive, json.loads(report.read_text(encoding='utf-8')))
+    subprocess.run([*pip, 'check'], cwd=target, env=env, check=True)
+    return python
+
+
+def _check_rejections(archives, directory, floor, pin):
+    args = [*PIP, 'install', '--dry-run', '--ignore-installed', REQUESTS_PIN, f'urllib3=={pin}']
+    # First establish the pin is available and compatible with Requests alone.
+    subprocess.run(args, cwd=directory, check=True)
+    for archive in archives:
+        result = subprocess.run([*args, str(archive)], cwd=directory, stdout=subprocess.PIPE,
+                                stderr=subprocess.STDOUT, text=True)
+        if not is_project_conflict(result.returncode, result.stdout, pin, floor):
+            raise RuntimeError(f'{archive.name}: expected a conflict between urllib3=={pin} '
+                               f'and pynyaasi requiring urllib3>={floor}\n{result.stdout}')
+        print(f'{archive.name}: rejected urllib3=={pin} (requires >={floor})', flush=True)
+
+
+def _main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--dist-dir', type=Path, default=Path('dist'))
+    archives = artifacts(parser.parse_args().dist_dir)
+    requirements = (ROOT / 'requirements.txt').read_text(encoding='utf-8').splitlines()
+    probe = Path(__file__).with_name('installed_probe.py')
+    floor, rejected = urllib3_bounds(sys.version_info[:2])
+
+    for archive in archives:
+        for pins in ((), (REQUESTS_PIN, f'urllib3=={floor}')):
+            print(f'Python {sys.version.split()[0]}: {archive.name} with {pins or "default dependencies"}', flush=True)
+            with TemporaryDirectory() as work:
+                python = install_artifact(archive, Path(work) / 'env', pins)
+                outside = Path(work) / 'consumer'
+                outside.mkdir()
+                report = json.loads(subprocess.check_output([str(python), '-I', str(probe)], cwd=outside))
+                verify_metadata(report, VERSION, requirements, pins)
+                print(f'{archive.name}: {report["version"]}, {len(report["origins"])} modules, '
+                      f'requests {report["requests"]}, urllib3 {report["urllib3"]}, '
+                      f'{report["sessions"]}', flush=True)
+
+    with TemporaryDirectory() as work:
+        for pin in rejected:
+            _check_rejections(archives, work, floor, pin)
+
+
+if __name__ == '__main__':
+    _main()
