@@ -63,5 +63,36 @@ the path to a wheel or source archive to check a built distribution.
     "$py" -m pip check
     "$py" -I docs/source/tutorials/installation/install_check.demo.py
 
-The ``-I`` option keeps the checkout and ``PYTHONPATH`` off the import path.
+The ``-I`` option excludes the working directory and ignores ``PYTHONPATH``.
 Check the version and the two ``Session`` lines in the output.
+
+Verify a local build
+--------------------
+
+To reproduce the Release Test for one Python version, activate a fresh
+virtual environment and run these commands in a POSIX shell at the repository
+root. Use a new output directory so an older build cannot enter the check.
+
+.. code-block:: shell
+
+    python -m pip install --upgrade 'pip>=23' 'packaging>=23' build twine
+    packages=$(mktemp -d)
+    make package DIST_DIR="$packages"
+    python -m twine check --strict "$packages"/*
+    make check_dist DIST_DIR="$packages"
+
+If you already have the wheel and source archive in ``dist/``, run
+``make check_dist`` to test that pair without rebuilding it. Use the same
+checkout that produced the files. Several commits can share a version
+number, so the check compares the installed Python files with the checkout.
+
+The check downloads dependencies from the package index. It installs each
+archive twice, first with pip's default choices and then with Requests
+2.31.0 and the minimum urllib3 for this Python. The fixed versions are
+compatibility tests. Keep the default choices for everyday use.
+
+Each installation gets an empty virtual environment. The check runs
+``pip check``, verifies the metadata and import paths, and creates both
+clients' default sessions outside the checkout with network access blocked.
+It also checks that pip rejects older urllib3 versions because of the
+package's requirement. A failed download is an error in either case.

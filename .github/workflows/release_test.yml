@@ -4,10 +4,15 @@ on:
   push:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   source_release:
     name: Try package the source
     runs-on: ${{ matrix.os }}
+    outputs:
+      checksums: ${{ steps.check.outputs.checksums }}
     strategy:
       fail-fast: false
       matrix:
@@ -21,24 +26,57 @@ jobs:
         uses: actions/checkout@v6
         with:
           fetch-depth: 20
+          persist-credentials: false
       - name: Set up python ${{ matrix.python-version }}
         uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.python-version }}
-      - name: Set up python dependences
+      - name: Install build tools
         run: |
-          pip install --upgrade pip
-          pip install --upgrade setuptools wheel twine build
-          pip install -r requirements.txt
+          python -m pip install --upgrade pip
+          python -m pip install --upgrade setuptools wheel twine build
       - name: Build packages
-        run: |
-          make package
-          ls -al dist
+        run: make package
       - name: Check the packages
+        id: check
         run: |
-          twine check dist/*
+          python -m twine check --strict dist/*
+          {
+            echo 'checksums<<EOF'
+            sha256sum dist/*.whl dist/*.tar.gz
+            echo 'EOF'
+          } | tee -a "$GITHUB_OUTPUT"
       - name: Upload packed files to artifacts
         uses: actions/upload-artifact@v6
         with:
           name: build-artifacts-source-pack
           path: ./dist/*
+          if-no-files-found: error
+
+  installed:
+    name: Installed distributions (py${{ matrix.python-version }})
+    needs: source_release
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.8', '3.9', '3.10', '3.11', '3.12', '3.13', '3.14']
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+      - uses: actions/download-artifact@v6
+        with:
+          name: build-artifacts-source-pack
+          path: dist
+      - name: Verify the build and exercise both installations
+        env:
+          CHECKSUMS: ${{ needs.source_release.outputs.checksums }}
+        run: |
+          printf '%s\n' "$CHECKSUMS" | sha256sum --check --strict
+          python -m pip install --upgrade pip packaging
+          make check_dist
