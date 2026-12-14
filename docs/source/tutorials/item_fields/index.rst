@@ -32,7 +32,7 @@ hash hit, the client can match a new child such as ``1_999`` to its parent ``1_0
 using the original code.
 The :ref:`search options <search-options>` you pass to the client still require known values.
 
-To stop on the first unfamiliar category or unavailable count, filter
+To stop on the first format change, filter
 :class:`~pynyaasi.client.client.NyaaFormatWarning`. Pass your
 search iterator to ``read_strictly`` below. Iteration must take place inside the
 filter scope because creating an iterator does not fetch a page.
@@ -127,13 +127,59 @@ no magnet link. A verified hash search requires a matching magnet.
     for item in client.iter_items_by_page(sort_by=SortBy.DATE, order=Order.ASC):
         print(item.id, item.torrent_download_url, item.magnet_url)
 
-Description
---------------------------
+.. _detail-text:
 
-``ResourceItem.description_md`` preserves the uploader's Markdown, including
-line breaks and literal characters such as ``&`` and ``<``. A missing description
-element gives ``None``. An empty one gives ``''``. A placeholder on the page
-remains text.
+Detail fields and text
+----------------------
+
+Starting with 0.3.0, check ``resource.information is None`` before treating the
+value as a string. The argument keeps its position when constructing
+:class:`~pynyaasi.client.client.ResourceItem` yourself. The two text fields
+distinguish the following cases.
+
+.. list-table::
+   :header-rows: 1
+
+   * - Evidence on the page
+     - ``information``
+     - ``description_md``
+   * - Whole field absent
+     - ``None`` and a format warning
+     - ``None``
+   * - Present but empty
+     - ``''``
+     - ``''``
+   * - Text matching a site default
+     - ``'No information.'``
+     - ``'#### No description.'``
+
+An uploader can write the same words the site displays by default. The rendered
+page gives no reliable indication of who supplied them. Preserve this distinction
+when storing data. A display layer can choose its own fallback for missing values.
+
+.. doctest::
+
+    >>> import json
+    >>> values = [None, '', 'No information.']
+    >>> json.dumps(values)
+    '[null, "", "No information."]'
+    >>> [text if text is not None else '(missing)' for text in values]
+    ['(missing)', '', 'No information.']
+
+``description_md`` preserves decoded Markdown, including indentation, line breaks
+and literal characters such as ``&`` and ``<``. An information URL remains a string.
+
+A new, unambiguous pair such as ``Views`` and its value produces a
+:class:`~pynyaasi.client.client.NyaaFormatWarning`. Its ``field`` is the
+normalised label (``views``). The client skips the value and keeps the original
+resource fields. A label without a matching cell, conflicting labels such as
+``Downloads`` and ``Completed``, or a missing info hash raises
+:class:`~pynyaasi.client.client.NyaaParseError`.
+
+Detail warnings apply to direct lookups and verified hash hits that pass the
+filters. The latter return a list item, so check the warning to learn about
+a change in a detail-only field. Use the :ref:`strict warning filter <category-codes>`
+in site checks to catch unexpected additions and omissions.
 
 Files and folders
 --------------------------

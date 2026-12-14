@@ -69,6 +69,11 @@ report conflicting resource panels as `NyaaParseError`. Download links must poin
 same site and resource ID. Check `torrent_download_url is not None` before using a URL
 because some resources have only a magnet link.
 
+In 0.3.0, check `resource.information is None` for an omitted Information field.
+An empty string and literal text such as `No information.` are preserved. A missing
+Information pair or an extra, unambiguous detail label emits `NyaaFormatWarning`.
+See [Detail fields and text](https://pynyaasi.readthedocs.io/en/latest/tutorials/item_fields/index.html#detail-text).
+
 A search with no matches yields no items. If a successful response contains an unexpected
 page or an unverified redirect, both clients raise `pynyaasi.client.NyaaParseError`. This can
 happen after earlier results have already been yielded. Check `error.page` for a search or

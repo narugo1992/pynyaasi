@@ -1,14 +1,16 @@
 """Replay detail pages over loopback with one change to the recorded markup at a time."""
+import json
 import warnings
 from copy import deepcopy
 from dataclasses import replace
+from typing import Optional, get_type_hints
 from urllib.parse import parse_qs, urlsplit
 
 import pytest
 from lxml import html
 from vcr.cassette import Cassette
 
-from pynyaasi.client import Directory, File, NyaaFormatWarning, NyaaParseError, Order, SortBy
+from pynyaasi.client import Directory, File, NyaaFormatWarning, NyaaParseError, Order, ResourceItem, SortBy
 from pynyaasi.nyaasi import NyaaSiClient
 from pynyaasi.sukebei import SukebeiClient
 from pynyaasi.utils import create_session
@@ -293,3 +295,170 @@ class TestDetailLinks:
             first()
         assert (caught.value.page, caught.value.resource_id) == (1, detail.id)
         assert len(detail.server.requests) == 1
+
+
+def _add_pair(row, label, value, index=0):
+    row.insert(index, html.fromstring(f'<div class="col-md-1">{label}:</div>'))
+    row.insert(index + 1, html.fromstring(f'<div class="col-md-5">{value}</div>'))
+
+
+def _information(detail):
+    label, = detail.metadata.xpath('.//div[text()="Information:"]')
+    return label, label.getnext()
+
+
+def _check_changes(detail, records, page, fields):
+    assert sorted(w.message.field for w in records) == sorted(fields)
+    for record in records:
+        assert record.category is NyaaFormatWarning
+        change = record.message
+        assert (change.site, change.resource_id, change.page) == (detail.server.url, detail.id, page)
+        assert change.operation == ('get_resource' if page is None else 'search')
+        assert change.reason
+        assert detail.query not in str(change)
+        assert 'private value' not in str(change)
+
+
+@pytest.mark.unittest
+class TestResourceFields:
+    @pytest.mark.parametrize('position', ['first', 'last', 'new-row'])
+    def test_new_label(self, detail, position):
+        resource = detail.get()
+        hit, = detail.search()
+        body, = detail.metadata.cssselect('.panel-body')
+        if position == 'new-row':
+            body.append(html.fromstring('<div class="row"></div>'))
+        row = body[0] if position == 'first' else body[-1]
+        _add_pair(row, 'Views', '123', 0 if position == 'first' else len(row))
+        with pytest.warns(NyaaFormatWarning) as records:
+            actual = detail.get()
+        assert actual == resource
+        assert not hasattr(actual, 'views')
+        _check_changes(detail, records, None, ['views'])
+        with pytest.warns(NyaaFormatWarning) as records:
+            assert detail.search() == [hit]
+        _check_changes(detail, records, 1, ['views'])
+
+    @pytest.mark.parametrize('label', [
+        'Downloads', 'TimeStamp', 'Size raw', 'Submitter URL', 'ID', 'Title', 'Category raw', 'Info-hash',
+        'Torrent download URL', 'Directory tree', 'Seeders', 'is hidden', 'Size', 'DateTime', 'Time', '',
+    ])
+    def test_conflicting_labels(self, detail, label):
+        row = detail.metadata.cssselect('.row')[0]
+        _add_pair(row, label, 'private value')
+        detail.reject()
+
+    @pytest.mark.parametrize('damage', ['duplicate', 'unpaired', 'missing-hash', 'damaged-value'])
+    def test_unusable_pair(self, detail, damage):
+        row = detail.metadata.cssselect('.row')[0]
+        _add_pair(row, 'Page views', 'private value')
+        if damage == 'duplicate':
+            _add_pair(row, 'PAGE-views', '123', len(row))
+        elif damage == 'unpaired':
+            row.remove(row[1])
+        elif damage == 'missing-hash':
+            label, = detail.metadata.xpath('.//div[text()="Info hash:"]')
+            label.getnext().drop_tree()
+            label.drop_tree()
+        else:
+            _, value = _information(detail)
+            value.drop_tree()
+        detail.reject()
+
+    def test_omitted_information(self, detail):
+        resource = detail.get()
+        hit, = detail.search()
+        label, value = _information(detail)
+        value.drop_tree()
+        label.drop_tree()
+        with pytest.warns(NyaaFormatWarning) as records:
+            actual = detail.get()
+        assert actual == replace(resource, information=None)
+        _check_changes(detail, records, None, ['information'])
+        with pytest.warns(NyaaFormatWarning) as records:
+            assert detail.search() == [hit]
+        _check_changes(detail, records, 1, ['information'])
+        assert get_type_hints(ResourceItem)['information'] == Optional[str]
+
+    def test_changes_are_reported_only_for_valid_results(self, detail):
+        original = detail.get()
+        label, value = _information(detail)
+        value.drop_tree()
+        label.drop_tree()
+        row = detail.metadata.cssselect('.row')[0]
+        _add_pair(row, 'Page views', 'private value')
+        count, = detail.metadata.xpath('.//div[text()="Seeders:"]/following-sibling::div[1]')
+        count[:] = []
+        count.text = '-'
+        with warnings.catch_warnings():
+            warnings.simplefilter('error', NyaaFormatWarning)
+            assert detail.search(category='2_0') == []
+            with pytest.raises(NyaaFormatWarning):
+                detail.get()
+            query = detail.query
+            detail.query = '0' * 40
+            with pytest.raises(NyaaParseError):
+                detail.search()
+            detail.query = query
+        fields = ['page_views', 'information', 'seeders']
+        with pytest.warns(NyaaFormatWarning) as records:
+            assert detail.get() == replace(original, information=None, seeders=None)
+        _check_changes(detail, records, None, fields)
+        with pytest.warns(NyaaFormatWarning) as records:
+            hit, = detail.search()
+        assert hit.seeders is None and hit.id == detail.id
+        _check_changes(detail, records, 1, fields)
+
+    def test_literal_empty_and_absent_text(self, detail):
+        resource = detail.get()
+        if isinstance(detail.client, NyaaSiClient):
+            assert resource.description_md == '#### No description.'
+            assert resource.information == 'http://www.mahou-shoujo.moe/'
+        else:
+            assert resource.information == 'No information.'
+
+        label, value = _information(detail)
+        description = detail.description.get_element_by_id('torrent-description')
+        value[:] = []
+        serialized = []
+        with warnings.catch_warnings():
+            warnings.simplefilter('error', NyaaFormatWarning)
+            for information, markdown in [('No information.', '#### No description.'), ('', '')]:
+                value.text = information
+                description.text = markdown
+                item = detail.get()
+                assert item == replace(resource, information=information, description_md=markdown)
+                serialized.append([item.information, item.description_md])
+            description.drop_tree()
+            assert detail.get().description_md is None
+        value.drop_tree()
+        label.drop_tree()
+        with pytest.warns(NyaaFormatWarning) as records:
+            item = detail.get()
+        _check_changes(detail, records, None, ['information'])
+        serialized.append([item.information, item.description_md])
+        assert json.dumps(serialized) == '[["No information.", "#### No description."], ["", ""], [null, null]]'
+
+    @pytest.mark.parametrize('nested', [
+        '<div class="col-md-1">Completed:</div><div class="col-md-5">777</div>',
+        '<div class="col-md-1">Info hash:</div>',
+    ], ids=['nested-count', 'orphan-hash'])
+    def test_new_field_cannot_hide_other_cells(self, detail, nested):
+        row = detail.metadata.cssselect('.row')[0]
+        _add_pair(row, 'Views', nested)
+        detail.reject()
+
+    def test_unknown_field_and_new_category_are_independent(self, detail):
+        original = detail.get()
+        row = detail.metadata.cssselect('.row')[0]
+        _add_pair(row, 'Views', '123')
+        category, = detail.metadata.xpath('.//div[text()="Category:"]/following-sibling::div[1]')
+        category[:] = [html.fromstring('<a href="/?c=7_1">New</a>')]
+        detail.metadata.addprevious(html.fromstring(_NOTICE))
+        with pytest.warns(NyaaFormatWarning) as records:
+            assert detail.get() == replace(original, category=None, category_raw='7_1')
+        _check_changes(detail, records, None, ['category', 'views'])
+        with pytest.warns(NyaaFormatWarning) as records:
+            hit, = detail.search()
+            assert hit.category is None and hit.category_raw == '7_1'
+        _check_changes(detail, records, 1, ['category', 'views'])

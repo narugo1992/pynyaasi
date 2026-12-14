@@ -9,7 +9,7 @@ import base64
 import re
 import warnings
 from contextvars import ContextVar
-from dataclasses import dataclass
+from dataclasses import dataclass, fields
 from enum import Enum
 from itertools import chain
 from typing import Dict, Iterator, Optional, Tuple, Type, Union, cast
@@ -119,8 +119,10 @@ class NyaaFormatWarning(UserWarning):
     """
     A change in the response affected one field of an otherwise usable result.
 
-    The client warns for each unavailable counter and for a valid category code
-    absent from the site's enum. The affected field is ``None``.
+    A missing counter, unknown category code or omitted Information pair leaves
+    the affected field at ``None``. An additional, well-paired detail label is
+    ignored with a warning identifying the label. No extra attribute is created.
+    Detail warnings also apply to a verified hash hit after filtering.
     Use `warnings.simplefilter <https://docs.python.org/3/library/warnings.html#warnings.simplefilter>`_
     while consuming the iterator to stop on such a change. An unreadable response
     still raises :class:`NyaaParseError`.
@@ -129,9 +131,9 @@ class NyaaFormatWarning(UserWarning):
     :type site: str
     :param operation: The operation, ``search`` or ``get_resource``.
     :type operation: str
-    :param field: The affected result attribute.
+    :param field: The affected result attribute or normalised extra label.
     :type field: str
-    :param reason: Why the client could not populate that attribute.
+    :param reason: Why a field was omitted or ignored.
     :type reason: str
     :param page: The search page number, defaults to ``None`` for a detail lookup.
     :type page: int, optional
@@ -142,9 +144,9 @@ class NyaaFormatWarning(UserWarning):
     :vartype site: str
     :ivar operation: The operation that read the response.
     :vartype operation: str
-    :ivar field: The affected attribute, such as ``category``.
+    :ivar field: The affected attribute or normalised extra label, such as ``views``.
     :vartype field: str
-    :ivar reason: The cause of the missing value.
+    :ivar reason: The reason for the warning.
     :vartype reason: str
     :ivar page: The search page or ``None`` for a detail lookup.
     :vartype page: Optional[int]
@@ -172,7 +174,7 @@ class NyaaFormatWarning(UserWarning):
 
     def __str__(self) -> str:
         """
-        Describe the affected field without including search terms or page contents.
+        Describe the affected field without including search terms or field values.
 
         :return: The operation, available identifiers, field and reason.
         :rtype: str
@@ -200,7 +202,11 @@ _COUNTERS = (*_STATISTICS, 'comments')
 _COUNTER_ICONS = {
     'fa-comments-o': 'comments', 'fa-arrow-up': 'seeders', 'fa-arrow-down': 'leechers', 'fa-check': 'downloads',
 }
-_RESOURCE_FIELDS = {'date': 'timestamp', 'completed': 'downloads', 'file_size': 'size_raw'}
+_RESOURCE_FIELDS = {
+    'category': 'category', 'date': 'timestamp', 'submitter': 'submitter', 'information': 'information',
+    'seeders': 'seeders', 'leechers': 'leechers', 'completed': 'downloads',
+    'file_size': 'size_raw', 'info_hash': 'info_hash',
+}
 _FILE_HEADINGS = ('File list', 'File list is not available for this torrent.', 'Too many files to display.')
 
 
@@ -592,8 +598,9 @@ class ResourceItem:
     :vartype category_raw: Optional[str]
     :ivar title: The heading without surrounding indentation. Internal spaces are preserved.
     :vartype title: str
-    :ivar information: The displayed information text, including site placeholders and empty strings.
-    :vartype information: str
+    :ivar information: The displayed text, including literal placeholders. A present empty
+        cell gives ``''``. An omitted label and value give ``None`` and a format warning.
+    :vartype information: Optional[str]
     :ivar torrent_download_url: The absolute ``.torrent`` URL on this site for this ID,
         or ``None`` for a magnet-only resource.
     :vartype torrent_download_url: Optional[str]
@@ -654,7 +661,7 @@ class ResourceItem:
     id: int
     category: Optional[Enum]
     title: str
-    information: str
+    information: Optional[str]
     torrent_download_url: Optional[str]
     magnet_url: Optional[str]
     size_raw: str
@@ -726,6 +733,10 @@ class ResourceItem:
         :rtype: pynyaasi.client.size.SizeProxy
         """
         return SizeProxy(self.size_raw)
+
+
+# A label matching an output name could be a renamed field. Do not ignore it as an addition.
+_RESULT_NAMES = {field.name for cls in (ResourceItem, ListItem) for field in fields(cls)}
 
 
 class BaseClient:
@@ -855,17 +866,21 @@ class BaseClient:
                                  page=page, resource_id=resource_id)
         return next((member for member in self.__category_class__ if member.value == code), None), code
 
-    def _warn_missing_fields(self, item: Union[ListItem, ResourceItem], page: Optional[int]) -> None:
+    def _warn_missing_fields(self, item: Union[ListItem, ResourceItem], page: Optional[int],
+                             detail_changes: Optional[Dict[str, str]] = None) -> None:
         """Warn once the complete result is usable, after hash verification and filtering."""
         operation = 'get_resource' if page is None else 'search'
+        changes = {}
         if item.category is None:
-            warnings.warn(NyaaFormatWarning(self.__endpoint__, operation, 'category', 'Unknown category code',
-                                            page=page, resource_id=item.id), stacklevel=3)
-        fields = _COUNTERS if isinstance(item, ListItem) else _STATISTICS
-        for field in fields:
+            changes['category'] = 'Unknown category code'
+        counters = _COUNTERS if isinstance(item, ListItem) else _STATISTICS
+        for field in counters:
             if getattr(item, field) is None:
-                warnings.warn(NyaaFormatWarning(self.__endpoint__, operation, field, 'Unavailable count',
-                                                page=page, resource_id=item.id), stacklevel=3)
+                changes[field] = 'Unavailable count'
+        changes.update(detail_changes or {})
+        for field, reason in changes.items():
+            warnings.warn(NyaaFormatWarning(self.__endpoint__, operation, field, reason,
+                                            page=page, resource_id=item.id), stacklevel=3)
 
     # noinspection PyShadowingBuiltins
     def iter_items_by_page(self, query: str = '', filter=..., category=..., sort_by=None, order=Order.DESC,
@@ -895,7 +910,8 @@ class BaseClient:
         On a :ref:`hash redirect <hash-search>`, it verifies the target, displayed hash and
         magnet link before applying the category and filter. Page one yields a single
         :class:`ListItem` if the hit matches those options. Excluded hits and later pages
-        with the same verified redirect yield no items.
+        with the same verified redirect yield no items. A new detail label or an
+        omitted Information pair warns only when the client returns the hit.
 
         This method requests exactly the page you specify. If the page is past the end of
         a category, the site's HTTP error propagates. Use :meth:`iter_items` to follow a
@@ -921,7 +937,7 @@ class BaseClient:
         :rtype: Iterator[ListItem]
         :raises TypeError: If an option belongs to another enum or has an unsupported type.
         :raises ValueError: If an option string is unknown.
-        :raises NyaaFormatWarning: If the caller promotes a category or counter warning to an error.
+        :raises NyaaFormatWarning: If the caller promotes a format warning to an error.
         :raises NyaaParseError: If the page is unrecognisable or a link or redirect cannot be verified.
         :raises requests.HTTPError: If the site refuses the page.
         :raises requests.Timeout: If connecting or waiting for response headers times out.
@@ -980,11 +996,11 @@ class BaseClient:
         resp.raise_for_status()
         document = _document(resp.text)
         if resp.history:
-            hit = self._parse_hash_redirect(resp.request.url, document, digest, page)
+            hit, changes = self._parse_hash_redirect(resp.request.url, document, digest, page)
             if page == 1 and self._matches_hash_filters(hit, params['c'], params['f']):
                 if request is not None:
                     request.last = True
-                self._warn_missing_fields(hit, page)
+                self._warn_missing_fields(hit, page, changes)
                 yield hit
             return
 
@@ -1085,13 +1101,14 @@ class BaseClient:
             return not hit.is_remake
         return True
 
-    def _parse_hash_redirect(self, url: str, document: pq, digest: Optional[str], page: int) -> ListItem:
+    def _parse_hash_redirect(self, url: str, document: pq, digest: Optional[str],
+                             page: int) -> Tuple[ListItem, Dict[str, str]]:
         """Read an exact hash hit from the response that Requests already followed."""
         id_ = self._view_id(url)
         if id_ is None:
             raise NyaaParseError(self.__endpoint__, 'search', 'Unexpected redirect target', page=page)
 
-        resource = self._parse_resource(id_, document, url, search_page=page)
+        resource, changes = self._parse_resource(id_, document, url, search_page=page)
         if digest is None or digest != resource.info_hash.lower():
             raise NyaaParseError(self.__endpoint__, 'search', 'Redirect does not match the requested hash',
                                  page=page, resource_id=id_)
@@ -1110,7 +1127,7 @@ class BaseClient:
             resource.torrent_download_url, resource.magnet_url, resource.size_raw, resource.timestamp,
             resource.seeders, resource.leechers, resource.downloads,
             resource.is_trusted, resource.is_remake, resource.is_hidden, category_raw=resource.category_raw,
-        )
+        ), changes
 
     # noinspection PyShadowingBuiltins
     def iter_items(self, query: str = '', filter=..., category=..., sort_by=None, order=Order.DESC,
@@ -1124,6 +1141,7 @@ class BaseClient:
         As in :meth:`iter_items_by_page`, an unfamiliar category code emits
         :class:`NyaaFormatWarning` and leaves ``category_raw`` available.
         Each unavailable counter also emits this warning and has the value ``None``.
+        A verified hit can also warn about an ignored detail label or missing Information.
         Keep warning filters active while reading the iterator.
 
         Iteration stops in the following cases
@@ -1167,7 +1185,7 @@ class BaseClient:
         :rtype: Iterator[ListItem]
         :raises TypeError: If an option belongs to another enum or has an unsupported type.
         :raises ValueError: If an option string is unknown.
-        :raises NyaaFormatWarning: If the caller promotes a category or counter warning to an error.
+        :raises NyaaFormatWarning: If the caller promotes a format warning to an error.
         :raises NyaaParseError: If the page is unrecognisable or a link or redirect cannot be verified.
         :raises requests.HTTPError: If the site refuses a request, other than the 403 which ends the iteration
             as described above.
@@ -1241,7 +1259,9 @@ class BaseClient:
         :class:`NyaaFormatWarning` and returns the resource with ``category=None``
         and the original code in ``category_raw``. Each omitted or explicitly
         unavailable statistic also emits this warning. Its value is ``None``.
-        A missing value beside a present label raises :class:`NyaaParseError`.
+        An omitted Information pair gives ``information=None`` and a warning. The client
+        ignores a well-paired new label with a warning. An unpaired, duplicated or
+        conflicting label raises :class:`NyaaParseError`.
 
         :param id_: The ID of the resource.
         :type id_: int
@@ -1250,7 +1270,7 @@ class BaseClient:
         :raises requests.HTTPError: If the site refuses the request or the ID is not found.
         :raises NyaaParseError: For an unreadable or ambiguous page, conflicting links or
             a redirect to another resource.
-        :raises NyaaFormatWarning: If the caller promotes a category or counter warning to an error.
+        :raises NyaaFormatWarning: If the caller promotes a format warning to an error.
         :raises requests.Timeout: If connecting or waiting for response headers times out.
         :raises requests.ConnectionError: If the connection fails or a read stalls during the body.
         :raises requests.RequestException: For other transport failures, such as too many redirects.
@@ -1265,11 +1285,12 @@ class BaseClient:
         resp.raise_for_status()
         if resp.history and self._view_id(resp.request.url) != id_:
             raise NyaaParseError(self.__endpoint__, 'get_resource', 'Unexpected redirect target', resource_id=id_)
-        resource = self._parse_resource(id_, _document(resp.text), resp.request.url)
-        self._warn_missing_fields(resource, None)
+        resource, changes = self._parse_resource(id_, _document(resp.text), resp.request.url)
+        self._warn_missing_fields(resource, None, changes)
         return resource
 
-    def _parse_resource(self, id_: int, page: pq, url: str, *, search_page: Optional[int] = None) -> ResourceItem:
+    def _parse_resource(self, id_: int, page: pq, url: str, *,
+                        search_page: Optional[int] = None) -> Tuple[ResourceItem, Dict[str, str]]:
         """Read the detail page shared by a direct lookup and a redirected search."""
         def error(reason: str) -> NyaaParseError:
             operation = 'search' if search_page is not None else 'get_resource'
@@ -1293,7 +1314,8 @@ class BaseClient:
         # A hidden torrent only gets a dark gray heading.
         is_hidden = 'darkgray' in (heading.attr('style') or '').replace(' ', '').lower()
 
-        # header arguments
+        # Keep recoverable changes with this response, including fields not exposed on ListItem.
+        changes = {}
         arguments = {}
         if _direct_text(details) or details.children(':not(.row)'):
             raise error('Unexpected content outside resource rows')
@@ -1301,12 +1323,19 @@ class BaseClient:
             labels = list(row.children('.col-md-1').items())
             contents = list(row.children('.col-md-5').items())
             if (len(labels) != len(contents) or len(row.children()) != len(labels) + len(contents)
+                    or len(row('.col-md-1, .col-md-5')) != len(row.children())
                     or _direct_text(row) or any(label.next() != value for label, value in zip(labels, contents))):
                 raise error('Unpaired resource labels and values')
 
             for label, content in zip(labels, contents):
                 label_text = _resource_label(label)
-                key = _RESOURCE_FIELDS.get(label_text, label_text)
+                key = _RESOURCE_FIELDS.get(label_text)
+                if key is None:
+                    if (not label_text or label_text in changes or label_text in _RESULT_NAMES
+                            or hasattr(ResourceItem, label_text)):
+                        raise error('Ambiguous resource label')
+                    changes[label_text] = 'Ignored unfamiliar detail label'
+                    continue
                 if key in arguments:
                     raise error('Duplicate resource field')
                 if label_text == 'category':
@@ -1327,17 +1356,15 @@ class BaseClient:
                     else:
                         arguments['submitter'] = content.text().strip()
                         arguments['submitter_url'] = None
-                elif label_text in {'file_size', 'information', 'info_hash'}:
-                    arguments[key] = content.text().strip()
                 else:
-                    # An unfamiliar label must never write directly to a typed result field.
-                    raise error('Unrecognisable resource label')
+                    arguments[key] = content.text().strip()
 
         for key in _STATISTICS:
             arguments.setdefault(key, None)
-        fields = {'category', 'timestamp', 'submitter', 'submitter_url', *_STATISTICS,
-                  'size_raw', 'information', 'info_hash'}
-        if (arguments.keys() != fields or not arguments['size_raw']
+        if 'information' not in arguments:
+            arguments['information'] = None
+            changes['information'] = 'Missing optional detail field'
+        if (not set(_RESOURCE_FIELDS.values()).issubset(arguments) or not arguments['size_raw']
                 or not re.fullmatch('[a-fA-F0-9]{40}', arguments['info_hash'])):
             raise error('Incomplete or unrecognisable resource details')
 
@@ -1392,4 +1419,4 @@ class BaseClient:
             description_md=description_md,
             directory_tree=file_node,
             **arguments
-        )
+        ), changes
