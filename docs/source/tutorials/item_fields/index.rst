@@ -66,6 +66,6 @@ detail page, so check ``is_hidden``, ``is_trusted`` and ``is_remake`` separately
 
 .. note::
 
-    Use ``is_hidden`` in place of the deprecated ``is_batch`` alias. Reading
-    the alias emits a :class:`DeprecationWarning`. Neither name tells you whether
-    an upload contains a complete series.
+    Version 0.3.0 removes the deprecated ``is_batch`` alias. Use ``is_hidden``
+    to check visibility. Neither name tells you whether an upload contains
+    a complete series.
