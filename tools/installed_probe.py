@@ -44,11 +44,11 @@ def inspect_install() -> Dict[str, Any]:
 
     Accessing the lazy session exercises the HTTP backend without making a request.
 
-    :return: JSON-compatible import paths, session types, versions and requirements.
+    :return: JSON-compatible import paths, typing marker, session types, versions and requirements.
     :rtype: dict
     :raises ImportError: A client or runtime dependency is missing.
     :raises TypeError: A default backend failed to provide a Requests session.
-    :raises ValueError: A module or its distribution metadata came from another installation.
+    :raises ValueError: A module or its metadata came from another installation, or the typing marker is invalid.
 
     Example for a clean installation::
 
@@ -77,7 +77,13 @@ def inspect_install() -> Dict[str, Any]:
     location = dist.locate_file('pynyaasi/__init__.py').resolve()
     if location != paths['pynyaasi'].resolve():
         raise ValueError(f'pynyaasi metadata came from {location.parent.parent}, imported {paths["pynyaasi"]}')
+    marker = location.with_name('py.typed')
+    recorded = [entry.as_posix() for entry in dist.files or () if entry.name == 'py.typed']
+    if (recorded != ['pynyaasi/py.typed'] or marker.is_symlink() or not marker.is_file()
+            or marker.stat().st_size != 0):
+        raise ValueError(f'Expected one empty installed file at {marker}, recorded {recorded}')
     return {
+        'type_marker': str(marker),
         'name': dist.metadata['Name'], 'version': dist.version, 'module_version': __VERSION__,
         'requires_python': dist.metadata['Requires-Python'], 'requires_dist': dist.requires,
         'extras': dist.metadata.get_all('Provides-Extra', []),

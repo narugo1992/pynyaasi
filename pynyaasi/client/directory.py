@@ -5,8 +5,9 @@ the labels displayed by the site, so totals are estimates.
 """
 
 import collections.abc
+import sys
 from operator import itemgetter
-from typing import List
+from typing import TYPE_CHECKING, List, Sequence, Union, overload
 
 from hbutils.scale import size_to_bytes_str
 from hbutils.string import format_tree
@@ -14,7 +15,15 @@ from hbutils.string import format_tree
 from .size import SizeProxy, _text_to_bytes
 
 
-class DirectoryTreeNode(collections.abc.Sequence):
+# On Python 3.8 typing.Sequence adds Generic.__new__ and hides all three
+# constructor signatures. The original ABC supports type arguments from 3.9.
+if TYPE_CHECKING or sys.version_info >= (3, 9):
+    _Children = collections.abc.Sequence['DirectoryTreeNode']
+else:
+    _Children = collections.abc.Sequence
+
+
+class DirectoryTreeNode(_Children):
     """
     Inspect a file or directory and iterate over its direct children.
 
@@ -41,7 +50,7 @@ class DirectoryTreeNode(collections.abc.Sequence):
         (True, False, 0)
     """
 
-    def __init__(self, name: str, is_folder: bool):
+    def __init__(self, name: str, is_folder: bool) -> None:
         """Store the name and node kind for the concrete tree implementation."""
         self._name = name
         self._is_folder = is_folder
@@ -66,7 +75,29 @@ class DirectoryTreeNode(collections.abc.Sequence):
         """
         return self._is_folder
 
-    def __getitem__(self, index):
+    @overload
+    def __getitem__(self, index: int) -> 'DirectoryTreeNode':
+        """
+        Select one immediate child.
+
+        :param index: Position counted from the start or, if negative, the end.
+        :type index: int
+        :return: The child at that position.
+        :rtype: DirectoryTreeNode
+        """
+
+    @overload
+    def __getitem__(self, index: slice) -> List['DirectoryTreeNode']:
+        """
+        Copy a range of immediate children.
+
+        :param index: Slice of positions to include.
+        :type index: slice
+        :return: A new list that shares the selected children.
+        :rtype: list[DirectoryTreeNode]
+        """
+
+    def __getitem__(self, index: Union[int, slice]) -> Union['DirectoryTreeNode', List['DirectoryTreeNode']]:
         """
         Select an immediate child or slice of children in display order.
 
@@ -81,7 +112,7 @@ class DirectoryTreeNode(collections.abc.Sequence):
         """
         return self._list_children()[index]
 
-    def __len__(self):
+    def __len__(self) -> int:
         """
         Count the immediate children, excluding descendants of child directories.
 
@@ -205,7 +236,7 @@ class Directory(DirectoryTreeNode):
     """
     Group files and subdirectories in the order shown on the site.
 
-    The directory copies the list and shares the child nodes. Editing the
+    The directory copies the sequence and shares the child nodes. Editing the
     original list later leaves the directory's contents, size and hash unchanged.
 
     The size estimate sums the byte values of all descendant file labels
@@ -216,7 +247,7 @@ class Directory(DirectoryTreeNode):
     :param name: The directory's display name.
     :type name: str
     :param children: The directory's immediate children, in order.
-    :type children: list[DirectoryTreeNode]
+    :type children: Sequence[DirectoryTreeNode]
 
     Example::
 
@@ -233,7 +264,7 @@ class Directory(DirectoryTreeNode):
         1
     """
 
-    def __init__(self, name, children: List[DirectoryTreeNode]):
+    def __init__(self, name: str, children: Sequence[DirectoryTreeNode]) -> None:
         """Take a shallow copy of the children in display order."""
         DirectoryTreeNode.__init__(self, name, is_folder=True)
         self._children = list(children)
@@ -293,7 +324,7 @@ class File(DirectoryTreeNode):
         False
     """
 
-    def __init__(self, name, size_raw: str):
+    def __init__(self, name: str, size_raw: str) -> None:
         """Keep the displayed size text so its precision survives a round trip."""
         DirectoryTreeNode.__init__(self, name, is_folder=False)
         self._size_raw_text = size_raw

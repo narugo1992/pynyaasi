@@ -96,3 +96,29 @@ Each installation gets an empty virtual environment. The check runs
 clients' default sessions outside the checkout with network access blocked.
 It also checks that pip rejects older urllib3 versions because of the
 package's requirement. A failed download is an error in either case.
+
+.. _installed-types:
+
+Check types in an installed package
+------------------------------------
+
+Starting with 0.3.0, both archives include ``pynyaasi/py.typed``. This marker
+tells type checkers to read the annotations in the installed package. You can
+use the :ref:`public imports and result types <typed-results>` without installing
+separate stubs. Running the clients does not require a type checker.
+
+``make check_dist`` checks the marker in each archive and in each installed copy.
+To repeat the additional type checks from Release Test, use the Python 3.12
+environment and the same ``packages`` directory from the previous example.
+
+.. code-block:: shell
+
+    python -m pip install -r tools/typing_cases/requirements.txt
+    make check_dist DIST_DIR="$packages" CHECK_TYPES=1
+
+This installs mypy 1.16.1 in the verification environment. The four client
+installations stay separate. For each one, mypy checks the public imports and
+valid usage in strict mode outside the checkout. It also checks the locations
+and error codes of deliberate mistakes targeting Python 3.8, 3.9 and 3.12.
+The examples never send requests. The runtime installation checks still run
+on every supported Python version from 3.8 through 3.14.

@@ -111,6 +111,8 @@ doctest_test_doctest_blocks = ''
 nitpick_ignore = [
     ('py:class', 'optional'),  # Parameter marker in a reST type field.
     ('py:class', 'NotImplemented'),  # Python's comparison sentinel.
+    ('py:class', 'ellipsis'),  # Python's Ellipsis type in Sphinx 7.
+    ('py:class', 'types.EllipsisType'),  # The same search default in Sphinx 8.
     ('py:class', 'datetime.datetime'),
     ('py:class', 'enum.Enum'),
     ('py:func', 'dataclasses.replace'),

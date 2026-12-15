@@ -7,13 +7,14 @@ The HTTP sessions of the clients share a configurable factory.
 * :func:`get_session` reuses a session within the current thread.
 """
 import threading
-from typing import Callable, Optional, Tuple
+from typing import Callable, Optional, Tuple, Union
 
 import requests
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
 BACKEND_FACTORY_T = Callable[[], requests.Session]
+_Timeout = Optional[Union[float, Tuple[float, float]]]
 
 #: The default ``(connect, read)`` timeouts in seconds for :class:`pynyaasi.client.client.BaseClient`.
 #: The read timeout limits each wait for data, so the entire response can take longer.

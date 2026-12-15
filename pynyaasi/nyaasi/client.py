@@ -7,6 +7,7 @@ import requests
 from .enum import NYAASI_ENDPOINT, FilterType, CategoryType
 from ..client import BaseClient
 from ..utils import DEFAULT_TIMEOUT
+from ..utils.session import _Timeout
 
 
 class NyaaSiClient(BaseClient):
@@ -51,6 +52,6 @@ class NyaaSiClient(BaseClient):
     __category_class__ = CategoryType
     __default_category__ = CategoryType.ALL_CATEGORIES
 
-    def __init__(self, session: Optional[requests.Session] = None, timeout=DEFAULT_TIMEOUT):
+    def __init__(self, session: Optional[requests.Session] = None, timeout: _Timeout = DEFAULT_TIMEOUT) -> None:
         """Set the HTTP options for nyaa.si without opening a connection."""
         BaseClient.__init__(self, session, timeout)

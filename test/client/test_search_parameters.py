@@ -19,6 +19,16 @@ def _search_client(local_server, client_class):
 
 @pytest.mark.unittest
 class TestSearchParameters:
+    @pytest.mark.parametrize('client_class', [NyaaSiClient, SukebeiClient])
+    @pytest.mark.parametrize('method', ['iter_items_by_page', 'iter_items'])
+    def test_explicit_defaults_and_positional_page(self, local_server, client_class, method):
+        client = _search_client(local_server, client_class)
+        rows = getattr(client, method)('demo', ..., ..., None, Order.DESC, 3)
+        assert local_server.requests == []
+        assert list(rows) == []
+        path, = local_server.requests
+        assert parse_qs(urlsplit(path).query) == {'q': ['demo'], 'p': ['3'], 'c': ['0_0'], 'f': ['0']}
+
     @pytest.mark.parametrize('client_class, category', [
         (NyaaSiClient, SukebeiCategory.ART_MANGA),
         (SukebeiClient, NyaaCategory.ANIME_RAW),

@@ -1,9 +1,12 @@
 """Protect the packaging checks without downloading dependencies during unit tests."""
 
 import hashlib
+import io
+import stat
 import subprocess
 import sys
-from zipfile import ZipFile
+import tarfile
+from zipfile import ZipFile, ZipInfo
 
 import pytest
 
@@ -36,11 +39,56 @@ def test_missing_archive(tmp_path, archives):
 
 
 @pytest.mark.unittest
-def test_report_both_unreadable_archives(tmp_path, archives):
+@pytest.mark.parametrize('kind', ['wheel', 'sdist'])
+@pytest.mark.parametrize('layout', ['valid', 'absent', 'submodule', 'nested', 'extra', 'duplicate',
+                                    'directory', 'link', 'nonempty'])
+def test_archive_typing_marker(archives, kind, layout):
+    wheel, sdist = archives
+    archive = wheel if kind == 'wheel' else sdist
+    root = '' if kind == 'wheel' else f'pynyaasi-{__VERSION__}/'
+    expected = root + 'pynyaasi/py.typed'
+    submodule = root + 'pynyaasi/client/py.typed'
+    names = {
+        'absent': [], 'submodule': [submodule], 'nested': ['other/' + expected],
+        'extra': [expected, submodule], 'duplicate': [expected, expected],
+        'directory': [expected + '/'],
+    }.get(layout, [expected])
+    contents = b'partial\n' if layout == 'nonempty' else b''
+    if kind == 'wheel':
+        with ZipFile(archive, 'w') as package:
+            package.writestr(root + 'pynyaasi/__init__.py', b'')
+            for index, name in enumerate(names):
+                entry = ZipInfo(name)
+                if layout == 'link':
+                    entry.external_attr = stat.S_IFLNK << 16
+                if index and layout == 'duplicate':
+                    with pytest.warns(UserWarning, match='Duplicate name'):
+                        package.writestr(entry, contents)
+                else:
+                    package.writestr(entry, contents)
+    else:
+        with tarfile.open(archive, 'w:gz') as package:
+            package.addfile(tarfile.TarInfo(root + 'pynyaasi/__init__.py'))
+            for name in names:
+                member = tarfile.TarInfo(name)
+                member.size = len(contents)
+                member.type = {'link': tarfile.SYMTYPE, 'directory': tarfile.DIRTYPE}.get(layout, tarfile.REGTYPE)
+                package.addfile(member, io.BytesIO(contents))
+    if layout == 'valid':
+        dist.verify_type_marker(archive)
+    else:
+        with pytest.raises(ValueError, match=r'pynyaasi/py\.typed') as error:
+            dist.verify_type_marker(archive)
+        assert archive.name in str(error.value)
+
+
+@pytest.mark.unittest
+@pytest.mark.parametrize('options', [[], ['--check-types']])
+def test_report_both_unreadable_archives(tmp_path, archives, options):
     pytest.importorskip('pip', minversion='23.0')
     wheel, sdist = archives
     result = subprocess.run(
-        [sys.executable, '-I', str(dist.ROOT / 'tools/verify_distributions.py'), '--dist-dir', str(tmp_path)],
+        [sys.executable, '-I', str(dist.ROOT / 'tools/verify_distributions.py'), '--dist-dir', str(tmp_path), *options],
         cwd=tmp_path, capture_output=True, text=True,
     )
     assert result.returncode != 0
@@ -112,6 +160,18 @@ def test_same_version_still_needs_the_current_sources(tmp_path):
     module.touch()
     with pytest.raises(ValueError, match='size.py'):
         dist.verify_sources(source, origins)
+
+
+@pytest.mark.unittest
+def test_installed_stub_cannot_mask_inline_annotations(tmp_path):
+    source = tmp_path / 'checkout'
+    installed = tmp_path / 'site-packages' / 'pynyaasi'
+    for root in (source, installed):
+        root.mkdir(parents=True)
+        (root / '__init__.py').write_text('value: int = 1\n', encoding='utf-8')
+    (installed / '__init__.pyi').write_text('value: str\n', encoding='utf-8')
+    with pytest.raises(ValueError, match='__init__.pyi'):
+        dist.verify_sources(source, {'pynyaasi': str(installed / '__init__.py')})
 
 
 @pytest.mark.unittest

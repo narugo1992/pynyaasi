@@ -5,7 +5,7 @@ import datetime
 from tzlocal import get_localzone
 
 
-def unix_timestamp_to_datetime(unix_timestamp):
+def unix_timestamp_to_datetime(unix_timestamp: float) -> datetime.datetime:
     """
     Convert Unix seconds to an aware datetime in the host's local time zone.
 

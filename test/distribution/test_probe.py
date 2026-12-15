@@ -1,5 +1,6 @@
 """Exercise the same isolated consumer that runs on installed packages."""
 
+import json
 import shutil
 import subprocess
 import sys
@@ -51,8 +52,9 @@ def test_probe_rejects_broken_imports(tmp_path, initialization, expected):
 
 
 @pytest.mark.unittest
-@pytest.mark.parametrize('failure', ['shadowed metadata', 'threaded lookup', 'caught lookup'])
-def test_probe_rejects_hidden_failures(tmp_path, failure):
+@pytest.mark.parametrize('failure', [None, 'shadowed metadata', 'threaded lookup', 'caught lookup',
+                                     'absent', 'unrecorded', 'directory', 'nonempty', 'duplicate'])
+def test_installed_consumer(tmp_path, failure):
     from pynyaasi.config.meta import __VERSION__
     from tools.verify_distributions import create_environment
 
@@ -68,21 +70,35 @@ def test_probe_rejects_hidden_failures(tmp_path, failure):
     (info / 'METADATA').write_text(
         f'Name: pynyaasi\nVersion: {__VERSION__}\nRequires-Python: >=3.8\n', encoding='utf-8',
     )
+    marker = package / 'py.typed'
+    marker.touch()
+    record = 'pynyaasi/py.typed,,0\n'
+    (info / 'RECORD').write_text('pynyaasi/__init__.py,,\n' + record * {
+        'unrecorded': 0, 'duplicate': 2,
+    }.get(failure, 1), encoding='utf-8')
     shadow = tmp_path / 'external'
-    expected = 'socket.getaddrinfo'
+    expected = 'py.typed'
     lookup = 'socket.getaddrinfo("127.0.0.1", 80, flags=socket.AI_NUMERICHOST)'
     if failure == 'shadowed metadata':
         shutil.copytree(info, shadow / info.name)
         expected = 'metadata came from'
     elif failure == 'threaded lookup':
+        expected = 'socket.getaddrinfo'
         (package / '__init__.py').write_text(
             f'import socket, threading\nt = threading.Thread(target=lambda: {lookup})\nt.start()\nt.join()\n',
             encoding='utf-8',
         )
-    else:
+    elif failure == 'caught lookup':
+        expected = 'socket.getaddrinfo'
         (package / '__init__.py').write_text(
             f'import socket\ntry:\n    {lookup}\nexcept SystemExit:\n    pass\n', encoding='utf-8',
         )
+    elif failure in ('directory', 'absent'):
+        marker.unlink()
+        if failure == 'directory':
+            marker.mkdir()
+    elif failure == 'nonempty':
+        marker.write_bytes(b'partial\n')
     # Keep the real test dependencies behind the consumer and the metadata-only directory.
     result = subprocess.run(
         [str(python), '-I', '-c',
@@ -91,5 +107,9 @@ def test_probe_rejects_hidden_failures(tmp_path, failure):
          str(shadow), str(root / 'tools' / 'installed_probe.py'), *sys.path],
         cwd=tmp_path, capture_output=True, text=True,
     )
-    assert result.returncode != 0, result.stdout
-    assert expected in result.stderr, result.stderr
+    if failure is None:
+        assert result.returncode == 0, result.stderr
+        assert Path(json.loads(result.stdout)['type_marker']) == marker.resolve()
+    else:
+        assert result.returncode != 0, result.stdout
+        assert expected in result.stderr, result.stderr

@@ -79,4 +79,9 @@ jobs:
         run: |
           printf '%s\n' "$CHECKSUMS" | sha256sum --check --strict
           python -m pip install --upgrade pip packaging
-          make check_dist
+          if [[ "${{ matrix.python-version }}" == "3.12" ]]; then
+            python -m pip install -r tools/typing_cases/requirements.txt
+            make check_dist CHECK_TYPES=1
+          else
+            make check_dist
+          fi

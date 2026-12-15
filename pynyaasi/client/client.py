@@ -8,13 +8,14 @@ request returns a :class:`ResourceItem`.
 import base64
 import datetime as dt
 import re
+import sys
 import warnings
 from contextvars import ContextVar
 from dataclasses import dataclass, fields
 from enum import Enum
 from ipaddress import ip_address
 from itertools import chain
-from typing import Dict, Iterator, Literal, Optional, Tuple, Type, Union, cast
+from typing import TYPE_CHECKING, Dict, Iterator, Literal, Optional, Tuple, Type, Union, cast
 from urllib.parse import SplitResult, parse_qs, urljoin, urlsplit
 
 import requests
@@ -25,6 +26,17 @@ from .directory import DirectoryTreeNode, Directory, File
 from .enum import SortBy, Order
 from .size import SizeProxy
 from ..utils import load_text_from_enum, get_session, unix_timestamp_to_datetime, DEFAULT_TIMEOUT
+from ..utils.session import _Timeout
+
+# Before 3.10 only the builtins stubs name the type of Ellipsis.
+if sys.version_info >= (3, 10):
+    from types import EllipsisType as ellipsis
+
+# The two sites' filter and category enums are string subclasses.
+if TYPE_CHECKING or sys.version_info >= (3, 10):
+    _SiteOption = Union[str, ellipsis]
+else:
+    _SiteOption = Union[str, type(Ellipsis)]
 
 _PAGE_LIMIT = "You've exceeded the maximum number of pages. Please make your search query less broad."
 
@@ -661,7 +673,7 @@ class ListItem:
     category_raw: Optional[str] = None
 
     @property
-    def datetime(self):
+    def datetime(self) -> dt.datetime:
         """
         Read the upload time in the host's local time zone.
 
@@ -845,7 +857,7 @@ class ResourceItem:
     file_list_unavailable_reason: Optional[_FileListReason] = None
 
     @property
-    def datetime(self):
+    def datetime(self) -> dt.datetime:
         """
         Read the upload time in the host's local time zone.
 
@@ -951,7 +963,7 @@ class BaseClient:
     __category_class__: Optional[Type[Enum]] = None
     __default_category__ = None
 
-    def __init__(self, session: Optional[requests.Session] = None, timeout=DEFAULT_TIMEOUT):
+    def __init__(self, session: Optional[requests.Session] = None, timeout: _Timeout = DEFAULT_TIMEOUT) -> None:
         """
         Set the session and per-request timeout for a configured site.
 
@@ -976,7 +988,7 @@ class BaseClient:
             f'__default_category__ of {self.__class__.__name__} class not assigned.'
 
         self._session = session
-        self.timeout = timeout
+        self.timeout: _Timeout = timeout
 
     @property
     def session(self) -> requests.Session:
@@ -1064,7 +1076,8 @@ class BaseClient:
                                             page=page, resource_id=item.id), stacklevel=3)
 
     # noinspection PyShadowingBuiltins
-    def iter_items_by_page(self, query: str = '', filter=..., category=..., sort_by=None, order=Order.DESC,
+    def iter_items_by_page(self, query: str = '', filter: _SiteOption = ..., category: _SiteOption = ...,
+                           sort_by: Optional[Union[SortBy, str]] = None, order: Union[Order, str] = Order.DESC,
                            page: int = 1) -> Iterator[ListItem]:
         """
         Yield the rows from one explicit search page in the site's order.
@@ -1104,12 +1117,12 @@ class BaseClient:
 
         :param query: The search query, defaults to ``''`` (everything).
         :type query: str, optional
-        :param filter: The site's filter, defaults to ``NO_FILTER``.
+        :param filter: The site's filter. Omitting it or passing ``...`` selects ``NO_FILTER``.
         :type filter: pynyaasi.nyaasi.enum.FilterType or pynyaasi.sukebei.enum.FilterType or str, optional
-        :param category: The site's category, defaults to ``ALL_CATEGORIES``.
+        :param category: The site's category. Omitting it or passing ``...`` selects ``ALL_CATEGORIES``.
         :type category: pynyaasi.nyaasi.enum.CategoryType or pynyaasi.sukebei.enum.CategoryType or str, optional
         :param sort_by: The sort key, defaults to ``None`` (the site's own ordering).
-        :type sort_by: SortBy or str, optional
+        :type sort_by: SortBy or str or None, optional
         :param order: The sort direction, defaults to ``Order.DESC``. Ignored unless ``sort_by`` is set.
         :type order: Order or str, optional
         :param page: The page to fetch, defaults to ``1``.
@@ -1233,7 +1246,7 @@ class BaseClient:
             if len(name.children()) != 1 + len(comment_link) or _direct_text(name):
                 raise NyaaParseError(self.__endpoint__, 'search', 'Ambiguous title or comment link',
                                      page=page, resource_id=id_)
-            category, category_raw = self._read_category(cells['category']('a'), id_, page)
+            row_category, category_raw = self._read_category(cells['category']('a'), id_, page)
 
             try:
                 torrent_download_url, magnet_url = _resource_links(cells['link']('a'), resp.request.url, id_)
@@ -1261,7 +1274,7 @@ class BaseClient:
                                      page=page, resource_id=id_) from err
 
             item = ListItem(
-                id_, category, comments, title, url,
+                id_, row_category, comments, title, url,
                 torrent_download_url, magnet_url,
                 size_raw, timestamp, seeders, leechers, downloads,
                 is_trusted, is_remake, is_hidden, category_raw=category_raw,
@@ -1311,7 +1324,8 @@ class BaseClient:
         ), changes
 
     # noinspection PyShadowingBuiltins
-    def iter_items(self, query: str = '', filter=..., category=..., sort_by=None, order=Order.DESC,
+    def iter_items(self, query: str = '', filter: _SiteOption = ..., category: _SiteOption = ...,
+                   sort_by: Optional[Union[SortBy, str]] = None, order: Union[Order, str] = Order.DESC,
                    from_page: int = 1) -> Iterator[ListItem]:
         """
         Yield each resource ID at most once while following successive pages.
@@ -1352,12 +1366,12 @@ class BaseClient:
 
         :param query: The search query, defaults to ``''`` (everything).
         :type query: str, optional
-        :param filter: The site's filter, defaults to ``NO_FILTER``.
+        :param filter: The site's filter. Omitting it or passing ``...`` selects ``NO_FILTER``.
         :type filter: pynyaasi.nyaasi.enum.FilterType or pynyaasi.sukebei.enum.FilterType or str, optional
-        :param category: The site's category, defaults to ``ALL_CATEGORIES``.
+        :param category: The site's category. Omitting it or passing ``...`` selects ``ALL_CATEGORIES``.
         :type category: pynyaasi.nyaasi.enum.CategoryType or pynyaasi.sukebei.enum.CategoryType or str, optional
         :param sort_by: The sort key, defaults to ``None`` (the site's own ordering).
-        :type sort_by: SortBy or str, optional
+        :type sort_by: SortBy or str or None, optional
         :param order: The sort direction, defaults to ``Order.DESC``. Ignored unless ``sort_by`` is set.
         :type order: Order or str, optional
         :param from_page: The page number to start from, defaults to ``1``.

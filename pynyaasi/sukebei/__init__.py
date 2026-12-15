@@ -4,5 +4,5 @@ Import the client and its search options together. Codes shared by the two
 sites can have different meanings.
 """
 
-from .client import SukebeiClient
-from .enum import SUKEBEI_ENDPOINT, FilterType, CategoryType
+from .client import SukebeiClient as SukebeiClient
+from .enum import SUKEBEI_ENDPOINT as SUKEBEI_ENDPOINT, FilterType as FilterType, CategoryType as CategoryType
