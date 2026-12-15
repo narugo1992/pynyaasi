@@ -10,12 +10,15 @@ import json
 import os
 import re
 import runpy
+import stat
 import subprocess
 import sys
+import tarfile
 import traceback
 import venv
+import zipfile
 from collections import Counter
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from tempfile import TemporaryDirectory
 from typing import Any, Mapping, Sequence, Tuple
 
@@ -56,6 +59,41 @@ def artifacts(directory: Path) -> Tuple[Path, Path]:
         return archive
 
     return select('wheel', '*.whl', parse_wheel_filename), select('sdist', '*.tar.gz', parse_sdist_filename)
+
+
+def verify_type_marker(archive: Path) -> None:
+    """
+    Require one empty, regular typing marker at the package root before installation.
+
+    Checking each archive directly catches a missing marker even if the build
+    backend happens to recreate it when installing the source distribution.
+
+    :param archive: Wheel or source archive selected by :func:`artifacts`.
+    :type archive: pathlib.Path
+    :return: Nothing on success.
+    :rtype: None
+    :raises ValueError: The marker is missing, duplicated, misplaced or invalid.
+    :raises zipfile.BadZipFile: The wheel cannot be read.
+    :raises tarfile.ReadError: The source archive cannot be read.
+
+    Example after building both packages::
+
+        >>> for path in artifacts(Path('dist')):
+        ...     verify_type_marker(path)
+    """
+    expected = 'pynyaasi/py.typed'
+    if archive.suffix == '.whl':
+        with zipfile.ZipFile(archive) as wheel:
+            # ZIP producers can omit the Unix file type bits.
+            markers = [(item.filename, item.file_size, stat.S_IFMT(item.external_attr >> 16) in (0, stat.S_IFREG))
+                       for item in wheel.infolist() if PurePosixPath(item.filename).name == 'py.typed']
+    else:
+        expected = f'pynyaasi-{VERSION}/{expected}'
+        with tarfile.open(archive, 'r:gz') as source:
+            markers = [(item.name, item.size, item.isfile())
+                       for item in source if PurePosixPath(item.name).name == 'py.typed']
+    if markers != [(expected, 0, True)]:
+        raise ValueError(f'{archive.name}: expected one empty file at {expected}, found {markers}')
 
 
 def verify_download(archive: Path, report: Mapping[str, Any]) -> None:
@@ -292,10 +330,11 @@ def _main():
     failed = []
     for archive in archives:
         try:
+            verify_type_marker(archive)
             _check_install(archive, (), requirements)
             _check_install(archive, (REQUESTS_PIN, f'urllib3=={floor}'), requirements)
-        except (subprocess.CalledProcessError, ValueError):
-            # Keep the pip, probe or validation error and still check the other format.
+        except (zipfile.BadZipFile, tarfile.ReadError, subprocess.CalledProcessError, ValueError):
+            # Keep the archive, pip, probe or validation error and still check the other format.
             traceback.print_exc()
             failed.append(archive.name)
     if failed:

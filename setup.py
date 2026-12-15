@@ -36,8 +36,8 @@ setup(
     version=meta['__VERSION__'],
     packages=find_packages(include=(_MODULE_NAME, "%s.*" % _MODULE_NAME)),
     package_data={
-        package_name: ['*.yaml', '*.yml', '*.json', '*.png']
-        for package_name in find_packages(include=('*'))
+        '': ['*.yaml', '*.yml', '*.json', '*.png'],
+        _MODULE_NAME: ['py.typed'],
     },
     description=meta['__DESCRIPTION__'],
     long_description=readme,
