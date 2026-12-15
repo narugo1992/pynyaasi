@@ -362,10 +362,10 @@ def _set_submitter(detail, markup):
 
 
 def _check_changes(detail, records, page, fields):
-    assert sorted(w.message.field for w in records) == sorted(fields)
-    for record in records:
-        assert record.category is NyaaFormatWarning
-        change = record.message
+    changes = [w.message for w in records if issubclass(w.category, NyaaFormatWarning)]
+    assert sorted(change.field for change in changes) == sorted(fields)
+    for change in changes:
+        assert type(change) is NyaaFormatWarning
         assert (change.site, change.resource_id, change.page) == (detail.server.url, detail.id, page)
         assert change.operation == ('get_resource' if page is None else 'search')
         assert change.reason
@@ -392,6 +392,16 @@ class TestResourceFields:
         with pytest.warns(NyaaFormatWarning) as records:
             assert detail.search() == [hit]
         _check_changes(detail, records, 1, ['views'])
+
+    def test_new_label_during_an_unrelated_import_warning(self, detail):
+        resource = detail.get()
+        _add_pair(detail.metadata.cssselect('.row')[0], 'Views', '123')
+        # Older HTTP dependencies can warn during the same request. pytest re-emits unmatched warnings.
+        with pytest.warns(ImportWarning, match='independent import'):
+            with pytest.warns(NyaaFormatWarning) as records:
+                warnings.warn('independent import', ImportWarning)
+                assert detail.get() == resource
+        _check_changes(detail, records, None, ['views'])
 
     @pytest.mark.parametrize('label', [
         'Downloads', 'TimeStamp', 'Size raw', 'Submitter URL', 'ID', 'Title', 'Category raw', 'Info-hash',
