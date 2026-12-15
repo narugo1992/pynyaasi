@@ -1,6 +1,5 @@
 import base64
 import pickle
-import warnings
 from dataclasses import asdict, replace
 from itertools import islice
 from urllib.parse import parse_qs, urlsplit
@@ -12,7 +11,7 @@ from pynyaasi.client import ListItem, NyaaFormatWarning, NyaaParseError, Resourc
 from pynyaasi.nyaasi import CategoryType as NyaaCategory, NyaaSiClient, NYAASI_ENDPOINT
 from pynyaasi.sukebei import CategoryType as SukebeiCategory, SukebeiClient, SUKEBEI_ENDPOINT
 from pynyaasi.utils import create_session
-from test.testings.checks import check_list_item
+from test.testings.checks import check_list_item, format_changes
 from test.testings.listing import LISTING_HEADER
 from test.testings.local_server import Reply
 
@@ -560,6 +559,7 @@ class TestHashSearch:
 
 @pytest.mark.unittest
 @pytest.mark.parametrize('client_class', [NyaaSiClient, SukebeiClient])
+@pytest.mark.filterwarnings('error::pynyaasi.client.NyaaFormatWarning')
 class TestChangedCategories:
     def test_other_sites_code_and_repeated_changes(self, local_server, client_class):
         # Only Sukebei has 1_5, only Nyaa has 6_2. Never resolve these through the other site's enum.
@@ -568,26 +568,23 @@ class TestChangedCategories:
         other = _listing(43).body.replace('1_4', '7_1')
         body = row.split('</tbody>')[0] + other.split('<tbody>')[1]
         local_server.script(Reply(body=body))
-        with warnings.catch_warnings(record=True) as seen:
-            warnings.simplefilter('always')
+        with pytest.warns(NyaaFormatWarning) as seen:
             first, second = _local_client(local_server, client_class).iter_items_by_page()
         assert first.category is second.category is None
         assert (first.category_raw, second.category_raw) == (code, '7_1')
-        assert [event.message.resource_id for event in seen] == [42, 43]
+        assert [change.resource_id for change in format_changes(seen)] == [42, 43]
 
     def test_unknown_child_on_a_later_page(self, local_server, client_class):
         client = _local_client(local_server, client_class)
         second = _listing(43).body.replace('1_4', '1_999')
         end = Reply(body='<div class="container"><h3>No results found</h3></div>')
         local_server.script(_listing(42), Reply(body=second), _listing(44), end)
-        with warnings.catch_warnings(record=True) as seen:
-            warnings.simplefilter('always')
+        with pytest.warns(NyaaFormatWarning) as seen:
             items = list(client.iter_items())
         assert [item.id for item in items] == [42, 43, 44]
         assert items[1].category is None and items[1].category_raw == '1_999'
-        warning, = seen
-        assert warning.category is NyaaFormatWarning
-        assert (warning.message.page, warning.message.resource_id) == (2, 43)
+        change, = format_changes(seen)
+        assert (change.page, change.resource_id) == (2, 43)
         assert [parse_qs(urlsplit(p).query)['p'][0] for p in local_server.requests] == ['1', '2', '3', '4']
 
     @pytest.mark.parametrize('category, quality, style, accepted', [
@@ -602,19 +599,17 @@ class TestChangedCategories:
         body = _DETAIL.replace('1_4', '1_999').replace('panel-success', 'panel-' + style)
         local_server.script(_REDIRECT, Reply(body=body), _listing(777))
         client = _local_client(local_server, client_class)
-        with warnings.catch_warnings(record=True) as seen:
-            warnings.simplefilter('always')
-            hits = list(client.iter_items(_DIGEST, category=category, filter=quality))
-        assert len(local_server.requests) == 2
+        hits = client.iter_items(_DIGEST, category=category, filter=quality)
         if accepted:
-            hit, = hits
+            with pytest.warns(NyaaFormatWarning) as seen:
+                hit, = hits
             assert (hit.id, hit.category, hit.category_raw) == (42, None, '1_999')
-            warning, = seen
-            assert warning.category is NyaaFormatWarning
-            assert (warning.message.operation, warning.message.page, warning.message.resource_id) == ('search', 1, 42)
-            assert _DIGEST not in str(warning.message)
+            change, = format_changes(seen)
+            assert (change.operation, change.page, change.resource_id) == ('search', 1, 42)
+            assert _DIGEST not in str(change)
         else:
-            assert hits == [] and not seen
+            assert list(hits) == []
+        assert len(local_server.requests) == 2
 
     def test_category_links_to_this_site(self, local_server, client_class):
         client = _local_client(local_server, client_class)
@@ -629,12 +624,10 @@ class TestChangedCategories:
         body = _DETAIL.replace('/?c=1_4', '?c=' + code)
         local_server.script(Reply(body=body), _REDIRECT, Reply(body=body))
         client = _local_client(local_server, client_class)
-        with warnings.catch_warnings():
-            warnings.simplefilter('error')
-            with pytest.raises(NyaaParseError) as direct:
-                client.get_resource(42)
-            with pytest.raises(NyaaParseError) as search:
-                list(client.iter_items(_DIGEST))
+        with pytest.raises(NyaaParseError) as direct:
+            client.get_resource(42)
+        with pytest.raises(NyaaParseError) as search:
+            list(client.iter_items(_DIGEST))
         assert (direct.value.resource_id, direct.value.page) == (42, None)
         assert (search.value.resource_id, search.value.page) == (42, 1)
 
@@ -668,17 +661,15 @@ class TestChangedCategories:
         detail = _DETAIL.replace('/?c=1_4', link)
         local_server.script(Reply(body=listing), Reply(body=detail), _REDIRECT, Reply(body=detail))
         client = _local_client(local_server, client_class)
-        with warnings.catch_warnings():
-            warnings.simplefilter('error')
-            with pytest.raises(NyaaParseError) as caught:
-                list(client.iter_items_by_page(page=3))
-            assert (caught.value.page, caught.value.resource_id) == (3, 42)
-            with pytest.raises(NyaaParseError) as caught:
-                client.get_resource(42)
-            assert (caught.value.operation, caught.value.resource_id) == ('get_resource', 42)
-            with pytest.raises(NyaaParseError) as caught:
-                list(client.iter_items(_DIGEST))
-            assert (caught.value.operation, caught.value.page, caught.value.resource_id) == ('search', 1, 42)
+        with pytest.raises(NyaaParseError) as caught:
+            list(client.iter_items_by_page(page=3))
+        assert (caught.value.page, caught.value.resource_id) == (3, 42)
+        with pytest.raises(NyaaParseError) as caught:
+            client.get_resource(42)
+        assert (caught.value.operation, caught.value.resource_id) == ('get_resource', 42)
+        with pytest.raises(NyaaParseError) as caught:
+            list(client.iter_items(_DIGEST))
+        assert (caught.value.operation, caught.value.page, caught.value.resource_id) == ('search', 1, 42)
 
     def test_duplicate_category_field(self, local_server, client_class):
         duplicate = '<div class="col-md-1">Category:</div><div class="col-md-5"><a href="/?c=2_2">Other</a></div>'
@@ -690,10 +681,8 @@ class TestChangedCategories:
     def test_bad_identity_takes_priority_over_recovery(self, local_server, client_class):
         body = _DETAIL.replace('1_4', '7_1').replace('urn:btih:' + _DIGEST, 'urn:btih:' + '0' * 40)
         local_server.script(_REDIRECT, Reply(body=body))
-        with warnings.catch_warnings():
-            warnings.simplefilter('error')
-            with pytest.raises(NyaaParseError, match='magnet'):
-                list(_local_client(local_server, client_class).iter_items(_DIGEST))
+        with pytest.raises(NyaaParseError, match='magnet'):
+            list(_local_client(local_server, client_class).iter_items(_DIGEST))
 
 
 @pytest.mark.unittest

@@ -1,6 +1,5 @@
 """Exercise changes to recorded category links without changing the sites or the cassettes."""
 import pickle
-import warnings
 from dataclasses import replace
 
 import pytest
@@ -11,6 +10,7 @@ from pynyaasi.client import NyaaFormatWarning, NyaaParseError
 from pynyaasi.nyaasi import NyaaSiClient
 from pynyaasi.sukebei import SukebeiClient
 from test.testings.cassette import cassette_path, make_vcr
+from test.testings.checks import format_changes
 from test.testings.local_server import Reply
 
 
@@ -25,6 +25,7 @@ def _body(recording, name):
     pytest.param(NyaaSiClient, 'test/nyaasi/test_client.py::TestNyaasiClient', 1174590, id='nyaa'),
     pytest.param(SukebeiClient, 'test/sukebei/test_client.py::TestSukebeiClient', 3981804, id='sukebei'),
 ])
+@pytest.mark.filterwarnings('error::pynyaasi.client.NyaaFormatWarning')
 class TestRecordedCategories:
     @pytest.fixture
     def client(self, local_server, client_class):
@@ -36,35 +37,29 @@ class TestRecordedCategories:
     def test_new_category_keeps_the_whole_page(self, local_server, client, recording, resource_id):
         body = _body(recording, 'test_iter_items_by_page')
         local_server.script(Reply(body=body))
-        with warnings.catch_warnings(record=True) as seen:
-            warnings.simplefilter('always')
-            expected = list(client.iter_items_by_page())
-            assert len(expected) == 75
-            assert not seen
-            document = html.fromstring(body)
-            link, = document.xpath('//table[contains(@class, "torrent-list")]/tbody/tr[2]/td[1]/a')
-            link.set('href', '/?c=7_1')
-            local_server.script(Reply(body=html.tostring(document, encoding='unicode')))
+        expected = list(client.iter_items_by_page())
+        assert len(expected) == 75
+        document = html.fromstring(body)
+        link, = document.xpath('//table[contains(@class, "torrent-list")]/tbody/tr[2]/td[1]/a')
+        link.set('href', '/?c=7_1')
+        local_server.script(Reply(body=html.tostring(document, encoding='unicode')))
+        with pytest.warns(NyaaFormatWarning) as seen:
             actual = list(client.iter_items_by_page())
 
         assert len(local_server.requests) == 1
         assert all(row.category_raw == row.category.value for row in expected)
         expected[1] = replace(expected[1], category=None, category_raw='7_1')
         assert actual == expected
-        warning, = seen
-        assert warning.category is NyaaFormatWarning
-        detail = warning.message
+        detail, = format_changes(seen)
         assert (detail.site, detail.operation, detail.field) == (local_server.url, 'search', 'category')
         assert (detail.page, detail.resource_id) == (1, actual[1].id)
 
         local_server.script(Reply(body=html.tostring(document, encoding='unicode')))
         rows = client.iter_items('private query')
         assert not local_server.requests
-        with warnings.catch_warnings():
-            warnings.simplefilter('error', NyaaFormatWarning)
-            assert next(rows) == expected[0]
-            with pytest.raises(NyaaFormatWarning) as caught:
-                next(rows)
+        assert next(rows) == expected[0]
+        with pytest.raises(NyaaFormatWarning) as caught:
+            next(rows)
         assert caught.value.resource_id == actual[1].id
         assert 'private query' not in str(caught.value)
         assert actual[1].title not in str(caught.value)
@@ -73,22 +68,19 @@ class TestRecordedCategories:
     def test_new_category_on_detail(self, local_server, client, recording, resource_id):
         body = _body(recording, 'test_get_resource_1')
         local_server.script(Reply(body=body))
-        with warnings.catch_warnings(record=True) as seen:
-            warnings.simplefilter('always')
-            expected = client.get_resource(resource_id)
-            assert not seen
-            document = html.fromstring(body)
-            parent, leaf = document.xpath('//div[text()="Category:"]/following-sibling::div[1]/a')
-            leaf.set('href', '/?c=7_1')
-            local_server.script(Reply(body=html.tostring(document, encoding='unicode')))
+        expected = client.get_resource(resource_id)
+        document = html.fromstring(body)
+        parent, leaf = document.xpath('//div[text()="Category:"]/following-sibling::div[1]/a')
+        leaf.set('href', '/?c=7_1')
+        local_server.script(Reply(body=html.tostring(document, encoding='unicode')))
+        with pytest.warns(NyaaFormatWarning) as seen:
             actual = client.get_resource(resource_id)
 
         assert local_server.requests == [f'/view/{resource_id}']
         assert expected.category_raw == expected.category.value
         assert actual == replace(expected, category=None, category_raw='7_1')
-        warning, = seen
-        assert warning.category is NyaaFormatWarning
-        detail = pickle.loads(pickle.dumps(warning.message))
+        change, = format_changes(seen)
+        detail = pickle.loads(pickle.dumps(change))
         assert (detail.site, detail.operation, detail.field) == (local_server.url, 'get_resource', 'category')
         assert (detail.page, detail.resource_id) == (None, resource_id)
         assert str(resource_id) in str(detail)

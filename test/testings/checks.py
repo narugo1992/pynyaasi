@@ -10,7 +10,7 @@ import warnings
 from datetime import datetime, timezone
 from typing import List
 
-from pynyaasi.client import SortBy, Order
+from pynyaasi.client import NyaaFormatWarning, SortBy, Order
 from test.testings.observations import check_detail, check_listing, magnet_hashes
 
 _EARLIEST_TIMESTAMP = 946684800  # 2000-01-01T00:00:00Z
@@ -23,6 +23,18 @@ _SORT_KEY = {
     SortBy.LEECHERS: lambda item: item.leechers,
     SortBy.DOWNLOADS: lambda item: item.downloads,
 }
+
+
+def format_changes(records):
+    """Return the exact client warnings from a pytest.warns block.
+
+    Pytest also records unrelated warnings before re-emitting them. In
+    particular, older HTTP dependencies can emit ImportWarning on a request.
+    """
+    changes = [w.message for w in records if issubclass(w.category, NyaaFormatWarning)]
+    for change in changes:
+        assert type(change) is NyaaFormatWarning
+    return changes
 
 
 def _check_upload_time(item):

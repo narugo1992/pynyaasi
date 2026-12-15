@@ -1,5 +1,4 @@
 """Exercise changes to recorded statistics over loopback, including in live runs."""
-import warnings
 from copy import deepcopy
 from dataclasses import replace
 from itertools import permutations
@@ -15,6 +14,7 @@ from pynyaasi.nyaasi import NyaaSiClient
 from pynyaasi.sukebei import SukebeiClient
 from pynyaasi.utils import create_session
 from test.testings.cassette import cassette_path
+from test.testings.checks import format_changes
 from test.testings.local_server import Reply
 
 
@@ -38,6 +38,7 @@ def test_optional_counter_types():
 
 @pytest.mark.unittest
 @pytest.mark.parametrize('client_class', [NyaaSiClient, SukebeiClient])
+@pytest.mark.filterwarnings('error::pynyaasi.client.NyaaFormatWarning')
 class TestRecordedStatistics:
     @pytest.fixture
     def recording(self, client_class):
@@ -183,8 +184,7 @@ class TestRecordedStatistics:
         local_server.script(_reply(listing), Reply(body='<div class="container"><h3>No results found</h3></div>'))
         items = getattr(client, method)('private query', sort_by='seeders', order='asc')
         assert not local_server.requests
-        with warnings.catch_warnings(record=True) as seen:
-            warnings.simplefilter('always')
+        with pytest.warns(NyaaFormatWarning) as seen:
             assert list(items) == expected
         assert len(local_server.requests) == (1 if method == 'iter_items_by_page' else 2)
         query = parse_qs(urlsplit(local_server.requests[0]).query)
@@ -193,13 +193,12 @@ class TestRecordedStatistics:
 
     @staticmethod
     def _check_warnings(seen, server, page, affected):
-        for warning in seen:
-            assert warning.category is NyaaFormatWarning
-            detail = warning.message
+        changes = format_changes(seen)
+        for detail in changes:
             assert detail.site == server.url and detail.page == page
             assert detail.operation == ('get_resource' if page is None else 'search')
             assert detail.reason and 'private query' not in str(detail)
-        assert sorted((w.message.resource_id, w.message.field) for w in seen) == sorted(affected)
+        assert sorted((change.resource_id, change.field) for change in changes) == sorted(affected)
 
     @pytest.mark.parametrize('fields', [('leechers',), ('seeders', 'leechers', 'downloads')])
     def test_disabled_columns(self, client, local_server, listing, fields):
@@ -213,18 +212,15 @@ class TestRecordedStatistics:
             for row in listing.xpath('//table/tbody/tr'):
                 row.remove(row[index])
         local_server.script(_reply(listing))
-        with warnings.catch_warnings(record=True) as seen:
-            warnings.simplefilter('always')
+        with pytest.warns(NyaaFormatWarning) as seen:
             items = list(client.iter_items_by_page(page=7))
         assert items == [replace(item, **dict.fromkeys(fields)) for item in expected]
         self._check_warnings(seen, local_server, 7, [(item.id, field) for item in items for field in fields])
         assert len(local_server.requests) == 1
 
         local_server.script(_reply(listing))
-        with warnings.catch_warnings():
-            warnings.simplefilter('error', NyaaFormatWarning)
-            with pytest.raises(NyaaFormatWarning) as caught:
-                next(client.iter_items())
+        with pytest.raises(NyaaFormatWarning) as caught:
+            next(client.iter_items())
         assert caught.value.resource_id == expected[0].id
         assert len(local_server.requests) == 1
 
@@ -233,10 +229,8 @@ class TestRecordedStatistics:
         row, = listing.xpath('//table/tbody/tr[1]')
         row[6].text = value
         local_server.script(_reply(listing))
-        with warnings.catch_warnings():
-            warnings.simplefilter('error')
-            with pytest.raises(NyaaParseError) as caught:
-                next(client.iter_items_by_page())
+        with pytest.raises(NyaaParseError) as caught:
+            next(client.iter_items_by_page())
         assert caught.value.resource_id == int(row[1][-1].get('href').split('/')[-1])
         assert len(local_server.requests) == 1
 
@@ -252,10 +246,8 @@ class TestRecordedStatistics:
         row[4].set('data-timestamp', '-')
         row[5].text = 'Coming soon'
         local_server.script(_reply(listing))
-        with warnings.catch_warnings():
-            warnings.simplefilter('error')
-            with pytest.raises(NyaaParseError) as caught:
-                next(client.iter_items_by_page())
+        with pytest.raises(NyaaParseError) as caught:
+            next(client.iter_items_by_page())
         assert caught.value.resource_id == int(row[1][-1].get('href').split('/')[-1])
 
     @pytest.mark.parametrize('damage', ['numbers', 'comments', 'duplicate', 'renamed', 'target', 'text'])
@@ -319,16 +311,14 @@ class TestRecordedStatistics:
         else:
             value[0].text = '-1'
         local_server.script(_reply(document))
-        with warnings.catch_warnings(record=True) as seen:
-            warnings.simplefilter('always')
-            if change in ('placeholder', 'omitted'):
+        if change in ('placeholder', 'omitted'):
+            with pytest.warns(NyaaFormatWarning) as seen:
                 assert client.get_resource(resource_id) == replace(expected, seeders=None)
-                self._check_warnings(seen, local_server, None, [(resource_id, 'seeders')])
-            else:
-                with pytest.raises(NyaaParseError) as caught:
-                    client.get_resource(resource_id)
-                assert caught.value.resource_id == resource_id
-                assert not seen
+            self._check_warnings(seen, local_server, None, [(resource_id, 'seeders')])
+        else:
+            with pytest.raises(NyaaParseError) as caught:
+                client.get_resource(resource_id)
+            assert caught.value.resource_id == resource_id
         assert local_server.requests == [f'/view/{resource_id}']
 
     @pytest.fixture
@@ -416,23 +406,19 @@ class TestRecordedStatistics:
             local_server.script(redirect, _reply(document), Reply(403))
             items = search(query, category=category)
             assert not local_server.requests
-            with warnings.catch_warnings(record=True) as seen:
-                warnings.simplefilter('always')
-                if category == '2_0':
-                    assert list(items) == []
-                    assert not seen
-                else:
+            if category == '2_0':
+                assert list(items) == []
+            else:
+                with pytest.warns(NyaaFormatWarning) as seen:
                     assert list(items) == [replace(expected, comments=None, downloads=None)]
-                    self._check_warnings(seen, local_server, 1, [(expected.id, 'downloads'), (expected.id, 'comments')])
+                self._check_warnings(seen, local_server, 1, [(expected.id, 'downloads'), (expected.id, 'comments')])
             request, detail = local_server.requests
             assert parse_qs(urlsplit(request).query)['c'] == [category]
             assert detail == target
 
         comments.text = 'Comments - ?'
         local_server.script(redirect, _reply(document), Reply(403))
-        with warnings.catch_warnings():
-            warnings.simplefilter('error')
-            with pytest.raises(NyaaParseError) as caught:
-                next(search(query))
+        with pytest.raises(NyaaParseError) as caught:
+            next(search(query))
         assert caught.value.resource_id == expected.id
         assert len(local_server.requests) == 2

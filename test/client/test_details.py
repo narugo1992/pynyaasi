@@ -15,6 +15,7 @@ from pynyaasi.nyaasi import NyaaSiClient
 from pynyaasi.sukebei import SukebeiClient
 from pynyaasi.utils import create_session
 from test.testings.cassette import cassette_path, make_vcr
+from test.testings.checks import format_changes
 from test.testings.listing import LISTING_HEADER
 from test.testings.local_server import LocalServer, Reply
 from test.testings.observations import magnet_hashes
@@ -363,10 +364,9 @@ def _set_submitter(detail, markup):
 
 
 def _check_changes(detail, records, page, fields):
-    changes = [w.message for w in records if issubclass(w.category, NyaaFormatWarning)]
+    changes = format_changes(records)
     assert sorted(change.field for change in changes) == sorted(fields)
     for change in changes:
-        assert type(change) is NyaaFormatWarning
         assert (change.site, change.resource_id, change.page) == (detail.server.url, detail.id, page)
         assert change.operation == ('get_resource' if page is None else 'search')
         assert change.reason

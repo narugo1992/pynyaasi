@@ -11,7 +11,7 @@ from pynyaasi.nyaasi import CategoryType as NyaaCategory, NyaaSiClient
 from pynyaasi.sukebei import CategoryType as SukebeiCategory, SukebeiClient
 from pynyaasi.utils import create_session
 from test.testings.cassette import cassette_path
-from test.testings.checks import check_list, check_resource
+from test.testings.checks import check_list, check_resource, format_changes
 from test.testings.local_server import Reply
 from test.testings.observations import SiteMismatch, check_detail, check_listing, check_pair, check_search_limit
 
@@ -196,7 +196,7 @@ def test_missing_and_zero_counts_on_one_page(site, local_server):
     local_server.script(_reply(listing))
     with pytest.warns(NyaaFormatWarning) as caught:
         rows = list(client.iter_items_by_page())
-    assert sorted(w.message.field for w in caught if w.category is NyaaFormatWarning) == ['downloads', 'leechers']
+    assert sorted(change.field for change in format_changes(caught)) == ['downloads', 'leechers']
     check_listing(rows, local_server.url, responses)
     rows[0] = replace(rows[0], leechers=0)
     with pytest.raises(SiteMismatch, match='leechers'):
