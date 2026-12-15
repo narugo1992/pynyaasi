@@ -6,6 +6,7 @@ request returns a :class:`ResourceItem`.
 """
 
 import base64
+import datetime as dt
 import re
 import warnings
 from contextvars import ContextVar
@@ -604,7 +605,8 @@ class ListItem:
     :vartype magnet_url: str
     :ivar size_raw: The displayed size and unit. Use :attr:`size` for comparisons and byte conversion.
     :vartype size_raw: str
-    :ivar timestamp: The upload instant in Unix seconds. :attr:`datetime` converts it to local time.
+    :ivar timestamp: The upload instant in Unix seconds. Read :attr:`datetime_utc` for UTC
+        or :attr:`datetime` for local time.
     :vartype timestamp: int
     :ivar seeders: The number of peers seeding, or ``None`` when unavailable.
     :vartype seeders: Optional[int]
@@ -634,6 +636,8 @@ class ListItem:
         ('Demo  clip', 1536, True)
         >>> item.datetime.timestamp() == item.timestamp
         True
+        >>> item.datetime_utc.isoformat()
+        '2023-02-19T03:48:04+00:00'
         >>> item.is_hidden, item.is_trusted
         (False, True)
     """
@@ -677,6 +681,23 @@ class ListItem:
             print(item.datetime.utcoffset())
         """
         return unix_timestamp_to_datetime(self.timestamp)
+
+    @property
+    def datetime_utc(self) -> dt.datetime:
+        """
+        Read the upload time in UTC.
+
+        This read-only property uses ``timestamp`` directly, so it works even if
+        the host's local time zone is unknown. Use :attr:`datetime` for local display.
+
+        :return: A timezone-aware datetime with a fixed UTC offset of zero.
+        :rtype: datetime.datetime
+        :raises TypeError: If a manually constructed item has a non-numeric timestamp.
+        :raises ValueError: If the timestamp gives an invalid date.
+        :raises OverflowError: If the timestamp is outside the supported range.
+        :raises OSError: If the platform cannot convert the timestamp.
+        """
+        return dt.datetime.fromtimestamp(self.timestamp, dt.timezone.utc)
 
     @property
     def time(self) -> str:
@@ -740,7 +761,8 @@ class ResourceItem:
     :vartype magnet_url: Optional[str]
     :ivar size_raw: The displayed size and unit. Use :attr:`size` for comparisons and byte conversion.
     :vartype size_raw: str
-    :ivar timestamp: The upload instant in Unix seconds. :attr:`datetime` converts it to local time.
+    :ivar timestamp: The upload instant in Unix seconds. Read :attr:`datetime_utc` for UTC
+        or :attr:`datetime` for local time.
     :vartype timestamp: int
     :ivar seeders: The number of peers seeding, or ``None`` when unavailable.
     :vartype seeders: Optional[int]
@@ -793,6 +815,8 @@ class ResourceItem:
         True
         >>> resource.description_md, resource.time == resource.datetime.isoformat()
         ('A & B', True)
+        >>> resource.datetime_utc.isoformat()
+        '2023-02-19T03:48:04+00:00'
         >>> resource.is_hidden, resource.is_trusted
         (True, True)
     """
@@ -841,6 +865,23 @@ class ResourceItem:
             print(item.datetime.utcoffset())
         """
         return unix_timestamp_to_datetime(self.timestamp)
+
+    @property
+    def datetime_utc(self) -> dt.datetime:
+        """
+        Read the upload time in UTC.
+
+        This read-only property uses ``timestamp`` directly, so it works even if
+        the host's local time zone is unknown. Use :attr:`datetime` for local display.
+
+        :return: A timezone-aware datetime with a fixed UTC offset of zero.
+        :rtype: datetime.datetime
+        :raises TypeError: If a manually constructed item has a non-numeric timestamp.
+        :raises ValueError: If the timestamp gives an invalid date.
+        :raises OverflowError: If the timestamp is outside the supported range.
+        :raises OSError: If the platform cannot convert the timestamp.
+        """
+        return dt.datetime.fromtimestamp(self.timestamp, dt.timezone.utc)
 
     @property
     def time(self) -> str:
