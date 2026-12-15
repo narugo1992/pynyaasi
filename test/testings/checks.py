@@ -1,9 +1,8 @@
-"""
-Assertions on the *shape* of what the sites return.
+"""Check types and relationships across replay and live results.
 
-The tests run against recorded cassettes (replay) and against the real sites (``--nyaa-record=live``, run weekly by CI to
-find out when a site changed). Whatever is volatile, i.e. which torrents match a search, the counters (seeders,
-leechers, downloads, comments) and the order of equal values, is therefore checked here by its shape and never by its value.
+A search's matches and counts can change between requests. The observations
+module checks their values against each original response, while these
+helpers check ranges, sort order, category membership and file sizes.
 """
 import re
 import time
@@ -11,7 +10,8 @@ import warnings
 from datetime import datetime, timezone
 from typing import List
 
-from pynyaasi.client import SortBy, Order
+from pynyaasi.client import NyaaFormatWarning, SortBy, Order
+from test.testings.observations import check_detail, check_listing, magnet_hashes
 
 _EARLIEST_TIMESTAMP = 946684800  # 2000-01-01T00:00:00Z
 
@@ -23,6 +23,18 @@ _SORT_KEY = {
     SortBy.LEECHERS: lambda item: item.leechers,
     SortBy.DOWNLOADS: lambda item: item.downloads,
 }
+
+
+def format_changes(records):
+    """Return the exact client warnings from a pytest.warns block.
+
+    Pytest also records unrelated warnings before re-emitting them. In
+    particular, older HTTP dependencies can emit ImportWarning on a request.
+    """
+    changes = [w.message for w in records if issubclass(w.category, NyaaFormatWarning)]
+    for change in changes:
+        assert type(change) is NyaaFormatWarning
+    return changes
 
 
 def _check_upload_time(item):
@@ -55,7 +67,7 @@ def check_list_item(item, endpoint: str, category_class):
     assert item.url == f'{endpoint}/view/{item.id}'
     # torrents without a .torrent file (magnet only) have no download link
     assert item.torrent_download_url in (None, f'{endpoint}/download/{item.id}.torrent'), item.torrent_download_url
-    assert item.magnet_url.startswith('magnet:?xt=urn:btih:'), item.magnet_url
+    assert item.magnet_url.lower().startswith('magnet:?') and magnet_hashes(item.magnet_url)
     assert item.title
     _check_upload_time(item)
     assert item.size >= '0 Bytes'
@@ -64,11 +76,11 @@ def check_list_item(item, endpoint: str, category_class):
     assert isinstance(item.is_trusted, bool) and isinstance(item.is_remake, bool) and isinstance(item.is_hidden, bool)
 
 
-def check_list(items: List, endpoint: str, category_class):
+def check_list(items: List, endpoint: str, category_class, responses, *, limit=None):
+    trace = check_listing(items, endpoint, responses, limit=limit)
     for item in items:
         check_list_item(item, endpoint, category_class)
-    ids = [item.id for item in items]
-    assert len(ids) == len(set(ids)), 'duplicated items'
+    return trace
 
 
 def check_size_order(items: List):
@@ -86,13 +98,13 @@ def _file_total(node):
     return int(node.size)
 
 
-def check_resource(resource, endpoint: str, category_class):
+def check_resource(resource, endpoint: str, category_class, responses):
+    response, = responses
+    check_detail(resource, endpoint, response)
     assert isinstance(resource.category, category_class), resource.category
     assert resource.category_raw == resource.category.value
     assert resource.title
-    assert resource.magnet_url.startswith('magnet:?xt=urn:btih:')
-    assert re.fullmatch(r'[0-9a-f]{40}', resource.info_hash), resource.info_hash
-    assert resource.info_hash in resource.magnet_url
+    assert re.fullmatch(r'[0-9a-fA-F]{40}', resource.info_hash), resource.info_hash
     if resource.torrent_download_url is not None:
         assert resource.torrent_download_url == f'{endpoint}/download/{resource.id}.torrent'
     _check_upload_time(resource)

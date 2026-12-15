@@ -16,6 +16,7 @@ from pynyaasi.client import ListItem, ResourceItem
 from pynyaasi.nyaasi import CategoryType, NyaaSiClient
 from pynyaasi.sukebei import SukebeiClient
 from pynyaasi.utils import create_session
+from test.testings.observations import check_pair
 
 
 def _read_times(items, zone, *, local=True):
@@ -44,16 +45,17 @@ for item in pickle.load(sys.stdin.buffer):
     pytest.param(SukebeiClient, 'Tina mercenaire DVDFRA', id='sukebei'),
 ])
 def test_recorded_upload_pair(client_class, query):
-    paths = []
+    responses = []
 
     def record(response, **kwargs):
-        paths.append(urlsplit(response.url).path)
+        responses.append(response)
 
     with create_session() as session:
         session.hooks['response'].append(record)
         client = client_class(session=session)
         row = next(client.iter_items_by_page(query))
         detail = client.get_resource(row.id)
+        check_pair(row, detail, responses)
         assert row.id == detail.id
         assert row.timestamp == detail.timestamp
         assert row.datetime_utc == detail.datetime_utc
@@ -65,7 +67,7 @@ def test_recorded_upload_pair(client_class, query):
             assert instant.timestamp() == item.timestamp
             assert instant == item.datetime.astimezone(timezone.utc)
             assert item.time == item.datetime.isoformat()
-        assert paths == ['/', f'/view/{row.id}']
+        assert [urlsplit(r.url).path for r in responses] == ['/', f'/view/{row.id}']
 
     # Both 01:30 occurrences must retain their original offset and fold in New York.
     items = [replace(item, timestamp=t) for item in (row, detail) for t in (1730611800, 1730615400)]

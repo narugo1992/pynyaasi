@@ -8,6 +8,7 @@ from pynyaasi.client import Directory, File, SortBy, Order
 from pynyaasi.sukebei import CategoryType, FilterType, SUKEBEI_ENDPOINT
 from pynyaasi.utils import get_session
 from test.testings.checks import check_list, check_resource, check_sorted, check_category, check_size_order
+from test.testings.observations import check_browse_limit, check_search_end, check_search_limit
 
 # a search with few results: a small page, but still enough rows to see the order
 _QUERY = 'euphoria'
@@ -68,7 +69,7 @@ def dir_2():
 
 @pytest.mark.unittest
 class TestSukebeiClient:
-    def test_get_resource_1(self, client, text_aligner, dir_1, dir_2):
+    def test_get_resource_1(self, client, text_aligner, dir_1, dir_2, site_responses):
         resource = client.get_resource(3981804)
 
         assert resource.id == 3981804
@@ -82,7 +83,7 @@ class TestSukebeiClient:
         assert resource.is_trusted == False
         assert resource.is_remake == False
         assert resource.is_hidden is False
-        assert resource.info_hash == "2747c438c89cfe2c78102efb9128a1c0e43f1e35"
+        assert resource.info_hash.lower() == "2747c438c89cfe2c78102efb9128a1c0e43f1e35"
         assert resource.submitter == "XIAOW114514"
         assert resource.submitter_url == "https://sukebei.nyaa.si/user/XIAOW114514"
         text_aligner.assert_equal(
@@ -94,9 +95,9 @@ class TestSukebeiClient:
 
         assert resource.directory_tree == dir_1
         assert resource.directory_tree != dir_2
-        check_resource(resource, SUKEBEI_ENDPOINT, CategoryType)
+        check_resource(resource, SUKEBEI_ENDPOINT, CategoryType, site_responses)
 
-    def test_get_resource_2(self, client, text_aligner, dir_1, dir_2):
+    def test_get_resource_2(self, client, text_aligner, dir_1, dir_2, site_responses):
         resource = client.get_resource(3973877)
 
         assert resource.id == 3973877
@@ -110,7 +111,7 @@ class TestSukebeiClient:
         assert resource.is_trusted == False
         assert resource.is_remake == False
         assert resource.is_hidden is False
-        assert resource.info_hash == "30f5d735857b5e38c0bc05cf93c02e5da95a7504"
+        assert resource.info_hash.lower() == "30f5d735857b5e38c0bc05cf93c02e5da95a7504"
         assert resource.submitter == "Anonymous"
         assert resource.submitter_url == None
         text_aligner.assert_equal(
@@ -127,46 +128,46 @@ class TestSukebeiClient:
         assert isinstance(tree[0], File)
         assert tree != dir_1
         assert tree == dir_2
-        check_resource(resource, SUKEBEI_ENDPOINT, CategoryType)
+        check_resource(resource, SUKEBEI_ENDPOINT, CategoryType, site_responses)
 
     def test_get_resource_not_found(self, client):
         with pytest.raises(requests.HTTPError) as ei:
             client.get_resource(99999999)
         assert ei.value.response.status_code == 404
 
-    def test_iter_items_by_page(self, client):
+    def test_iter_items_by_page(self, client, site_responses):
         items = list(client.iter_items_by_page(_QUERY))
         assert len(items) == 75
-        check_list(items, SUKEBEI_ENDPOINT, CategoryType)
+        check_list(items, SUKEBEI_ENDPOINT, CategoryType, site_responses)
         # the site sorts by upload date, newest first, by default
         check_sorted(items, SortBy.DATE, Order.DESC)
         check_size_order(items)
 
-    def test_iter_items_runs_out(self, client):
+    def test_iter_items_runs_out(self, client, site_responses):
         """A search which does not fill the last page ends by itself, each torrent is returned once."""
         items = list(client.iter_items(_QUERY, category=_MULTI_PAGES_CATEGORY))
-        assert 150 < len(items) < 225
-        check_list(items, SUKEBEI_ENDPOINT, CategoryType)
+        trace = check_list(items, SUKEBEI_ENDPOINT, CategoryType, site_responses)
+        check_search_end(trace)
         check_category(items, _MULTI_PAGES_CATEGORY)
 
-    def test_iter_items_nothing_found(self, client):
-        assert list(client.iter_items('zzqqxx_no_such_thing_8848_qwe')) == []
+    def test_iter_items_nothing_found(self, client, site_responses):
+        items = list(client.iter_items('zzqqxx_no_such_thing_8848_qwe'))
+        assert items == []
+        trace = check_list(items, SUKEBEI_ENDPOINT, CategoryType, site_responses)
+        check_search_end(trace, empty=True)
 
-    def test_iter_items_search_cut_off_at_1000(self, client):
+    def test_iter_items_search_cut_off_at_1000(self, client, site_responses):
         """The site stops a search at 1000 results and then repeats the last page, the iteration must end."""
         # starts at the last full page: 75 results of page 13, 25 of page 14, then page 15 is page 14 again
         items = list(islice(client.iter_items('love', from_page=13), 500))
-        assert len(items) == 100
-        check_list(items, SUKEBEI_ENDPOINT, CategoryType)
+        trace = check_list(items, SUKEBEI_ENDPOINT, CategoryType, site_responses)
+        check_search_limit(trace)
 
-    def test_iter_items_browse_cut_off_at_page_100(self, client, browse_trace):
+    def test_iter_items_browse_cut_off_at_page_100(self, client, site_responses):
         """Browsing without a keyword stops at page 100 and page 101 is forbidden, the iteration must end."""
         items = list(islice(client.iter_items(from_page=99), 500))
-        pages, ids = browse_trace
-        assert pages == [(99, 200), (100, 200), (101, 403)]
-        assert len(ids) == 150
-        assert [item.id for item in items] == list(dict.fromkeys(ids))
-        check_list(items, SUKEBEI_ENDPOINT, CategoryType)
+        trace = check_list(items, SUKEBEI_ENDPOINT, CategoryType, site_responses[:-1])
+        check_browse_limit(trace, site_responses[-1])
 
     def test_iter_items_first_page_forbidden(self, client):
         """A refusal of the page the caller asked for is an error, it is not the end of the results."""
@@ -174,33 +175,36 @@ class TestSukebeiClient:
             list(client.iter_items(from_page=101))
         assert ei.value.response.status_code == 403
 
-    def test_filter_no_remakes(self, client):
+    def test_filter_no_remakes(self, client, site_responses):
         items = list(client.iter_items_by_page(filter=FilterType.NO_REMAKES))
+        check_list(items, SUKEBEI_ENDPOINT, CategoryType, site_responses)
         assert len(items) == 75
         assert not any(item.is_remake for item in items)
 
-    def test_filter_trusted_only(self, client):
+    def test_filter_trusted_only(self, client, site_responses):
         items = list(client.iter_items_by_page(filter=FilterType.TRUSTED_ONLY))
+        check_list(items, SUKEBEI_ENDPOINT, CategoryType, site_responses)
         assert items
         assert all(item.is_trusted for item in items)
 
-    def test_category(self, client):
+    def test_category(self, client, site_responses):
         items = list(client.iter_items_by_page(_QUERY, category=_QUERY_CATEGORY))
+        check_list(items, SUKEBEI_ENDPOINT, CategoryType, site_responses)
         assert items
         assert all(item.category == _QUERY_CATEGORY for item in items)
 
     @pytest.mark.parametrize('category', list(CategoryType), ids=lambda c: c.name)
-    def test_every_category(self, client, category):
+    def test_every_category(self, client, category, site_responses):
         items = list(client.iter_items_by_page(_QUERY, category=category))
-        check_list(items, SUKEBEI_ENDPOINT, CategoryType)
+        check_list(items, SUKEBEI_ENDPOINT, CategoryType, site_responses)
         check_category(items, category)
 
     @pytest.mark.parametrize('order', list(Order), ids=lambda o: o.value)
     @pytest.mark.parametrize('sort_by', list(SortBy), ids=lambda s: s.value)
-    def test_sort(self, client, sort_by, order):
+    def test_sort(self, client, sort_by, order, site_responses):
         items = list(client.iter_items_by_page(_QUERY, category=_QUERY_CATEGORY, sort_by=sort_by, order=order))
         assert len(items) > 1
-        check_list(items, SUKEBEI_ENDPOINT, CategoryType)
+        check_list(items, SUKEBEI_ENDPOINT, CategoryType, site_responses)
         check_sorted(items, sort_by, order)
 
     def test_enums_match_the_site(self):

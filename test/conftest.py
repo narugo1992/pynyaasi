@@ -1,9 +1,7 @@
 import os
-from urllib.parse import parse_qs, urlsplit
 
 import pytest
 from hbutils.testing import TextAligner
-from pyquery import PyQuery as pq
 
 from pynyaasi.client.directory import Directory, File
 from test.testings.cassette import MODES, resolve_mode, cassette_path, make_vcr
@@ -50,23 +48,17 @@ def _nyaa_cassette(request, monkeypatch, nyaa_record_mode):
 
 
 @pytest.fixture()
-def browse_trace(client):
-    """Capture the actual pages and row IDs before the client removes duplicates across pages."""
-    pages, ids = [], []
+def site_responses(client):
+    """Keep this test's original responses in order, including redirects and page limits."""
+    responses = []
 
     def record(response, **kwargs):
-        page = int(parse_qs(urlsplit(response.url).query)['p'][0])
-        pages.append((page, response.status_code))
-        if response.status_code == 200:
-            links = pq(response.text)('table.torrent-list tbody a[href^="/view/"]:not(.comments)')
-            page_ids = [int(link.attr('href').split('/')[-1]) for link in links.items()]
-            assert len(page_ids) == len(set(page_ids)) == 75
-            ids.extend(page_ids)
+        responses.append(response)
 
     hooks = client.session.hooks['response']
     hooks.append(record)
     try:
-        yield pages, ids
+        yield responses
     finally:
         hooks.remove(record)
 

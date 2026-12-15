@@ -60,9 +60,17 @@ unittest:
 record:
 	UNITTEST=1 pytest "${RANGE_TEST_DIR}" -sv -m unittest --nyaa-record=rewrite ${PYTEST_ARGS}
 
-# Run the tests against the real sites without any cassette (drift detection, run weekly by CI)
+# The weekly log must never include pytest's raw exceptions, parameters or captured traffic.
 live:
-	UNITTEST=1 pytest "${RANGE_TEST_DIR}" -sv -m unittest --nyaa-record=live ${PYTEST_ARGS}
+	@report=$$(mktemp .live.XXXXXXXX) || exit 1; \
+	trap 'rm -f "$$report"' EXIT; \
+	status=0; \
+	UNITTEST=1 PYNYAASI_LIVE_REPORT="$$report" "$(PYTHON)" -m pytest "${RANGE_TEST_DIR}" \
+		-m unittest -p tools.live_report ${PYTEST_ARGS} --nyaa-record=live -n 0 \
+		-W error::pynyaasi.client.NyaaFormatWarning >/dev/null 2>&1 || status=$$?; \
+	cat "$$report" || exit 1; \
+	grep -q '^Live tests (pytest exit=' "$$report" || { echo 'Live test report unavailable'; exit 1; }; \
+	exit "$$status"
 
 docs:
 	$(MAKE) -C "${DOC_DIR}" build
