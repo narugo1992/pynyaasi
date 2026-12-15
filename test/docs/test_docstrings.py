@@ -78,6 +78,15 @@ def check_class(node, location):
 
 
 @pytest.mark.unittest
+def test_api_members_are_unique():
+    """Multiple overload signatures still describe one method in the generated API."""
+    for page in (PACKAGE.parent / 'docs/source/api_doc').rglob('*.rst'):
+        for members in re.findall(r'^ +:members: (.+)$', page.read_text(encoding='utf-8'), re.MULTILINE):
+            names = [member.strip() for member in members.split(',')]
+            assert len(names) == len(set(names)), (page, names)
+
+
+@pytest.mark.unittest
 @pytest.mark.parametrize('path', MODULES, ids=lambda path: path.relative_to(PACKAGE).as_posix())
 def test_public_docstrings(path):
     module = ast.parse(path.read_text(encoding='utf-8'), filename=str(path))

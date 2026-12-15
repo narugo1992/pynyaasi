@@ -539,7 +539,8 @@ def print_extracted_members(f, members: Dict[str, List[Dict[str, Any]]]):
         for attr in cls["members"]["attributes"]:
             member_names.append(attr["name"])
         if member_names:
-            print(f"    :members: {','.join(member_names)}", file=f)
+            # Overload signatures and the implementation share a single Sphinx member.
+            print(f"    :members: {','.join(dict.fromkeys(member_names))}", file=f)
         print("", file=f)
         print("", file=f)
 
