@@ -8,6 +8,41 @@ searches identify the resource by its metadata and read the description and file
 from their own panels. Notices and comments may move around the page. Competing
 resource panels raise :class:`~pynyaasi.client.client.NyaaParseError`.
 
+.. _typed-results:
+
+Type checking search results
+-----------------------------
+
+Import the client from :mod:`pynyaasi.nyaasi` or :mod:`pynyaasi.sukebei` and
+the result types from :mod:`pynyaasi.client`. For either site, ``iter_items()``
+and ``iter_items_by_page()`` return an ``Iterator[ListItem]``. A successful
+``get_resource(item.id)`` returns a ``ResourceItem``. Both expose the read-only
+``datetime_utc`` property as a ``datetime``. See :ref:`installed-types` to check
+the annotations in a built package.
+
+Use ``is not None`` to narrow an optional field before reading its attributes
+or doing arithmetic. For example, pass ``resource.directory_tree`` and
+``resource.seeders`` to this function. A file with no children and a count of
+zero are both valid values.
+
+.. doctest::
+
+    >>> from typing import Optional
+    >>> from pynyaasi.client import DirectoryTreeNode, File
+    >>> def summary(root: Optional[DirectoryTreeNode], seeders: Optional[int]) -> str:
+    ...     name = root.name if root is not None else 'File list unavailable'
+    ...     count = str(seeders) if seeders is not None else 'unknown'
+    ...     return f'{name} ({count} seeders)'
+    >>> summary(File('readme.txt', '1 Byte'), 0)
+    'readme.txt (0 seeders)'
+    >>> summary(None, None)
+    'File list unavailable (unknown seeders)'
+
+For a category's text code, use ``category_raw``. Check ``category is not None``
+before accessing its name. Use ``isinstance(item.category, CategoryType)`` when
+you need a particular site's enum. Both sites use string enums, so the
+client still checks the selected site when iteration starts.
+
 .. _utc-upload-times:
 
 Upload times in UTC

@@ -83,11 +83,12 @@ def test_archive_typing_marker(archives, kind, layout):
 
 
 @pytest.mark.unittest
-def test_report_both_unreadable_archives(tmp_path, archives):
+@pytest.mark.parametrize('options', [[], ['--check-types']])
+def test_report_both_unreadable_archives(tmp_path, archives, options):
     pytest.importorskip('pip', minversion='23.0')
     wheel, sdist = archives
     result = subprocess.run(
-        [sys.executable, '-I', str(dist.ROOT / 'tools/verify_distributions.py'), '--dist-dir', str(tmp_path)],
+        [sys.executable, '-I', str(dist.ROOT / 'tools/verify_distributions.py'), '--dist-dir', str(tmp_path), *options],
         cwd=tmp_path, capture_output=True, text=True,
     )
     assert result.returncode != 0
@@ -159,6 +160,18 @@ def test_same_version_still_needs_the_current_sources(tmp_path):
     module.touch()
     with pytest.raises(ValueError, match='size.py'):
         dist.verify_sources(source, origins)
+
+
+@pytest.mark.unittest
+def test_installed_stub_cannot_mask_inline_annotations(tmp_path):
+    source = tmp_path / 'checkout'
+    installed = tmp_path / 'site-packages' / 'pynyaasi'
+    for root in (source, installed):
+        root.mkdir(parents=True)
+        (root / '__init__.py').write_text('value: int = 1\n', encoding='utf-8')
+    (installed / '__init__.pyi').write_text('value: str\n', encoding='utf-8')
+    with pytest.raises(ValueError, match='__init__.pyi'):
+        dist.verify_sources(source, {'pynyaasi': str(installed / '__init__.py')})
 
 
 @pytest.mark.unittest

@@ -124,9 +124,10 @@ def verify_download(archive: Path, report: Mapping[str, Any]) -> None:
 
 def verify_sources(source: Path, origins: Mapping[str, str]) -> None:
     """
-    Compare the installed Python files with this checkout, including unused modules.
+    Compare installed Python sources and stubs with this checkout, including unused modules.
 
-    Multiple revisions can share a version while a release is in development.
+    Multiple revisions can share a version during development. Even an extra
+    stub can override the inline annotations without changing the runtime code.
 
     :param source: The package directory in the checkout.
     :type source: pathlib.Path
@@ -143,7 +144,8 @@ def verify_sources(source: Path, origins: Mapping[str, str]) -> None:
             raise ValueError(f'Unexpected import path for {name}: {origin}')
 
     def inventory(root):
-        return {p.relative_to(root): hashlib.sha256(p.read_bytes()).digest() for p in root.rglob('*.py')}
+        return {p.relative_to(root): hashlib.sha256(p.read_bytes()).digest()
+                for pattern in ('*.py', '*.pyi') for p in root.rglob(pattern)}
 
     expected, actual = inventory(source), inventory(installed)
     changed = sorted(str(p) for p in expected.keys() | actual.keys() if expected.get(p) != actual.get(p))
@@ -292,6 +294,109 @@ def install_artifact(archive: Path, target: Path, pins: Sequence[str] = ()) -> P
     return python
 
 
+# The negative examples keep one misuse per line. Check the location as well as
+# the code since an implicit re-export also produces an attr-defined error.
+_TYPE_ERRORS = {
+    'invalid_result.py': {8: 'assignment', 9: 'attr-defined'},
+    'invalid_optional.py': {8: 'operator', 9: 'union-attr', 10: 'union-attr', 11: 'union-attr'},
+    'invalid_options.py': dict.fromkeys(range(8, 21), 'arg-type'),
+    'invalid_tree.py': dict.fromkeys(range(8, 12), 'assignment'),
+    'invalid_time.py': {
+        8: 'assignment', 9: 'assignment',
+        10: 'Property "datetime_utc" defined in "ListItem" is read-only',
+        11: 'Property "datetime_utc" defined in "ResourceItem" is read-only',
+    },
+}
+
+
+def verify_type_diagnostics(result: subprocess.CompletedProcess, *, negative: bool) -> None:
+    """
+    Match each expected diagnostic exactly once, regardless of reporting order.
+
+    The checker uses the same code for unrelated notes and read-only property
+    errors. Compare the full message for those cases, including the result type.
+
+    :param result: Completed mypy process with JSON lines on standard output.
+    :type result: subprocess.CompletedProcess
+    :param negative: Whether the inputs contain the intentional caller mistakes.
+    :type negative: bool
+    :return: Nothing on success.
+    :rtype: None
+    :raises ValueError: The checker failed or reported unexpected diagnostics.
+
+    Example::
+
+        >>> ok = subprocess.CompletedProcess(['mypy'], 0, '', '')
+        >>> verify_type_diagnostics(ok, negative=False)
+    """
+    if result.returncode != int(negative) or result.stderr.strip():
+        raise ValueError(f'mypy exited {result.returncode}\n{result.stderr}{result.stdout}')
+
+    expected = Counter()
+    if negative:
+        for file, errors in _TYPE_ERRORS.items():
+            for line, code in errors.items():
+                expected[file, line, 'error', code] += 1
+        for line, name in [(6, 'ListItem'), (7, 'ResourceItem')]:
+            expected['invalid_result.py', line, 'note', f'Revealed type is "pynyaasi.client.client.{name}"'] += 1
+
+    actual = Counter()
+    for line in result.stdout.strip().splitlines():
+        row = json.loads(line)
+        diagnostic = row['message'] if row['code'] == 'misc' else row['code']
+        actual[row['file'], row['line'], row['severity'], diagnostic] += 1
+    if actual != expected:
+        raise ValueError(f'Unexpected mypy diagnostics. Missing {expected - actual}, extra {actual - expected}\n'
+                         f'{result.stdout}')
+
+
+def check_consumer_types(python: Path, work: Path) -> None:
+    """
+    Check external callers against the installed package without running their requests.
+
+    Only the controller needs mypy. Point it at the isolated interpreter and
+    keep local packages, custom stubs and cached results out of the check.
+
+    :param python: Interpreter returned by :func:`install_artifact`.
+    :type python: pathlib.Path
+    :param work: Temporary directory outside the checkout.
+    :type work: pathlib.Path
+    :return: Nothing on success.
+    :rtype: None
+    :raises ValueError: An example is empty or the type check failed.
+    :raises OSError: A required file or interpreter is unavailable.
+
+    .. code-block:: python
+
+        with TemporaryDirectory() as work:
+            python = install_artifact(wheel, Path(work) / 'env')
+            check_consumer_types(python, Path(work))
+    """
+    valid = ('public.py', 'positive.py')
+    env = os.environ.copy()
+    for name in ('MYPYPATH', 'PYTHONPATH', 'PYTHONHOME'):
+        env.pop(name, None)
+    with TemporaryDirectory(dir=str(work)) as directory:
+        for name in ('mypy.ini', *valid, *_TYPE_ERRORS):
+            contents = (ROOT / 'tools/typing_cases' / name).read_bytes()
+            if not contents.strip():
+                raise ValueError(f'Empty type check input: {name}')
+            (Path(directory) / name).write_bytes(contents)
+        command = [sys.executable, '-I', '-m', 'mypy', '--config-file', 'mypy.ini', '--strict',
+                   '--no-incremental', '--cache-dir', os.devnull, '--output', 'json',
+                   '--python-executable', str(python)]
+        result = subprocess.run([*command, *valid], cwd=directory, env=env, capture_output=True, text=True)
+        verify_type_diagnostics(result, negative=False)
+        # The older targets exercise the option sentinel and directory iteration.
+        print('mypy: public imports and valid usage passed', flush=True)
+        for target in ('3.8', '3.9', '3.12'):
+            result = subprocess.run([*command, '--python-version', target, *_TYPE_ERRORS],
+                                    cwd=directory, env=env, capture_output=True, text=True)
+            verify_type_diagnostics(result, negative=True)
+            print(f'mypy target {target}: {sum(map(len, _TYPE_ERRORS.values()))} expected errors, '
+                  'ListItem and ResourceItem verified', flush=True)
+
+
 def _check_rejections(archives, directory, floor, pin):
     args = [*PIP, 'install', '--dry-run', '--ignore-installed', REQUESTS_PIN, f'urllib3=={pin}']
     # First establish the pin is available and compatible with Requests alone.
@@ -305,7 +410,7 @@ def _check_rejections(archives, directory, floor, pin):
         print(f'{archive.name}: rejected urllib3=={pin} (requires >={floor})', flush=True)
 
 
-def _check_install(archive, pins, requirements):
+def _check_install(archive, pins, requirements, check_types):
     print(f'Python {sys.version.split()[0]}: {archive.name} with {pins or "default dependencies"}', flush=True)
     with TemporaryDirectory() as work:
         python = install_artifact(archive, Path(work) / 'env', pins)
@@ -315,6 +420,8 @@ def _check_install(archive, pins, requirements):
         report = json.loads(subprocess.check_output([str(python), '-I', str(probe)], cwd=outside))
         verify_metadata(report, VERSION, requirements, pins)
         verify_sources(ROOT / 'pynyaasi', report['origins'])
+        if check_types:
+            check_consumer_types(python, outside)
         print(f'{archive.name}: {report["version"]}, {len(report["origins"])} modules, '
               f'requests {report["requests"]}, urllib3 {report["urllib3"]}, '
               f'{report["sessions"]}', flush=True)
@@ -323,7 +430,9 @@ def _check_install(archive, pins, requirements):
 def _main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--dist-dir', type=Path, default=Path('dist'))
-    archives = artifacts(parser.parse_args().dist_dir)
+    parser.add_argument('--check-types', action='store_true', help='Run mypy against each installed distribution.')
+    args = parser.parse_args()
+    archives = artifacts(args.dist_dir)
     requirements = (ROOT / 'requirements.txt').read_text(encoding='utf-8').splitlines()
     floor, rejected = urllib3_bounds(sys.version_info[:2])
 
@@ -331,8 +440,8 @@ def _main():
     for archive in archives:
         try:
             verify_type_marker(archive)
-            _check_install(archive, (), requirements)
-            _check_install(archive, (REQUESTS_PIN, f'urllib3=={floor}'), requirements)
+            _check_install(archive, (), requirements, args.check_types)
+            _check_install(archive, (REQUESTS_PIN, f'urllib3=={floor}'), requirements, args.check_types)
         except (zipfile.BadZipFile, tarfile.ReadError, subprocess.CalledProcessError, ValueError):
             # Keep the archive, pip, probe or validation error and still check the other format.
             traceback.print_exc()

@@ -35,6 +35,11 @@ compatible version of Requests starting with 2.30.
 See [Installation](https://pynyaasi.readthedocs.io/en/latest/tutorials/installation/index.html)
 for a check that creates both clients' sessions without contacting either site.
 
+Starting with 0.3.0, the wheel and source distribution include inline types.
+With either client, a type checker can infer `ListItem` from a search and
+`ResourceItem` from a detail lookup. See [Type checking search results](https://pynyaasi.readthedocs.io/en/latest/tutorials/item_fields/index.html#typed-results)
+for handling optional fields without losing zero counts or single-file results.
+
 **Before upgrading to 0.3.0**, change visibility checks from `item.is_batch` to
 `item.is_hidden`. This works on 0.2.1. Version 0.3.0 removes the old name from
 `ListItem` and `ResourceItem`. The flag cannot identify a complete series.

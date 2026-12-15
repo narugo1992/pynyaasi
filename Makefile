@@ -28,7 +28,7 @@ package:
 
 # Check exactly the downloaded or locally built pair without rebuilding it.
 check_dist:
-	"$(PYTHON)" -I tools/verify_distributions.py --dist-dir "$(DIST_DIR)"
+	"$(PYTHON)" -I tools/verify_distributions.py --dist-dir "$(DIST_DIR)" $(if $(filter 1,$(CHECK_TYPES)),--check-types)
 
 clean:
 	rm -rf ${DIST_DIR} ${BUILD_DIR} *.egg-info
