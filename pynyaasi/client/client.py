@@ -9,10 +9,11 @@ import base64
 import re
 import warnings
 from contextvars import ContextVar
-from dataclasses import dataclass
+from dataclasses import dataclass, fields
 from enum import Enum
+from ipaddress import ip_address
 from itertools import chain
-from typing import Dict, Iterator, Optional, Tuple, Type, Union, cast
+from typing import Dict, Iterator, Literal, Optional, Tuple, Type, Union, cast
 from urllib.parse import SplitResult, parse_qs, urljoin, urlsplit
 
 import requests
@@ -119,8 +120,10 @@ class NyaaFormatWarning(UserWarning):
     """
     A change in the response affected one field of an otherwise usable result.
 
-    The client warns for each unavailable counter and for a valid category code
-    absent from the site's enum. The affected field is ``None``.
+    A missing counter, unknown category code or omitted Information pair leaves
+    the affected field at ``None``. An additional, well-paired detail label is
+    ignored with a warning identifying the label. No extra attribute is created.
+    Detail warnings also apply to a verified hash hit after filtering.
     Use `warnings.simplefilter <https://docs.python.org/3/library/warnings.html#warnings.simplefilter>`_
     while consuming the iterator to stop on such a change. An unreadable response
     still raises :class:`NyaaParseError`.
@@ -129,9 +132,9 @@ class NyaaFormatWarning(UserWarning):
     :type site: str
     :param operation: The operation, ``search`` or ``get_resource``.
     :type operation: str
-    :param field: The affected result attribute.
+    :param field: The affected result attribute or normalised extra label.
     :type field: str
-    :param reason: Why the client could not populate that attribute.
+    :param reason: Why a field was omitted or ignored.
     :type reason: str
     :param page: The search page number, defaults to ``None`` for a detail lookup.
     :type page: int, optional
@@ -142,9 +145,9 @@ class NyaaFormatWarning(UserWarning):
     :vartype site: str
     :ivar operation: The operation that read the response.
     :vartype operation: str
-    :ivar field: The affected attribute, such as ``category``.
+    :ivar field: The affected attribute or normalised extra label, such as ``views``.
     :vartype field: str
-    :ivar reason: The cause of the missing value.
+    :ivar reason: The reason for the warning.
     :vartype reason: str
     :ivar page: The search page or ``None`` for a detail lookup.
     :vartype page: Optional[int]
@@ -172,7 +175,7 @@ class NyaaFormatWarning(UserWarning):
 
     def __str__(self) -> str:
         """
-        Describe the affected field without including search terms or page contents.
+        Describe the affected field without including search terms or field values.
 
         :return: The operation, available identifiers, field and reason.
         :rtype: str
@@ -200,7 +203,128 @@ _COUNTERS = (*_STATISTICS, 'comments')
 _COUNTER_ICONS = {
     'fa-comments-o': 'comments', 'fa-arrow-up': 'seeders', 'fa-arrow-down': 'leechers', 'fa-check': 'downloads',
 }
-_RESOURCE_FIELDS = {'date': 'timestamp', 'completed': 'downloads', 'file_size': 'size_raw'}
+_RESOURCE_FIELDS = {
+    'category': 'category', 'date': 'timestamp', 'submitter': 'submitter', 'information': 'information',
+    'seeders': 'seeders', 'leechers': 'leechers', 'completed': 'downloads',
+    'file_size': 'size_raw', 'info_hash': 'info_hash',
+}
+_FileListReason = Literal['unavailable', 'too_many_files']
+_FILE_MESSAGES: Dict[str, _FileListReason] = {
+    'File list is not available for this torrent.': 'unavailable',
+    'Too many files to display.': 'too_many_files',
+}
+_FILE_HEADINGS = ('File list', *_FILE_MESSAGES)
+
+
+def _resource_label(label: pq) -> str:
+    """Use the same field spelling when locating and reading metadata."""
+    return re.sub(r'[\W_]+', '_', label.text().lower()).strip('_')
+
+
+def _resource_panels(page: pq):
+    """Find independent sections. A notice may have its own heading, rows, links or lists."""
+    metadata, files = [], []
+    panels = page('body > .container > .panel:not(#comments)')
+    for panel in panels.items():
+        body = panel.children('.panel-body')
+        labels = body.children('.row').children('.col-md-1')
+        if {'category', 'info_hash'} <= {_resource_label(label) for label in labels.items()}:
+            metadata.append(panel)
+        elif (body.has_class('torrent-file-list')
+              or panel.children('.panel-heading').children('.panel-title').text().strip() in _FILE_HEADINGS):
+            files.append(panel)
+    return metadata, panels.children('#torrent-description'), files
+
+
+def _is_hidden(element) -> bool:
+    """Check visibility on the element itself, allowing folders to collapse their child list."""
+    style = element.get('style', '')
+    return (element.tag in {'script', 'style', 'template', 'noscript'} or 'hidden' in element.attrib
+            or 'hidden' in element.get('class', '').split()
+            or bool(style and re.search(r'(display\s*:\s*none|visibility\s*:\s*hidden)', style, re.I)))
+
+
+def _has_hidden_content(node) -> bool:
+    """Reject invisible text that would change a field read with text_content or itertext."""
+    return any(_is_hidden(element) for element in node.iter('*'))
+
+
+def _field_text(node) -> str:
+    """Keep separate runs of digits from joining into a different number or digest."""
+    return ' '.join(part.strip() for part in node.itertext() if part.strip())
+
+
+def _check_size(text: str) -> None:
+    """Check that the label includes a unit and is usable before returning the resource."""
+    match = re.fullmatch(r'([0-9]+(?:\.[0-9]+)?)\s+([a-zA-Z]+)', text)
+    # The size converter rounds a fractional byte. A displayed byte count must be exact.
+    if not match or (match[2].lower() in {'byte', 'bytes', 'b'} and match[1].partition('.')[2].strip('0')):
+        raise ValueError('Malformed size label')
+    int(SizeProxy(text))
+
+
+def _file_entries(listing) -> Iterator[DirectoryTreeNode]:
+    """Read every entry in order, allowing comments but no stray text between them."""
+    if (listing.text or '').strip():
+        raise ValueError('Unexpected text before file list entries')
+    for node in listing:
+        if (node.tail or '').strip():
+            raise ValueError('Unexpected text after file list entry')
+        if isinstance(node.tag, str):
+            yield _file_entry(node)
+
+
+def _file_entry(node) -> DirectoryTreeNode:
+    """Verify the name and structure of a file or folder before adding it to its parent."""
+    if (node.tag != 'li' or _is_hidden(node) or len(node) != 2 or (node.text or '').strip()
+            or (node[1].tail or '').strip()):
+        raise ValueError('Malformed file list entry')
+    marker, value = node
+    classes = marker.get('class', '').split()
+    if marker.tag == 'a' and 'folder' in classes:
+        name = (marker.text or '').strip()
+        if len(marker):
+            icon = marker[0]
+            if (name or len(marker) != 1 or icon.tag != 'i' or len(icon)
+                    or (icon.text or '').strip() or 'fa-file' in icon.get('class', '').split()):
+                raise ValueError('Ambiguous folder name or icon')
+            name = (icon.tail or '').strip()
+        if not name or _is_hidden(marker) or value.tag != 'ul' or (marker.tail or '').strip():
+            raise ValueError('Malformed folder')
+        return Directory(name, list(_file_entries(value)))
+
+    name = (marker.tail or '').strip()
+    size = (value.text or '').strip()
+    if (marker.tag != 'i' or 'fa-file' not in classes or len(marker) or (marker.text or '').strip() or not name
+            or 'fa-folder' in classes or 'fa-folder-open' in classes
+            or value.tag != 'span' or 'file-size' not in value.get('class', '').split() or len(value)
+            or _is_hidden(value) or not size.startswith('(') or not size.endswith(')')):
+        raise ValueError('Malformed file')
+    raw = size[1:-1].strip()
+    _check_size(raw)
+    return File(name, raw)
+
+
+def _file_list(panel: pq) -> Tuple[Optional[DirectoryTreeNode], Optional[_FileListReason]]:
+    """Only explicit site messages explain an absent list. A present list has one root."""
+    heading = panel.children('.panel-heading')
+    title = heading.children('.panel-title')
+    if (len(heading) != 1 or len(title) != 1 or _direct_text(panel)
+            or len(heading.children()) != 1 or _direct_text(heading) or _has_hidden_content(heading[0])):
+        raise ValueError('Missing or ambiguous file heading')
+    text = title.text().strip()
+    if text in _FILE_MESSAGES:
+        if len(panel.children()) != 1:
+            raise ValueError('Conflicting file list and absence message')
+        return None, _FILE_MESSAGES[text]
+
+    body = panel.children('.panel-body.torrent-file-list')
+    roots = body.children('ul')
+    if (text != 'File list' or len(panel.children()) != 2 or len(body) != 1 or _direct_text(body)
+            or len(body.children()) != 1 or len(roots) != 1):
+        raise ValueError('Missing or ambiguous file list')
+    root, = _file_entries(roots[0])  # An empty list or competing roots raise ValueError.
+    return root, None
 
 
 def _decimal(text: str) -> int:
@@ -214,12 +338,9 @@ def _count(cell: pq, *, heading: bool = False) -> Optional[int]:
     """Read one counter without concatenating adjacent numbers across tags."""
     if len(cell) != 1:
         raise ValueError('Expected one counter')
-    for element in cell[0].iter('*'):
-        if (element.tag in {'script', 'style', 'template', 'noscript'} or 'hidden' in element.attrib
-                or 'hidden' in element.get('class', '').split()
-                or re.search(r'(display\s*:\s*none|visibility\s*:\s*hidden)', element.get('style', ''), re.I)):
-            raise ValueError('Hidden counter content')
-    text = ' '.join(part.strip() for part in cell[0].itertext() if part.strip())
+    if _has_hidden_content(cell[0]):
+        raise ValueError('Hidden counter content')
+    text = _field_text(cell[0])
     if heading:
         match = re.fullmatch(r'Comments\s*-\s*(.+)', text)
         if not match:
@@ -368,14 +489,88 @@ def _hex_digest(value: str) -> Optional[str]:
     return None
 
 
-def _magnet_matches(link: Optional[str], digest: str) -> bool:
+def _magnet_matches(link: str, digest: Optional[str]) -> bool:
     """Require a matching BitTorrent info hash in the magnet's exact topics."""
-    if not link or not link.lower().startswith('magnet:?'):
+    if not link.lower().startswith('magnet:?'):
         return False
+    if digest is None:  # Ordinary rows have no independent info hash.
+        return True
     topics = parse_qs(urlsplit(link).query).get('xt', [])
     prefix = 'urn:btih:'
     hashes = {_hex_digest(topic[len(prefix):]) for topic in topics if topic.lower().startswith(prefix)}
     return hashes == {digest}
+
+
+def _link_path(href: str, url: str) -> Tuple[str, bool]:
+    """Resolve the route before deciding its role. Only plain same-origin paths identify resources."""
+    try:
+        reference = urlsplit(href)
+        target = urlsplit(urljoin(url, href))
+        has_authority = bool(reference.netloc) or not (reference.scheme or href.startswith('//'))
+        local = (has_authority and target.username is None and _origin(target) == _origin(urlsplit(url))
+                 and not target.query and not target.fragment)
+    except ValueError as err:
+        # urlsplit rejects malformed hosts and SplitResult.port rejects invalid ports.
+        raise ValueError('Malformed resource link') from err
+    return target.path, local
+
+
+def _address_annotation(text: str) -> bool:
+    """Validate the optional address without forwarding its value in an exception."""
+    try:
+        ip_address(text)
+    except ValueError:
+        # ip_address rejects arbitrary text, including another user name.
+        return False
+    return True
+
+
+def _submitter(content: pq, url: str) -> Tuple[str, Optional[str]]:
+    """Read an unlinked name or the text and destination of one profile link."""
+    label = content.text().strip()
+    links = content('a')
+    name = links.text().strip() if links else label
+    if not name or len(links) > 1:
+        raise ValueError('Missing or ambiguous submitter')
+
+    # An owner can see Anonymous (name). The site can append an address even
+    # without a profile. Neither the result nor an error should include it.
+    if not links and re.match(r'Anonymous\s*\(', label):
+        name = 'Anonymous'
+    forms = (name, f'Anonymous ({name})') if links else (name,)
+    if label not in forms:
+        prefix, _, note = label.rpartition('(')
+        if prefix.rstrip() not in forms or not note.endswith(')') or not _address_annotation(note[:-1].strip()):
+            raise ValueError('Ambiguous submitter label')
+    if not links:
+        return name, None
+    path, local = _link_path((links.attr('href') or '').strip(), url)
+    if not local or not re.fullmatch(r'/user/[^/]+', path):
+        raise ValueError('Invalid submitter link')
+    return name, urljoin(url, path)
+
+
+def _resource_links(links: pq, url: str, resource_id: int,
+                    digest: Optional[str] = None) -> Tuple[Optional[str], Optional[str]]:
+    """Read only links belonging to this resource. Neither captions nor order identify a link."""
+    path = f'/download/{resource_id}.torrent'
+    download = magnet = None
+    for link in links.items():
+        href = (link.attr('href') or '').strip()
+        # A listing uses icons to identify its columns. A detail footer can also contain plain links.
+        if link('.fa-magnet') or (digest is not None and href.lower().startswith('magnet:')):
+            if (link('.fa-download') or not _magnet_matches(href, digest)
+                    or (magnet is not None and magnet != href)):
+                raise ValueError('Invalid or conflicting magnet links')
+            magnet = href
+        else:
+            target, local = _link_path(href, url)
+            if not target.startswith('/download/') and not link('.fa-download'):
+                continue
+            if not local or target != path:
+                raise ValueError('Invalid torrent download link')
+            download = urljoin(url, path)
+    return download, magnet
 
 
 @dataclass
@@ -402,7 +597,8 @@ class ListItem:
     :vartype title: str
     :ivar url: The absolute URL of the detail page.
     :vartype url: str
-    :ivar torrent_download_url: The absolute ``.torrent`` URL, or ``None`` for a magnet-only resource.
+    :ivar torrent_download_url: The absolute ``.torrent`` URL on this site for this ID,
+        or ``None`` for a magnet-only resource.
     :vartype torrent_download_url: Optional[str]
     :ivar magnet_url: The magnet URI from the listing or verified hash redirect.
     :vartype magnet_url: str
@@ -534,11 +730,13 @@ class ResourceItem:
     :vartype category_raw: Optional[str]
     :ivar title: The heading without surrounding indentation. Internal spaces are preserved.
     :vartype title: str
-    :ivar information: The displayed information text, including site placeholders and empty strings.
-    :vartype information: str
-    :ivar torrent_download_url: The absolute ``.torrent`` URL, or ``None`` for a magnet-only resource.
+    :ivar information: The displayed text, including literal placeholders. A present empty
+        cell gives ``''``. An omitted label and value give ``None`` and a format warning.
+    :vartype information: Optional[str]
+    :ivar torrent_download_url: The absolute ``.torrent`` URL on this site for this ID,
+        or ``None`` for a magnet-only resource.
     :vartype torrent_download_url: Optional[str]
-    :ivar magnet_url: The magnet URI, or ``None`` when the detail page omits the link.
+    :ivar magnet_url: The magnet URI matching ``info_hash``, or ``None`` if the detail page omits it.
     :vartype magnet_url: Optional[str]
     :ivar size_raw: The displayed size and unit. Use :attr:`size` for comparisons and byte conversion.
     :vartype size_raw: str
@@ -558,16 +756,21 @@ class ResourceItem:
     :vartype is_hidden: bool
     :ivar info_hash: The 40 hexadecimal characters identifying the torrent, as displayed.
     :vartype info_hash: str
-    :ivar submitter: The displayed uploader name or anonymous label.
+    :ivar submitter: The nonempty uploader name or anonymous label. A linked profile
+        supplies its own name. The client omits address annotations from both forms.
     :vartype submitter: str
-    :ivar submitter_url: The absolute uploader profile URL, or ``None`` when the name has no link.
+    :ivar submitter_url: The absolute profile URL on this site, or ``None`` for an unlinked name.
     :vartype submitter_url: Optional[str]
     :ivar description_md: The decoded Markdown with whitespace and literal placeholder text preserved.
         An empty element gives ``''``. A missing element gives ``None``.
     :vartype description_md: Optional[str]
-    :ivar directory_tree: The root file or directory. Both an unavailable list and a list too long to
-        display give ``None``. Names retain internal spaces without icons or size labels.
+    :ivar directory_tree: The root file or directory, or ``None`` if the site explicitly
+        withholds the list. Use ``is not None`` to keep single files and empty folders.
     :vartype directory_tree: Optional[pynyaasi.client.directory.DirectoryTreeNode]
+    :ivar file_list_unavailable_reason: The site's reason for omitting the list, either
+        ``'unavailable'`` or ``'too_many_files'``. A present tree has no reason. This
+        trailing argument defaults to ``None`` for callers constructing a resource.
+    :vartype file_list_unavailable_reason: Optional[str]
 
     Example::
 
@@ -586,6 +789,8 @@ class ResourceItem:
         >>> if tree is not None:
         ...     print(tree.name, tree.size.raw)
         readme.txt 1 Byte
+        >>> resource.file_list_unavailable_reason is None
+        True
         >>> resource.description_md, resource.time == resource.datetime.isoformat()
         ('A & B', True)
         >>> resource.is_hidden, resource.is_trusted
@@ -595,7 +800,7 @@ class ResourceItem:
     id: int
     category: Optional[Enum]
     title: str
-    information: str
+    information: Optional[str]
     torrent_download_url: Optional[str]
     magnet_url: Optional[str]
     size_raw: str
@@ -613,6 +818,7 @@ class ResourceItem:
     description_md: Optional[str]
     directory_tree: Optional[DirectoryTreeNode]
     category_raw: Optional[str] = None
+    file_list_unavailable_reason: Optional[_FileListReason] = None
 
     @property
     def datetime(self):
@@ -667,6 +873,10 @@ class ResourceItem:
         :rtype: pynyaasi.client.size.SizeProxy
         """
         return SizeProxy(self.size_raw)
+
+
+# A label matching an output name could be a renamed field. Do not ignore it as an addition.
+_RESULT_NAMES = {field.name for cls in (ResourceItem, ListItem) for field in fields(cls)}
 
 
 class BaseClient:
@@ -796,17 +1006,21 @@ class BaseClient:
                                  page=page, resource_id=resource_id)
         return next((member for member in self.__category_class__ if member.value == code), None), code
 
-    def _warn_missing_fields(self, item: Union[ListItem, ResourceItem], page: Optional[int]) -> None:
+    def _warn_missing_fields(self, item: Union[ListItem, ResourceItem], page: Optional[int],
+                             detail_changes: Optional[Dict[str, str]] = None) -> None:
         """Warn once the complete result is usable, after hash verification and filtering."""
         operation = 'get_resource' if page is None else 'search'
+        changes = {}
         if item.category is None:
-            warnings.warn(NyaaFormatWarning(self.__endpoint__, operation, 'category', 'Unknown category code',
-                                            page=page, resource_id=item.id), stacklevel=3)
-        fields = _COUNTERS if isinstance(item, ListItem) else _STATISTICS
-        for field in fields:
+            changes['category'] = 'Unknown category code'
+        counters = _COUNTERS if isinstance(item, ListItem) else _STATISTICS
+        for field in counters:
             if getattr(item, field) is None:
-                warnings.warn(NyaaFormatWarning(self.__endpoint__, operation, field, 'Unavailable count',
-                                                page=page, resource_id=item.id), stacklevel=3)
+                changes[field] = 'Unavailable count'
+        changes.update(detail_changes or {})
+        for field, reason in changes.items():
+            warnings.warn(NyaaFormatWarning(self.__endpoint__, operation, field, reason,
+                                            page=page, resource_id=item.id), stacklevel=3)
 
     # noinspection PyShadowingBuiltins
     def iter_items_by_page(self, query: str = '', filter=..., category=..., sort_by=None, order=Order.DESC,
@@ -828,13 +1042,16 @@ class BaseClient:
         a recognised placeholder gives ``None`` and emits :class:`NyaaFormatWarning`
         for the affected field. Zero remains ``0``. An ambiguous layout or malformed
         number raises :class:`NyaaParseError`. See :ref:`unavailable-counts`.
+        A download link must point to the displayed resource on this site. A row
+        with just a magnet link keeps ``torrent_download_url=None``.
 
         For a complete hexadecimal or Base32 info hash, the client accepts either case and
         ignores surrounding whitespace. Other queries keep their original spelling and spacing.
         On a :ref:`hash redirect <hash-search>`, it verifies the target, displayed hash and
         magnet link before applying the category and filter. Page one yields a single
         :class:`ListItem` if the hit matches those options. Excluded hits and later pages
-        with the same verified redirect yield no items.
+        with the same verified redirect yield no items. A new detail label or an
+        omitted Information pair warns only when the client returns the hit.
 
         This method requests exactly the page you specify. If the page is past the end of
         a category, the site's HTTP error propagates. Use :meth:`iter_items` to follow a
@@ -860,8 +1077,8 @@ class BaseClient:
         :rtype: Iterator[ListItem]
         :raises TypeError: If an option belongs to another enum or has an unsupported type.
         :raises ValueError: If an option string is unknown.
-        :raises NyaaFormatWarning: If the caller promotes a category or counter warning to an error.
-        :raises NyaaParseError: If the page is unrecognisable or a redirect cannot be verified.
+        :raises NyaaFormatWarning: If the caller promotes a format warning to an error.
+        :raises NyaaParseError: If the page is unrecognisable or a link or redirect cannot be verified.
         :raises requests.HTTPError: If the site refuses the page.
         :raises requests.Timeout: If connecting or waiting for response headers times out.
         :raises requests.ConnectionError: If the connection fails or a read stalls during the body.
@@ -919,11 +1136,11 @@ class BaseClient:
         resp.raise_for_status()
         document = _document(resp.text)
         if resp.history:
-            hit = self._parse_hash_redirect(resp.request.url, document, digest, page)
+            hit, changes = self._parse_hash_redirect(resp.request.url, document, digest, page)
             if page == 1 and self._matches_hash_filters(hit, params['c'], params['f']):
                 if request is not None:
                     request.last = True
-                self._warn_missing_fields(hit, page)
+                self._warn_missing_fields(hit, page, changes)
                 yield hit
             return
 
@@ -977,10 +1194,12 @@ class BaseClient:
                                      page=page, resource_id=id_)
             category, category_raw = self._read_category(cells['category']('a'), id_, page)
 
-            # torrents without a .torrent file have no download link, urljoin(base, None) would return the base url
-            torrent_href = cells['link']('i.fa-download').parent('a').attr('href')
-            torrent_download_url = urljoin(resp.request.url, torrent_href) if torrent_href else None
-            magnet_url = cells['link']('i.fa-magnet').parent('a').attr('href')
+            try:
+                torrent_download_url, magnet_url = _resource_links(cells['link']('a'), resp.request.url, id_)
+            except ValueError as err:
+                # _resource_links rejects malformed addresses and conflicting link identities.
+                raise NyaaParseError(self.__endpoint__, 'search', str(err),
+                                     page=page, resource_id=id_) from err
 
             size_raw = cells['size'].text().strip()
             if not size_raw or not magnet_url:
@@ -1022,17 +1241,18 @@ class BaseClient:
             return not hit.is_remake
         return True
 
-    def _parse_hash_redirect(self, url: str, document: pq, digest: Optional[str], page: int) -> ListItem:
+    def _parse_hash_redirect(self, url: str, document: pq, digest: Optional[str],
+                             page: int) -> Tuple[ListItem, Dict[str, str]]:
         """Read an exact hash hit from the response that Requests already followed."""
         id_ = self._view_id(url)
         if id_ is None:
             raise NyaaParseError(self.__endpoint__, 'search', 'Unexpected redirect target', page=page)
 
-        resource = self._parse_resource(id_, document, url, search_page=page)
+        resource, changes = self._parse_resource(id_, document, url, search_page=page)
         if digest is None or digest != resource.info_hash.lower():
             raise NyaaParseError(self.__endpoint__, 'search', 'Redirect does not match the requested hash',
                                  page=page, resource_id=id_)
-        if not _magnet_matches(resource.magnet_url, digest):
+        if resource.magnet_url is None:
             raise NyaaParseError(self.__endpoint__, 'search', 'Missing or inconsistent magnet link',
                                  page=page, resource_id=id_)
 
@@ -1047,7 +1267,7 @@ class BaseClient:
             resource.torrent_download_url, resource.magnet_url, resource.size_raw, resource.timestamp,
             resource.seeders, resource.leechers, resource.downloads,
             resource.is_trusted, resource.is_remake, resource.is_hidden, category_raw=resource.category_raw,
-        )
+        ), changes
 
     # noinspection PyShadowingBuiltins
     def iter_items(self, query: str = '', filter=..., category=..., sort_by=None, order=Order.DESC,
@@ -1061,6 +1281,7 @@ class BaseClient:
         As in :meth:`iter_items_by_page`, an unfamiliar category code emits
         :class:`NyaaFormatWarning` and leaves ``category_raw`` available.
         Each unavailable counter also emits this warning and has the value ``None``.
+        A verified hit can also warn about an ignored detail label or missing Information.
         Keep warning filters active while reading the iterator.
 
         Iteration stops in the following cases
@@ -1104,8 +1325,8 @@ class BaseClient:
         :rtype: Iterator[ListItem]
         :raises TypeError: If an option belongs to another enum or has an unsupported type.
         :raises ValueError: If an option string is unknown.
-        :raises NyaaFormatWarning: If the caller promotes a category or counter warning to an error.
-        :raises NyaaParseError: If a page is unrecognisable or a redirect cannot be verified.
+        :raises NyaaFormatWarning: If the caller promotes a format warning to an error.
+        :raises NyaaParseError: If the page is unrecognisable or a link or redirect cannot be verified.
         :raises requests.HTTPError: If the site refuses a request, other than the 403 which ends the iteration
             as described above.
         :raises requests.Timeout: If connecting or waiting for response headers times out.
@@ -1166,21 +1387,31 @@ class BaseClient:
         """
         Fetch one detail page immediately and return its resource metadata.
 
-        Pass the numeric ID from a listing on this site. A missing description or file list
-        is represented by ``None``. A successful response without recognisable resource
-        details raises :class:`NyaaParseError`. An unfamiliar category code emits
+        Pass the numeric ID from a listing on this site. The client identifies metadata,
+        description and file panels by their contents, so a notice may precede or
+        separate them. Download links are checked against the resource ID and site,
+        and a magnet link must agree with the displayed hash. An unrelated footer link
+        is ignored. These checks never request a linked file.
+
+        A missing description gives ``description_md=None``. An explicit site message
+        gives ``directory_tree=None`` with a ``file_list_unavailable_reason``. An
+        unrecognisable page, damaged tree or malformed size raises :class:`NyaaParseError`.
+        An unfamiliar category code emits
         :class:`NyaaFormatWarning` and returns the resource with ``category=None``
         and the original code in ``category_raw``. Each omitted or explicitly
         unavailable statistic also emits this warning. Its value is ``None``.
-        A missing value beside a present label raises :class:`NyaaParseError`.
+        An omitted Information pair gives ``information=None`` and a warning. The client
+        ignores a well-paired new label with a warning. An unpaired, duplicated or
+        conflicting label raises :class:`NyaaParseError`.
 
         :param id_: The ID of the resource.
         :type id_: int
         :return: A :class:`ResourceItem` with resource details.
         :rtype: ResourceItem
         :raises requests.HTTPError: If the site refuses the request or the ID is not found.
-        :raises NyaaParseError: If the page is unrecognisable or redirects to a different site or ID.
-        :raises NyaaFormatWarning: If the caller promotes a category or counter warning to an error.
+        :raises NyaaParseError: For an unreadable or ambiguous page, conflicting links or
+            a redirect to another resource.
+        :raises NyaaFormatWarning: If the caller promotes a format warning to an error.
         :raises requests.Timeout: If connecting or waiting for response headers times out.
         :raises requests.ConnectionError: If the connection fails or a read stalls during the body.
         :raises requests.RequestException: For other transport failures, such as too many redirects.
@@ -1195,56 +1426,65 @@ class BaseClient:
         resp.raise_for_status()
         if resp.history and self._view_id(resp.request.url) != id_:
             raise NyaaParseError(self.__endpoint__, 'get_resource', 'Unexpected redirect target', resource_id=id_)
-        resource = self._parse_resource(id_, _document(resp.text), resp.request.url)
-        self._warn_missing_fields(resource, None)
+        resource, changes = self._parse_resource(id_, _document(resp.text), resp.request.url)
+        self._warn_missing_fields(resource, None, changes)
         return resource
 
-    def _parse_resource(self, id_: int, page: pq, url: str, *, search_page: Optional[int] = None) -> ResourceItem:
+    def _parse_resource(self, id_: int, page: pq, url: str, *,
+                        search_page: Optional[int] = None) -> Tuple[ResourceItem, Dict[str, str]]:
         """Read the detail page shared by a direct lookup and a redirected search."""
         def error(reason: str) -> NyaaParseError:
             operation = 'search' if search_page is not None else 'get_resource'
             return NyaaParseError(self.__endpoint__, operation, reason, page=search_page, resource_id=id_)
 
-        panels = list(page('body > .container > .panel').items())
-        if len(panels) < 3:
-            raise error('Missing resource panels')
+        metadata, description_el, files = _resource_panels(page)
+        if len(metadata) != 1 or len(files) != 1 or len(description_el) > 1:
+            raise error('Missing or ambiguous resource panels')
 
-        # basic information
-        first_block = panels[0]
-        is_trusted = first_block.has_class('panel-success')
-        is_remake = first_block.has_class('panel-danger')
-        # the panel has no warning style, a hidden torrent only gets a dark gray heading
-        is_hidden = 'darkgray' in (first_block('.panel-heading').attr('style') or '').replace(' ', '').lower()
-        title = _direct_text(first_block('.panel-heading .panel-title'))
-        if not title:
-            raise error('Missing resource title')
+        panel, = metadata
+        heading = panel.children('.panel-heading')
+        titles = heading.children('.panel-title')
+        details = panel.children('.panel-body')
+        if len(heading) != 1 or len(titles) != 1 or len(details) != 1:
+            raise error('Missing or ambiguous resource heading or body')
+        title = _direct_text(titles)
+        # The template can put a textless edit button before the name.
+        if (not title or _direct_text(heading) or _has_hidden_content(titles[0])
+                or any(child.text().strip() for child in titles.children().items())):
+            raise error('Missing or ambiguous resource title')
+        is_trusted = panel.has_class('panel-success')
+        is_remake = panel.has_class('panel-danger')
+        # A hidden torrent only gets a dark gray heading.
+        is_hidden = 'darkgray' in (heading.attr('style') or '').replace(' ', '').lower()
 
-        torrent_download_url = None
-        magnet_url = None
-        for aitem in first_block('.panel-footer > a').items():
-            # the footer has these two links and nothing else
-            if 'magnet' in aitem.text().strip().lower():
-                magnet_url = aitem.attr('href')
-            else:
-                torrent_download_url = urljoin(url, aitem.attr('href'))
-
-        # header arguments
+        # Keep recoverable changes with this response, including fields not exposed on ListItem.
+        changes = {}
         arguments = {}
-        details = first_block('.panel-body')
         if _direct_text(details) or details.children(':not(.row)'):
             raise error('Unexpected content outside resource rows')
         for row in details.children('.row').items():
             labels = list(row.children('.col-md-1').items())
             contents = list(row.children('.col-md-5').items())
             if (len(labels) != len(contents) or len(row.children()) != len(labels) + len(contents)
+                    or len(row('.col-md-1, .col-md-5')) != len(row.children())
                     or _direct_text(row) or any(label.next() != value for label, value in zip(labels, contents))):
                 raise error('Unpaired resource labels and values')
 
             for label, content in zip(labels, contents):
-                label_text = re.sub(r'[\W_]+', '_', label.text().lower()).strip('_')
-                key = _RESOURCE_FIELDS.get(label_text, label_text)
+                if _has_hidden_content(label[0]):
+                    raise error('Hidden resource label')
+                label_text = _resource_label(label)
+                key = _RESOURCE_FIELDS.get(label_text)
+                if key is None:
+                    if (not label_text or label_text in changes or label_text in _RESULT_NAMES
+                            or hasattr(ResourceItem, label_text)):
+                        raise error('Ambiguous resource label')
+                    changes[label_text] = 'Ignored unfamiliar detail label'
+                    continue
                 if key in arguments:
                     raise error('Duplicate resource field')
+                if label_text in {'submitter', 'info_hash', 'file_size'} and _has_hidden_content(content[0]):
+                    raise error('Hidden resource field')
                 if label_text == 'category':
                     arguments[key] = self._read_category(content('a'), id_, search_page, detail_url=url)
                 elif label_text in {'date', 'seeders', 'leechers', 'completed'}:
@@ -1257,57 +1497,47 @@ class BaseClient:
                         # _decimal and _count reject empty and malformed numbers.
                         raise error('Invalid date or count') from err
                 elif label_text == 'submitter':
-                    if list(content('a').items()):
-                        arguments['submitter'] = content('a').text().strip()
-                        arguments['submitter_url'] = urljoin(url, content('a').attr('href'))
-                    else:
-                        arguments['submitter'] = content.text().strip()
-                        arguments['submitter_url'] = None
-                elif label_text in {'file_size', 'information', 'info_hash'}:
-                    arguments[key] = content.text().strip()
+                    try:
+                        arguments[key], arguments['submitter_url'] = _submitter(content, url)
+                    except ValueError as err:
+                        # _submitter rejects conflicting names and invalid profile links.
+                        raise error(str(err)) from err
+                elif label_text in {'info_hash', 'file_size'}:
+                    arguments[key] = _field_text(content[0])
                 else:
-                    # An unfamiliar label must never write directly to a typed result field.
-                    raise error('Unrecognisable resource label')
+                    arguments[key] = content.text().strip()
 
         for key in _STATISTICS:
             arguments.setdefault(key, None)
-        fields = {'category', 'timestamp', 'submitter', 'submitter_url', *_STATISTICS,
-                  'size_raw', 'information', 'info_hash'}
-        if (arguments.keys() != fields or not arguments['size_raw']
+        if 'information' not in arguments:
+            arguments['information'] = None
+            changes['information'] = 'Missing optional detail field'
+        if (not set(_RESOURCE_FIELDS.values()).issubset(arguments) or not arguments['size_raw']
                 or not re.fullmatch('[a-fA-F0-9]{40}', arguments['info_hash'])):
             raise error('Incomplete or unrecognisable resource details')
+
+        footer = panel.children('.panel-footer')
+        if len(footer) > 1:
+            raise error('Ambiguous resource footer')
+        try:
+            torrent_download_url, magnet_url = _resource_links(footer('a'), url, id_, arguments['info_hash'].lower())
+        except ValueError as err:
+            # _resource_links checks the magnet against the page hash before projecting a search hit.
+            raise error(str(err)) from err
 
         # description
         # The site escapes the markdown source and the browser renders the text content of the div. Serializing the
         # inner html would escape & < > again, and PyQuery.text() would squash the line breaks, so take the text
         # content which lxml decoded.
-        description_el = page('#torrent-description')
         description_md = ''.join(description_el[0].itertext()) if len(description_el) else None
 
-        # folder tree
-        third_block = panels[2]
-        list_header = third_block('.panel-body > ul > li')
+        try:
+            _check_size(arguments['size_raw'])
+            file_node, reason = _file_list(files[0])
+        except (ValueError, OverflowError) as err:
+            # _file_list rejects broken markup. SizeProxy can reject or overflow on a bad size.
+            raise error('Invalid resource size or file list') from err
 
-        def _recursive_extraction(element):
-            if list(element.children('a.folder')):
-                _folder_name = _direct_text(element.children('a.folder'))
-                items = element.children('ul').children('li')
-                return Directory(_folder_name, [_recursive_extraction(item) for item in items.items()])
-
-            elif list(element.children('i.fa-file')):
-                _file_raw_size = element('.file-size').text().strip().strip('(').strip(')').strip()
-                _file_name = _direct_text(element)
-                if not _file_name or not _file_raw_size:
-                    raise error('Missing file name or size')
-                return File(_file_name, _file_raw_size)
-
-            else:
-                raise error('Unknown entry in file list')
-
-        if list_header:
-            file_node = _recursive_extraction(list_header)
-        else:
-            file_node = None
         category, category_raw = arguments.pop('category')
         return ResourceItem(
             id=id_, title=title,
@@ -1319,5 +1549,6 @@ class BaseClient:
             is_remake=is_remake,
             description_md=description_md,
             directory_tree=file_node,
+            file_list_unavailable_reason=reason,
             **arguments
-        )
+        ), changes

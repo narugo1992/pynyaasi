@@ -3,7 +3,10 @@ Fields of the Items
 
 A search or category listing yields :class:`~pynyaasi.client.client.ListItem` objects.
 A detail lookup returns a :class:`~pynyaasi.client.client.ResourceItem` with the
-description, uploader and file list when available.
+description, uploader and file list when available. Both direct lookups and exact hash
+searches identify the resource by its metadata and read the description and files
+from their own panels. Notices and comments may move around the page. Competing
+resource panels raise :class:`~pynyaasi.client.client.NyaaParseError`.
 
 .. _category-codes:
 
@@ -29,7 +32,7 @@ hash hit, the client can match a new child such as ``1_999`` to its parent ``1_0
 using the original code.
 The :ref:`search options <search-options>` you pass to the client still require known values.
 
-To stop on the first unfamiliar category or unavailable count, filter
+To stop on the first format change, filter
 :class:`~pynyaasi.client.client.NyaaFormatWarning`. Pass your
 search iterator to ``read_strictly`` below. Iteration must take place inside the
 filter scope because creating an iterator does not fetch a page.
@@ -100,12 +103,30 @@ the closing bracket. Detail pages supply the title for direct lookups and exact 
 matches. The client decodes HTML entities and strips surrounding layout whitespace.
 File sizes are available separately through ``file.size``.
 
-Download links
---------------------------
+.. _download-links:
 
-Some older uploads on sukebei.nyaa.si have only a magnet link. Check
-``torrent_download_url`` before using it. Both result classes use ``None`` when
-the page has no torrent download link.
+Submitters and download links
+-----------------------------
+
+A submitter can be plain text, such as an anonymous label, or a link to a
+profile on the same site. In the first case ``submitter_url`` is ``None``.
+When a signed-in viewer sees an annotated profile, ``submitter`` contains the
+linked name alone. The client leaves out address annotations, including
+those following an unlinked ``Anonymous`` label. An empty name, competing
+profiles or a broken link raises
+:class:`~pynyaasi.client.client.NyaaParseError`.
+
+Both clients verify that a download points to the same site and the requested
+resource's ``/download/<id>.torrent`` path. The client resolves relative links on
+the response page without fetching the target. An unrelated help button has no
+effect, even when its path contains ``/help/download/``. Conflicting resource IDs,
+foreign download targets and magnets that disagree with the detail page's
+info hash raise :class:`~pynyaasi.client.client.NyaaParseError`.
+
+Some older uploads have only a magnet link. Check ``torrent_download_url``
+before using it. Both result classes use ``None`` when the page has no torrent
+download link. A direct lookup can also return ``magnet_url=None`` if there is
+no magnet link. A verified hash search requires a matching magnet.
 
 .. code-block:: python
 
@@ -116,19 +137,93 @@ the page has no torrent download link.
     for item in client.iter_items_by_page(sort_by=SortBy.DATE, order=Order.ASC):
         print(item.id, item.torrent_download_url, item.magnet_url)
 
-Description
---------------------------
+.. _description:
+.. _detail-text:
 
-``ResourceItem.description_md`` preserves the uploader's Markdown, including
-line breaks and literal characters such as ``&`` and ``<``. A missing description
-element gives ``None``. An empty one gives ``''``. A placeholder on the page
-remains text.
+Detail fields and text
+----------------------
+
+Starting with 0.3.0, check ``resource.information is None`` before treating the
+value as a string. The argument keeps its position when constructing
+:class:`~pynyaasi.client.client.ResourceItem` yourself. The two text fields
+distinguish the following cases.
+
+.. list-table::
+   :header-rows: 1
+
+   * - Evidence on the page
+     - ``information``
+     - ``description_md``
+   * - Whole field absent
+     - ``None`` and a format warning
+     - ``None``
+   * - Present but empty
+     - ``''``
+     - ``''``
+   * - Text matching a site default
+     - ``'No information.'``
+     - ``'#### No description.'``
+
+An uploader can write the same words the site displays by default. The rendered
+page gives no reliable indication of who supplied them. Preserve this distinction
+when storing data. A display layer can choose its own fallback for missing values.
+
+.. doctest::
+
+    >>> import json
+    >>> values = [None, '', 'No information.']
+    >>> json.dumps(values)
+    '[null, "", "No information."]'
+    >>> [text if text is not None else '(missing)' for text in values]
+    ['(missing)', '', 'No information.']
+
+``description_md`` preserves decoded Markdown, including indentation, line breaks
+and literal characters such as ``&`` and ``<``. An information URL remains a string.
+
+A new, unambiguous pair such as ``Views`` and its value produces a
+:class:`~pynyaasi.client.client.NyaaFormatWarning`. Its ``field`` is the
+normalised label (``views``). The client skips the value and keeps the original
+resource fields. A label without a matching cell, conflicting labels such as
+``Downloads`` and ``Completed``, or a missing info hash raises
+:class:`~pynyaasi.client.client.NyaaParseError`.
+
+Detail warnings apply to direct lookups and verified hash hits that pass the
+filters. The latter return a list item, so check the warning to learn about
+a change in a detail-only field. Use the :ref:`strict warning filter <category-codes>`
+in site checks to catch unexpected additions and omissions.
 
 Files and folders
 --------------------------
 
 ``ResourceItem.directory_tree`` can be a single file, a directory or ``None``.
-The last case covers both an unavailable list and one too long for the site to display.
+Starting with 0.3.0, check ``file_list_unavailable_reason`` when a lookup has no
+tree. The site can explicitly report ``'unavailable'`` or ``'too_many_files'``.
+A present root has no absence reason. Callers constructing a resource can omit
+this last argument, which defaults to ``None``.
+
+A normal heading with no file list, contradictory messages or damaged entries
+raise :class:`~pynyaasi.client.client.NyaaParseError` during the lookup. File
+counts alone cannot establish that the site withheld a list. Collapsing a
+folder leaves its children in the tree. A hidden entry or a file name split
+across competing markers makes the list ambiguous.
+
+.. code-block:: python
+
+    from pynyaasi.client import NyaaParseError
+    from pynyaasi.nyaasi import NyaaSiClient
+
+    try:
+        resource = NyaaSiClient().get_resource(888404)
+    except NyaaParseError as error:
+        print(error.resource_id, error.reason)
+    else:
+        if resource.directory_tree is not None:
+            print(resource.directory_tree.name)
+        elif resource.file_list_unavailable_reason == 'too_many_files':
+            print('The site limits the number of files it can display.')
+        elif resource.file_list_unavailable_reason == 'unavailable':
+            print('The site has no file list for this resource.')
+
 Use ``tree is not None`` to check for a list. A truth test counts immediate
 children, so it skips both a single file and an empty folder.
 

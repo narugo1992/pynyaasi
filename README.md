@@ -64,7 +64,15 @@ Both clients accept a hexadecimal or Base32 info hash in either case, including 
 with a trailing newline. Ordinary search terms keep their original spacing. If the site redirects
 straight to a detail page, the client verifies the page and magnet link, then checks the category
 and filter. A matching hit yields one `ListItem`. An excluded hit yields none. Neither case needs
-a second page.
+a second page. Both detail lookups and hash hits ignore unrelated notice panels and
+report conflicting resource panels as `NyaaParseError`. Download links must point to the
+same site and resource ID. Check `torrent_download_url is not None` before using a URL
+because some resources have only a magnet link.
+
+In 0.3.0, check `resource.information is None` for an omitted Information field.
+An empty string and literal text such as `No information.` are preserved. A missing
+Information pair or an extra, unambiguous detail label emits `NyaaFormatWarning`.
+See [Detail fields and text](https://pynyaasi.readthedocs.io/en/latest/tutorials/item_fields/index.html#detail-text).
 
 A search with no matches yields no items. If a successful response contains an unexpected
 page or an unverified redirect, both clients raise `pynyaasi.client.NyaaParseError`. This can
@@ -127,6 +135,8 @@ print(resource.submitter)  # Anonymous
 tree = resource.directory_tree
 if tree is not None:
     print(tree)
+else:
+    print(resource.file_list_unavailable_reason)
 # [AI-Raws][Fire Force] [folder, 20.6 GiB]
 # ├── [AI-Raws] 炎炎の消防隊 #01 (BD HEVC 1920x1080 yuv444p10le FLAC)[00359E87].mkv [file, 1.1 GiB]
 # ├── [AI-Raws] 炎炎の消防隊 #02 (BD HEVC 1920x1080 yuv444p10le FLAC)[DAC5E163].mkv [file, 807.8 MiB]
@@ -160,7 +170,9 @@ if tree is not None:
 ```
 
 Use `tree is not None` to check whether the site supplied a file list. Both a single file
-and an empty folder evaluate to false. See [Files and folders](https://pynyaasi.readthedocs.io/en/latest/tutorials/item_fields/index.html#files-and-folders)
+and an empty folder evaluate to false. In 0.3.0 an omitted list has a
+`file_list_unavailable_reason` of `'unavailable'` or `'too_many_files'`. A damaged
+list raises `NyaaParseError`. See [Files and folders](https://pynyaasi.readthedocs.io/en/latest/tutorials/item_fields/index.html#files-and-folders)
 for an example that handles both.
 
 Both list and detail items keep the upload instant in `timestamp` (Unix seconds).

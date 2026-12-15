@@ -37,7 +37,9 @@ _DETAIL = f"""<html><body><div class="container">
   <div class="panel-footer"><a href="magnet:?xt=urn:btih:{_DIGEST}">Magnet</a></div>
 </div>
 <div class="panel"><div id="torrent-description">Description</div></div>
-<div class="panel"><h3 class="panel-title">File list is not available for this torrent.</h3></div>
+<div class="panel"><div class="panel-heading">
+  <h3 class="panel-title">File list is not available for this torrent.</h3>
+</div></div>
 <div class="panel" id="comments"><h3 class="panel-title">Comments - 7</h3></div>
 </div></body></html>"""
 
@@ -272,8 +274,9 @@ class TestIncompletePage:
         pytest.param('<i class="fa-file"></i><span class="file-size">(1 GiB)</span>', id='missing-file-name'),
     ])
     def test_incomplete_file(self, local_server, entry):
-        body = _DETAIL.replace('File list is not available for this torrent.</h3>',
-                               f'File list</h3><div class="panel-body"><ul><li>{entry}</li></ul></div>')
+        body = _DETAIL.replace('File list is not available for this torrent.</h3>\n</div>',
+                               f'File list</h3></div><div class="panel-body torrent-file-list">'
+                               f'<ul><li>{entry}</li></ul></div>')
         local_server.script(Reply(body=body))
         with pytest.raises(NyaaParseError) as caught:
             _local_client(local_server).get_resource(42)
@@ -705,10 +708,16 @@ def test_original_result_constructors(local_server):
     legacy_detail = ResourceItem(42, NyaaCategory.ANIME_RAW, 'A title', 'None', None, magnet, '10 MiB',
                                  1676778484, 4, 2, 12, True, False, False, _DIGEST, 'Anonymous', None,
                                  'Description', None)
+    assert legacy_detail.file_list_unavailable_reason is None
+    assert resource.file_list_unavailable_reason == 'unavailable'
     for item, legacy in [(listed, legacy_row), (resource, legacy_detail)]:
         fields = asdict(item)
         assert fields.pop('category_raw') == '1_4'
         assert legacy.category is NyaaCategory.ANIME_RAW
         assert legacy.category_raw is None
+        if isinstance(item, ResourceItem):
+            assert fields.pop('file_list_unavailable_reason') == 'unavailable'
+            assert replace(legacy, category_raw='1_4', file_list_unavailable_reason='unavailable') == item
+        else:
+            assert replace(legacy, category_raw='1_4') == item
         assert type(item)(**fields) == legacy
-        assert replace(legacy, category_raw='1_4') == item
