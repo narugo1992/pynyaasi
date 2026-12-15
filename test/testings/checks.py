@@ -102,7 +102,10 @@ def check_resource(resource, endpoint: str, category_class):
     assert resource.size.bytes == int(resource.size) >= 0
 
     tree = resource.directory_tree
-    if tree is not None:
+    if tree is None:
+        assert resource.file_list_unavailable_reason in ('unavailable', 'too_many_files')
+    else:
+        assert resource.file_list_unavailable_reason is None
         # the sizes on the site are rounded, so the sum of the files is only close to the size of the torrent
         total, expected = _file_total(tree), resource.size.bytes
         assert abs(total - expected) <= max(expected * 0.06, 2048), (total, expected)

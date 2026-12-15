@@ -31,7 +31,7 @@ ResourceItem
 -----------------------------------------------------
 
 .. autoclass:: ResourceItem
-    :members: datetime,datetime_utc,time,size,id,category,title,information,torrent_download_url,magnet_url,size_raw,timestamp,seeders,leechers,downloads,is_trusted,is_remake,is_hidden,info_hash,submitter,submitter_url,description_md,directory_tree,category_raw
+    :members: datetime,datetime_utc,time,size,id,category,title,information,torrent_download_url,magnet_url,size_raw,timestamp,seeders,leechers,downloads,is_trusted,is_remake,is_hidden,info_hash,submitter,submitter_url,description_md,directory_tree,category_raw,file_list_unavailable_reason
 
 
 BaseClient
