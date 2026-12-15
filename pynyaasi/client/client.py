@@ -1246,7 +1246,7 @@ class BaseClient:
             if len(name.children()) != 1 + len(comment_link) or _direct_text(name):
                 raise NyaaParseError(self.__endpoint__, 'search', 'Ambiguous title or comment link',
                                      page=page, resource_id=id_)
-            category, category_raw = self._read_category(cells['category']('a'), id_, page)
+            row_category, category_raw = self._read_category(cells['category']('a'), id_, page)
 
             try:
                 torrent_download_url, magnet_url = _resource_links(cells['link']('a'), resp.request.url, id_)
@@ -1274,7 +1274,7 @@ class BaseClient:
                                      page=page, resource_id=id_) from err
 
             item = ListItem(
-                id_, category, comments, title, url,
+                id_, row_category, comments, title, url,
                 torrent_download_url, magnet_url,
                 size_raw, timestamp, seeders, leechers, downloads,
                 is_trusted, is_remake, is_hidden, category_raw=category_raw,

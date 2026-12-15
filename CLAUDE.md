@@ -77,6 +77,42 @@ edge cases. Use Sphinx roles such as `:class:`, `:func:` and `:meth:` for refere
   For generated enums, run both sync commands and check the output. Commit updated API pages with the code.
   Resolve every internal reference. Any strict-build exception must name an exact external target or type marker.
 
+## Public types and re-exports
+
+- In a package `__init__.py`, use `from .client import NyaaSiClient as NyaaSiClient` for an intentional public
+  re-export. The [typing specification](https://typing.python.org/en/latest/spec/distributing.html#import-conventions)
+  recognises the repeated name as an explicit export. Keep it when tidying imports. Use ordinary imports for internal
+  dependencies. [Strict mypy](https://mypy.readthedocs.io/en/stable/command_line.html#cmdoption-mypy-no-implicit-reexport)
+  also recognises `__all__`. Review its effect on [wildcard imports](https://docs.python.org/3/tutorial/modules.html#importing-from-a-package)
+  before introducing it.
+- Keep one empty [`pynyaasi/py.typed`](pynyaasi/py.typed) in the wheel, source archive and each installation.
+  This [PEP 561 marker](https://peps.python.org/pep-0561/#packaging-type-information) lets checkers find inline types.
+  Keep checker dependencies in [tools/typing_cases/requirements.txt](tools/typing_cases/requirements.txt).
+- Keep annotations consistent with runtime inputs, return values and missing fields on all supported Python versions.
+  In [tools/typing_cases](tools/typing_cases/), cover public imports in `public.py`. Use
+  [`assert_type`](https://typing.python.org/en/latest/spec/directives.html#assert-type) in `positive.py` to catch
+  accidental `Any` results, including after narrowing optional fields and iterating collections. Add invalid uses to
+  `invalid_*.py` and match their exact lines and diagnostics in [`_TYPE_ERRORS`](tools/verify_distributions.py).
+  Check these files statically. Never execute the sample client calls.
+
+For a quick check in the test environment, run `python -m pytest -q test/client/test_type_hints.py test/distribution`.
+To reproduce the [Release Test](.github/workflows/release_test.yml) typing job, start at the repository root in
+a fresh Python 3.12 virtual environment with a POSIX shell and access to the package index.
+
+```shell
+python -m pip install --upgrade 'pip>=23' 'packaging>=23' build twine -r tools/typing_cases/requirements.txt
+packages=$(mktemp -d)
+make package DIST_DIR="$packages"
+python -m twine check --strict "$packages"/*
+make check_dist DIST_DIR="$packages" CHECK_TYPES=1
+```
+
+The checker runs outside the checkout against both formats, first with default dependencies and then with
+Requests 2.31.0 and the minimum urllib3 for this Python.
+For a separate source audit, run `python -m mypy --strict --no-incremental pynyaasi` in the test environment with
+the same checker installed. Compare diagnostics before and after the change with identical dependencies. Existing
+source diagnostics are independent of the installed consumer checks.
+
 ## Commands to run before every commit
 
 Install `requirements.txt`, `requirements-test.txt` and `requirements-tools.txt` for tests. Use `requirements.txt`
@@ -96,6 +132,7 @@ Run both unfiltered targets before submitting changes to the examples.
 | --- | --- |
 | `make unittest` | Changes under `pynyaasi/`, `test/` or the tools they exercise |
 | Coverage command above | Same changes, with 100% of touched lines and branches covered |
+| [Installed type checks](#public-types-and-re-exports) | Public imports, signatures, result fields, package contents or type checks |
 | `make doctest` | Package, example or checker changes. Use `DOCTEST_SCOPE=pynyaasi/client/size.py` for a focused run before the full check |
 | `make docs_doctest` | Tutorial, demo or documentation builder changes |
 | `make rst_auto` | Code or public API changes. Commit regenerated pages and check for untracked output |
@@ -103,8 +140,8 @@ Run both unfiltered targets before submitting changes to the examples.
 | `make live` | Parsing, paging or site-dependent coverage changes. Use `make record` for new or changed site cases |
 
 Report the commands and results in the PR. Include test and example counts, independent runs, line and branch
-coverage, generated file changes, documentation warnings and applicable live results. Identify negative controls
-that failed before the fix and explain why any check did not apply.
+coverage, generated file changes, documentation warnings and applicable installation, type and live results.
+Identify negative controls that failed before the fix and explain why any check did not apply.
 
 ## Git, GitHub and CI
 
