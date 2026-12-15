@@ -224,13 +224,17 @@ def test_paired_responses_allow_counter_changes_but_not_a_different_hash(site, l
         check_pair(row, item, responses[2:])
 
 
-def test_equivalent_magnet_topics(site, local_server):
+@pytest.mark.parametrize('uppercase_from', [0, 20, 40])
+def test_equivalent_magnet_topics(site, local_server, uppercase_from):
     client, category, _, _, responses = site
     name = 'nyaa' if isinstance(client, NyaaSiClient) else 'sukebei'
     path = cassette_path(f'test/client/test_upload_time.py::test_recorded_upload_pair[{name}]')
     listing, detail = map(_document, Cassette.load(path=path).responses)
     link, = detail.cssselect('.panel-footer a[href^="magnet:"]')
     digest = link.get('href').split('urn:btih:')[1][:40]
+    displayed = digest[:uppercase_from] + digest[uppercase_from:].upper()
+    value, = detail.xpath('//div[normalize-space(.)="Info hash:"]/following-sibling::div[1]/kbd')
+    value.text = displayed
     encoded = b32encode(bytes.fromhex(digest)).decode('ascii')
     link.set('href', f'MAGNET:?dn=detail&xt=URN%3ABTIH%3A{encoded}')
     row_link = listing.xpath('//table/tbody/tr[1]//a[starts-with(@href,"magnet:")]')[0]
@@ -238,10 +242,13 @@ def test_equivalent_magnet_topics(site, local_server):
     local_server.script(_reply(listing), _reply(detail))
     row = next(client.iter_items_by_page())
     item = client.get_resource(row.id)
-    assert item.info_hash == digest
+    assert item.info_hash == displayed
     check_list([row], local_server.url, category, responses[:1], limit=1)
     check_resource(item, local_server.url, category, responses[1:])
     check_pair(row, item, responses)
+    # The returned spelling must still be the exact text displayed in the detail view.
+    with pytest.raises(SiteMismatch, match='info_hash'):
+        check_detail(replace(item, info_hash=displayed.swapcase()), local_server.url, responses[-1])
 
 
 def test_optional_detail_links(site, local_server):

@@ -17,6 +17,7 @@ from pynyaasi.utils import create_session
 from test.testings.cassette import cassette_path, make_vcr
 from test.testings.listing import LISTING_HEADER
 from test.testings.local_server import LocalServer, Reply
+from test.testings.observations import magnet_hashes
 
 
 class _Detail:
@@ -802,7 +803,7 @@ class TestRecordedFileLists:
         assert resource.directory_tree is None
         assert resource.file_list_unavailable_reason == 'unavailable'
         assert resource.torrent_download_url is None
-        assert resource.info_hash in resource.magnet_url
+        assert magnet_hashes(resource.magnet_url) == {resource.info_hash.lower()}
 
     def test_single_file(self):
         resource = SukebeiClient().get_resource(4786002)

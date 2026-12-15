@@ -83,7 +83,7 @@ def _links(location, container, item):
         hashes = magnet_hashes(link)
         location.require(len(hashes) == 1 and re.fullmatch('[0-9a-f]{40}', next(iter(hashes))), 'magnet identity')
         if location.operation == 'get_resource':
-            location.require(hashes == {item.info_hash}, 'detail info_hash')
+            location.require(hashes == {item.info_hash.lower()}, 'detail info_hash')
 
 
 def _count(cell):
@@ -306,4 +306,4 @@ def check_pair(row, detail, responses):
     location.require(row.category is detail.category, 'list/detail category')
     for field in ('id', 'category_raw', 'title', 'size_raw', 'timestamp', 'datetime_utc', 'torrent_download_url'):
         location.require(getattr(row, field) == getattr(detail, field), 'list/detail ' + field)
-    location.require(magnet_hashes(row.magnet_url) == {detail.info_hash}, 'list/detail info_hash')
+    location.require(magnet_hashes(row.magnet_url) == {detail.info_hash.lower()}, 'list/detail info_hash')

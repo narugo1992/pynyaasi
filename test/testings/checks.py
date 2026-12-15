@@ -92,7 +92,7 @@ def check_resource(resource, endpoint: str, category_class, responses):
     assert isinstance(resource.category, category_class), resource.category
     assert resource.category_raw == resource.category.value
     assert resource.title
-    assert re.fullmatch(r'[0-9a-f]{40}', resource.info_hash), resource.info_hash
+    assert re.fullmatch(r'[0-9a-fA-F]{40}', resource.info_hash), resource.info_hash
     if resource.torrent_download_url is not None:
         assert resource.torrent_download_url == f'{endpoint}/download/{resource.id}.torrent'
     _check_upload_time(resource)
