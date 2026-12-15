@@ -4,7 +4,7 @@
 __TITLE__ = 'pynyaasi'
 
 #: Version of this project.
-__VERSION__ = '0.2.1'
+__VERSION__ = '0.3.0'
 
 #: Short description of the project, will be included in ``setup.py``.
 __DESCRIPTION__ = 'Python client for nyaa.si and sukebei.nyaa.si.'
